@@ -29,8 +29,8 @@ public enum DisplayState
 /// <param name="DeviceId">The device, once paired.</param>
 /// <param name="DeviceName">The display's name, once paired.</param>
 /// <param name="FamilyName">The family's name, once paired.</param>
-/// <param name="Locale">The family's language, once paired.</param>
-/// <param name="TimeZone">The family's time zone, once paired.</param>
+/// <param name="Locale">The display's language (its own, else the family's), once paired.</param>
+/// <param name="TimeZone">The display's time zone (its own, else the family's), once paired.</param>
 public sealed record DisplayStatus(DisplayState State, Guid? SessionId = null, DateTime? ExpiresAtUtc = null, Guid? DeviceId = null,
     string? DeviceName = null, string? FamilyName = null, string? Locale = null, string? TimeZone = null);
 
@@ -52,7 +52,7 @@ internal sealed class GetDisplayStatusHandler(INestSlateDb db, IClock clock) : I
         var device = await (from d in db.Devices.AsNoTracking()
                             join f in db.Families on d.FamilyId equals f.Id
                             where d.TokenHash == hash
-                            select new { d.Id, d.Name, d.RevokedAtUtc, Family = f.Name, f.Locale, f.TimeZone }).SingleOrDefaultAsync(ct);
+                            select new { d.Id, d.Name, d.RevokedAtUtc, Family = f.Name, Locale = d.Locale ?? f.Locale, TimeZone = d.TimeZone ?? f.TimeZone }).SingleOrDefaultAsync(ct);
         if (device is not null)
         {
             return device.RevokedAtUtc is null

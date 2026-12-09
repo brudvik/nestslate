@@ -40,6 +40,10 @@ export interface ConnectedDevice {
   canRevoke: boolean;
   /** The board it shows, or `null`. */
   dashboardId: string | null;
+  /** Its own language, or `null` for the family's. */
+  locale: string | null;
+  /** Its own time zone, or `null` for the family's. */
+  timeZone: string | null;
 }
 
 /** Typed calls for NestSlate Connect: approving displays and a family's display list. */
@@ -58,6 +62,10 @@ export class DevicesApi {
   /** @returns The family's connected displays. */
   list = (familyId: string): Promise<ConnectedDevice[]> =>
     firstValueFrom(this.http.get<ConnectedDevice[]>(`/api/families/${familyId}/devices`));
+
+  /** Renames a display and sets its own language and time zone (`null` for the family's). */
+  configure = (familyId: string, deviceId: string, settings: { name: string; locale: string | null; timeZone: string | null }): Promise<void> =>
+    firstValueFrom(this.http.put<void>(`/api/families/${familyId}/devices/${deviceId}`, settings));
 
   /** Disconnects a display at once. */
   revoke = (familyId: string, deviceId: string): Promise<void> =>

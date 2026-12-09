@@ -47,4 +47,25 @@ public class DeviceTests
         var e = Assert.Throws<NestSlate.Domain.Common.DomainException>(() => new Device(Guid.CreateVersion7(), Guid.NewGuid(), null, name, new byte[32], Guid.NewGuid(), Now));
         Assert.Equal(code, e.Code);
     }
+
+    [Fact]
+    public void Configure_sets_and_clears_own_language_and_time_zone()
+    {
+        var device = NewDevice();
+        device.Configure(" Hytta ", "en", "Europe/Madrid");
+        Assert.Equal(("Hytta", "en", "Europe/Madrid"), (device.Name, device.Locale, device.TimeZone));
+        device.Configure("Hytta", "", null);
+        Assert.Equal((null, null), (device.Locale, device.TimeZone));
+    }
+
+    [Theory]
+    [InlineData("", "nb", null, "device.name_required")]
+    [InlineData("Gang", "de", null, "device.invalid_locale")]
+    [InlineData("Gang", null, "Mars/Olympus", "device.invalid_time_zone")]
+    [InlineData("Gang", null, "W. Europe Standard Time", "device.invalid_time_zone")]
+    public void Configure_refuses_bad_values(string name, string? locale, string? zone, string code)
+    {
+        var e = Assert.Throws<NestSlate.Domain.Common.DomainException>(() => NewDevice().Configure(name, locale, zone));
+        Assert.Equal(code, e.Code);
+    }
 }

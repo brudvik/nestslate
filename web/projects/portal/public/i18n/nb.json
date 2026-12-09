@@ -176,7 +176,9 @@
     "source.not_found": "Fant ikke kilden.",
     "source.unreachable": "Stedsøket svarer ikke akkurat nå. Prøv igjen snart.",
     "sources.contact_invalid": "Skriv en e-postadresse eller en nettadresse (https://…).",
-    "dashboard.unknown_source": "En widget bruker en kilde som ikke finnes i familien."
+    "dashboard.unknown_source": "En widget bruker en kilde som ikke finnes i familien.",
+    "device.invalid_locale": "Velg norsk eller engelsk.",
+    "device.invalid_time_zone": "Ukjent tidssone."
   },
   "families": {
     "title": "Familiene dine",
@@ -266,7 +268,17 @@
     "revoke": "Koble fra",
     "connect": "Koble til en skjerm",
     "board": "Tavle for {{ name }}",
-    "noBoard": "Ingen tavle"
+    "noBoard": "Ingen tavle",
+    "settings": "Innstillinger",
+    "name": "Navn",
+    "language": "Språk",
+    "timeZone": "Tidssone",
+    "familyChoice": "Som familien",
+    "save": "Lagre",
+    "cancel": "Avbryt",
+    "own": "Eget språk: {{ language }} · egen tidssone: {{ zone }}",
+    "languageNb": "Norsk (bokmål)",
+    "languageEn": "English"
   },
   "widgets": {
     "clock": "Klokke",

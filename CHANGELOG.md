@@ -71,6 +71,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - NestSlate Display is an installable app (PWA): it opens full screen from the home screen, starts without network
   after the first visit, and updates itself to new versions within an hour. Tablets are kept awake while a board
   shows, and the board moves a few pixels every quarter of an hour against burn-in.
+- Each screen can be renamed and given its own language and time zone on the family page (for example a screen at a
+  cabin abroad); by default it follows the family. The screen switches at once.
 - The server fetches source data only for boards that a connected screen shows, shares one fetch between all boards
   using the same place or link, and keeps the last good data when a fetch fails. Links to the server itself or to
   link-local addresses are refused.

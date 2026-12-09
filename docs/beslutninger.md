@@ -2,6 +2,16 @@
 
 Nyeste først. Hver beslutning har dato, hva som ble bestemt og hvorfor.
 
+## 2026-12-09 – Eget navn, språk og tidssone per skjerm
+
+**Bestemt:**
+- En skjerm kan få eget navn, språk (nb/en) og tidssone. Tomt betyr «som familien», og familiens verdier brukes da.
+- Bare IANA-tidssoner (for eksempel `Europe/Madrid`), slik at nettleseren på skjermen forstår dem.
+- Samme regler som for å velge tavle: administratorer for alle skjermer, medlemmer for skjermer de selv koblet til. Skjermen får `board` over SignalR og leser status på nytt.
+- Kildedata (kalenderdager og vær) leses fortsatt i norsk tid på serveren. Widgetene viser klokkeslett i skjermens tidssone.
+
+**Hvorfor:** en skjerm på hytta i utlandet, eller i et rom der noen leser engelsk, skal ikke kreve en egen familie.
+
 ## 2026-12-09 – Admin › Oversikt og databaseoppdatering
 
 **Bestemt:**

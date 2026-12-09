@@ -176,7 +176,9 @@
     "source.not_found": "Source not found.",
     "source.unreachable": "The place search is not answering right now. Try again soon.",
     "sources.contact_invalid": "Enter an e-mail address or a web address (https://…).",
-    "dashboard.unknown_source": "A widget uses a source that does not exist in the family."
+    "dashboard.unknown_source": "A widget uses a source that does not exist in the family.",
+    "device.invalid_locale": "Choose Norwegian or English.",
+    "device.invalid_time_zone": "Unknown time zone."
   },
   "families": {
     "title": "Your families",
@@ -266,7 +268,17 @@
     "revoke": "Disconnect",
     "connect": "Connect a screen",
     "board": "Board for {{ name }}",
-    "noBoard": "No board"
+    "noBoard": "No board",
+    "settings": "Settings",
+    "name": "Name",
+    "language": "Language",
+    "timeZone": "Time zone",
+    "familyChoice": "Same as the family",
+    "save": "Save",
+    "cancel": "Cancel",
+    "own": "Own language: {{ language }} · own time zone: {{ zone }}",
+    "languageNb": "Norsk (bokmål)",
+    "languageEn": "English"
   },
   "widgets": {
     "clock": "Clock",

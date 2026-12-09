@@ -86,4 +86,33 @@ public sealed class Device : AggregateRoot
     /// <summary>Records that the display contacted the server.</summary>
     /// <param name="nowUtc">The current time in UTC.</param>
     public void MarkSeen(DateTime nowUtc) => LastSeenUtc = nowUtc;
+
+    /// <summary>The display's own language (<c>nb</c> or <c>en</c>), or <c>null</c> to follow the family.</summary>
+    public string? Locale { get; private set; }
+
+    /// <summary>The display's own IANA time zone, or <c>null</c> to follow the family (a screen at the cabin abroad).</summary>
+    public string? TimeZone { get; private set; }
+
+    /// <summary>Renames the display and sets its own language and time zone.</summary>
+    /// <param name="name">The new name.</param>
+    /// <param name="locale"><c>nb</c>, <c>en</c>, or <c>null</c> for the family's.</param>
+    /// <param name="timeZone">An IANA time zone such as <c>Europe/Oslo</c>, or <c>null</c> for the family's.</param>
+    /// <exception cref="DomainException">
+    /// <c>device.name_required</c>, <c>device.name_too_long</c>, <c>device.invalid_locale</c> or <c>device.invalid_time_zone</c>.
+    /// </exception>
+    public void Configure(string name, string? locale, string? timeZone)
+    {
+        var trimmed = (name ?? "").Trim();
+        if (trimmed.Length == 0) throw new DomainException("device.name_required");
+        if (trimmed.Length > MaxNameLength) throw new DomainException("device.name_too_long");
+        var lang = string.IsNullOrWhiteSpace(locale) ? null : locale.Trim();
+        if (lang is not (null or "nb" or "en")) throw new DomainException("device.invalid_locale");
+        var zone = string.IsNullOrWhiteSpace(timeZone) ? null : timeZone.Trim();
+        // IANA names only (they contain a slash, or are UTC), so browsers on the display understand them too.
+        if (zone is not null && (zone.Length > 64 || !(zone.Contains('/') || zone == "UTC") || !TimeZoneInfo.TryFindSystemTimeZoneById(zone, out _)))
+            throw new DomainException("device.invalid_time_zone");
+        Name = trimmed;
+        Locale = lang;
+        TimeZone = zone;
+    }
 }
