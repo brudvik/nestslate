@@ -1,3 +1,4 @@
+import { SwUpdate } from '@angular/service-worker';
 import { TestBed } from '@angular/core/testing';
 import { signal } from '@angular/core';
 import { TranslocoTestingModule } from '@jsverse/transloco';
@@ -18,7 +19,7 @@ describe('App', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [App, TranslocoTestingModule.forRoot({ langs: { nb: {}, en: {} }, translocoConfig: { availableLangs: ['nb', 'en'], defaultLang: 'nb' } })],
-      providers: [{ provide: DisplayStateService, useValue: state }],
+      providers: [{ provide: DisplayStateService, useValue: state }, { provide: SwUpdate, useValue: { isEnabled: false } }],
     }).compileComponents();
   });
 

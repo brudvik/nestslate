@@ -1,6 +1,8 @@
 import { ChangeDetectionStrategy, Component, OnInit, effect, inject } from '@angular/core';
 import { TranslocoService } from '@jsverse/transloco';
+import { AppUpdates } from './core/app-updates';
 import { DisplayStateService } from './core/display-state.service';
+import { WakeLock } from './core/wake-lock';
 import { useLanguage } from './core/display-i18n';
 import { BoardScreen } from './board/board.screen';
 import { LockedScreen } from './locked/locked.screen';
@@ -9,7 +11,7 @@ import { PairedScreen } from './paired/paired.screen';
 /**
  * NestSlate Display's root: the locked screen until a family member connects the display, then its board (or a
  * clock with a hint while no board is chosen).
- * Once paired the family's language is used.
+ * Once paired the family's language is used and the screen is kept on; new versions are picked up by themselves.
  */
 @Component({
   selector: 'nsd-root',
@@ -32,10 +34,13 @@ export class App implements OnInit {
 
   constructor() {
     const transloco = inject(TranslocoService);
+    const wakeLock = inject(WakeLock);
     effect(() => {
       const locale = this.state.device()?.locale;
       if (locale) useLanguage(transloco, locale);
     });
+    effect(() => void wakeLock.keepOn(this.state.phase() === 'paired'));
+    inject(AppUpdates).start();
   }
 
   /** Starts NestSlate Connect. */

@@ -155,7 +155,8 @@
                   "maximumError": "8kB"
                 }
               ],
-              "outputHashing": "all"
+              "outputHashing": "all",
+              "serviceWorker": "projects/display/ngsw-config.json"
             },
             "development": {
               "optimization": false,

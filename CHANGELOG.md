@@ -63,6 +63,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Calendar widget (upcoming events by day, repeats expanded) and waste collection widget (next pickups, the first one
   large), both from ICS links a family administrator adds on the family page. Links are stored encrypted and never
   shown again; the page shows the host and whether the last fetch worked.
+- NestSlate Display is an installable app (PWA): it opens full screen from the home screen, starts without network
+  after the first visit, and updates itself to new versions within an hour. Tablets are kept awake while a board
+  shows, and the board moves a few pixels every quarter of an hour against burn-in.
 - The server fetches source data only for boards that a connected screen shows, shares one fetch between all boards
   using the same place or link, and keeps the last good data when a fetch fails. Links to the server itself or to
   link-local addresses are refused.
