@@ -9,7 +9,7 @@ import { AdminTabs } from './admin-tabs';
 /**
  * NestSlate Admin: sources. MET Norway's terms require every weather request to say who is behind it, and whoever runs
  * a NestSlate installation answers for its traffic, so the site administrator enters their own contact here. Weather
- * stays off until it is set.
+ * stays off until it is set. Entur asks the same for public transport, with a client name.
  */
 @Component({
   selector: 'ns-source-settings-page',
@@ -21,15 +21,25 @@ import { AdminTabs } from './admin-tabs';
       <ns-admin-tabs />
       <h2>{{ t('sourceSettings.title') }}</h2>
       <p class="lead">{{ t('sourceSettings.lead') }}</p>
-      @if (loaded() && !saved()) {
+      @if (loaded() && !savedContact()) {
         <p class="status">{{ t('sourceSettings.off') }}</p>
       }
       <form class="card" (ngSubmit)="save()">
         <label for="met-contact">{{ t('sourceSettings.contact') }}</label>
-        <input id="met-contact" name="contact" maxlength="200" required [placeholder]="t('sourceSettings.placeholder')"
+        <input id="met-contact" name="contact" maxlength="200" [placeholder]="t('sourceSettings.placeholder')"
           [ngModel]="contact()" (ngModelChange)="contact.set($event)" />
         <small class="hint">{{ t('sourceSettings.hint') }}</small>
-        <button class="ns-button" type="submit" [disabled]="busy() || !contact().trim()">{{ t('sourceSettings.save') }}</button>
+
+        <h3>{{ t('sourceSettings.enturTitle') }}</h3>
+        <p class="hint">{{ t('sourceSettings.enturLead') }}</p>
+        @if (loaded() && !savedClient()) {
+          <p class="status">{{ t('sourceSettings.enturOff') }}</p>
+        }
+        <label for="entur-client">{{ t('sourceSettings.enturClient') }}</label>
+        <input id="entur-client" name="client" maxlength="100" [placeholder]="t('sourceSettings.enturPlaceholder')"
+          [ngModel]="client()" (ngModelChange)="client.set($event)" />
+        <small class="hint">{{ t('sourceSettings.enturHint') }}</small>
+        <button class="ns-button" type="submit" [disabled]="busy()">{{ t('sourceSettings.save') }}</button>
       </form>
       @if (notice(); as key) {
         <p class="notice" role="status">{{ t(key) }}</p>
@@ -48,6 +58,7 @@ import { AdminTabs } from './admin-tabs';
     .card { display: flex; flex-direction: column; gap: 6px; padding: 22px; border: 1px solid var(--ns-line);
       border-radius: var(--ns-radius); background: var(--ns-surface); }
     .card .ns-button { align-self: flex-start; margin-top: 10px; }
+    h3 { margin: 16px 0 0; font-size: 17px; }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -57,8 +68,14 @@ export class SourceSettingsPage implements OnInit {
   /** The contact being edited. */
   protected readonly contact = signal('');
 
-  /** Whether a contact is saved on the server. */
-  protected readonly saved = signal(false);
+  /** The Entur client name being edited. */
+  protected readonly client = signal('');
+
+  /** Whether a MET contact is saved on the server. */
+  protected readonly savedContact = signal(false);
+
+  /** Whether an Entur client name is saved on the server. */
+  protected readonly savedClient = signal(false);
 
   /** Whether the settings have loaded. */
   protected readonly loaded = signal(false);
@@ -75,18 +92,23 @@ export class SourceSettingsPage implements OnInit {
   /** Loads the saved contact. */
   ngOnInit(): Promise<void> {
     return this.run(async () => {
-      const { metContact } = await this.api.settings();
+      const { metContact, enturClientName } = await this.api.settings();
       this.contact.set(metContact ?? '');
-      this.saved.set(metContact !== null);
+      this.client.set(enturClientName ?? '');
+      this.savedContact.set(metContact !== null);
+      this.savedClient.set(enturClientName !== null);
       this.loaded.set(true);
     });
   }
 
-  /** Saves the contact; weather fetching starts within a minute. */
+  /** Saves both; an empty field turns that source off. Fetching starts within a minute. */
   protected save(): Promise<void> {
     return this.run(async () => {
-      await this.api.saveSettings(this.contact().trim());
-      this.saved.set(true);
+      const metContact = this.contact().trim() || null;
+      const enturClientName = this.client().trim() || null;
+      await this.api.saveSettings({ metContact, enturClientName });
+      this.savedContact.set(metContact !== null);
+      this.savedClient.set(enturClientName !== null);
       this.notice.set('sourceSettings.saved');
     });
   }

@@ -32,7 +32,7 @@
       @if (canEdit()) {
         <aside class="side">
           @if (selected(); as w) {
-            <ns-widget-inspector [widget]="w" [others]="others()" [sources]="sources()" [weatherEnabled]="weatherEnabled()" (changed)="update($event)" (removed)="remove($event)" />
+            <ns-widget-inspector [widget]="w" [others]="others()" [sources]="sources()" [weatherEnabled]="weatherEnabled()" [transitEnabled]="transitEnabled()" (changed)="update($event)" (removed)="remove($event)" />
           } @else {
             <p class="hint">{{ t(widgets().length ? 'studio.selectHint' : 'studio.emptyHint') }}</p>
           }

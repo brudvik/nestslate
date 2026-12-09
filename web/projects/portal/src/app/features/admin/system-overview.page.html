@@ -65,6 +65,8 @@
             <dd [class.ok]="c.emailConfigured">{{ t(c.emailConfigured ? 'system.on' : 'system.emailOff') }}</dd>
             <dt>{{ t('system.weather') }}</dt>
             <dd [class.ok]="c.weatherEnabled">{{ t(c.weatherEnabled ? 'system.on' : 'system.weatherOff') }}</dd>
+            <dt>{{ t('system.transit') }}</dt>
+            <dd [class.ok]="c.transitEnabled">{{ t(c.transitEnabled ? 'system.on' : 'system.transitOff') }}</dd>
             <dt>{{ t('system.sources') }}</dt>
             <dd [class.problem]="c.snapshotsFailing > 0">{{ t('system.sourcesValue', { total: c.sources, failing: c.snapshotsFailing }) }}</dd>
             <dt>{{ t('system.lastFetch') }}</dt>

@@ -69,7 +69,7 @@ public sealed class MySqlSourceFlowTests(MySqlFixture mysql) : IClassFixture<MyS
         Assert.Equal("weather_off", shown.Data[weather.Id].Status);
         Assert.Equal("waiting", shown.Data[agenda.Id].Status);
 
-        await InScopeAsync(p, d => d.Send(new ConfigureSources("drift@example.no", admin)));
+        await InScopeAsync(p, d => d.Send(new ConfigureSources("drift@example.no", null, admin)));
         Assert.Contains(await DueAsync(p), j => j.Key == "weather:59.42,10.48");
 
         var later = DateTime.UtcNow.AddMinutes(15);
@@ -116,8 +116,40 @@ public sealed class MySqlSourceFlowTests(MySqlFixture mysql) : IClassFixture<MyS
             [Widget("waste", 0, 0, 2, 2, $$"""{"sourceId":"{{theirs}}"}""")], admin))));
         Assert.Equal("dashboard.unknown_source", refused.Code);
 
-        var invalid = await Assert.ThrowsAsync<DomainException>(() => InScopeAsync(p, d => d.Send(new ConfigureSources("ikke en kontakt", admin))));
+        var invalid = await Assert.ThrowsAsync<DomainException>(() => InScopeAsync(p, d => d.Send(new ConfigureSources("ikke en kontakt", null, admin))));
         Assert.Equal("sources.contact_invalid", invalid.Code);
+    }
+
+    /// <summary>Power is fetched for every shown area; transit waits for the Entur client name; bad settings count as none.</summary>
+    [Fact]
+    public async Task Power_and_transit_jobs_follow_settings()
+    {
+        var p = await StartAsync(mysql);
+        var (family, admin) = await FamilyAsync(p);
+        var board = Guid.CreateVersion7();
+        await InScopeAsync(p, d => d.Send(new CreateDashboard(board, family, "Gang", admin)));
+        var power = Widget("power", 0, 0, 3, 2, """{"area":"NO1"}""");
+        var transit = Widget("transit", 3, 0, 3, 3, """{"stopPlaceId":"NSR:StopPlace:58366","stopName":"Jernbanetorget"}""");
+        var broken = Widget("power", 6, 0, 3, 2, """{"area":"SE3"}""");
+        await InScopeAsync(p, d => d.Send(new SaveDashboard(family, board, "Gang", [power, transit, broken], admin)));
+        var (code, token, device) = (PairingCode.New(), SecretToken.New(), Guid.CreateVersion7());
+        await InScopeAsync(p, d => d.Send(new StartPairing(Guid.CreateVersion7(), code, token, "test")));
+        await InScopeAsync(p, d => d.Send(new ApprovePairing(code, device, family, "Gang", admin)));
+        await InScopeAsync(p, d => d.Send(new ChooseDeviceDashboard(family, device, board, admin)));
+
+        await InScopeAsync(p, d => d.Send(new ConfigureSources(null, null, admin)));
+        var due = await DueAsync(p);
+        Assert.Contains(due, j => j.PowerArea == "NO1" && j.Key == "power:NO1");
+        Assert.DoesNotContain(due, j => j.StopPlaceId is not null);
+        var shown = await BoardAsync(p, token);
+        Assert.Equal(("transit_off", "no_source"), (shown.Data[transit.Id].Status, shown.Data[broken.Id].Status));
+
+        await InScopeAsync(p, d => d.Send(new ConfigureSources(null, "familienberg-nestslate", admin)));
+        Assert.Contains(await DueAsync(p), j => j.StopPlaceId == "NSR:StopPlace:58366");
+        Assert.Equal("waiting", (await BoardAsync(p, token)).Data[transit.Id].Status);
+
+        var bad = await Assert.ThrowsAsync<DomainException>(() => InScopeAsync(p, d => d.Send(new ConfigureSources(null, "ingen bindestrek", admin))));
+        Assert.Equal("sources.client_name_invalid", bad.Code);
     }
 
     private static Task<IReadOnlyList<SourceJob>> DueAsync(IServiceProvider p) =>

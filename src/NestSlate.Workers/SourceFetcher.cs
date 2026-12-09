@@ -1,3 +1,4 @@
+using NestSlate.Application.Platform;
 using NestSlate.Application.Sources;
 using NestSlate.Domain.Sources;
 using NestSlate.Sources;
@@ -10,9 +11,12 @@ namespace NestSlate.Workers;
 /// </summary>
 /// <param name="ics">Fetches ICS links.</param>
 /// <param name="weather">Fetches MET forecasts.</param>
+/// <param name="power">Fetches power prices.</param>
+/// <param name="entur">Fetches departures.</param>
 /// <param name="time">The current time.</param>
 /// <param name="logger">Logs keys and error codes only.</param>
-public sealed class SourceFetcher(IcsSource ics, MetWeatherSource weather, TimeProvider time, ILogger<SourceFetcher> logger)
+public sealed class SourceFetcher(IcsSource ics, MetWeatherSource weather, PowerPriceSource power, Entur entur, TimeProvider time,
+    ILogger<SourceFetcher> logger)
 {
     /// <summary>
     /// Days and floating times are read in Norwegian time for now: snapshots are shared across families, and every
@@ -22,19 +26,29 @@ public sealed class SourceFetcher(IcsSource ics, MetWeatherSource weather, TimeP
 
     /// <summary>Fetches one job.</summary>
     /// <param name="job">What to fetch.</param>
-    /// <param name="metContact">The MET contact, or <c>null</c>.</param>
+    /// <param name="settings">The MET contact and Entur client name.</param>
     /// <param name="ct">Cancels the fetch.</param>
     /// <returns>The result to store.</returns>
-    public async Task<RecordSourceResult> FetchAsync(SourceJob job, string? metContact, CancellationToken ct)
+    public async Task<RecordSourceResult> FetchAsync(SourceJob job, SourceSettingsView settings, CancellationToken ct)
     {
         var now = time.GetUtcNow().UtcDateTime;
         try
         {
             if (job.Weather is { } place)
             {
-                if (metContact is null) return new RecordSourceResult(job.Key, null, "weather_off", now.AddMinutes(15));
-                var (data, next) = await weather.FetchAsync(place.Latitude, place.Longitude, metContact, now, Zone, ct);
+                if (settings.MetContact is null) return new RecordSourceResult(job.Key, null, "weather_off", now.AddMinutes(15));
+                var (data, next) = await weather.FetchAsync(place.Latitude, place.Longitude, settings.MetContact, now, Zone, ct);
                 return new RecordSourceResult(job.Key, data, null, next);
+            }
+            if (job.PowerArea is { } area)
+            {
+                var (data, next) = await power.FetchAsync(area, now, Zone, ct);
+                return new RecordSourceResult(job.Key, data, null, next);
+            }
+            if (job.StopPlaceId is { } stop)
+            {
+                if (settings.EnturClientName is null) return new RecordSourceResult(job.Key, null, "transit_off", now.AddMinutes(15));
+                return new RecordSourceResult(job.Key, await entur.DeparturesAsync(stop, settings.EnturClientName, ct), null, now + Entur.Refresh);
             }
             var waste = job.Kind == SourceKind.Waste;
             var body = await ics.FetchAsync(job.Url!, waste, now, Zone, ct);

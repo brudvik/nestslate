@@ -48,6 +48,52 @@ export interface WasteData {
   pickups: { title: string; date: string }[];
 }
 
+/** One power price period: UTC start and end, NOK per kWh without VAT. */
+export interface PowerPrice {
+  /** Start, UTC. */
+  start: string;
+  /** End, UTC. */
+  end: string;
+  /** NOK per kWh without VAT. */
+  nok: number;
+}
+
+/** The power widget's data: today's and (after about 13:00) tomorrow's spot prices for one area. */
+export interface PowerData {
+  /** NO1–NO5. */
+  area: string;
+  /** The prices, in time order. */
+  prices: PowerPrice[];
+}
+
+/** One departure from a stop. */
+export interface Departure {
+  /** Line number or name, for example «31» or «L2». */
+  line: string;
+  /** `bus`, `rail`, `tram`, `metro`, `water` … */
+  mode: string;
+  /** Where it goes. */
+  destination: string;
+  /** Timetabled time, UTC. */
+  aimed: string;
+  /** Expected time (real time when known), UTC. */
+  expected: string;
+  /** Whether `expected` comes from real-time data. */
+  realtime: boolean;
+  /** Whether it is cancelled. */
+  cancelled: boolean;
+  /** Platform or stop letter, if any. */
+  platform?: string | null;
+}
+
+/** The transit widget's data. */
+export interface TransitData {
+  /** The stop's name. */
+  stop: string;
+  /** Departures, by expected time. */
+  departures: Departure[];
+}
+
 /**
  * The translation key for a status, under `widgets.status`: dots become underscores, so `source.denied` is
  * `widgets.status.source_denied`.

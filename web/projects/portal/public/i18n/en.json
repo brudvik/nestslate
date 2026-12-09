@@ -178,7 +178,10 @@
     "sources.contact_invalid": "Enter an e-mail address or a web address (https://…).",
     "dashboard.unknown_source": "A widget uses a source that does not exist in the family.",
     "device.invalid_locale": "Choose Norwegian or English.",
-    "device.invalid_time_zone": "Unknown time zone."
+    "device.invalid_time_zone": "Unknown time zone.",
+    "sources.client_name_invalid": "The client name must look like «company-application», without spaces.",
+    "sources.transit_off": "Transit is not set up. The site administrator must enter a client name for Entur.",
+    "transit.refused": "Entur refused the search. Check the client name in Admin."
   },
   "families": {
     "title": "Your families",
@@ -302,7 +305,9 @@
       "source_forbidden_address": "The link points to an address NestSlate does not fetch from.",
       "source_too_large": "The calendar is too large.",
       "source_invalid_ics": "The link is not a calendar NestSlate can read.",
-      "weather_refused": "MET refused the request. Check the contact in Admin."
+      "weather_refused": "MET refused the request. Check the contact in Admin.",
+      "transit_off": "Transit is not set up. The site administrator must enter a client name for Entur.",
+      "transit_refused": "Entur refused the request. Check the client name in Admin."
     },
     "symbol": {
       "thunder": "Thunder",
@@ -317,6 +322,28 @@
       "fair": "Fair",
       "clearsky": "Clear sky",
       "unknown": "Unknown weather"
+    },
+    "power": "Power price",
+    "transit": "Departures · Entur",
+    "powerInfo": {
+      "unit": "øre/kWh",
+      "cheap": "Cheap right now",
+      "normal": "Usual price now",
+      "expensive": "Expensive right now",
+      "coming": "Price for the coming hours",
+      "cheapest": "Cheapest at {{ hour }}: {{ price }} øre",
+      "credit": "Power prices from hvakosterstrommen.no",
+      "none": "No prices for now."
+    },
+    "transitInfo": {
+      "none": "No departures in the next few hours.",
+      "platform": "platform {{ platform }}",
+      "cancelled": "Cancelled",
+      "approx": "approx.",
+      "now": "now",
+      "minutes": "{{ minutes }} min",
+      "late": "late",
+      "credit": "Real time from Entur"
     }
   },
   "studio": {
@@ -350,6 +377,23 @@
       "search": "Search for a place, for example «Horten»",
       "results": "Places",
       "none": "No places by that name."
+    },
+    "power": {
+      "area": "Price area",
+      "chooseArea": "Choose price area …",
+      "NO1": "Eastern Norway",
+      "NO2": "Southern Norway",
+      "NO3": "Central Norway",
+      "NO4": "Northern Norway",
+      "NO5": "Western Norway",
+      "includeVat": "Show price with VAT (not in Northern Norway)"
+    },
+    "transit": {
+      "stop": "Stop",
+      "chosen": "Showing departures from {{ name }}",
+      "search": "Search for a stop, for example «Horten stasjon»",
+      "results": "Stops",
+      "none": "No stops by that name."
     }
   },
   "dashboards": {
@@ -371,7 +415,13 @@
     "placeholder": "ops@example.com",
     "hint": "Sent to api.met.no with every weather request. Use an address you, the operator, keep an eye on.",
     "save": "Save",
-    "saved": "Saved. Weather is fetched within a minute for boards on screen."
+    "saved": "Saved. Data is fetched within a minute for boards on screen.",
+    "enturTitle": "Public transport from Entur",
+    "enturLead": "Departures come from Entur. They ask everyone using the API to give a client name in the form «company-application», so they know where the traffic comes from.",
+    "enturOff": "Transit is off until a client name is entered.",
+    "enturClient": "Client name",
+    "enturPlaceholder": "smithfamily-nestslate",
+    "enturHint": "Sent to Entur as ET-Client-Name with every request. Leave it empty to turn transit off."
   },
   "sources": {
     "title": "Calendars and waste collection ({{ count }})",
@@ -428,6 +478,8 @@
     "sourcesValue": "{{ total }} links, {{ failing }} failing",
     "lastFetch": "Last fetched",
     "never": "Never. Is NestSlate.Workers running?",
-    "privacy": "The overview shows numbers only. What is inside families is the families' business."
+    "privacy": "The overview shows numbers only. What is inside families is the families' business.",
+    "transit": "Transit (Entur)",
+    "transitOff": "Off, client name missing under Sources"
   }
 }

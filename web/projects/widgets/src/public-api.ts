@@ -13,3 +13,5 @@ export * from './lib/weather-symbol';
 export * from './lib/weather-widget';
 export * from './lib/calendar-widget';
 export * from './lib/waste-widget';
+export * from './lib/power-widget';
+export * from './lib/transit-widget';

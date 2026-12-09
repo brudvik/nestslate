@@ -59,6 +59,9 @@ export class StudioPage implements OnInit {
   /** Whether weather is turned on for this installation. */
   protected readonly weatherEnabled = signal(true);
 
+  /** Whether transit is turned on for this installation. */
+  protected readonly transitEnabled = signal(true);
+
   /** Translation key of the last error, or `null`. */
   protected readonly error = signal<string | null>(null);
 
@@ -84,10 +87,11 @@ export class StudioPage implements OnInit {
       // The inspector's choices; a failure here should not stop the board from loading.
       const [sources, status] = await Promise.all([
         this.sourcesApi.list(this.familyId()).catch(() => []),
-        this.sourcesApi.status().catch(() => ({ weatherEnabled: true })),
+        this.sourcesApi.status().catch(() => ({ weatherEnabled: true, transitEnabled: true })),
       ]);
       this.sources.set(sources);
       this.weatherEnabled.set(status.weatherEnabled);
+      this.transitEnabled.set(status.transitEnabled);
     });
   }
 

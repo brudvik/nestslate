@@ -16,10 +16,45 @@ public sealed record WeatherPlace(double Latitude, double Longitude)
 
 /// <summary>
 /// Reads which data a widget needs from its settings: the weather widget a place (<c>latitude</c>, <c>longitude</c>),
-/// the calendar and waste widgets a family source (<c>sourceId</c>).
+/// the calendar and waste widgets a family source (<c>sourceId</c>), the power widget a price area (<c>area</c>,
+/// NO1–NO5) and the transit widget a stop (<c>stopPlaceId</c>, <c>NSR:StopPlace:…</c>).
 /// </summary>
-public static class WidgetSources
+public static partial class WidgetSources
 {
+    /// <summary>The power price areas.</summary>
+    public static readonly IReadOnlySet<string> PowerAreas = new HashSet<string> { "NO1", "NO2", "NO3", "NO4", "NO5" };
+
+    /// <summary>The price area in a power widget's settings.</summary>
+    /// <param name="widget">The widget.</param>
+    /// <returns>The area, or <c>null</c>.</returns>
+    public static string? PowerAreaOf(WidgetPlacement widget) =>
+        widget.Kind == "power" && Text(widget, "area") is { } area && PowerAreas.Contains(area) ? area : null;
+
+    /// <summary>The stop in a transit widget's settings.</summary>
+    /// <param name="widget">The widget.</param>
+    /// <returns>The national stop id, or <c>null</c>.</returns>
+    public static string? StopOf(WidgetPlacement widget) =>
+        widget.Kind == "transit" && Text(widget, "stopPlaceId") is { } id && StopPlaceId().IsMatch(id) ? id : null;
+
+    /// <summary>The snapshot key for a power area.</summary>
+    /// <param name="area">The area.</param>
+    /// <returns>The key.</returns>
+    public static string PowerKey(string area) => $"power:{area}";
+
+    /// <summary>The snapshot key for a stop.</summary>
+    /// <param name="stopPlaceId">The stop.</param>
+    /// <returns>The key.</returns>
+    public static string TransitKey(string stopPlaceId) => $"transit:{stopPlaceId}";
+
+    private static string? Text(WidgetPlacement widget, string name)
+    {
+        using var doc = JsonDocument.Parse(widget.Settings);
+        return doc.RootElement.TryGetProperty(name, out var v) && v.ValueKind == JsonValueKind.String ? v.GetString() : null;
+    }
+
+    [System.Text.RegularExpressions.GeneratedRegex(@"^NSR:StopPlace:\d{1,12}$")]
+    private static partial System.Text.RegularExpressions.Regex StopPlaceId();
+
     /// <summary>The weather place in a weather widget's settings.</summary>
     /// <param name="widget">The widget.</param>
     /// <returns>The place, or <c>null</c> when none is chosen or the numbers are out of range.</returns>

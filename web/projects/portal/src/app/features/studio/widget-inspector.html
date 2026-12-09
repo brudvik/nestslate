@@ -29,6 +29,20 @@
       <input type="checkbox" [ngModel]="widget().settings['showDate'] !== false" (ngModelChange)="setting('showDate', $event)" />
       {{ t('studio.clock.showDate') }}
     </label>
+  } @else if (widget().kind === 'power') {
+    <label for="power-area">{{ t('studio.power.area') }}</label>
+    <select id="power-area" [ngModel]="widget().settings['area'] ?? ''" (ngModelChange)="setting('area', $event || null)">
+      <option value="">{{ t('studio.power.chooseArea') }}</option>
+      @for (a of areas; track a) {
+        <option [value]="a">{{ a }} · {{ t('studio.power.' + a) }}</option>
+      }
+    </select>
+    <label class="check">
+      <input type="checkbox" [ngModel]="widget().settings['includeVat'] !== false" (ngModelChange)="setting('includeVat', $event)" />
+      {{ t('studio.power.includeVat') }}
+    </label>
+  } @else if (widget().kind === 'transit') {
+    <ns-transit-stop [current]="text('stopName')" [enabled]="transitEnabled()" (chosen)="settings($event)" />
   } @else if (widget().kind === 'weather') {
     <ns-weather-place [current]="placeName()" [enabled]="weatherEnabled()" (chosen)="settings($event)" />
   } @else {

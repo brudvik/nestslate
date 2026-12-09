@@ -2,6 +2,16 @@
 
 Nyeste først. Hver beslutning har dato, hva som ble bestemt og hvorfor.
 
+## 2026-12-09 – Strømpris og kollektivtrafikk
+
+**Bestemt:**
+- **Strømpris fra hvakosterstrommen.no** (åpent, uten nøkkel, krever kreditering). Lagres som NOK/kWh uten mva. per prisområde (`power:NO1`), i dag pluss i morgen når den er publisert (rundt kl. 13). Arbeideren ser etter morgendagens priser hver halvtime til de er der, og ellers ved midnatt. Widgeten legger på 25 % mva. (ikke i NO4) og viser øre/kWh. Mva. kan slås av per widget. Strømstøtte og Norgespris er ikke med ennå.
+- **Kollektivtrafikk fra Entur:** stoppsøk (geocoder) og avganger (Journey Planner v3). Entur krever `ET-Client-Name`; som for MET setter siteadministratoren det i Admin › Kilder, og kollektivtrafikk er av til det er satt. Avganger hentes hvert minutt for stopp som vises, én gang per stopp (`transit:NSR:StopPlace:…`). Stoppsøket går gjennom vårt API.
+- **Begge innstillingene er valgfrie:** MET-kontakt og Entur-klientnavn kan settes hver for seg, og tomt felt slår kilden av.
+- **Søylediagrammet** for strømpris er én serie i strømfargen. Inneværende time er markert, og tallene står i tekst. Veggskjermen har ingen mus, så det er ingen hover. Avganger sier «forsinket», «innstilt» og «ca.» i ord, ikke bare i farge.
+
+**Hvorfor:** to av de mest nyttige tingene på en veggskjerm, fra åpne norske kilder, med samme ansvarsmodell som været.
+
 ## 2026-12-09 – Eget navn, språk og tidssone per skjerm
 
 **Bestemt:**

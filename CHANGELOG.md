@@ -73,6 +73,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   shows, and the board moves a few pixels every quarter of an hour against burn-in.
 - Each screen can be renamed and given its own language and time zone on the family page (for example a screen at a
   cabin abroad); by default it follows the family. The screen switches at once.
+- Power price widget: the spot price now (øre/kWh, with VAT except in NO4, or without), whether it is cheap or
+  expensive compared with the rest of the day, a bar per coming hour including tomorrow once published, and the
+  cheapest hour. Prices per area (NO1–NO5) from hvakosterstrommen.no.
+- Transit widget: real-time departures from any stop in Norway via Entur, counting down in minutes, with late,
+  cancelled and timetable-only departures marked in words. The stop is picked by name in Studio. Transit is off
+  until the site administrator enters an Entur client name in Admin › Sources.
 - The server fetches source data only for boards that a connected screen shows, shares one fetch between all boards
   using the same place or link, and keeps the last good data when a fetch fails. Links to the server itself or to
   link-local addresses are refused.

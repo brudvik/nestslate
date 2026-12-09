@@ -55,10 +55,10 @@ public sealed class SourceRefreshWorker(IServiceScopeFactory scopes, SourceFetch
         var dispatcher = scope.ServiceProvider.GetRequiredService<IDispatcher>();
         var jobs = await dispatcher.Query<ListDueSourceJobs, IReadOnlyList<SourceJob>>(new ListDueSourceJobs(20), ct);
         if (jobs.Count == 0) return;
-        var contact = (await dispatcher.Query<GetSourceSettings, SourceSettingsView>(new GetSourceSettings(), ct)).MetContact;
+        var settings = await dispatcher.Query<GetSourceSettings, SourceSettingsView>(new GetSourceSettings(), ct);
         foreach (var job in jobs)
         {
-            var result = await fetcher.FetchAsync(job, contact, ct);
+            var result = await fetcher.FetchAsync(job, settings, ct);
             await dispatcher.Send(result, ct);
         }
     }

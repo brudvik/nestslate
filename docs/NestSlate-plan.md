@@ -175,7 +175,7 @@ Fargene i husmerket har fast betydning overalt (app, skjerm, e-post):
 - Admin for SuperAdmin (ferdig: oversikt, databaseoppdatering, e-post, kilder og familieadministratorer)
 
 **Fase 2 – Hverdagen**
-- Strømpris og kollektivtrafikk
+- Strømpris og kollektivtrafikk (ferdig; strømstøtte og Norgespris gjenstår)
 - Handleliste og gjøremål med avkryssing på skjerm
 - Google- og Microsoft 365-kalender
 - Flere oppsett per tavle, dag/natt-modus
