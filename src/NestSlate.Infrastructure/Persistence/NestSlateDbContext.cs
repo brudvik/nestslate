@@ -8,6 +8,7 @@ using NestSlate.Domain.Families;
 using NestSlate.Domain.Invitations;
 using NestSlate.Domain.Pairing;
 using NestSlate.Domain.Platform;
+using NestSlate.Domain.Sources;
 using NestSlate.Infrastructure.Identity;
 
 namespace NestSlate.Infrastructure.Persistence;
@@ -40,6 +41,15 @@ public sealed class NestSlateDbContext(DbContextOptions<NestSlateDbContext> opti
 
     /// <inheritdoc />
     public DbSet<Dashboard> Dashboards => Set<Dashboard>();
+
+    /// <inheritdoc />
+    public DbSet<SourceSettings> SourceSettings => Set<SourceSettings>();
+
+    /// <inheritdoc />
+    public DbSet<FamilySource> FamilySources => Set<FamilySource>();
+
+    /// <inheritdoc />
+    public DbSet<SourceSnapshot> SourceSnapshots => Set<SourceSnapshot>();
 
     /// <summary>
     /// Every Guid is a UUIDv7 stored as BINARY(16), big-endian; every DateTime is DATETIME(6) in UTC and read back as UTC (<see cref="UtcDateTimeConverter"/>). Character set and

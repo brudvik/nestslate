@@ -16,4 +16,10 @@ public sealed record ApiError(string Code)
     /// <param name="code">Translation key of the error.</param>
     /// <returns>The HTTP result.</returns>
     public static IResult NotFound(string code) => Results.NotFound(new ApiError(code));
+
+    /// <summary>A response with any status carrying the error key.</summary>
+    /// <param name="status">The HTTP status.</param>
+    /// <param name="code">Translation key of the error.</param>
+    /// <returns>The HTTP result.</returns>
+    public static IResult Status(int status, string code) => Results.Json(new ApiError(code), statusCode: status);
 }

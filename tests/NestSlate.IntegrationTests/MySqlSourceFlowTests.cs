@@ -1,0 +1,124 @@
+using System.Text.Json;
+using Microsoft.Extensions.DependencyInjection;
+using NestSlate.Application.Abstractions;
+using NestSlate.Application.Dashboards;
+using NestSlate.Application.Devices;
+using NestSlate.Application.Display;
+using NestSlate.Application.Families;
+using NestSlate.Application.Pairing;
+using NestSlate.Application.Platform;
+using NestSlate.Application.Sources;
+using NestSlate.Domain.Common;
+using NestSlate.Domain.Sources;
+using static NestSlate.IntegrationTests.ApplicationHost;
+
+namespace NestSlate.IntegrationTests;
+
+/// <summary>Sources through the real handlers on MySQL 8.4: links, due jobs, snapshots and widget data on displays.</summary>
+/// <param name="mysql">The shared container.</param>
+public sealed class MySqlSourceFlowTests(MySqlFixture mysql) : IClassFixture<MySqlFixture>
+{
+    private static WidgetView Widget(string kind, int x, int y, int w, int h, string settings) =>
+        new(Guid.NewGuid(), kind, x, y, w, h, JsonDocument.Parse(settings).RootElement.Clone());
+
+    private static async Task<(Guid Family, Guid Admin)> FamilyAsync(IServiceProvider p)
+    {
+        var admin = await AccountAsync(p, "Kari");
+        var family = Guid.CreateVersion7();
+        await InScopeAsync(p, d => d.Send(new CreateFamily(family, "Familien Berg", admin, "nb")));
+        return (family, admin);
+    }
+
+    private static async Task<Guid> SourceAsync(IServiceProvider p, Guid family, Guid admin, SourceKind kind, string url)
+    {
+        var id = Guid.CreateVersion7();
+        await InScopeAsync(p, d => d.Send(new AddFamilySource(id, family, kind, kind.ToString(), url, admin)));
+        return id;
+    }
+
+    /// <summary>From link to screen: only shown data is due, weather waits for the contact, failures keep old data.</summary>
+    [Fact]
+    public async Task Source_data_reaches_the_display()
+    {
+        var p = await StartAsync(mysql);
+        var (family, admin) = await FamilyAsync(p);
+        var calendar = await SourceAsync(p, family, admin, SourceKind.Calendar, "webcal://calendar.example.no/private/abc.ics");
+
+        var listed = Assert.Single(await InScopeAsync(p, d => d.Query<ListFamilySources, IReadOnlyList<FamilySourceView>>(new ListFamilySources(family, admin))));
+        Assert.Equal(("calendar.example.no", null), (listed.Host, listed.FetchedAtUtc));
+
+        var board = Guid.CreateVersion7();
+        await InScopeAsync(p, d => d.Send(new CreateDashboard(board, family, "Kjøkken", admin)));
+        var weather = Widget("weather", 0, 0, 3, 2, """{"latitude":59.41556,"longitude":10.48425,"placeName":"Horten"}""");
+        var agenda = Widget("calendar", 3, 0, 3, 3, $$"""{"sourceId":"{{calendar}}"}""");
+        await InScopeAsync(p, d => d.Send(new SaveDashboard(family, board, "Kjøkken", [weather, agenda], admin)));
+
+        // Nothing is on a screen yet, so nothing is due.
+        Assert.DoesNotContain(await DueAsync(p), j => j.Key == $"source:{calendar}");
+
+        var (code, token, device) = (PairingCode.New(), SecretToken.New(), Guid.CreateVersion7());
+        await InScopeAsync(p, d => d.Send(new StartPairing(Guid.CreateVersion7(), code, token, "test")));
+        await InScopeAsync(p, d => d.Send(new ApprovePairing(code, device, family, "Kjøkken", admin)));
+        await InScopeAsync(p, d => d.Send(new ChooseDeviceDashboard(family, device, board, admin)));
+
+        var job = Assert.Single(await DueAsync(p), j => j.Key == $"source:{calendar}");
+        Assert.Equal(("https://calendar.example.no/private/abc.ics", SourceKind.Calendar), (job.Url, job.Kind));
+        Assert.DoesNotContain(await DueAsync(p), j => j.Weather is not null && j.Key == "weather:59.42,10.48");
+
+        var shown = await BoardAsync(p, token);
+        Assert.Equal("weather_off", shown.Data[weather.Id].Status);
+        Assert.Equal("waiting", shown.Data[agenda.Id].Status);
+
+        await InScopeAsync(p, d => d.Send(new ConfigureSources("drift@example.no", admin)));
+        Assert.Contains(await DueAsync(p), j => j.Key == "weather:59.42,10.48");
+
+        var later = DateTime.UtcNow.AddMinutes(15);
+        await InScopeAsync(p, d => d.Send(new RecordSourceResult(job.Key, """{"events":[{"title":"Fotball"}]}""", null, later)));
+        Assert.DoesNotContain(await DueAsync(p), j => j.Key == job.Key);
+        shown = await BoardAsync(p, token);
+        Assert.Equal("ok", shown.Data[agenda.Id].Status);
+        Assert.Equal("Fotball", shown.Data[agenda.Id].Data!.Value.GetProperty("events")[0].GetProperty("title").GetString());
+        Assert.Equal("waiting", shown.Data[weather.Id].Status);
+
+        await InScopeAsync(p, d => d.Send(new RecordSourceResult(job.Key, null, "source.denied", later)));
+        shown = await BoardAsync(p, token);
+        Assert.Equal("source.denied", shown.Data[agenda.Id].Status);
+        Assert.NotNull(shown.Data[agenda.Id].Data); // the last good events stay on screen
+
+        await InScopeAsync(p, d => d.Send(new DeleteFamilySource(family, calendar, admin)));
+        Assert.Equal("no_source", (await BoardAsync(p, token)).Data[agenda.Id].Status);
+    }
+
+    /// <summary>Strangers cannot add links, bad links are refused, and boards cannot use another family's source.</summary>
+    [Fact]
+    public async Task Source_rules_hold()
+    {
+        var p = await StartAsync(mysql);
+        var (family, admin) = await FamilyAsync(p);
+        var (other, otherAdmin) = await FamilyAsync(p);
+        var stranger = await AccountAsync(p, "Per");
+        var theirs = await SourceAsync(p, other, otherAdmin, SourceKind.Waste, "https://kommune.example.no/tommekalender.ics");
+
+        await Assert.ThrowsAsync<NotFoundException>(() => SourceAsync(p, family, stranger, SourceKind.Calendar, "https://x.example.no/a.ics"));
+        foreach (var bad in new[] { "ftp://x.example.no/a.ics", "not a link", "https://user:pw@x.example.no/a.ics" })
+        {
+            var e = await Assert.ThrowsAsync<DomainException>(() => SourceAsync(p, family, admin, SourceKind.Calendar, bad));
+            Assert.Equal("source.invalid_url", e.Code);
+        }
+
+        var board = Guid.CreateVersion7();
+        await InScopeAsync(p, d => d.Send(new CreateDashboard(board, family, "Gang", admin)));
+        var refused = await Assert.ThrowsAsync<DomainException>(() => InScopeAsync(p, d => d.Send(new SaveDashboard(family, board, "Gang",
+            [Widget("waste", 0, 0, 2, 2, $$"""{"sourceId":"{{theirs}}"}""")], admin))));
+        Assert.Equal("dashboard.unknown_source", refused.Code);
+
+        var invalid = await Assert.ThrowsAsync<DomainException>(() => InScopeAsync(p, d => d.Send(new ConfigureSources("ikke en kontakt", admin))));
+        Assert.Equal("sources.contact_invalid", invalid.Code);
+    }
+
+    private static Task<IReadOnlyList<SourceJob>> DueAsync(IServiceProvider p) =>
+        InScopeAsync(p, d => d.Query<ListDueSourceJobs, IReadOnlyList<SourceJob>>(new ListDueSourceJobs(100)));
+
+    private static async Task<DisplayBoard> BoardAsync(IServiceProvider p, string token) =>
+        (await InScopeAsync(p, d => d.Query<GetDisplayBoard, DisplayBoard?>(new GetDisplayBoard(token))))!;
+}

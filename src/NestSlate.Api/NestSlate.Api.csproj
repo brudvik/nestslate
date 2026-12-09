@@ -4,6 +4,7 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\NestSlate.Infrastructure\NestSlate.Infrastructure.csproj" />
+    <ProjectReference Include="..\NestSlate.Sources\NestSlate.Sources.csproj" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" />

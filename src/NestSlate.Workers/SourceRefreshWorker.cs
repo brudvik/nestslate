@@ -1,12 +1,20 @@
+using NestSlate.Application.Abstractions;
+using NestSlate.Application.Platform;
+using NestSlate.Application.Sources;
 using NestSlate.Infrastructure.Persistence;
 
 namespace NestSlate.Workers;
 
-/// <summary>Fetches due sources (ISourceProvider) and stores snapshots. Displays never call sources themselves.</summary>
+/// <summary>
+/// Fetches what screens show (weather, calendars, waste collection) when it is due and stores snapshots. Displays never
+/// call sources themselves, and data no screen shows is not fetched.
+/// </summary>
 /// <param name="scopes">Creates a DI scope per run, so each run gets its own database context.</param>
+/// <param name="fetcher">Runs one job.</param>
 /// <param name="connection">The database settings; empty until first-run setup has saved them.</param>
 /// <param name="logger">Logs start-up and failures.</param>
-public sealed class SourceRefreshWorker(IServiceScopeFactory scopes, DatabaseConnection connection, ILogger<SourceRefreshWorker> logger)
+public sealed class SourceRefreshWorker(IServiceScopeFactory scopes, SourceFetcher fetcher, DatabaseConnection connection,
+    ILogger<SourceRefreshWorker> logger)
     : BackgroundService
 {
     private static readonly TimeSpan Interval = TimeSpan.FromSeconds(30);
@@ -24,9 +32,34 @@ public sealed class SourceRefreshWorker(IServiceScopeFactory scopes, DatabaseCon
             if (!await timer.WaitForNextTickAsync(stoppingToken)) return;
         }
 
-        while (await timer.WaitForNextTickAsync(stoppingToken))
+        do
         {
-            // TODO: pick due SourceConnections, call the matching ISourceProvider, save SourceSnapshot, publish SourceDataUpdated.
+            try
+            {
+                await RunOnceAsync(stoppingToken);
+            }
+            catch (Exception e) when (e is not OperationCanceledException)
+            {
+                logger.LogError(e, "Refreshing sources failed; trying again in {Seconds} s.", Interval.TotalSeconds);
+            }
+        }
+        while (await timer.WaitForNextTickAsync(stoppingToken));
+    }
+
+    /// <summary>Fetches up to 20 due jobs, one at a time (MET asks clients not to hammer it).</summary>
+    /// <param name="ct">Signals shutdown.</param>
+    /// <returns>A task.</returns>
+    public async Task RunOnceAsync(CancellationToken ct)
+    {
+        await using var scope = scopes.CreateAsyncScope();
+        var dispatcher = scope.ServiceProvider.GetRequiredService<IDispatcher>();
+        var jobs = await dispatcher.Query<ListDueSourceJobs, IReadOnlyList<SourceJob>>(new ListDueSourceJobs(20), ct);
+        if (jobs.Count == 0) return;
+        var contact = (await dispatcher.Query<GetSourceSettings, SourceSettingsView>(new GetSourceSettings(), ct)).MetContact;
+        foreach (var job in jobs)
+        {
+            var result = await fetcher.FetchAsync(job, contact, ct);
+            await dispatcher.Send(result, ct);
         }
     }
 

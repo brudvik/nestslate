@@ -9,6 +9,7 @@
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/NestSlate.Domain.Tests/NestSlate.Domain.Tests.csproj" />
+    <Project Path="tests/NestSlate.Sources.Tests/NestSlate.Sources.Tests.csproj" />
     <Project Path="tests/NestSlate.Application.Tests/NestSlate.Application.Tests.csproj" />
     <Project Path="tests/NestSlate.IntegrationTests/NestSlate.IntegrationTests.csproj" />
     <Project Path="tests/NestSlate.ArchitectureTests/NestSlate.ArchitectureTests.csproj" />
