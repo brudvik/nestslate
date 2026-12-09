@@ -6,14 +6,16 @@ import { TranslocoDirective } from '@jsverse/transloco';
 import { DashboardSummary, DashboardsApi } from '../../core/dashboards/dashboards-api';
 import { ConnectedDevice, DevicesApi } from '../../core/devices/devices-api';
 import { errorKey } from '../../core/http/api-error';
+import { DeviceSettings, DeviceSettingsForm } from './device-settings';
 
 /**
- * The family's connected displays, with «Disconnect» where allowed (administrators: all; members: their own).
+ * The family's connected displays, with board, settings (name, language, time zone) and «Disconnect» where allowed
+ * (administrators: all; members: their own).
  * Disconnecting takes effect at once: the display locks and shows a new code.
  */
 @Component({
   selector: 'ns-family-devices',
-  imports: [DatePipe, FormsModule, RouterLink, TranslocoDirective],
+  imports: [DatePipe, FormsModule, RouterLink, TranslocoDirective, DeviceSettingsForm],
   template: `
     <section class="card" *transloco="let t">
       <h2>{{ t('devices.title', { count: devices().length }) }}</h2>
@@ -27,6 +29,9 @@ import { errorKey } from '../../core/http/api-error';
               <strong>{{ d.name }}</strong>
               <small>{{ t('devices.pairedBy', { name: d.pairedBy, date: (d.pairedAtUtc | date: 'mediumDate') }) }} ·
                 {{ t('devices.lastSeen', { time: (d.lastSeenUtc | date: 'short') }) }}</small>
+              @if (d.locale || d.timeZone) {
+                <small>{{ t('devices.own', { language: d.locale ?? '—', zone: d.timeZone ?? '—' }) }}</small>
+              }
             </span>
             @if (d.canRevoke) {
               <select [attr.aria-label]="t('devices.board', { name: d.name })" [disabled]="busy()"
@@ -36,7 +41,12 @@ import { errorKey } from '../../core/http/api-error';
                   <option [value]="b.id">{{ b.name }}</option>
                 }
               </select>
+              <button class="ns-button secondary" type="button" [attr.aria-expanded]="editing() === d.id"
+                (click)="editing.set(editing() === d.id ? null : d.id)">{{ t('devices.settings') }}</button>
               <button class="ns-button danger" type="button" [disabled]="busy()" (click)="revoke(d)">{{ t('devices.revoke') }}</button>
+            }
+            @if (editing() === d.id) {
+              <ns-device-settings [device]="d" [busy]="busy()" (saved)="configure(d, $event)" (cancelled)="editing.set(null)" />
             }
           </li>
         }
@@ -73,6 +83,9 @@ export class FamilyDevices implements OnInit {
 
   /** The family's boards, to choose from. */
   protected readonly boards = signal<DashboardSummary[]>([]);
+
+  /** The display whose settings are open, or `null`. */
+  protected readonly editing = signal<string | null>(null);
 
   /** Whether the list has loaded once. */
   protected readonly loaded = signal(false);
@@ -119,6 +132,25 @@ export class FamilyDevices implements OnInit {
     this.error.set(null);
     try {
       await this.dashboards.choose(this.familyId(), device.id, dashboardId || null);
+      await this.load();
+    } catch (e) {
+      this.error.set(errorKey(e));
+    } finally {
+      this.busy.set(false);
+    }
+  }
+
+  /**
+   * Saves a display's name, language and time zone; it redraws at once.
+   * @param device The display.
+   * @param settings The new settings.
+   */
+  protected async configure(device: ConnectedDevice, settings: DeviceSettings): Promise<void> {
+    this.busy.set(true);
+    this.error.set(null);
+    try {
+      await this.api.configure(this.familyId(), device.id, settings);
+      this.editing.set(null);
       await this.load();
     } catch (e) {
       this.error.set(errorKey(e));

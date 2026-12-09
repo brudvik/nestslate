@@ -193,6 +193,10 @@ namespace NestSlate.Infrastructure.Persistence.Migrations
                     b.Property<DateTime>("LastSeenUtc")
                         .HasColumnType("datetime(6)");
 
+                    b.Property<string>("Locale")
+                        .HasMaxLength(5)
+                        .HasColumnType("varchar(5)");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasMaxLength(80)
@@ -210,6 +214,10 @@ namespace NestSlate.Infrastructure.Persistence.Migrations
 
                     b.Property<byte[]>("RevokedBy")
                         .HasColumnType("binary(16)");
+
+                    b.Property<string>("TimeZone")
+                        .HasMaxLength(64)
+                        .HasColumnType("varchar(64)");
 
                     b.Property<byte[]>("TokenHash")
                         .IsRequired()

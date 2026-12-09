@@ -17,6 +17,8 @@ internal sealed class DeviceConfiguration : IEntityTypeConfiguration<Device>
         b.HasKey(x => x.Id);
         b.Property(x => x.Id).ValueGeneratedNever();
         b.Property(x => x.Name).HasMaxLength(Device.MaxNameLength).IsRequired();
+        b.Property(x => x.Locale).HasMaxLength(5);
+        b.Property(x => x.TimeZone).HasMaxLength(64);
         b.Property(x => x.TokenHash).HasColumnType("binary(32)").IsRequired();
         b.HasIndex(x => x.TokenHash).IsUnique();
         b.HasIndex(x => new { x.FamilyId, x.RevokedAtUtc });

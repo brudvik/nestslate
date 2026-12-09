@@ -77,6 +77,29 @@ public sealed class MySqlStudioFlowTests(MySqlFixture mysql) : IClassFixture<MyS
         Assert.Equal(DisplayState.Paired, (await InScopeAsync(p, d => d.Query<GetDisplayStatus, DisplayStatus>(new GetDisplayStatus(token)))).State);
     }
 
+    /// <summary>A display can have its own name, language and time zone; it is told, and others cannot change it.</summary>
+    [Fact]
+    public async Task Display_gets_its_own_language_and_time_zone()
+    {
+        var p = await StartAsync(mysql);
+        var (family, admin, member) = await FamilyAsync(p);
+        var (device, token) = await DisplayAsync(p, family, admin);
+        var notifier = p.GetRequiredService<RecordingDisplayNotifier>();
+
+        await Assert.ThrowsAsync<AccessDeniedException>(() => InScopeAsync(p, d => d.Send(new ConfigureDevice(family, device, "Hytta", "en", null, member))));
+        await InScopeAsync(p, d => d.Send(new ConfigureDevice(family, device, "Hytta", "en", "Europe/Madrid", admin)));
+        Assert.Contains($"board:{device}", notifier.Sent);
+
+        var status = await InScopeAsync(p, d => d.Query<GetDisplayStatus, DisplayStatus>(new GetDisplayStatus(token)));
+        Assert.Equal(("Hytta", "en", "Europe/Madrid"), (status.DeviceName, status.Locale, status.TimeZone));
+        var listed = Assert.Single(await InScopeAsync(p, d => d.Query<ListFamilyDevices, IReadOnlyList<DeviceView>>(new ListFamilyDevices(family, admin))));
+        Assert.Equal(("en", "Europe/Madrid"), (listed.Locale, listed.TimeZone));
+
+        await InScopeAsync(p, d => d.Send(new ConfigureDevice(family, device, "Hytta", null, null, admin)));
+        status = await InScopeAsync(p, d => d.Query<GetDisplayStatus, DisplayStatus>(new GetDisplayStatus(token)));
+        Assert.Equal(("nb", "Europe/Oslo"), (status.Locale, status.TimeZone)); // the family's again
+    }
+
     /// <summary>Members cannot build boards; a board from another family cannot be shown; layout rules hold.</summary>
     [Fact]
     public async Task Access_and_layout_rules_hold()

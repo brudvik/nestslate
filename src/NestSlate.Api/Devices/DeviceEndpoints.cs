@@ -9,7 +9,13 @@ namespace NestSlate.Api.Devices;
 /// <param name="DashboardId">A board in the family, or <c>null</c> for none.</param>
 public sealed record ChooseDashboardRequest(Guid? DashboardId);
 
-/// <summary>A family's connected displays: list, choose board and revoke. Who may revoke what is decided in the handler.</summary>
+/// <summary>Renames a display and sets its own language and time zone.</summary>
+/// <param name="Name">The new name.</param>
+/// <param name="Locale"><c>nb</c>, <c>en</c>, or <c>null</c> for the family's.</param>
+/// <param name="TimeZone">An IANA time zone, or <c>null</c> for the family's.</param>
+public sealed record ConfigureDeviceRequest(string Name, string? Locale, string? TimeZone);
+
+/// <summary>A family's connected displays: list, rename, set language and time zone, choose board and revoke. Who may revoke what is decided in the handler.</summary>
 public static class DeviceEndpoints
 {
     /// <summary>Maps <c>/api/families/{familyId}/devices</c>.</summary>
@@ -23,6 +29,12 @@ public static class DeviceEndpoints
             IDispatcher d, CancellationToken ct) =>
         {
             await d.Send(new ChooseDeviceDashboard(familyId, deviceId, r.DashboardId, user.UserId()), ct);
+            return Results.NoContent();
+        });
+        group.MapPut("/{deviceId:guid}", async (Guid familyId, Guid deviceId, ConfigureDeviceRequest r, ClaimsPrincipal user,
+            IDispatcher d, CancellationToken ct) =>
+        {
+            await d.Send(new ConfigureDevice(familyId, deviceId, r.Name, r.Locale, r.TimeZone, user.UserId()), ct);
             return Results.NoContent();
         });
         group.MapDelete("/{deviceId:guid}", async (Guid familyId, Guid deviceId, ClaimsPrincipal user, IDispatcher d, CancellationToken ct) =>
