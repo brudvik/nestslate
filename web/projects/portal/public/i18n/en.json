@@ -12,7 +12,7 @@
     "title": "Set up NestSlate",
     "lead": "Create the site administrator. The site administrator configures NestSlate and creates family administrators, and always signs in with a passkey.",
     "code": "Setup code",
-    "codeHint": "You are not on the same network as the server, so NestSlate needs the setup code. It is in the file {file} in the NestSlate folder on the server, and in the server log.",
+    "codeHint": "You are not on the same network as the server, so NestSlate needs the setup code. It is in the file {{ file }} in the NestSlate folder on the server, and in the server log.",
     "email": "E-mail address",
     "emailHint": "Used as your account name. NestSlate does not need to send you e-mail.",
     "name": "Your name",

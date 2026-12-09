@@ -12,7 +12,7 @@
     "title": "Sett opp NestSlate",
     "lead": "Opprett siteadministratoren. Siteadministratoren konfigurerer NestSlate og oppretter familieadministratorer, og logger alltid inn med passnøkkel.",
     "code": "Oppsettkode",
-    "codeHint": "Du er ikke på samme nettverk som serveren, så NestSlate trenger oppsettkoden. Den står i filen {file} i NestSlate-mappen på serveren, og i serverloggen.",
+    "codeHint": "Du er ikke på samme nettverk som serveren, så NestSlate trenger oppsettkoden. Den står i filen {{ file }} i NestSlate-mappen på serveren, og i serverloggen.",
     "email": "E-postadresse",
     "emailHint": "Brukes som kontonavn. NestSlate trenger ikke sende deg e-post.",
     "name": "Navnet ditt",
