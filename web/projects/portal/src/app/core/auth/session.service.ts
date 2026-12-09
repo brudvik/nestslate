@@ -31,7 +31,10 @@ export class SessionService {
    */
   async ensureLoaded(): Promise<void> {
     if (this.me() !== undefined && this.options()) return;
-    await Promise.all([this.refreshOptions(), this.refreshMe()]);
+    await this.refreshOptions();
+    // While setup is open nobody can be signed in, and the API may not even have a database yet.
+    if (this.options()?.setupOpen) this.me.set(null);
+    else await this.refreshMe();
   }
 
   /** Reloads what the sign-in page may offer. */

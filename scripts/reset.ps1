@@ -11,6 +11,10 @@
     The script runs the API's own `reset-setup` command, so it uses the same configuration as the API:
     appsettings.json, appsettings.{Environment}.json and environment variables (ConnectionStrings__NestSlate).
 
+.PARAMETER Database
+    Forget the database saved by first-run setup instead (App_Data/database.json). The database and its data are not
+    touched; setup starts again from the database step.
+
 .PARAMETER Environment
     The ASP.NET Core environment whose configuration is used. Default: Development.
 
@@ -22,12 +26,17 @@
     Asks for confirmation, then resets the local development database.
 
 .EXAMPLE
+    ./scripts/reset.ps1 -Database
+    Forgets the database settings, so setup asks for a database again.
+
+.EXAMPLE
     ./scripts/reset.ps1 -Environment Production -Force
     Resets the server database without asking. Restart the API afterwards to get the new setup code.
 #>
 [CmdletBinding()]
 param(
     [string] $Environment = 'Development',
+    [switch] $Database,
     [switch] $Force
 )
 
@@ -35,7 +44,8 @@ $ErrorActionPreference = 'Stop'
 $project = Join-Path $PSScriptRoot '..\src\NestSlate.Api'
 
 if (-not $Force) {
-    Write-Host "This deletes every NestSlate site administrator account ($Environment) and reopens first-run setup." -ForegroundColor Yellow
+    $what = if ($Database) { 'forgets the saved database settings' } else { 'deletes every NestSlate site administrator account' }
+    Write-Host "This $what ($Environment) and reopens first-run setup." -ForegroundColor Yellow
     $answer = Read-Host 'Type RESET to continue'
     if ($answer -ne 'RESET') {
         Write-Host 'Nothing changed.'
@@ -44,7 +54,9 @@ if (-not $Force) {
 }
 
 $env:ASPNETCORE_ENVIRONMENT = $Environment
-dotnet run --project $project --no-launch-profile -- reset-setup --yes
+$arguments = @('reset-setup', '--yes')
+if ($Database) { $arguments += '--database' }
+dotnet run --project $project --no-launch-profile -- @arguments
 if ($LASTEXITCODE -ne 0) {
     throw "reset-setup failed with exit code $LASTEXITCODE."
 }

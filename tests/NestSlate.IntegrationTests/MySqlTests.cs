@@ -6,28 +6,18 @@ using NestSlate.Domain.Devices;
 using NestSlate.Domain.Families;
 using NestSlate.Infrastructure;
 using NestSlate.Infrastructure.Persistence;
-using Testcontainers.MySql;
 
 namespace NestSlate.IntegrationTests;
 
 /// <summary>Runs against a throwaway mysql:8.4 container: version guard, migrations and round-trips. Requires Docker.</summary>
-public sealed class MySqlTests : IAsyncLifetime
+/// <param name="mysql">The shared container.</param>
+public sealed class MySqlTests(MySqlFixture mysql) : IClassFixture<MySqlFixture>
 {
-    private readonly MySqlContainer _mysql = new MySqlBuilder("mysql:8.4")
-        .WithCommand("--character-set-server=utf8mb4", "--collation-server=utf8mb4_0900_ai_ci")
-        .Build();
-
-    /// <summary>Starts the container.</summary>
-    public Task InitializeAsync() => _mysql.StartAsync();
-
-    /// <summary>Removes the container.</summary>
-    public Task DisposeAsync() => _mysql.DisposeAsync().AsTask();
-
     /// <summary>Builds the context the way the API does (with Identity's options), so the model is the real one.</summary>
     private NestSlateDbContext NewContext()
     {
         var configuration = new ConfigurationBuilder()
-            .AddInMemoryCollection(new Dictionary<string, string?> { ["ConnectionStrings:NestSlate"] = _mysql.GetConnectionString() })
+            .AddInMemoryCollection(new Dictionary<string, string?> { ["ConnectionStrings:NestSlate"] = mysql.ConnectionString })
             .Build();
         var services = new ServiceCollection().AddLogging();
         services.AddInfrastructure(configuration);

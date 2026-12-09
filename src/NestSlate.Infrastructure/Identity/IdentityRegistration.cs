@@ -1,6 +1,5 @@
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
-using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Configuration;
@@ -20,7 +19,7 @@ public static class IdentityRegistration
 
     /// <summary>Registers Identity, authentication, authorization and Data Protection.</summary>
     /// <param name="services">The service collection.</param>
-    /// <param name="configuration">Reads <c>Passkeys:*</c>, <c>Identity:*</c>, <c>DataProtection:*</c> and <c>Setup:*</c>.</param>
+    /// <param name="configuration">Reads <c>Passkeys:*</c>, <c>Identity:*</c> and <c>Setup:*</c>.</param>
     /// <returns>The same service collection.</returns>
     public static IServiceCollection AddNestSlateIdentity(this IServiceCollection services, IConfiguration configuration)
     {
@@ -57,13 +56,6 @@ public static class IdentityRegistration
             o.ResidentKeyRequirement = "required"; // discoverable credentials: sign in without typing an e-mail
             o.ValidateOrigin = ctx => ValueTask.FromResult(!ctx.CrossOrigin && origins.Contains(ctx.Origin, StringComparer.OrdinalIgnoreCase));
         });
-
-        var dataProtection = services.AddDataProtection().SetApplicationName("NestSlate");
-        if (configuration["DataProtection:KeyPath"] is { Length: > 0 } keyPath)
-        {
-            dataProtection.PersistKeysToFileSystem(new DirectoryInfo(keyPath)); // must survive restarts: cookies and secrets
-            if (OperatingSystem.IsWindows() && configuration.GetValue("DataProtection:Dpapi", true)) dataProtection.ProtectKeysWithDpapi();
-        }
 
         services.AddAuthorizationBuilder()
             .AddPolicy(AuthClaims.SiteAdminPolicy, p => p

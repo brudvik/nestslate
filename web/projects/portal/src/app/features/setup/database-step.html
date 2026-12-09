@@ -1,0 +1,62 @@
+<form class="form" (ngSubmit)="save()" *transloco="let t">
+  <div class="row">
+    <div class="grow">
+      <label for="db-host">{{ t('setup.database.host') }}</label>
+      <input id="db-host" name="host" autocomplete="off" required [ngModel]="model().host" (ngModelChange)="set('host', $event)" />
+    </div>
+    <div class="port">
+      <label for="db-port">{{ t('setup.database.port') }}</label>
+      <input id="db-port" name="port" type="number" min="1" max="65535" required [ngModel]="model().port" (ngModelChange)="set('port', +$event)" />
+    </div>
+  </div>
+  <p class="hint">{{ t('setup.database.portHint') }}</p>
+  <div>
+    <label for="db-name">{{ t('setup.database.name') }}</label>
+    <input id="db-name" name="database" autocomplete="off" required [ngModel]="model().database" (ngModelChange)="set('database', $event)" />
+  </div>
+  <div class="row">
+    <div class="grow">
+      <label for="db-user">{{ t('setup.database.user') }}</label>
+      <input id="db-user" name="userName" autocomplete="off" required [ngModel]="model().userName" (ngModelChange)="set('userName', $event)" />
+    </div>
+    <div class="grow">
+      <label for="db-password">{{ t('setup.database.password') }}</label>
+      <input id="db-password" name="password" type="password" autocomplete="new-password" [ngModel]="model().password" (ngModelChange)="set('password', $event)" />
+    </div>
+  </div>
+  <p class="hint">{{ t('setup.database.passwordHint') }}</p>
+
+  <label class="check">
+    <input type="checkbox" name="useAdmin" [ngModel]="useAdmin()" (ngModelChange)="useAdmin.set($event)" />
+    {{ t('setup.database.useAdmin') }}
+  </label>
+  @if (useAdmin()) {
+    <p class="hint">{{ t('setup.database.adminHint') }}</p>
+    <div class="row">
+      <div class="grow">
+        <label for="db-admin">{{ t('setup.database.adminUser') }}</label>
+        <input id="db-admin" name="adminUserName" autocomplete="off" [ngModel]="admin().userName"
+          (ngModelChange)="admin.set({ userName: $event, password: admin().password })" />
+      </div>
+      <div class="grow">
+        <label for="db-admin-password">{{ t('setup.database.adminPassword') }}</label>
+        <input id="db-admin-password" name="adminPassword" type="password" autocomplete="off" [ngModel]="admin().password"
+          (ngModelChange)="admin.set({ userName: admin().userName, password: $event })" />
+      </div>
+    </div>
+  }
+
+  @if (version(); as v) {
+    <p class="notice" role="status">{{ t('setup.database.ok', { version: v }) }}</p>
+  }
+  @if (error(); as key) {
+    <p class="ns-error" role="alert">{{ t(key, { version: foundVersion() }) }}</p>
+  }
+
+  <div class="buttons">
+    <button class="ns-button secondary" type="button" [disabled]="busy()" (click)="test()">{{ t('setup.database.test') }}</button>
+    <button class="ns-button" type="submit" [disabled]="busy()">
+      {{ busy() ? t('setup.database.working') : t('setup.database.save') }}
+    </button>
+  </div>
+</form>

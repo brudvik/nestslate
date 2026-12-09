@@ -26,7 +26,7 @@ var app = builder.Build();
 
 if (args.Contains(ResetSetupCommand.Verb))
 {
-    return await ResetSetupCommand.RunAsync(app, confirmed: args.Contains("--yes"));
+    return await ResetSetupCommand.RunAsync(app, confirmed: args.Contains("--yes"), database: args.Contains("--database"));
 }
 
 await StartupTasks.RunAsync(app);
@@ -34,13 +34,17 @@ await StartupTasks.RunAsync(app);
 if (app.Environment.IsDevelopment()) app.MapOpenApi();
 
 app.UseForwardedHeaders();
+app.UseDatabaseErrors();
 app.UseRateLimiter();
 app.UseAuthentication();
 app.UseAuthorization();
 
-app.MapGet("/health", async (NestSlateDbContext db, CancellationToken ct) =>
-    Results.Ok(new { status = "ok", mysql = await db.EnsureMySql84Async(ct) }));
+app.MapGet("/health", async (DatabaseConnection connection, IServiceProvider services, CancellationToken ct) =>
+    connection.HasSettings
+        ? Results.Ok(new { status = "ok", mysql = await services.GetRequiredService<NestSlateDbContext>().EnsureMySql84Async(ct) })
+        : Results.Ok(new { status = "setup", mysql = (string?)null }));
 app.MapSetupEndpoints();
+app.MapDatabaseSetupEndpoints();
 app.MapSessionEndpoints();
 app.MapEmailCodeEndpoints();
 app.MapPasskeyEndpoints();

@@ -4,6 +4,7 @@ using Microsoft.Extensions.Options;
 using NestSlate.Api.Auth;
 using NestSlate.Api.Hosting;
 using NestSlate.Infrastructure.Identity;
+using NestSlate.Infrastructure.Persistence;
 
 namespace NestSlate.Api.Setup;
 
@@ -37,12 +38,14 @@ public static class SetupEndpoints
     }
 
     /// <summary>Whether setup is open, whether this browser must give the code, and where the code is on the server.</summary>
-    private static async Task<IResult> Status(HttpContext http, SetupState setup, UserManager<NestSlateUser> users,
+    /// <remarks>The step is <c>database</c> until a database is configured, then <c>admin</c>.</remarks>
+    private static async Task<IResult> Status(HttpContext http, SetupState setup, DatabaseConnection connection, IServiceProvider services,
         IOptions<SetupOptions> options, SetupCodeFile codeFile, TimeProvider time)
     {
-        var open = await SetupState.IsOpenAsync(users);
+        var step = connection.HasSettings ? "admin" : "database";
+        var open = step == "database" || await SetupState.IsOpenAsync(services.GetRequiredService<UserManager<NestSlateUser>>());
         var codeRequired = !open || CodeRequired(http, setup, options.Value, time);
-        return Results.Ok(new { open, codeRequired, codeFile = open && codeRequired ? codeFile.DisplayPath : null });
+        return Results.Ok(new { open, step = open ? step : null, codeRequired, codeFile = open && codeRequired ? codeFile.DisplayPath : null });
     }
 
     /// <summary>Checks the setup code (when required) and returns WebAuthn creation options for the new site administrator.</summary>
@@ -102,7 +105,12 @@ public static class SetupEndpoints
     }
 
     /// <summary>Applies <see cref="SetupAccess.CodeRequired"/> to this request.</summary>
-    private static bool CodeRequired(HttpContext http, SetupState setup, SetupOptions options, TimeProvider time) =>
+    /// <param name="http">The request.</param>
+    /// <param name="setup">The setup state with the start time.</param>
+    /// <param name="options">The setup settings.</param>
+    /// <param name="time">The clock.</param>
+    /// <returns><c>true</c> when the setup code must be given.</returns>
+    internal static bool CodeRequired(HttpContext http, SetupState setup, SetupOptions options, TimeProvider time) =>
         SetupAccess.CodeRequired(options, setup.StartedAtUtc, time.GetUtcNow().UtcDateTime,
             http.Connection.RemoteIpAddress, ReverseProxy.HasUntrustedForwarding(http.Request));
 }

@@ -17,6 +17,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   machine or local network no code is needed during the first hour; otherwise a one-time setup code is required, written
   to `App_Data/setup-code.txt` and the log. Untrusted proxies always require the code; `Setup:RequireCode` forces it.
   Setup closes once the site administrator exists; `scripts/reset.ps1` reopens it.
+- Database step in first-run setup: enter the MySQL 8.4 server, database and account in the browser, test the
+  connection and save. The password is stored encrypted in `App_Data/database.json`; an optional administrator account
+  creates the database and tables once and is never stored. Offered only while no database is configured, so a
+  database that is down never reopens it. `scripts/reset.ps1 -Database` forgets the settings.
+- The API and workers start without a database; requests answer `503` with `database.not_configured` or
+  `database.unavailable` instead of failing.
 - Forwarded headers are trusted only from proxies listed in `ReverseProxy:KnownProxies`.
 - Passwordless sign-in with ASP.NET Core Identity passkeys; one-time e-mail codes (six digits, ten minutes, five
   attempts) when an e-mail server is configured.
@@ -29,3 +35,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Architecture tests: 300-line limit for every source file, JSDoc on TypeScript exports, CQRS conventions, brand
   palette and asset copies, and nb/en translation parity.
 - `build/check.ps1` runs every check locally.
+
+### Changed
+
+- Data Protection keys default to `{DataPath}/keys`, protected with machine-wide DPAPI on Windows, so the API and the
+  workers can share them.

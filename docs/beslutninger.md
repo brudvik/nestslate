@@ -2,6 +2,18 @@
 
 Nyeste først. Hver beslutning har dato, hva som ble bestemt og hvorfor.
 
+## 2026-12-09 – Databasen settes opp i nettleseren
+
+**Bestemt:** API-et starter uten database. Første steg i `/setup` spør etter MySQL-server, port, database, bruker og passord, tester tilkoblingen (bare MySQL 8.4 godtas) og lagrer i `database.json` i datamappen (`NestSlate:DataPath`, standard `App_Data`). Passordet krypteres med Data Protection; nøklene ligger i `{DataPath}/keys`, beskyttet med DPAPI for maskinen, så API og workers på samme server kan lese dem. Tilkoblingen tas i bruk med en gang, uten omstart.
+
+- En valgfri administratorkonto oppretter databasen og tabellene én gang og lagres aldri; appkontoen trenger da bare å lese og skrive.
+- `ConnectionStrings:NestSlate` i konfigurasjon vinner fortsatt og kan ikke endres fra nettleseren.
+- Databasesteget tilbys **bare når ingen database er satt opp i det hele tatt**. En database som er nede (eller en fil som ikke kan leses) åpner det aldri igjen; API-et svarer `503 database.unavailable` til den er tilbake. Ellers kunne noen på nettverket peke NestSlate mot sin egen database etter en strømstans.
+- `scripts/reset.ps1 -Database` glemmer databaseinnstillingene (databasen røres ikke).
+- Workers leser samme fil og venter til en database er satt opp. API og workers må dele `NestSlate:DataPath` på serveren.
+
+**Hvorfor:** «enkelt for hvermannsen»: ingen konfigurasjonsfiler å redigere for å komme i gang.
+
 ## 2026-12-09 – Automatisk oppdatering fra GitHub Releases (forslag, fase 2)
 
 **Foreslått:** en egen oppdateringstjeneste (Windows-tjeneste ved siden av IIS) som sjekker GitHub Releases, laster ned en pakket build med sjekksum og signatur, tar sikkerhetskopi av databasen, legger ut `app_offline.htm`, bytter filer, kjører migreringer, sjekker `/health` og ruller tilbake hvis noe feiler. Admin viser «ny versjon tilgjengelig» og har knappen. Skjermer laster seg selv på nytt via SignalR når API-versjonen endres, og portalen bruker Angular service worker for nye filer. Privat repo krever et token, kryptert som e-postpassordet.

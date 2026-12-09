@@ -29,7 +29,7 @@ function Invoke-Step([string] $Name, [scriptblock] $Action) {
 Push-Location $root
 try {
     Invoke-Step 'dotnet build' { dotnet build NestSlate.slnx -c Release }
-    $filter = if ($SkipIntegration) { @('--filter', 'FullyQualifiedName!~NestSlate.IntegrationTests.MySqlTests') } else { @() }
+    $filter = if ($SkipIntegration) { @('--filter', 'FullyQualifiedName!~NestSlate.IntegrationTests.MySql') } else { @() }
     Invoke-Step 'dotnet test' { dotnet test NestSlate.slnx -c Release --no-build @filter }
 
     Push-Location web

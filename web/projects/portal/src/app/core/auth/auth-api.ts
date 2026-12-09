@@ -15,10 +15,32 @@ export interface AuthOptions {
 export interface SetupStatus {
   /** No site administrator exists yet. */
   open: boolean;
+  /** Which step is next: `database` until a database is configured, then `admin`; `null` when setup is closed. */
+  step: 'database' | 'admin' | null;
   /** This browser must give the setup code (not on the local network, after the first hour, or required by the operator). */
   codeRequired: boolean;
   /** Where the code is on the server, relative to the NestSlate folder; `null` when no code is needed. */
   codeFile: string | null;
+}
+
+/** The database step of first-run setup. The administrator account is used once and never stored. */
+export interface DatabaseSetup {
+  /** The setup code, when required; otherwise empty. */
+  code: string;
+  /** MySQL host name or IP address. */
+  host: string;
+  /** MySQL port. */
+  port: number;
+  /** Database name. */
+  database: string;
+  /** The application's MySQL account (stored). */
+  userName: string;
+  /** Its password (stored encrypted). */
+  password: string;
+  /** Optional administrator that creates the database and tables. */
+  adminUserName: string | null;
+  /** The administrator's password. */
+  adminPassword: string | null;
 }
 
 /** The signed-in account (`GET /api/auth/me`). */
@@ -100,6 +122,12 @@ export class AuthApi {
 
   /** @returns Whether first-run setup is open and whether this browser needs the setup code. */
   setupStatus = (): Promise<SetupStatus> => firstValueFrom(this.http.get<SetupStatus>('/api/setup'));
+
+  /** @returns The MySQL version when the settings work; rejects with a `database.*` code otherwise. */
+  testDatabase = (settings: DatabaseSetup): Promise<{ version: string }> => this.post('/api/setup/database/test', settings);
+
+  /** Creates the tables (and the database, with an administrator) and saves the settings. */
+  saveDatabase = (settings: DatabaseSetup): Promise<void> => this.post('/api/setup/database', settings);
 
   /** @returns WebAuthn creation options for the new site administrator, after checking the setup code when required. */
   setupOptions = (code: string, email: string, displayName: string): Promise<Json> =>

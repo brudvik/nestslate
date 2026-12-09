@@ -9,7 +9,7 @@ services:
     container_name: nestslate-mysql
     restart: unless-stopped
     environment:
-      MYSQL_ROOT_PASSWORD: ${NS_DB_ROOT_PASSWORD:?Sett NS_DB_ROOT_PASSWORD i .env}
+      MYSQL_ROOT_PASSWORD: ${NS_DB_ROOT_PASSWORD:?Set NS_DB_ROOT_PASSWORD in .env}
       # Local developer account for the API and workers (appsettings.Development.json). Not secret: the port is bound to 127.0.0.1.
       NS_DB_APP_PASSWORD: ${NS_DB_APP_PASSWORD:-dev-only-not-secret}
     command:
