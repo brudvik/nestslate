@@ -1,4 +1,5 @@
 using System.Text.Json;
+using System.Text.RegularExpressions;
 
 namespace NestSlate.ArchitectureTests;
 
@@ -6,7 +7,7 @@ namespace NestSlate.ArchitectureTests;
 /// Rule: everything user-facing exists in Norwegian (nb) and English (en). Each pair of translation files must have
 /// exactly the same keys, so no text is missing in one language.
 /// </summary>
-public sealed class TranslationTests
+public sealed partial class TranslationTests
 {
     /// <summary>Folders holding <c>nb.json</c>/<c>en.json</c> (Angular) or <c>*.nb.json</c>/<c>*.en.json</c> (.NET).</summary>
     public static TheoryData<string, string> Pairs()
@@ -34,6 +35,36 @@ public sealed class TranslationTests
         var enKeys = Keys(en);
         Assert.True(nbKeys.SetEquals(enKeys),
             $"Only in {nb}: {string.Join(", ", nbKeys.Except(enKeys))}\nOnly in {en}: {string.Join(", ", enKeys.Except(nbKeys))}");
+    }
+
+    [GeneratedRegex(@"(?<!\{)\{\s*\w+\s*\}(?!\})")]
+    private static partial Regex SingleBracePlaceholder();
+
+    /// <summary>
+    /// Angular texts use Transloco's <c>{{ name }}</c> placeholders; a single-brace <c>{name}</c> would be shown as is.
+    /// (Server-side e-mail texts use <c>{name}</c> on purpose and are not checked here.)
+    /// </summary>
+    [Fact]
+    public void Angular_texts_use_double_brace_placeholders()
+    {
+        var wrong = new List<string>();
+        foreach (var file in Repository.Files("web/projects", ".json").Where(f => Path.GetFileName(f) is "nb.json" or "en.json"))
+        {
+            using var doc = JsonDocument.Parse(File.ReadAllText(file));
+            var values = new Dictionary<string, string>();
+            Values(doc.RootElement, "", values);
+            wrong.AddRange(values.Where(v => SingleBracePlaceholder().IsMatch(v.Value)).Select(v => $"{Repository.Relative(file)}: {v.Key}"));
+        }
+        Assert.True(wrong.Count == 0, "Use {{ name }} instead of {name} in:\n" + string.Join('\n', wrong));
+    }
+
+    private static void Values(JsonElement element, string prefix, Dictionary<string, string> values)
+    {
+        if (element.ValueKind == JsonValueKind.String) values[prefix] = element.GetString()!;
+        else if (element.ValueKind == JsonValueKind.Object)
+        {
+            foreach (var p in element.EnumerateObject()) Values(p.Value, prefix.Length == 0 ? p.Name : $"{prefix}.{p.Name}", values);
+        }
     }
 
     /// <summary>There is at least one pair, so the theory cannot pass by finding nothing.</summary>

@@ -67,7 +67,8 @@ npx ng serve portal
 npx ng serve display     # http://localhost:4300
 ```
 
-Open <http://localhost:4200> and create the site administrator with a passkey. From the server itself or your home
+Open <http://localhost:4200>. Without a configured database, setup first asks for the MySQL 8.4 server, database and
+account (in Development the Docker database is already configured). Then create the site administrator with a passkey. From the server itself or your home
 network that is all, during the first hour after start-up. From anywhere else NestSlate asks for the **setup code**,
 which is in `App_Data/setup-code.txt` in the NestSlate folder on the server (and in the log). Setup closes as soon as
 the site administrator exists. Behind a reverse proxy, list it in `ReverseProxy:KnownProxies` or set
@@ -87,6 +88,8 @@ colours only from the brand palette, `web/brand` identical to `assets/`, and the
 
 ## Server
 
-MySQL 8.4 runs on port **3308** beside 5.7. The API refuses to start against anything but MySQL 8.4.
+MySQL 8.4 runs on port **3308** beside 5.7; NestSlate accepts nothing but MySQL 8.4. Point the API and the workers at
+the same data folder (`NestSlate:DataPath`, for example `D:\NestSlateData`): it holds the database settings saved by
+setup and the Data Protection keys. Back it up with the database.
 
 See [CHANGELOG.md](CHANGELOG.md) for what has changed.

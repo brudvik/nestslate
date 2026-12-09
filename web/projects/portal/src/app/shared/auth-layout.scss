@@ -43,6 +43,15 @@ h1 {
   font-size: 14px;
 }
 
+.step {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ns-primary);
+}
+
 .divider {
   display: flex;
   align-items: center;

@@ -28,6 +28,9 @@ tablets and TVs pair by QR code (NestSlate Connect) and can be revoked instantly
 - **Brand:** logos, icons and colours come only from `assets/`. `web/brand` is a copy made by
   `node web/scripts/sync-brand.mjs`; colours are declared once in `web/styles/_palette.scss` (matching
   `assets/colors/palette.json`) and used as `var(--ns-…)` everywhere else. Tested by `BrandTests`.
+- **Database from setup:** the API starts without a database; setup's database step saves it encrypted in
+  `{NestSlate:DataPath}/database.json` (configuration wins). The step is offered only while no settings exist at all;
+  an unreachable database answers `503 database.unavailable` and never reopens it.
 - **E-mail is optional.** Only through `IEmailSender`; the site administrator configures it in Admin and its password
   is encrypted with `ISecretProtector`. Without e-mail, notifications are in-app. Never log recipients or bodies.
 - **Site administrator:** created through first-run setup, passkey only, never e-mail codes. No setup code from the

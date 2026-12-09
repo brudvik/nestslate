@@ -2,6 +2,7 @@ using System.Security.Claims;
 using Microsoft.AspNetCore.Identity;
 using NestSlate.Application.Abstractions;
 using NestSlate.Infrastructure.Identity;
+using NestSlate.Infrastructure.Persistence;
 
 namespace NestSlate.Api.Auth;
 
@@ -22,9 +23,17 @@ public static class SessionEndpoints
         });
     }
 
-    /// <summary>Tells the sign-in page whether setup is open and whether e-mail codes can be offered.</summary>
-    private static async Task<IResult> Options(UserManager<NestSlateUser> users, IEmailSender email, CancellationToken ct) =>
-        Results.Ok(new AuthOptionsResponse(await SetupState.IsOpenAsync(users, ct), await email.IsConfiguredAsync(ct)));
+    /// <summary>
+    /// Tells the sign-in page whether setup is open and whether e-mail codes can be offered. Before a database is
+    /// configured, setup is open and nothing else is resolved (the account store needs the database).
+    /// </summary>
+    private static async Task<IResult> Options(DatabaseConnection connection, IServiceProvider services, CancellationToken ct)
+    {
+        if (!connection.HasSettings) return Results.Ok(new AuthOptionsResponse(true, false));
+        var users = services.GetRequiredService<UserManager<NestSlateUser>>();
+        var email = services.GetRequiredService<IEmailSender>();
+        return Results.Ok(new AuthOptionsResponse(await SetupState.IsOpenAsync(users, ct), await email.IsConfiguredAsync(ct)));
+    }
 
     /// <summary>Returns the signed-in account.</summary>
     private static async Task<IResult> Me(ClaimsPrincipal principal, UserManager<NestSlateUser> users)

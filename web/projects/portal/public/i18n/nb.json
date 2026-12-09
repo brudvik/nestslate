@@ -12,7 +12,7 @@
     "title": "Sett opp NestSlate",
     "lead": "Opprett siteadministratoren. Siteadministratoren konfigurerer NestSlate og oppretter familieadministratorer, og logger alltid inn med passnøkkel.",
     "code": "Oppsettkode",
-    "codeHint": "Du er ikke på samme nettverk som serveren, så NestSlate trenger oppsettkoden. Den står i filen {file} i NestSlate-mappen på serveren, og i serverloggen.",
+    "codeHint": "Du er ikke på samme nettverk som serveren, så NestSlate trenger oppsettkoden. Den står i filen {{ file }} i NestSlate-mappen på serveren, og i serverloggen.",
     "email": "E-postadresse",
     "emailHint": "Brukes som kontonavn. NestSlate trenger ikke sende deg e-post.",
     "name": "Navnet ditt",
@@ -20,7 +20,27 @@
     "working": "Venter på passnøkkelen din …",
     "closed": "Oppsettet er allerede gjort. Logg inn i stedet.",
     "passkeyNote": "Enheten din ber deg lage en passnøkkel med fingeravtrykk, ansikt eller skjermlås.",
-    "checking": "Sjekker …"
+    "checking": "Sjekker …",
+    "stepDatabase": "Steg 1 av 2 · Database",
+    "stepAdmin": "Steg 2 av 2 · Siteadministrator",
+    "database": {
+      "lead": "NestSlate lagrer alt i en MySQL 8.4-database. Skriv inn hvordan den nås; passordet lagres kryptert på serveren.",
+      "host": "Server",
+      "port": "Port",
+      "portHint": "MySQL bruker 3306 som standard. Kjører serveren også en eldre MySQL, ligger 8.4 ofte på en annen port, for eksempel 3308.",
+      "name": "Database",
+      "user": "Brukernavn",
+      "password": "Passord",
+      "passwordHint": "Denne kontoen trenger bare å lese og skrive NestSlates data.",
+      "useAdmin": "Opprett databasen og tabellene med en administratorkonto",
+      "adminHint": "Brukes én gang, nå, og lagres aldri. La være hvis databasen finnes og kontoen over kan lage tabeller.",
+      "adminUser": "Administrator",
+      "adminPassword": "Administratorpassord",
+      "test": "Test tilkoblingen",
+      "save": "Lagre og fortsett",
+      "working": "Klargjør databasen …",
+      "ok": "Koblet til MySQL {{ version }}."
+    }
   },
   "signIn": {
     "title": "Logg inn",
@@ -98,6 +118,18 @@
     "email.from_invalid": "Skriv inn en gyldig avsenderadresse.",
     "email.from_name_required": "Skriv inn et avsendernavn.",
     "email.not_configured": "Lagre innstillingene først.",
-    "email.test_failed": "Test-e-posten kunne ikke sendes. Sjekk innstillingene."
+    "email.test_failed": "Test-e-posten kunne ikke sendes. Sjekk innstillingene.",
+    "database.host_required": "Skriv inn navnet eller IP-adressen til serveren.",
+    "database.port_invalid": "Porten må være mellom 1 og 65535.",
+    "database.name_invalid": "Databasenavnet kan bare ha bokstaver, tall og understrek.",
+    "database.user_required": "Skriv inn et brukernavn.",
+    "database.unreachable": "MySQL svarer ikke på den serveren og porten.",
+    "database.access_denied": "MySQL godtok ikke brukernavnet eller passordet.",
+    "database.unknown_database": "Databasen finnes ikke. Opprett den, eller kryss av for administratorkonto.",
+    "database.not_allowed": "Kontoen har ikke lov til å lage tabellene. Bruk en administratorkonto.",
+    "database.wrong_version": "NestSlate trenger MySQL 8.4, men serveren kjører {{ version }}. Sjekk porten.",
+    "database.failed": "Databasen kunne ikke klargjøres. Se serverloggen.",
+    "database.not_configured": "NestSlate har ingen database ennå. Fullfør oppsettet først.",
+    "database.unavailable": "Databasen svarer ikke akkurat nå. Prøv igjen om litt."
   }
 }

@@ -12,7 +12,7 @@
     "title": "Set up NestSlate",
     "lead": "Create the site administrator. The site administrator configures NestSlate and creates family administrators, and always signs in with a passkey.",
     "code": "Setup code",
-    "codeHint": "You are not on the same network as the server, so NestSlate needs the setup code. It is in the file {file} in the NestSlate folder on the server, and in the server log.",
+    "codeHint": "You are not on the same network as the server, so NestSlate needs the setup code. It is in the file {{ file }} in the NestSlate folder on the server, and in the server log.",
     "email": "E-mail address",
     "emailHint": "Used as your account name. NestSlate does not need to send you e-mail.",
     "name": "Your name",
@@ -20,7 +20,27 @@
     "working": "Waiting for your passkey…",
     "closed": "Setup is already done. Sign in instead.",
     "passkeyNote": "Your device will ask you to create a passkey with your fingerprint, face or screen lock.",
-    "checking": "Checking…"
+    "checking": "Checking…",
+    "stepDatabase": "Step 1 of 2 · Database",
+    "stepAdmin": "Step 2 of 2 · Site administrator",
+    "database": {
+      "lead": "NestSlate stores everything in a MySQL 8.4 database. Enter how to reach it; the password is stored encrypted on the server.",
+      "host": "Server",
+      "port": "Port",
+      "portHint": "MySQL uses 3306 by default. If the server also runs an older MySQL, 8.4 is often on another port, such as 3308.",
+      "name": "Database",
+      "user": "User name",
+      "password": "Password",
+      "passwordHint": "This account only needs to read and write NestSlate's data.",
+      "useAdmin": "Create the database and tables with an administrator account",
+      "adminHint": "Used once, now, and never stored. Leave it off if the database exists and the account above may create tables.",
+      "adminUser": "Administrator",
+      "adminPassword": "Administrator password",
+      "test": "Test connection",
+      "save": "Save and continue",
+      "working": "Preparing the database…",
+      "ok": "Connected to MySQL {{ version }}."
+    }
   },
   "signIn": {
     "title": "Sign in",
@@ -98,6 +118,18 @@
     "email.from_invalid": "Enter a valid sender address.",
     "email.from_name_required": "Enter a sender name.",
     "email.not_configured": "Save the settings first.",
-    "email.test_failed": "The test e-mail could not be sent. Check the settings."
+    "email.test_failed": "The test e-mail could not be sent. Check the settings.",
+    "database.host_required": "Enter the server's name or IP address.",
+    "database.port_invalid": "The port must be between 1 and 65535.",
+    "database.name_invalid": "The database name may only contain letters, digits and underscore.",
+    "database.user_required": "Enter a user name.",
+    "database.unreachable": "No answer from MySQL on that server and port.",
+    "database.access_denied": "MySQL refused the user name or password.",
+    "database.unknown_database": "That database does not exist. Create it, or tick the administrator option.",
+    "database.not_allowed": "The account is not allowed to create the tables. Use an administrator account.",
+    "database.wrong_version": "NestSlate needs MySQL 8.4, but the server runs {{ version }}. Check the port.",
+    "database.failed": "The database could not be prepared. See the server log.",
+    "database.not_configured": "NestSlate has no database yet. Finish setup first.",
+    "database.unavailable": "The database is not answering right now. Try again in a moment."
   }
 }
