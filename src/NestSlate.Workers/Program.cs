@@ -1,11 +1,17 @@
 // NestSlate Workers: fetches data sources in the background and publishes outbox events.
 using NestSlate.Application;
 using NestSlate.Infrastructure;
+using NestSlate.Sources;
 using NestSlate.Workers;
 
 var builder = Host.CreateApplicationBuilder(args);
 builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration);
+// Family links go through the guarded handler; MET is a fixed, trusted address.
+builder.Services.AddSingleton(new IcsSource(new HttpClient(SafeHttp.CreateHandler()) { Timeout = TimeSpan.FromSeconds(20) }));
+builder.Services.AddSingleton(new MetWeatherSource(new HttpClient { Timeout = TimeSpan.FromSeconds(20) }));
+builder.Services.AddSingleton<SourceFetcher>();
+builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddHostedService<SourceRefreshWorker>();
 
 builder.Build().Run();

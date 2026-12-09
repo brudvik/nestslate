@@ -7,6 +7,7 @@ import { FamiliesApi, FamilyDetails, FamilyRole, Member } from '../../core/famil
 import { errorKey } from '../../core/http/api-error';
 import { TopBar } from '../../shared/top-bar';
 import { FamilyDashboards } from './family-dashboards';
+import { FamilySources } from './family-sources';
 import { FamilyDevices } from './family-devices';
 import { InviteMember } from './invite-member';
 
@@ -16,7 +17,7 @@ import { InviteMember } from './invite-member';
  */
 @Component({
   selector: 'ns-family-page',
-  imports: [DatePipe, RouterLink, TranslocoDirective, TopBar, InviteMember, FamilyDevices, FamilyDashboards],
+  imports: [DatePipe, RouterLink, TranslocoDirective, TopBar, InviteMember, FamilyDevices, FamilyDashboards, FamilySources],
   templateUrl: './family.page.html',
   styleUrl: './family.page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

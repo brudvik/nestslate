@@ -8,4 +8,7 @@ public static class SecretPurposes
 
     /// <summary>The MySQL password in the database settings file from first-run setup.</summary>
     public const string DatabasePassword = "database.password";
+
+    /// <summary>A family's ICS link (private calendars are as good as passwords).</summary>
+    public const string SourceUrl = "source.url";
 }

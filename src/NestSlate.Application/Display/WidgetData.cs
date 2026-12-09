@@ -1,0 +1,63 @@
+using System.Text.Json;
+using Microsoft.EntityFrameworkCore;
+using NestSlate.Application.Abstractions;
+using NestSlate.Application.Sources;
+using NestSlate.Domain.Dashboards;
+
+namespace NestSlate.Application.Display;
+
+/// <summary>The data for one widget on a display.</summary>
+/// <param name="Status">
+/// <c>ok</c>, <c>waiting</c> (not fetched yet), <c>no_source</c> (nothing chosen in Studio), <c>weather_off</c> (the
+/// site administrator has not set the MET contact) or an error code; data may still be there from an earlier fetch.
+/// </param>
+/// <param name="Data">The data in the widget's shape, or <c>null</c>.</param>
+/// <param name="FetchedAtUtc">When it was fetched.</param>
+public sealed record WidgetData(string Status, JsonElement? Data = null, DateTime? FetchedAtUtc = null);
+
+/// <summary>Collects the data for a board's widgets from the snapshots, checking that sources belong to the family.</summary>
+internal static class WidgetDataReader
+{
+    /// <summary>The data per widget id, for widgets that use a source.</summary>
+    /// <param name="db">The write model.</param>
+    /// <param name="familyId">The display's family.</param>
+    /// <param name="widgets">The board's widgets.</param>
+    /// <param name="ct">Cancels the read.</param>
+    /// <returns>The data by widget id.</returns>
+    public static async Task<Dictionary<Guid, WidgetData>> ReadAsync(INestSlateDb db, Guid familyId, IReadOnlyList<WidgetPlacement> widgets,
+        CancellationToken ct)
+    {
+        var weatherOn = await db.SourceSettings.AnyAsync(ct);
+        var sources = await db.FamilySources.AsNoTracking().Where(s => s.FamilyId == familyId).ToDictionaryAsync(s => s.Id, ct);
+        var keys = new Dictionary<Guid, string?>();
+        var result = new Dictionary<Guid, WidgetData>();
+        foreach (var w in widgets)
+        {
+            if (w.Kind == "weather")
+            {
+                var place = WidgetSources.PlaceOf(w);
+                if (place is null) result[w.Id] = new WidgetData("no_source");
+                else if (!weatherOn) result[w.Id] = new WidgetData("weather_off");
+                else keys[w.Id] = place.Key;
+            }
+            else if (w.Kind is "calendar" or "waste")
+            {
+                var source = WidgetSources.SourceOf(w);
+                // A source id from another family, or of the wrong kind, is treated as none.
+                if (source is { } s && sources.TryGetValue(s.Id, out var found) && found.Kind == s.Kind) keys[w.Id] = found.SnapshotKey;
+                else result[w.Id] = new WidgetData("no_source");
+            }
+        }
+
+        var wanted = keys.Values.OfType<string>().Distinct().ToList();
+        var snapshots = await db.SourceSnapshots.AsNoTracking().Where(s => wanted.Contains(s.Key)).ToDictionaryAsync(s => s.Key, ct);
+        foreach (var (widgetId, key) in keys)
+        {
+            var snap = key is null ? null : snapshots.GetValueOrDefault(key);
+            if (snap?.Data is null) { result[widgetId] = new WidgetData(snap?.Error ?? "waiting"); continue; }
+            using var doc = JsonDocument.Parse(snap.Data);
+            result[widgetId] = new WidgetData(snap.Error ?? "ok", doc.RootElement.Clone(), snap.FetchedAtUtc);
+        }
+        return result;
+    }
+}

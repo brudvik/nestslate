@@ -5,6 +5,7 @@ using NestSlate.Domain.Families;
 using NestSlate.Domain.Invitations;
 using NestSlate.Domain.Pairing;
 using NestSlate.Domain.Platform;
+using NestSlate.Domain.Sources;
 
 namespace NestSlate.Application.Abstractions;
 
@@ -34,6 +35,15 @@ public interface INestSlateDb
 
     /// <summary>Displays waiting to be connected (NestSlate Connect).</summary>
     DbSet<PairingSession> PairingSessions { get; }
+
+    /// <summary>Platform-wide source settings (the MET contact); at most one row.</summary>
+    DbSet<SourceSettings> SourceSettings { get; }
+
+    /// <summary>Families' ICS links.</summary>
+    DbSet<FamilySource> FamilySources { get; }
+
+    /// <summary>Latest fetched data per key.</summary>
+    DbSet<SourceSnapshot> SourceSnapshots { get; }
 
     /// <summary>Saves the unit of work, including outbox messages for raised domain events.</summary>
     /// <param name="ct">Cancels the save.</param>

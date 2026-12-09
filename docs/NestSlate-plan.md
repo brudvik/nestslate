@@ -97,7 +97,7 @@ Alt hentes av bakgrunnsjobber på serveren, caches og skyves til skjermene. Nøk
 | Handleliste og gjøremål | Lister | Internt | Sanntid | Kan krysses av på skjermen |
 | Nyheter og bilder | Nyheter, Bilder | RSS, opplastede album | 15 min | Bilder skaleres for skjermen |
 
-Hver kilde implementerer `ISourceProvider` (`src/NestSlate.Sources/ISourceProvider.cs`).
+Kildene ligger i `src/NestSlate.Sources` (`MetWeatherSource`, `IcsSource`, `PlaceSearch`); arbeideren (`SourceRefreshWorker`) henter det som er forfalt og lagrer `SourceSnapshot`. Se beslutningen «Kilder: Yr, kalender og tømming».
 
 ## Arkitektur
 
@@ -127,8 +127,9 @@ Alle tabeller med familieinnhold har `FamilyId`, og EF Core får et globalt filt
 | Invitation | FamilyId, Email, TokenHash, ExpiresAt | Invitasjon via e-post |
 | Dashboard | Id, FamilyId, Name, Layouts (JSON) | Tavle med oppsett per skjermtype |
 | WidgetInstance | DashboardId, Type, SourceConnectionId, Config (JSON), Position | En plassert widget |
-| SourceConnection | FamilyId, ProviderKey, Config, SecretEnc | Kilde med kryptert hemmelighet |
-| SourceSnapshot | SourceConnectionId, Data (JSON), FetchedAt, ExpiresAt | Siste hentede data |
+| FamilySource | FamilyId, Kind, Name, UrlProtected, Host | Familiens ICS-lenke, kryptert |
+| SourceSettings | MetContact | Siteadministratorens kontakt til MET |
+| SourceSnapshot | Key, Data (JSON), FetchedAtUtc, NextFetchAtUtc, Error | Siste hentede data, delt per nøkkel |
 | PairingSession | Id, CodeHash, SecretHash, ExpiresAt, ApprovedBy | Kortlivet QR-sesjon |
 | Device | Id, FamilyId, DashboardId, Name, TokenHash, LastSeen, RevokedAt | Tilkoblet skjerm |
 | OutboxMessage | Id, Type, Payload, OccurredAt, ProcessedAt | Hendelser som skal publiseres |
@@ -169,7 +170,7 @@ Fargene i husmerket har fast betydning overalt (app, skjerm, e-post):
 - Admin: valgfri e-postserver med kryptert passord (ferdig)
 - Roller, familier og invitasjoner med lenke eller QR (ferdig)
 - NestSlate Connect med tilbaketrekking (ferdig; token-rotasjon og varsel om ny skjerm gjenstår)
-- Studio med rutenett og fire widgets: klokke, vær, kalender (ICS), tømming (Studio og klokke ferdig; kildene gjenstår)
+- Studio med rutenett og fire widgets: klokke, vær, kalender (ICS), tømming (ferdig; CalDAV, Sunrise og egne kommune-API-er gjenstår)
 - Display som PWA, norsk og engelsk
 - Admin for SuperAdmin
 

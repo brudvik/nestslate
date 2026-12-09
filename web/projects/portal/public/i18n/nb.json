@@ -75,7 +75,8 @@
     "title": "NestSlate Admin",
     "back": "Tilbake",
     "familyAdmins": "Familieadministratorer",
-    "email": "E-post"
+    "email": "E-post",
+    "sources": "Kilder"
   },
   "email": {
     "title": "E-postserver",
@@ -166,7 +167,15 @@
     "dashboard.too_small": "En widget er mindre enn den kan være.",
     "dashboard.overlap": "To widgets overlapper.",
     "dashboard.duplicate_widget": "Samme widget er på tavla to ganger.",
-    "dashboard.invalid_settings": "En widget har ugyldige innstillinger."
+    "dashboard.invalid_settings": "En widget har ugyldige innstillinger.",
+    "source.invalid_url": "Lenken må begynne med https://, http:// eller webcal://.",
+    "source.invalid_kind": "Ukjent type kilde.",
+    "source.name_required": "Gi kilden et navn.",
+    "source.name_too_long": "Navnet kan ha maks 80 tegn.",
+    "source.not_found": "Fant ikke kilden.",
+    "source.unreachable": "Stedsøket svarer ikke akkurat nå. Prøv igjen snart.",
+    "sources.contact_invalid": "Skriv en e-postadresse eller en nettadresse (https://…).",
+    "dashboard.unknown_source": "En widget bruker en kilde som ikke finnes i familien."
   },
   "families": {
     "title": "Familiene dine",
@@ -263,7 +272,39 @@
     "weather": "Vær · Yr",
     "calendar": "Kalender",
     "waste": "Tømming",
-    "waiting": "Venter på data …"
+    "waiting": "Venter på data …",
+    "today": "I dag",
+    "tomorrow": "I morgen",
+    "allDay": "Hele dagen",
+    "noEvents": "Ingenting i kalenderen de neste dagene.",
+    "noPickups": "Ingen tømming de neste ukene.",
+    "weatherCredit": "Værdata fra Meteorologisk institutt (Yr)",
+    "status": {
+      "waiting": "Venter på data …",
+      "no_source": "Ingen kilde valgt. Velg en i Studio.",
+      "weather_off": "Været er ikke satt opp. Siteadministratoren må legge inn kontaktinfo til MET.",
+      "source_unreachable": "Får ikke kontakt med kilden.",
+      "source_not_found": "Fant ikke kalenderen. Er lenken riktig?",
+      "source_denied": "Kilden nektet tilgang. Lenken kan ha utløpt.",
+      "source_forbidden_address": "Lenken peker til en adresse NestSlate ikke henter fra.",
+      "source_too_large": "Kalenderen er for stor.",
+      "source_invalid_ics": "Lenken er ikke en kalender NestSlate kan lese.",
+      "weather_refused": "MET avviste forespørselen. Sjekk kontaktinfoen i Admin."
+    },
+    "symbol": {
+      "thunder": "Torden",
+      "sleet": "Sludd",
+      "snow": "Snø",
+      "heavyrain": "Kraftig regn",
+      "showers": "Regnbyger",
+      "rain": "Regn",
+      "fog": "Tåke",
+      "cloudy": "Skyet",
+      "partlycloudy": "Delvis skyet",
+      "fair": "Lettskyet",
+      "clearsky": "Klarvær",
+      "unknown": "Ukjent vær"
+    }
   },
   "studio": {
     "name": "Navn på tavla",
@@ -282,10 +323,20 @@
     "noRoom": "Det er ikke plass der. Flytt eller krymp en annen widget først.",
     "remove": "Fjern widget",
     "full": "Tavla er full. Gjør plass først.",
-    "sourcesSoon": "Denne widgeten henter data fra en kilde, som du kan sette opp i neste versjon.",
     "clock": {
       "showSeconds": "Vis sekunder",
       "showDate": "Vis dato"
+    },
+    "source": "Kilde",
+    "noSource": "Velg kilde …",
+    "addCalendarSource": "Familien har ingen kalendere ennå. En administrator legger dem til på familiesiden.",
+    "addWasteSource": "Familien har ingen tømmekalender ennå. En administrator legger den til på familiesiden.",
+    "weather": {
+      "place": "Sted",
+      "chosen": "Viser været for {{ name }}",
+      "search": "Søk etter sted, for eksempel «Horten»",
+      "results": "Steder",
+      "none": "Fant ingen steder med det navnet."
     }
   },
   "dashboards": {
@@ -298,5 +349,33 @@
     "newName": "Ny tavle",
     "newPlaceholder": "For eksempel «Kjøkken»",
     "create": "Lag og åpne Studio"
+  },
+  "sourceSettings": {
+    "title": "Vær fra MET (Yr)",
+    "lead": "Værdataene kommer fra Meteorologisk institutt. Vilkårene deres krever at hver forespørsel sier hvem som står bak, så den som drifter denne NestSlate-installasjonen må oppgi en kontakt. MET bruker den hvis trafikken skaper problemer.",
+    "off": "Været er av til en kontakt er lagt inn.",
+    "contact": "Kontakt (e-post eller nettadresse)",
+    "placeholder": "drift@eksempel.no",
+    "hint": "Sendes til api.met.no med hver værforespørsel. Bruk en adresse du som drifter følger med på.",
+    "save": "Lagre",
+    "saved": "Lagret. Været hentes innen et minutt for tavler som vises."
+  },
+  "sources": {
+    "title": "Kalendere og tømming ({{ count }})",
+    "none": "Ingen kilder ennå. En familieadministrator kan legge til kalendere og tømmekalender.",
+    "noneAdmin": "Legg til en kalenderlenke (ICS) eller kommunens tømmekalender, så kan tavlene vise dem.",
+    "calendar": "Kalender",
+    "waste": "Tømming",
+    "kind": "Type",
+    "name": "Navn",
+    "namePlaceholder": "For eksempel «Familiekalender»",
+    "wastePlaceholder": "For eksempel «Søppeltømming»",
+    "url": "Lenke (ICS)",
+    "urlHint": "I Google Kalender: Innstillinger → kalenderen → «Hemmelig adresse i iCal-format». I Outlook: Del kalender → ICS. Lenken lagres kryptert og vises ikke igjen.",
+    "wasteHint": "Mange kommuner tilbyr tømmekalenderen som en ICS-lenke («Legg til i kalender»). Lenken lagres kryptert.",
+    "add": "Legg til",
+    "delete": "Fjern",
+    "fetched": "hentet {{ date }}",
+    "notFetched": "Hentes når en skjerm viser den."
   }
 }

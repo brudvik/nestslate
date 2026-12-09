@@ -29,8 +29,19 @@
       <input type="checkbox" [ngModel]="widget().settings['showDate'] !== false" (ngModelChange)="setting('showDate', $event)" />
       {{ t('studio.clock.showDate') }}
     </label>
+  } @else if (widget().kind === 'weather') {
+    <ns-weather-place [current]="placeName()" [enabled]="weatherEnabled()" (chosen)="settings($event)" />
   } @else {
-    <p class="hint">{{ t('studio.sourcesSoon') }}</p>
+    <label for="widget-source">{{ t('studio.source') }}</label>
+    <select id="widget-source" [ngModel]="widget().settings['sourceId'] ?? ''" (ngModelChange)="setting('sourceId', $event || null)">
+      <option value="">{{ t('studio.noSource') }}</option>
+      @for (s of choices(); track s.id) {
+        <option [value]="s.id">{{ s.name }}</option>
+      }
+    </select>
+    @if (!choices().length) {
+      <p class="hint">{{ t(widget().kind === 'waste' ? 'studio.addWasteSource' : 'studio.addCalendarSource') }}</p>
+    }
   }
 
   <button class="ns-button danger" type="button" (click)="removed.emit(widget().id)">{{ t('studio.remove') }}</button>

@@ -2,6 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { TranslocoTestingModule } from '@jsverse/transloco';
 import { DashboardsApi } from '../../core/dashboards/dashboards-api';
+import { SourcesApi } from '../../core/sources/sources-api';
 import { SessionService } from '../../core/auth/session.service';
 import { StudioPage } from './studio.page';
 
@@ -14,6 +15,7 @@ describe('StudioPage', () => {
       providers: [
         provideRouter([]),
         { provide: SessionService, useValue: { me: () => null, signedIn: () => false, isSiteAdmin: () => false, signOut: vi.fn() } },
+        { provide: SourcesApi, useValue: { list: vi.fn(async () => []), status: vi.fn(async () => ({ weatherEnabled: true })) } },
         {
           provide: DashboardsApi,
           useValue: { get: vi.fn(async () => ({ id: 'd', name: 'Kjøkken', widgets: [], updatedAtUtc: '', canEdit: true })), save },

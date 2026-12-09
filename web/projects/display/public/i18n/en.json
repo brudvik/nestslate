@@ -23,6 +23,38 @@
     "weather": "Weather · Yr",
     "calendar": "Calendar",
     "waste": "Waste collection",
-    "waiting": "Waiting for data…"
+    "waiting": "Waiting for data …",
+    "today": "Today",
+    "tomorrow": "Tomorrow",
+    "allDay": "All day",
+    "noEvents": "Nothing in the calendar for the next few days.",
+    "noPickups": "No collections in the next few weeks.",
+    "weatherCredit": "Weather data from the Norwegian Meteorological Institute (Yr)",
+    "status": {
+      "waiting": "Waiting for data …",
+      "no_source": "No source chosen. Pick one in Studio.",
+      "weather_off": "Weather is not set up. The site administrator must enter a contact for MET.",
+      "source_unreachable": "Cannot reach the source.",
+      "source_not_found": "Calendar not found. Is the link right?",
+      "source_denied": "The source refused access. The link may have expired.",
+      "source_forbidden_address": "The link points to an address NestSlate does not fetch from.",
+      "source_too_large": "The calendar is too large.",
+      "source_invalid_ics": "The link is not a calendar NestSlate can read.",
+      "weather_refused": "MET refused the request. Check the contact in Admin."
+    },
+    "symbol": {
+      "thunder": "Thunder",
+      "sleet": "Sleet",
+      "snow": "Snow",
+      "heavyrain": "Heavy rain",
+      "showers": "Showers",
+      "rain": "Rain",
+      "fog": "Fog",
+      "cloudy": "Cloudy",
+      "partlycloudy": "Partly cloudy",
+      "fair": "Fair",
+      "clearsky": "Clear sky",
+      "unknown": "Unknown weather"
+    }
   }
 }

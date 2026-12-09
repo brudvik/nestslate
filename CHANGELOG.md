@@ -56,8 +56,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - NestSlate Studio: family administrators create boards and build them on a 12×8 grid at screen proportions. Widgets
   are added from a palette, dragged into place and resized from the corner, snapping to cells and never overlapping;
   position, size and options can also be set with the keyboard. Members see boards read-only.
-- Clock widget (time, optional seconds and date, in the family's time zone and language). Weather, calendar and waste
-  collection can be placed now and get their data in the next version.
+- Clock widget (time, optional seconds and date, in the family's time zone and language).
+- Weather widget with data from MET Norway (Yr): now, the next hours and the next days, depending on the tile's size.
+  The place is picked by name from Kartverket's place-name register. Weather is off until the site administrator
+  enters a contact for MET in Admin → Sources, as MET's terms require.
+- Calendar widget (upcoming events by day, repeats expanded) and waste collection widget (next pickups, the first one
+  large), both from ICS links a family administrator adds on the family page. Links are stored encrypted and never
+  shown again; the page shows the host and whether the last fetch worked.
+- The server fetches source data only for boards that a connected screen shows, shares one fetch between all boards
+  using the same place or link, and keeps the last good data when a fetch fails. Links to the server itself or to
+  link-local addresses are refused.
 - Each screen can be given a board on the family page. Screens switch at once when given a board or when the board is
   saved, and draw it full screen.
 

@@ -9,7 +9,9 @@ namespace NestSlate.Application.Display;
 /// <param name="Name">Its name.</param>
 /// <param name="UpdatedAtUtc">When it was last saved.</param>
 /// <param name="Widgets">Its widgets.</param>
-public sealed record DisplayBoard(Guid Id, string Name, DateTime UpdatedAtUtc, IReadOnlyList<WidgetView> Widgets);
+/// <param name="Data">Data for the widgets that use a source, by widget id.</param>
+public sealed record DisplayBoard(Guid Id, string Name, DateTime UpdatedAtUtc, IReadOnlyList<WidgetView> Widgets,
+    IReadOnlyDictionary<Guid, WidgetData> Data);
 
 /// <summary>A paired display asks for its board with its device token.</summary>
 /// <param name="Token">The device token.</param>
@@ -29,6 +31,8 @@ internal sealed class GetDisplayBoardHandler(INestSlateDb db) : IQueryHandler<Ge
             ?? throw new AccessDeniedException();
         if (device.DashboardId is not { } dashboardId) return null;
         var board = await db.Dashboards.AsNoTracking().SingleOrDefaultAsync(b => b.Id == dashboardId && b.FamilyId == device.FamilyId, ct);
-        return board is null ? null : new DisplayBoard(board.Id, board.Name, board.UpdatedAtUtc, board.Widgets.Select(WidgetView.From).ToList());
+        if (board is null) return null;
+        var data = await WidgetDataReader.ReadAsync(db, device.FamilyId, board.Widgets, ct);
+        return new DisplayBoard(board.Id, board.Name, board.UpdatedAtUtc, board.Widgets.Select(WidgetView.From).ToList(), data);
     }
 }

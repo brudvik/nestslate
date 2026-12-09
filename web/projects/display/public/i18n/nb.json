@@ -23,6 +23,38 @@
     "weather": "Vær · Yr",
     "calendar": "Kalender",
     "waste": "Tømming",
-    "waiting": "Venter på data …"
+    "waiting": "Venter på data …",
+    "today": "I dag",
+    "tomorrow": "I morgen",
+    "allDay": "Hele dagen",
+    "noEvents": "Ingenting i kalenderen de neste dagene.",
+    "noPickups": "Ingen tømming de neste ukene.",
+    "weatherCredit": "Værdata fra Meteorologisk institutt (Yr)",
+    "status": {
+      "waiting": "Venter på data …",
+      "no_source": "Ingen kilde valgt. Velg en i Studio.",
+      "weather_off": "Været er ikke satt opp. Siteadministratoren må legge inn kontaktinfo til MET.",
+      "source_unreachable": "Får ikke kontakt med kilden.",
+      "source_not_found": "Fant ikke kalenderen. Er lenken riktig?",
+      "source_denied": "Kilden nektet tilgang. Lenken kan ha utløpt.",
+      "source_forbidden_address": "Lenken peker til en adresse NestSlate ikke henter fra.",
+      "source_too_large": "Kalenderen er for stor.",
+      "source_invalid_ics": "Lenken er ikke en kalender NestSlate kan lese.",
+      "weather_refused": "MET avviste forespørselen. Sjekk kontaktinfoen i Admin."
+    },
+    "symbol": {
+      "thunder": "Torden",
+      "sleet": "Sludd",
+      "snow": "Snø",
+      "heavyrain": "Kraftig regn",
+      "showers": "Regnbyger",
+      "rain": "Regn",
+      "fog": "Tåke",
+      "cloudy": "Skyet",
+      "partlycloudy": "Delvis skyet",
+      "fair": "Lettskyet",
+      "clearsky": "Klarvær",
+      "unknown": "Ukjent vær"
+    }
   }
 }

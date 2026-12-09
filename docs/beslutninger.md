@@ -2,6 +2,19 @@
 
 Nyeste først. Hver beslutning har dato, hva som ble bestemt og hvorfor.
 
+## 2026-12-09 – Kilder: Yr, kalender og tømming
+
+**Bestemt:**
+- **MET-kontakten settes av siteadministratoren** i Admin → Kilder. NestSlate slippes fritt, og den som drifter en installasjon står selv ansvarlig for trafikken mot MET. Været hentes ikke før kontakten er satt. User-Agent: `NestSlate/1.0 (kontakt)`.
+- **Bare det som vises, hentes.** Arbeideren henter data for tavler som en tilkoblet skjerm viser, én gang per nøkkel (`weather:59.42,10.48` eller `source:{id}`), og deler resultatet. Været følger MET sin `Expires`, kalendere hentes hvert kvarter og tømming hver sjette time. Feil beholder siste gode data.
+- **ICS-lenker er hemmeligheter.** De lagres kryptert med Data Protection, sendes aldri tilbake til nettleser eller skjerm (bare vertsnavnet vises) og logges aldri. Bare familieadministratorer legger til og fjerner.
+- **Adressesperre ved henting:** etter DNS-oppslag og for hver omdirigering nektes denne maskinen, link-local (også 169.254.169.254), multicast og uspesifiserte adresser. Lokalnettet er tillatt, fordi selvhostede kalendere ofte bor der. Maks 2 MB og 20 sekunder.
+- **Stedsøk via Kartverket** (stedsnavn-API-et, åpent uten nøkkel), gjennom vårt API så nettleseren ikke kaller ut. Koordinater rundes til to desimaler, så nærliggende tavler deler én henting.
+- **Ical.Net** (MIT) leser ICS og utvider gjentakelser. Dager og flytende tider leses i norsk tid inntil familier utenfor Norge kommer.
+- **Skjermen får dataene sammen med tavla** (`/api/display/board`) og henter på nytt ved hver kontrollrunde (30 s). Displayet kaller aldri kilder selv.
+
+**Hvorfor:** færrest mulig kall mot gratis tjenester, ingen hemmeligheter ut av serveren, og en tavle som alltid viser noe.
+
 ## 2026-12-09 – NestSlate Studio og tavler
 
 **Bestemt:**

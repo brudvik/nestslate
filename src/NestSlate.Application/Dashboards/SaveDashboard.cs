@@ -1,3 +1,4 @@
+using Microsoft.EntityFrameworkCore;
 using NestSlate.Application.Abstractions;
 using NestSlate.Application.Families;
 
@@ -25,8 +26,19 @@ internal sealed class SaveDashboardHandler(INestSlateDb db, IClock clock, IDispl
     {
         await db.ForAdminAsync(command.FamilyId, command.ActorId, ct);
         var board = await db.DashboardInAsync(command.FamilyId, command.DashboardId, ct);
-        board.Save(command.Name, [.. (command.Widgets ?? []).Select(w => w.ToPlacement())], clock.UtcNow);
+        var widgets = (command.Widgets ?? []).Select(w => w.ToPlacement()).ToList();
+        board.Save(command.Name, widgets, clock.UtcNow);
+        await CheckSourcesAsync(command.FamilyId, widgets, ct);
         await db.SaveChangesAsync(ct);
         await displays.BoardChangedAsync(await db.DevicesShowingAsync(board.Id, ct), ct);
+    }
+
+    /// <summary>Calendar and waste widgets may only use the family's own sources of the right kind.</summary>
+    private async Task CheckSourcesAsync(Guid familyId, IReadOnlyList<Domain.Dashboards.WidgetPlacement> widgets, CancellationToken ct)
+    {
+        var used = widgets.Select(Sources.WidgetSources.SourceOf).OfType<(Guid Id, Domain.Sources.SourceKind Kind)>().ToList();
+        if (used.Count == 0) return;
+        var own = await db.FamilySources.Where(s => s.FamilyId == familyId).Select(s => new { s.Id, s.Kind }).ToListAsync(ct);
+        if (used.Any(u => !own.Any(o => o.Id == u.Id && o.Kind == u.Kind))) throw new Domain.Common.DomainException("dashboard.unknown_source");
     }
 }

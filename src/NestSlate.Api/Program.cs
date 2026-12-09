@@ -9,6 +9,7 @@ using NestSlate.Api.Families;
 using NestSlate.Api.Hubs;
 using NestSlate.Api.Invitations;
 using NestSlate.Api.Setup;
+using NestSlate.Api.Sources;
 using NestSlate.Application;
 using NestSlate.Infrastructure;
 using NestSlate.Infrastructure.Identity;
@@ -30,6 +31,7 @@ builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.ConfigureHttpJsonOptions(o => o.SerializerOptions.Converters.Add(new System.Text.Json.Serialization.JsonStringEnumConverter()));
 builder.Services.AddSignalR();
 builder.Services.AddSingleton<DisplayConnections>();
+builder.Services.AddSingleton(new NestSlate.Sources.PlaceSearch(new HttpClient { Timeout = TimeSpan.FromSeconds(8) }));
 builder.Services.AddSingleton<NestSlate.Application.Abstractions.IDisplayNotifier, DisplayNotifier>();
 builder.Services.AddOpenApi();
 
@@ -69,6 +71,8 @@ app.MapConnectEndpoints();
 app.MapDisplayEndpoints();
 app.MapDeviceEndpoints();
 app.MapDashboardEndpoints();
+app.MapSourceAdminEndpoints();
+app.MapSourceEndpoints();
 app.MapHub<DisplayHub>("/hubs/display");
 
 await app.RunAsync();
