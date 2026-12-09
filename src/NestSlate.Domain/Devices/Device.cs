@@ -79,6 +79,10 @@ public sealed class Device : AggregateRoot
         Raise(new DeviceRevoked(Id, FamilyId, nowUtc));
     }
 
+    /// <summary>Chooses the board the display shows; <c>null</c> shows none.</summary>
+    /// <param name="dashboardId">A board in the same family (the caller checks), or <c>null</c>.</param>
+    public void Show(Guid? dashboardId) => DashboardId = dashboardId;
+
     /// <summary>Records that the display contacted the server.</summary>
     /// <param name="nowUtc">The current time in UTC.</param>
     public void MarkSeen(DateTime nowUtc) => LastSeenUtc = nowUtc;

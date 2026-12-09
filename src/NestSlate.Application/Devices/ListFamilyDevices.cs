@@ -10,8 +10,10 @@ namespace NestSlate.Application.Devices;
 /// <param name="PairedBy">Who connected it.</param>
 /// <param name="PairedAtUtc">When.</param>
 /// <param name="LastSeenUtc">Last contact.</param>
-/// <param name="CanRevoke">Whether the asker may disconnect it: administrators any, members their own.</param>
-public sealed record DeviceView(Guid Id, string Name, string PairedBy, DateTime PairedAtUtc, DateTime LastSeenUtc, bool CanRevoke);
+/// <param name="CanRevoke">Whether the asker may disconnect it or choose its board: administrators any, members their own.</param>
+/// <param name="DashboardId">The board it shows, or <c>null</c>.</param>
+public sealed record DeviceView(Guid Id, string Name, string PairedBy, DateTime PairedAtUtc, DateTime LastSeenUtc, bool CanRevoke,
+    Guid? DashboardId);
 
 /// <summary>The family's connected displays, for one of its members.</summary>
 /// <param name="FamilyId">The family.</param>
@@ -33,6 +35,6 @@ internal sealed class ListFamilyDevicesHandler(INestSlateDb db, IPeopleDirectory
             .OrderBy(d => d.PairedAtUtc).ToListAsync(ct);
         var names = (await people.FamilyMembersAsync(query.FamilyId, ct)).ToDictionary(m => m.UserId, m => m.DisplayName);
         return devices.Select(d => new DeviceView(d.Id, d.Name, names.GetValueOrDefault(d.PairedBy, "—"), d.PairedAtUtc, d.LastSeenUtc,
-            isAdmin || d.PairedBy == query.ActorId)).ToList();
+            isAdmin || d.PairedBy == query.ActorId, d.DashboardId)).ToList();
     }
 }

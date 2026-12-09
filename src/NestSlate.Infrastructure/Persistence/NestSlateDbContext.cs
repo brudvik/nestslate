@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using NestSlate.Application.Abstractions;
+using NestSlate.Domain.Dashboards;
 using NestSlate.Domain.Devices;
 using NestSlate.Domain.Families;
 using NestSlate.Domain.Invitations;
@@ -36,6 +37,9 @@ public sealed class NestSlateDbContext(DbContextOptions<NestSlateDbContext> opti
 
     /// <inheritdoc />
     public DbSet<PairingSession> PairingSessions => Set<PairingSession>();
+
+    /// <inheritdoc />
+    public DbSet<Dashboard> Dashboards => Set<Dashboard>();
 
     /// <summary>
     /// Every Guid is a UUIDv7 stored as BINARY(16), big-endian; every DateTime is DATETIME(6) in UTC. Character set and

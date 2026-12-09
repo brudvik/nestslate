@@ -1,0 +1,34 @@
+using Microsoft.EntityFrameworkCore;
+using NestSlate.Application.Abstractions;
+using NestSlate.Application.Dashboards;
+
+namespace NestSlate.Application.Display;
+
+/// <summary>Everything a display needs to draw its board in one answer.</summary>
+/// <param name="Id">The board.</param>
+/// <param name="Name">Its name.</param>
+/// <param name="UpdatedAtUtc">When it was last saved.</param>
+/// <param name="Widgets">Its widgets.</param>
+public sealed record DisplayBoard(Guid Id, string Name, DateTime UpdatedAtUtc, IReadOnlyList<WidgetView> Widgets);
+
+/// <summary>A paired display asks for its board with its device token.</summary>
+/// <param name="Token">The device token.</param>
+public sealed record GetDisplayBoard(string? Token) : IQuery<DisplayBoard?>;
+
+/// <summary>Handles <see cref="GetDisplayBoard"/>.</summary>
+/// <param name="db">The write model.</param>
+internal sealed class GetDisplayBoardHandler(INestSlateDb db) : IQueryHandler<GetDisplayBoard, DisplayBoard?>
+{
+    /// <inheritdoc />
+    /// <exception cref="AccessDeniedException">The token is not an active device.</exception>
+    public async Task<DisplayBoard?> Handle(GetDisplayBoard query, CancellationToken ct)
+    {
+        if (!SecretToken.IsWellFormed(query.Token)) throw new AccessDeniedException();
+        var hash = SecretToken.Hash(query.Token!);
+        var device = await db.Devices.AsNoTracking().SingleOrDefaultAsync(d => d.TokenHash == hash && d.RevokedAtUtc == null, ct)
+            ?? throw new AccessDeniedException();
+        if (device.DashboardId is not { } dashboardId) return null;
+        var board = await db.Dashboards.AsNoTracking().SingleOrDefaultAsync(b => b.Id == dashboardId && b.FamilyId == device.FamilyId, ct);
+        return board is null ? null : new DisplayBoard(board.Id, board.Name, board.UpdatedAtUtc, board.Widgets.Select(WidgetView.From).ToList());
+    }
+}

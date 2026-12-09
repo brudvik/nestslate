@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using NestSlate.Domain.Dashboards;
 using NestSlate.Domain.Devices;
 using NestSlate.Domain.Families;
 using NestSlate.Domain.Invitations;
@@ -27,6 +28,9 @@ public interface INestSlateDb
 
     /// <summary>The platform's e-mail server settings; at most one row.</summary>
     DbSet<EmailSettings> EmailSettings { get; }
+
+    /// <summary>Boards built in NestSlate Studio.</summary>
+    DbSet<Dashboard> Dashboards { get; }
 
     /// <summary>Displays waiting to be connected (NestSlate Connect).</summary>
     DbSet<PairingSession> PairingSessions { get; }

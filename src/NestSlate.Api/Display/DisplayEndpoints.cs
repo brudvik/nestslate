@@ -19,6 +19,19 @@ public static class DisplayEndpoints
             if (status is { State: DisplayState.Paired, DeviceId: { } id }) await d.Send(new TouchDevice(id), ct);
             return status;
         });
+        // The board to draw; 204 when the display has none yet, 401 for a token that is not an active device.
+        app.MapGet("/api/display/board", async (HttpRequest request, IDispatcher d, CancellationToken ct) =>
+        {
+            try
+            {
+                var board = await d.Query<GetDisplayBoard, DisplayBoard?>(new GetDisplayBoard(BearerToken(request)), ct);
+                return board is null ? Results.NoContent() : Results.Ok(board);
+            }
+            catch (AccessDeniedException)
+            {
+                return Results.Unauthorized();
+            }
+        });
     }
 
     /// <summary>The token from <c>Authorization: Bearer …</c>, or <c>null</c>.</summary>

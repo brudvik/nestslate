@@ -5,7 +5,11 @@ using NestSlate.Application.Devices;
 
 namespace NestSlate.Api.Devices;
 
-/// <summary>A family's connected displays: list and revoke. Who may revoke what is decided in the handler.</summary>
+/// <summary>Chooses the board a display shows.</summary>
+/// <param name="DashboardId">A board in the family, or <c>null</c> for none.</param>
+public sealed record ChooseDashboardRequest(Guid? DashboardId);
+
+/// <summary>A family's connected displays: list, choose board and revoke. Who may revoke what is decided in the handler.</summary>
 public static class DeviceEndpoints
 {
     /// <summary>Maps <c>/api/families/{familyId}/devices</c>.</summary>
@@ -15,6 +19,12 @@ public static class DeviceEndpoints
         var group = app.MapGroup("/api/families/{familyId:guid}/devices").RequireAuthorization();
         group.MapGet("/", (Guid familyId, ClaimsPrincipal user, IDispatcher d, CancellationToken ct) =>
             d.Query<ListFamilyDevices, IReadOnlyList<DeviceView>>(new ListFamilyDevices(familyId, user.UserId()), ct));
+        group.MapPut("/{deviceId:guid}/dashboard", async (Guid familyId, Guid deviceId, ChooseDashboardRequest r, ClaimsPrincipal user,
+            IDispatcher d, CancellationToken ct) =>
+        {
+            await d.Send(new ChooseDeviceDashboard(familyId, deviceId, r.DashboardId, user.UserId()), ct);
+            return Results.NoContent();
+        });
         group.MapDelete("/{deviceId:guid}", async (Guid familyId, Guid deviceId, ClaimsPrincipal user, IDispatcher d, CancellationToken ct) =>
         {
             await d.Send(new RevokeDevice(familyId, deviceId, user.UserId()), ct);

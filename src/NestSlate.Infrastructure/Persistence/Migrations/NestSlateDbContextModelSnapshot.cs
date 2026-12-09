@@ -146,6 +146,38 @@ namespace NestSlate.Infrastructure.Persistence.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
+            modelBuilder.Entity("NestSlate.Domain.Dashboards.Dashboard", b =>
+                {
+                    b.Property<byte[]>("Id")
+                        .HasColumnType("binary(16)");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<byte[]>("FamilyId")
+                        .IsRequired()
+                        .HasColumnType("binary(16)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(80)
+                        .HasColumnType("varchar(80)");
+
+                    b.Property<DateTime>("UpdatedAtUtc")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("_widgets")
+                        .IsRequired()
+                        .HasColumnType("json")
+                        .HasColumnName("Widgets");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("FamilyId");
+
+                    b.ToTable("Dashboards", (string)null);
+                });
+
             modelBuilder.Entity("NestSlate.Domain.Devices.Device", b =>
                 {
                     b.Property<byte[]>("Id")
@@ -184,6 +216,8 @@ namespace NestSlate.Infrastructure.Persistence.Migrations
                         .HasColumnType("binary(32)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("DashboardId");
 
                     b.HasIndex("TokenHash")
                         .IsUnique();
@@ -586,8 +620,22 @@ namespace NestSlate.Infrastructure.Persistence.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("NestSlate.Domain.Dashboards.Dashboard", b =>
+                {
+                    b.HasOne("NestSlate.Domain.Families.Family", null)
+                        .WithMany()
+                        .HasForeignKey("FamilyId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("NestSlate.Domain.Devices.Device", b =>
                 {
+                    b.HasOne("NestSlate.Domain.Dashboards.Dashboard", null)
+                        .WithMany()
+                        .HasForeignKey("DashboardId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
                     b.HasOne("NestSlate.Domain.Families.Family", null)
                         .WithMany()
                         .HasForeignKey("FamilyId")
