@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="295 180 660 660" role="img" aria-label="NestSlate app icon"><title>NestSlate app icon</title><defs><linearGradient id="roof" gradientUnits="userSpaceOnUse" x1="360" y1="320" x2="855" y2="515"><stop offset="0" stop-color="#FFB54F"/><stop offset="0.3" stop-color="#FF9150"/><stop offset="0.46" stop-color="#FB7657"/><stop offset="0.7" stop-color="#8243A1"/><stop offset="0.89" stop-color="#493FC0"/><stop offset="1" stop-color="#5041D7"/></linearGradient><linearGradient id="leftWall" gradientUnits="userSpaceOnUse" x1="400" y1="480" x2="445" y2="738"><stop offset="0" stop-color="#FF8255"/><stop offset="0.72" stop-color="#FF935E"/><stop offset="1" stop-color="#B681B2"/></linearGradient><linearGradient id="rightWall" gradientUnits="userSpaceOnUse" x1="820" y1="490" x2="862" y2="740"><stop offset="0" stop-color="#4541C4"/><stop offset="1" stop-color="#7044DF"/></linearGradient><linearGradient id="weather" gradientUnits="userSpaceOnUse" x1="445" y1="444" x2="590" y2="600"><stop offset="0" stop-color="#FFE18A"/><stop offset="0.45" stop-color="#FFB954"/><stop offset="1" stop-color="#FF9F43"/></linearGradient><linearGradient id="calendar" gradientUnits="userSpaceOnUse" x1="640" y1="444" x2="793" y2="582"><stop offset="0" stop-color="#64D6E9"/><stop offset="0.5" stop-color="#5AB1F1"/><stop offset="1" stop-color="#408EF1"/></linearGradient><linearGradient id="waste" gradientUnits="userSpaceOnUse" x1="442" y1="598" x2="587" y2="739"><stop offset="0" stop-color="#A7E6A2"/><stop offset="0.45" stop-color="#69C99E"/><stop offset="1" stop-color="#15977F"/></linearGradient><linearGradient id="agenda" gradientUnits="userSpaceOnUse" x1="625" y1="597" x2="789" y2="734"><stop offset="0" stop-color="#AE91F5"/><stop offset="0.55" stop-color="#8C71E2"/><stop offset="1" stop-color="#725DC5"/></linearGradient><linearGradient id="nestText" gradientUnits="userSpaceOnUse" x1="0" y1="795" x2="0" y2="955"><stop offset="0" stop-color="#202D45"/><stop offset="1" stop-color="#172237"/></linearGradient><linearGradient id="slateText" gradientUnits="userSpaceOnUse" x1="0" y1="795" x2="0" y2="955"><stop offset="0" stop-color="#7540AC"/><stop offset="1" stop-color="#4D2D80"/></linearGradient></defs><g id="nestslate-mark">
+<path fill="url(#leftWall)" d="M392 497 L426 473 Q417 490 417 512 L417 704 Q417 725 421 735 Q392 723 392 694 Z"/>
+<path fill="url(#rightWall)" d="M824 473 L859 494 L859 694 Q859 724 829 735 Q831 725 831 704 L831 509 Q831 491 824 473 Z"/>
+<path fill="url(#roof)" d="M359 460 L593 266 Q624 241 653 265 L751 340 L751 315 Q751 296 771 296 L813 296 Q833 296 833 316 L833 391 Q833 405 843 414 L889 452 Q910 470 904 495 Q897 525 872 526 Q860 527 849 519 L645 336 Q625 319 606 335 L398 519 Q377 536 357 517 Q333 493 359 460 Z"/>
+<path fill="url(#weather)" d="M439 517 Q439 504 451 493 L496 454 Q508 442 523 442 H603 Q622 442 622 462 V562 Q622 582 602 582 H460 Q439 582 439 562 Z"/>
+<path fill="url(#calendar)" d="M637 462 Q637 442 657 442 H734 Q748 442 760 452 L794 479 Q808 491 808 508 V562 Q808 582 788 582 H657 Q637 582 637 562 Z"/>
+<rect x="439" y="596" width="157" height="138" rx="20" fill="url(#waste)"/>
+<rect x="614" y="596" width="194" height="138" rx="20" fill="url(#agenda)"/>
+<g fill="#FFFFFF" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round">
+<!-- Weather -->
+<path d="M548 494 A18 18 0 0 1 573 518" stroke-width="7" fill="none"/>
+<path d="M557 472 V479 M532 482 L537 488 M584 482 L578 488 M586 508 H594 M578 529 L584 535" fill="none" stroke-width="7"/>
+<path d="M500 554 C490 554 482 547 482 536 C482 525 491 518 502 518 C505 505 515 497 528 497 C541 497 551 505 553 518 C563 518 570 526 570 536 C570 546 562 554 552 554 Z" stroke="none"/>
+<!-- Calendar -->
+<rect x="684" y="484" width="69" height="67" rx="8" fill="none" stroke-width="7"/>
+<path d="M686 498 H751" stroke-width="6" fill="none"/>
+<path d="M703 472 V487 M734 472 V487" stroke="#65C4F3" stroke-width="15" fill="none"/>
+<path d="M703 472 V486 M734 472 V486" stroke-width="8" fill="none"/>
+<g stroke="none"><rect x="697" y="511" width="10" height="10" rx="3"/><rect x="714" y="511" width="10" height="10" rx="3"/><rect x="731" y="511" width="10" height="10" rx="3"/><rect x="697" y="528" width="10" height="10" rx="3"/><rect x="714" y="528" width="10" height="10" rx="3"/></g>
+<!-- Waste -->
+<path d="M506 631 V628 Q506 624 511 624 H525 Q530 624 530 628 V631" fill="none" stroke-width="7"/>
+<path d="M488 636 H549" stroke-width="10"/>
+<path d="M489 646 H547 L543 694 Q542 704 533 704 H503 Q494 704 493 694 Z" stroke="none"/>
+<path d="M508 659 V690 M527 659 V690" stroke="#68C89B" stroke-width="8"/>
+<!-- Agenda -->
+<path d="M657 636 H763 M657 665 H737 M657 694 H710" stroke-width="12"/>
+</g></g></svg>

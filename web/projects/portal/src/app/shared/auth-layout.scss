@@ -1,0 +1,71 @@
+// Shared layout for setup and sign-in: night brand panel on the left, a calm form column on the right.
+// Imported by the setup and sign-in pages.
+:host {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  min-height: 100%;
+}
+
+.form-side {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(24px, 5vw, 64px);
+  gap: 24px;
+}
+
+.form-side > header {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.form {
+  width: 100%;
+  max-width: 440px;
+  margin: auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+h1 {
+  font-size: clamp(30px, 3.4vw, 40px);
+  font-weight: 800;
+}
+
+.lead,
+.hint {
+  margin: 0;
+  color: var(--ns-muted);
+}
+
+.hint {
+  margin-top: 6px;
+  font-size: 14px;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--ns-muted);
+  font-size: 14px;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--ns-line);
+}
+
+.wide {
+  width: 100%;
+}
+
+@media (max-width: 760px) {
+  :host {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+  }
+}

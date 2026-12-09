@@ -5,8 +5,10 @@ using NestSlate.Domain.Families;
 
 namespace NestSlate.Infrastructure.Persistence.Configurations;
 
+/// <summary>Maps <see cref="Device"/> to the <c>Devices</c> table.</summary>
 internal sealed class DeviceConfiguration : IEntityTypeConfiguration<Device>
 {
+    /// <inheritdoc />
     public void Configure(EntityTypeBuilder<Device> b)
     {
         b.ToTable("Devices", t => t.HasCheckConstraint("CK_Devices_Revoked",

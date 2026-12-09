@@ -1,0 +1,48 @@
+// Semantic design tokens for NestSlate's Angular apps, built only from the palette (see _palette.scss).
+// Light theme by default; the dark theme follows the system setting. Widget colours keep their meaning everywhere:
+// weather is yellow, calendar blue, waste collection green, lists and tasks purple.
+@use 'palette';
+
+:root {
+  color-scheme: light dark;
+
+  // Surfaces and text
+  --ns-bg: var(--ns-white);
+  --ns-surface: color-mix(in srgb, var(--ns-slate-purple) 5%, var(--ns-white));
+  --ns-ink: var(--ns-navy);
+  --ns-muted: color-mix(in srgb, var(--ns-navy) 65%, var(--ns-white));
+  --ns-line: color-mix(in srgb, var(--ns-navy) 14%, var(--ns-white));
+
+  // Actions
+  --ns-primary: var(--ns-slate-purple);
+  --ns-primary-ink: var(--ns-white);
+  --ns-primary-soft: color-mix(in srgb, var(--ns-slate-purple) 12%, var(--ns-white));
+  --ns-focus: var(--ns-indigo);
+  --ns-danger: color-mix(in srgb, var(--ns-coral) 80%, var(--ns-navy));
+  --ns-danger-soft: color-mix(in srgb, var(--ns-coral) 14%, var(--ns-white));
+  --ns-success: var(--ns-waste);
+
+  // The brand's night panel (setup, sign-in, displays)
+  --ns-night: var(--ns-dark-background);
+  --ns-night-ink: var(--ns-dark-text);
+  --ns-night-muted: color-mix(in srgb, var(--ns-dark-text) 70%, var(--ns-dark-background));
+
+  // Shape and type
+  --ns-radius: 14px;
+  --ns-radius-small: 10px;
+  --ns-font: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ns-bg: var(--ns-dark-background);
+    --ns-surface: color-mix(in srgb, var(--ns-navy) 70%, var(--ns-dark-background));
+    --ns-ink: var(--ns-dark-text);
+    --ns-muted: color-mix(in srgb, var(--ns-dark-text) 68%, var(--ns-dark-background));
+    --ns-line: color-mix(in srgb, var(--ns-dark-text) 16%, var(--ns-dark-background));
+    --ns-primary: var(--ns-dark-accent);
+    --ns-primary-ink: var(--ns-dark-background);
+    --ns-primary-soft: color-mix(in srgb, var(--ns-dark-accent) 16%, var(--ns-dark-background));
+    --ns-danger-soft: color-mix(in srgb, var(--ns-coral) 18%, var(--ns-dark-background));
+  }
+}

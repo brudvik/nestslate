@@ -2,6 +2,39 @@
 
 Nyeste først. Hver beslutning har dato, hva som ble bestemt og hvorfor.
 
+## 2026-12-09 – Automatisk oppdatering fra GitHub Releases (forslag, fase 2)
+
+**Foreslått:** en egen oppdateringstjeneste (Windows-tjeneste ved siden av IIS) som sjekker GitHub Releases, laster ned en pakket build med sjekksum og signatur, tar sikkerhetskopi av databasen, legger ut `app_offline.htm`, bytter filer, kjører migreringer, sjekker `/health` og ruller tilbake hvis noe feiler. Admin viser «ny versjon tilgjengelig» og har knappen. Skjermer laster seg selv på nytt via SignalR når API-versjonen endres, og portalen bruker Angular service worker for nye filer. Privat repo krever et token, kryptert som e-postpassordet.
+
+**Hvorfor:** samme opplevelse som Velopack for en nettløsning: appen kan ikke bytte sine egne filer mens den kjører, så en liten separat prosess gjør byttet. Ikke besluttet før fase 2.
+
+## 2026-12-09 – Første oppstart: SiteAdmin opprettes i nettleseren
+
+**Bestemt:** så lenge ingen SiteAdmin med passnøkkel finnes, lar `/setup` første person opprette SiteAdmin med passnøkkel. Deretter er oppsettet stengt. `scripts/reset.ps1` (API-kommandoen `reset-setup`) sletter SiteAdmin-kontoene og åpner oppsettet igjen; familier og skjermer beholdes.
+
+- **Fra samme maskin eller hjemmenettet** (loopback, 10/8, 172.16/12, 192.168/16, fc00::/7, fe80::/10) trengs ingen kode den første timen etter oppstart (`Setup:OpenWindowMinutes`, standard 60).
+- **Ellers kreves oppsettkoden:** fra internett, etter tidsvinduet, eller når forespørselen kom via en proxy som ikke står i `ReverseProxy:KnownProxies` (en `X-Forwarded-For`/`Forwarded`-header som ikke er brukt). Koden skrives til `App_Data/setup-code.txt` (`Setup:CodeFile`) og loggen, og siden sier hvor filen ligger. Filen slettes når oppsettet er ferdig.
+- `Setup:RequireCode = true` krever koden alltid, for installasjoner som står på internett fra start.
+- **Restrisiko:** en reverse proxy på samme maskin som ikke sender `X-Forwarded-For` får alle forespørsler til å se lokale ut. Da beskytter bare tidsvinduet; dokumentert, og `RequireCode` anbefales bak proxy.
+
+**Hvorfor:** den som installerer hjemme skal ikke lete i logger etter en kode, men en ny installasjon som er synlig på nett skal ikke kunne tas over av den første fremmede.
+
+## 2026-12-09 – SiteAdmin bare med passnøkkel
+
+**Bestemt:** SiteAdmin logger inn kun med passnøkkel, aldri med e-postkode. Økten varer maks 8 timer og overlever ikke at nettleseren lukkes. Admin-endepunktene krever rollen og `amr=passkey`. Siste passnøkkel kan ikke fjernes.
+
+**Hvorfor:** SiteAdmin konfigurerer e-posten og kan ikke være avhengig av den; passnøkler er phishing-sikre.
+
+## 2026-12-09 – E-post er valgfritt; varsler i appen
+
+**Bestemt:** NestSlate kjører uten e-post. SiteAdmin kan sette opp en SMTP-server i Admin; passordet krypteres med ASP.NET Core Data Protection og vises aldri igjen. Uten e-post tilbys ikke e-postkoder, alle varsler er i appen, og siste passnøkkel kan ikke fjernes for noen.
+
+**Hvorfor:** mange selvhostede installasjoner har ingen e-posttjeneste, og hemmeligheter skal aldri ligge i klartekst i databasen.
+
+## 2026-12-09 – API på port 5180
+
+**Bestemt:** API-et lytter på 5180 lokalt (5080 brukes av Brudvik.Api).
+
 ## 2026-12-09 – EF Core 10 med Oracles MySQL-provider, som Mimir
 
 **Bestemt:** `MySql.EntityFrameworkCore` 10.0.x (Oracle) med EF Core 10 og ASP.NET Core Identity 10, samme oppsett som MimirLineage.
@@ -36,7 +69,7 @@ Vurderes på nytt hvis Pomelo slipper en EF Core 10-versjon. Bare `NestSlate.Inf
 
 ## 2026-12-09 – Innlogging: egen ASP.NET Core Identity uten passord
 
-**Bestemt:** egen Identity 10 med e-postkode (6 siffer), Google, Apple, Microsoft og passnøkler. Passord er valgfritt og tilbys ikke først. Invitasjonen bekrefter e-posten.
+**Bestemt:** egen Identity 10 med passnøkler som hovedvei og e-postkode (6 siffer) når e-post er satt opp. Google, Apple og Microsoft kan komme senere. Ingen passord. Invitasjonen bekrefter e-posten.
 
 **Hvorfor:** minst friksjon for familier, ingen kostnad per aktiv bruker, innloggingsside under eget merke og full kontroll over invitasjonsflyten. Entra External ID eller Auth0 kan kobles på senere som ekstern innlogging for bedriftskunder.
 

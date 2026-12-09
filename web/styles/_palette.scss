@@ -1,0 +1,18 @@
+// The NestSlate palette, exactly as in assets/colors/palette.json (the source of truth).
+// This is the ONLY file in web/ allowed to contain colour literals; NestSlate.ArchitectureTests checks both rules.
+// Everything else uses these custom properties, or colours derived from them with color-mix().
+:root {
+  --ns-navy: #202D45;
+  --ns-slate-purple: #7540AC;
+  --ns-indigo: #5041D7;
+  --ns-coral: #FB7657;
+  --ns-orange: #FF9450;
+  --ns-weather: #FFB954;
+  --ns-calendar: #408EF1;
+  --ns-waste: #15977F;
+  --ns-agenda: #8C71E2;
+  --ns-white: #FFFFFF;
+  --ns-dark-background: #101827;
+  --ns-dark-text: #F1F5FC;
+  --ns-dark-accent: #BFA4FF;
+}

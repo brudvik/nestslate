@@ -1,0 +1,98 @@
+// Base element styles shared by NestSlate's Angular apps: type, form controls and buttons.
+// Controls are at least 44 px tall, inputs use 16 px text (no zoom on iOS) and focus is always visible.
+@use 'tokens';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--ns-bg);
+  color: var(--ns-ink);
+  font: 16px/1.55 var(--ns-font);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+a {
+  color: var(--ns-primary);
+}
+
+label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+input,
+select {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--ns-line);
+  border-radius: var(--ns-radius-small);
+  background: var(--ns-bg);
+  color: var(--ns-ink);
+  font: 16px var(--ns-font);
+}
+
+.ns-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: var(--ns-radius-small);
+  background: var(--ns-primary);
+  color: var(--ns-primary-ink);
+  font: 700 15px var(--ns-font);
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.ns-button.secondary {
+  background: var(--ns-primary-soft);
+  color: var(--ns-ink);
+}
+
+.ns-button.danger {
+  background: var(--ns-danger-soft);
+  color: var(--ns-danger);
+}
+
+.ns-button:disabled {
+  opacity: 0.55;
+  cursor: progress;
+}
+
+:is(input, select, button, a):focus-visible {
+  outline: 3px solid var(--ns-focus);
+  outline-offset: 2px;
+}
+
+.ns-error {
+  padding: 10px 12px;
+  border-radius: var(--ns-radius-small);
+  background: var(--ns-danger-soft);
+  color: var(--ns-danger);
+  font-size: 15px;
+}

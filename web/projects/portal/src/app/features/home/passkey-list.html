@@ -1,0 +1,27 @@
+<section class="card" *transloco="let t">
+  <h2>{{ t('passkeys.title') }}</h2>
+  <p class="muted">{{ t('passkeys.lead') }}</p>
+  <ul>
+    @for (passkey of passkeys(); track passkey.id) {
+      <li>
+        <span>
+          <strong>{{ passkey.name || t('passkeys.unnamed') }}</strong>
+          <small>{{ t('passkeys.added', { date: (passkey.createdAt | date: 'mediumDate') }) }}</small>
+        </span>
+        <button class="ns-button danger" type="button" [disabled]="busy()" (click)="remove(passkey)">
+          {{ t('passkeys.remove') }}
+        </button>
+      </li>
+    }
+  </ul>
+  <form class="add" (ngSubmit)="add()">
+    <div>
+      <label for="passkey-name">{{ t('passkeys.name') }}</label>
+      <input id="passkey-name" name="name" maxlength="100" [ngModel]="name()" (ngModelChange)="name.set($event)" />
+    </div>
+    <button class="ns-button" type="submit" [disabled]="busy()">{{ t('passkeys.add') }}</button>
+  </form>
+  @if (error(); as key) {
+    <p class="ns-error" role="alert">{{ t(key) }}</p>
+  }
+</section>

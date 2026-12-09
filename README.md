@@ -1,74 +1,92 @@
-# NestSlate
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/svg/nestslate-logo-stacked-dark.svg">
+    <img src="assets/svg/nestslate-logo-stacked-light.svg" alt="NestSlate" width="220">
+  </picture>
+</p>
 
-Familietavle på nett: familien bygger tavla i NestSlate Studio, og nettbrett og TV-skjermer kobles til med QR-kode (NestSlate Connect).
+<p align="center"><strong>One family board, built online, shown on every screen in the house.</strong></p>
 
-- Plan: [docs/NestSlate-plan.md](docs/NestSlate-plan.md)
-- Beslutninger: [docs/beslutninger.md](docs/beslutninger.md)
-- Interaktivt konsept: [docs/konsept/index.html](docs/konsept/index.html)
-- Merkevare: [assets/](assets/README.md)
+<p align="center">
+  <img alt="Status: early development" src="https://img.shields.io/badge/status-early%20development-FB7657">
+  <img alt=".NET 10" src="https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet&logoColor=white">
+  <img alt="Angular 21" src="https://img.shields.io/badge/Angular-21-DD0031?logo=angular&logoColor=white">
+  <img alt="MySQL 8.4" src="https://img.shields.io/badge/MySQL-8.4-4479A1?logo=mysql&logoColor=white">
+  <img alt="Passkeys" src="https://img.shields.io/badge/auth-passkeys-5041D7">
+  <img alt="Languages: nb, en" src="https://img.shields.io/badge/i18n-nb%20%7C%20en-202D45">
+  <img alt="Self-hosted" src="https://img.shields.io/badge/self--hosted-yes-15977F">
+</p>
 
-## Teknologi
+---
 
-.NET 10 · ASP.NET Core · EF Core 10 (MySql.EntityFrameworkCore) · MySQL 8.4 · SignalR · CQRS (egen dispatcher) · Angular 21 · Transloco (nb/en)
+NestSlate is a self-hosted **family dashboard on the web**. The family builds its board in **NestSlate Studio** –
+weather, calendars, waste collection, power prices, transit, shopping lists, tasks and smart-home status – and any
+tablet or TV becomes a wall display by scanning a QR code (**NestSlate Connect**). A display can be revoked instantly
+and falls back to its locked screen.
 
-## Kom i gang
+- **Simple to start.** The first person to open a new installation creates the site administrator with a passkey.
+- **Passwordless.** Passkeys everywhere; one-time e-mail codes only when an e-mail server is configured.
+- **Runs without e-mail.** E-mail is optional; without it every notification is in-app.
+- **Norwegian and English** from the first line, switchable at runtime.
 
-Krav: .NET SDK 10.0.4xx, Node 22+, Docker.
+## Architecture
+
+| Layer | What it holds |
+|---|---|
+| `NestSlate.Domain` | Entities, rules and domain events; no dependencies |
+| `NestSlate.Application` | Commands and queries (CQRS) with one handler each, through a small in-house dispatcher |
+| `NestSlate.Infrastructure` | EF Core 10 on MySQL 8.4, ASP.NET Core Identity (passkeys), e-mail, encryption of secrets |
+| `NestSlate.Sources` | One provider per data source (Yr, ICS calendars, waste collection, …) |
+| `NestSlate.Api` | Minimal APIs, authentication ceremonies, SignalR hub for displays |
+| `NestSlate.Workers` | Background refresh of data sources |
+| `web/projects/portal` | NestSlate Studio and Admin (Angular) |
+| `web/projects/display` | NestSlate Display, a light PWA for wall screens |
+| `web/projects/widgets` | NestSlate Widgets, shared by Studio and Display |
+
+Design decisions are recorded in [docs/beslutninger.md](docs/beslutninger.md) and the plan in
+[docs/NestSlate-plan.md](docs/NestSlate-plan.md). Brand assets live in [assets/](assets/README.md) and are the only
+source of logos, icons and colours.
+
+## Getting started
+
+Requirements: .NET SDK 10, Node 22+, Docker.
 
 ```sh
-# 1. Database og e-postfanger (MySQL 8.4 på 3311, Mailpit på 1026/8026)
+# 1. MySQL 8.4 on 127.0.0.1:3311 and Mailpit on 1026 (UI http://localhost:8026)
 cp .env.example .env
 docker compose up -d --wait
 
-# 2. API (migrerer databasen automatisk i Development)
+# 2. API on http://localhost:5180 – migrates the database in Development
 dotnet tool restore
 dotnet run --project src/NestSlate.Api
-#   http://localhost:5xxx/health  →  {"status":"ok","mysql":"8.4.x"}
 
-# 3. Workers (henting av datakilder)
-dotnet run --project src/NestSlate.Workers
-
-# 4. Web
+# 3. Portal on http://localhost:4200 (proxies /api to 5180)
 cd web
-npm install
-npx ng serve portal     # Studio + Admin
-npx ng serve display    # NestSlate Display
+npm ci
+npx ng serve portal
+npx ng serve display     # http://localhost:4300
 ```
 
-E-post som sendes lokalt havner i Mailpit: <http://localhost:8026>.
+Open <http://localhost:4200> and create the site administrator with a passkey. From the server itself or your home
+network that is all, during the first hour after start-up. From anywhere else NestSlate asks for the **setup code**,
+which is in `App_Data/setup-code.txt` in the NestSlate folder on the server (and in the log). Setup closes as soon as
+the site administrator exists. Behind a reverse proxy, list it in `ReverseProxy:KnownProxies` or set
+`Setup:RequireCode` to `true`.
 
-## Tester
+Lost access to the site administrator? `./scripts/reset.ps1` deletes the site administrator account(s) and reopens
+setup; families and displays are kept.
 
-```sh
-dotnet test NestSlate.slnx      # integrasjonstestene starter en egen mysql:8.4-container (krever Docker)
+## Checks
+
+```powershell
+./build/check.ps1        # .NET build + tests (integration tests need Docker), Angular builds + tests
 ```
 
-## Migreringer
+The architecture tests enforce the house rules: no source file over 300 lines, documented code, CQRS conventions,
+colours only from the brand palette, `web/brand` identical to `assets/`, and the same translation keys in nb and en.
 
-```sh
-dotnet tool run dotnet-ef migrations add <Navn> -p src/NestSlate.Infrastructure -s src/NestSlate.Api -o Persistence/Migrations
-```
+## Server
 
-## Struktur
+MySQL 8.4 runs on port **3308** beside 5.7. The API refuses to start against anything but MySQL 8.4.
 
-```
-src/
-  NestSlate.Domain          entiteter, regler, domenehendelser
-  NestSlate.Application     kommandoer, spørringer, dispatcher
-  NestSlate.Infrastructure  EF Core, MySQL, versjonsvern
-  NestSlate.Sources         ISourceProvider per datakilde
-  NestSlate.Api             ASP.NET Core, SignalR DisplayHub
-  NestSlate.Workers         henting av kilder, outbox
-tests/
-  NestSlate.Domain.Tests, NestSlate.Application.Tests, NestSlate.IntegrationTests
-web/                        Angular-arbeidsområde
-  projects/portal           Studio + Admin
-  projects/display          lett PWA for skjermer
-  projects/widgets          NestSlate Widgets
-deploy/mysql/init           lokal databaseinit for Docker
-docs/                       plan, beslutninger, konsept
-```
-
-## Servermiljø
-
-MySQL 8.4 kjører på port **3308** (5.7 på samme server bruker 3306). API og workers nekter å starte mot noe annet enn MySQL 8.4.
+See [CHANGELOG.md](CHANGELOG.md) for what has changed.

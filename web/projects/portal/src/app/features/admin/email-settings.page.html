@@ -1,0 +1,70 @@
+<ns-top-bar />
+<main class="page" *transloco="let t">
+  <a routerLink="/" class="back">← {{ t('admin.back') }}</a>
+  <h1>{{ t('email.title') }}</h1>
+  <p class="lead">{{ t('email.lead') }}</p>
+  @if (!configured()) {
+    <p class="status">{{ t('email.notConfigured') }}</p>
+  }
+
+  <form class="card" (ngSubmit)="save()">
+    <div class="row">
+      <div class="grow">
+        <label for="email-host">{{ t('email.host') }}</label>
+        <input id="email-host" name="host" required [ngModel]="model().host" (ngModelChange)="set('host', $event)" />
+      </div>
+      <div class="port">
+        <label for="email-port">{{ t('email.port') }}</label>
+        <input id="email-port" name="port" type="number" min="1" max="65535" required
+          [ngModel]="model().port" (ngModelChange)="set('port', +$event)" />
+      </div>
+    </div>
+    <div>
+      <label for="email-security">{{ t('email.security') }}</label>
+      <select id="email-security" name="security" [ngModel]="model().security" (ngModelChange)="set('security', $event)">
+        <option value="StartTls">{{ t('email.securityStartTls') }}</option>
+        <option value="SslOnConnect">{{ t('email.securitySsl') }}</option>
+        <option value="None">{{ t('email.securityNone') }}</option>
+      </select>
+    </div>
+    <div class="row">
+      <div class="grow">
+        <label for="email-user">{{ t('email.userName') }}</label>
+        <input id="email-user" name="userName" autocomplete="off" [ngModel]="model().userName" (ngModelChange)="set('userName', $event)" />
+      </div>
+      <div class="grow">
+        <label for="email-password">{{ t('email.password') }}</label>
+        <input id="email-password" name="password" type="password" autocomplete="new-password"
+          [placeholder]="model().hasPassword ? t('email.passwordKeep') : ''"
+          [ngModel]="password()" (ngModelChange)="password.set($event)" />
+        @if (model().hasPassword) {
+          <p class="hint">{{ t('email.passwordStored') }}</p>
+        }
+      </div>
+    </div>
+    <div class="row">
+      <div class="grow">
+        <label for="email-from">{{ t('email.fromAddress') }}</label>
+        <input id="email-from" name="fromAddress" type="email" required [ngModel]="model().fromAddress" (ngModelChange)="set('fromAddress', $event)" />
+      </div>
+      <div class="grow">
+        <label for="email-from-name">{{ t('email.fromName') }}</label>
+        <input id="email-from-name" name="fromName" required [ngModel]="model().fromName" (ngModelChange)="set('fromName', $event)" />
+      </div>
+    </div>
+
+    @if (error(); as key) {
+      <p class="ns-error" role="alert">{{ t(key) }}</p>
+    }
+    @if (notice(); as key) {
+      <p class="notice" role="status">{{ t(key) }}</p>
+    }
+
+    <div class="buttons">
+      <button class="ns-button" type="submit" [disabled]="busy()">{{ t('email.save') }}</button>
+      <button class="ns-button secondary" type="button" [disabled]="busy() || !configured()" (click)="test()">
+        {{ t('email.test') }}
+      </button>
+    </div>
+  </form>
+</main>

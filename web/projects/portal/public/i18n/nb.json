@@ -1,0 +1,103 @@
+{
+  "app": {
+    "name": "NestSlate",
+    "tagline": "Én familietavle, bygget på nett, vist på alle skjermer i huset."
+  },
+  "language": {
+    "label": "Språk",
+    "nb": "Norsk",
+    "en": "English"
+  },
+  "setup": {
+    "title": "Sett opp NestSlate",
+    "lead": "Opprett siteadministratoren. Siteadministratoren konfigurerer NestSlate og oppretter familieadministratorer, og logger alltid inn med passnøkkel.",
+    "code": "Oppsettkode",
+    "codeHint": "Du er ikke på samme nettverk som serveren, så NestSlate trenger oppsettkoden. Den står i filen {{ file }} i NestSlate-mappen på serveren, og i serverloggen.",
+    "email": "E-postadresse",
+    "emailHint": "Brukes som kontonavn. NestSlate trenger ikke sende deg e-post.",
+    "name": "Navnet ditt",
+    "submit": "Lag passnøkkel og fullfør",
+    "working": "Venter på passnøkkelen din …",
+    "closed": "Oppsettet er allerede gjort. Logg inn i stedet.",
+    "passkeyNote": "Enheten din ber deg lage en passnøkkel med fingeravtrykk, ansikt eller skjermlås.",
+    "checking": "Sjekker …"
+  },
+  "signIn": {
+    "title": "Logg inn",
+    "lead": "Bruk passnøkkelen på denne enheten, eller få en engangskode på e-post.",
+    "passkey": "Logg inn med passnøkkel",
+    "or": "eller",
+    "email": "E-postadresse",
+    "sendCode": "Send kode",
+    "code": "Kode fra e-posten",
+    "codeSent": "Hvis {{email}} har en konto, er en sekssifret kode på vei. Den gjelder i 10 minutter.",
+    "verify": "Logg inn",
+    "otherEmail": "Bruk en annen adresse",
+    "noEmail": "Innlogging med e-post er ikke tilgjengelig på denne NestSlate. Be familieadministratoren om en ny invitasjon hvis du har mistet passnøkkelen."
+  },
+  "home": {
+    "welcome": "Velkommen, {{name}}",
+    "lead": "Her kommer NestSlate Studio: bygg familietavla og koble til skjermer.",
+    "siteAdminLead": "Du er siteadministrator. Konfigurer plattformen i NestSlate Admin.",
+    "admin": "NestSlate Admin",
+    "signOut": "Logg ut"
+  },
+  "passkeys": {
+    "title": "Passnøklene dine",
+    "lead": "Med en passnøkkel logger du inn med fingeravtrykk, ansikt eller skjermlås. Legg til én på hver enhet du bruker.",
+    "add": "Legg til passnøkkel på denne enheten",
+    "name": "Navn (for eksempel «iPhone»)",
+    "remove": "Fjern",
+    "added": "Lagt til {{date}}",
+    "unnamed": "Passnøkkel"
+  },
+  "admin": {
+    "title": "NestSlate Admin",
+    "back": "Tilbake"
+  },
+  "email": {
+    "title": "E-postserver",
+    "lead": "Valgfritt. Uten e-postserver bruker NestSlate bare passnøkler og varsler i appen. Med e-postserver kan medlemmer også logge inn med engangskode og få varsler på e-post.",
+    "host": "SMTP-server",
+    "port": "Port",
+    "security": "Sikkerhet",
+    "securityNone": "Ingen (bare testserver)",
+    "securityStartTls": "STARTTLS (port 587)",
+    "securitySsl": "TLS fra start (port 465)",
+    "userName": "Brukernavn",
+    "password": "Passord",
+    "passwordKeep": "La stå tomt for å beholde lagret passord",
+    "passwordStored": "Et passord er lagret, kryptert.",
+    "fromAddress": "Avsenderadresse",
+    "fromName": "Avsendernavn",
+    "save": "Lagre",
+    "saved": "Lagret.",
+    "test": "Send test-e-post til meg",
+    "testSent": "Test-e-post er sendt. Sjekk innboksen.",
+    "notConfigured": "Ingen e-postserver er satt opp. NestSlate sender ikke e-post."
+  },
+  "errors": {
+    "generic": "Noe gikk galt. Prøv igjen.",
+    "network": "Fikk ikke kontakt med NestSlate. Sjekk tilkoblingen.",
+    "rateLimited": "For mange forsøk. Vent et minutt og prøv igjen.",
+    "passkeyCancelled": "Passnøkkelforespørselen ble avbrutt.",
+    "passkeyUnsupported": "Denne nettleseren støtter ikke passnøkler.",
+    "setup.invalid_code": "Oppsettkoden er feil. Sjekk filen setup-code.txt på serveren.",
+    "setup.invalid_email": "Skriv inn en gyldig e-postadresse.",
+    "setup.name_required": "Skriv inn navnet ditt.",
+    "setup.email_taken": "Den e-postadressen er allerede i bruk.",
+    "setup.passkey_failed": "Passnøkkelen kunne ikke lages. Prøv igjen.",
+    "auth.invalid_code": "Koden er feil eller har gått ut.",
+    "auth.locked_out": "For mange feil forsøk. Prøv igjen om 15 minutter.",
+    "auth.passkey_failed": "Passnøkkelen kunne ikke bekreftes.",
+    "auth.email_unavailable": "Innlogging med e-post er ikke tilgjengelig.",
+    "passkey.registration_failed": "Passnøkkelen kunne ikke legges til.",
+    "passkey.last_one": "Dette er den eneste måten du kan logge inn på, så den kan ikke fjernes. Legg til en ny passnøkkel først.",
+    "email.host_required": "Skriv inn SMTP-serveren.",
+    "email.port_invalid": "Skriv inn en port mellom 1 og 65535.",
+    "email.from_invalid": "Skriv inn en gyldig avsenderadresse.",
+    "email.from_name_required": "Skriv inn et avsendernavn.",
+    "email.not_configured": "Lagre innstillingene først.",
+    "email.test_failed": "Test-e-posten kunne ikke sendes. Sjekk innstillingene."
+  }
+}

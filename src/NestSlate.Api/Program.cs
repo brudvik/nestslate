@@ -1,40 +1,55 @@
-using Microsoft.EntityFrameworkCore;
+using NestSlate.Api.Admin;
+using NestSlate.Api.Auth;
+using NestSlate.Api.Hosting;
 using NestSlate.Api.Hubs;
+using NestSlate.Api.Setup;
 using NestSlate.Application;
 using NestSlate.Infrastructure;
+using NestSlate.Infrastructure.Identity;
 using NestSlate.Infrastructure.Persistence;
 
+// NestSlate API: accounts and sign-in, NestSlate Admin, and the DisplayHub for paired displays.
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration);
+builder.Services.AddNestSlateIdentity(builder.Configuration);
+builder.Services.AddNestSlateRateLimits();
+builder.Services.AddNestSlateReverseProxy(builder.Configuration);
+builder.Services.AddSingleton<SetupCodeFile>();
+builder.Services.AddScoped<SessionIssuer>();
+builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddSignalR();
 builder.Services.AddOpenApi();
 
 var app = builder.Build();
 
-// Refuse to start against anything but MySQL 8.4; migrate automatically only in Development.
-await using (var scope = app.Services.CreateAsyncScope())
+if (args.Contains(ResetSetupCommand.Verb))
 {
-    var db = scope.ServiceProvider.GetRequiredService<NestSlateDbContext>();
-    var version = await db.EnsureMySql84Async();
-    app.Logger.LogInformation("Connected to MySQL {Version}", version);
-    if (app.Environment.IsDevelopment())
-    {
-        await db.Database.MigrateAsync();
-    }
+    return await ResetSetupCommand.RunAsync(app, confirmed: args.Contains("--yes"));
 }
 
-if (app.Environment.IsDevelopment())
-{
-    app.MapOpenApi();
-}
+await StartupTasks.RunAsync(app);
+
+if (app.Environment.IsDevelopment()) app.MapOpenApi();
+
+app.UseForwardedHeaders();
+app.UseRateLimiter();
+app.UseAuthentication();
+app.UseAuthorization();
 
 app.MapGet("/health", async (NestSlateDbContext db, CancellationToken ct) =>
     Results.Ok(new { status = "ok", mysql = await db.EnsureMySql84Async(ct) }));
-
+app.MapSetupEndpoints();
+app.MapSessionEndpoints();
+app.MapEmailCodeEndpoints();
+app.MapPasskeyEndpoints();
+app.MapAccountPasskeyEndpoints();
+app.MapEmailAdminEndpoints();
 app.MapHub<DisplayHub>("/hubs/display");
 
-app.Run();
+await app.RunAsync();
+return 0;
 
+/// <summary>Entry point; public so integration tests can host the API with <c>WebApplicationFactory</c>.</summary>
 public partial class Program;

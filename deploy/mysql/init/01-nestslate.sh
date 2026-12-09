@@ -1,6 +1,6 @@
 #!/bin/bash
-# Kun lokal utvikling (docker-compose.yml). Oppretter databasen og en utviklerbruker.
-# På serveren kjøres migreringer med en egen DDL-bruker, og appbrukeren får bare DML (se docs/beslutninger.md).
+# Local development only (docker-compose.yml). Creates the database and a developer account.
+# On the server, migrations run with a separate DDL account and the app account gets DML only (see docs/beslutninger.md).
 set -euo pipefail
 mysql -uroot -p"${MYSQL_ROOT_PASSWORD}" <<SQL
 CREATE DATABASE IF NOT EXISTS nestslate CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;

@@ -18,3 +18,4 @@ artifacts/
 !.env.example
 **/appsettings.Local.json
 **/secrets.json
+**/App_Data/

@@ -4,8 +4,10 @@ using NestSlate.Domain.Families;
 
 namespace NestSlate.Infrastructure.Persistence.Configurations;
 
+/// <summary>Maps <see cref="Family"/> to the <c>Families</c> table.</summary>
 internal sealed class FamilyConfiguration : IEntityTypeConfiguration<Family>
 {
+    /// <inheritdoc />
     public void Configure(EntityTypeBuilder<Family> b)
     {
         b.ToTable("Families");

@@ -1,3 +1,4 @@
+// NestSlate Workers: fetches data sources in the background and publishes outbox events.
 using NestSlate.Application;
 using NestSlate.Infrastructure;
 using NestSlate.Workers;

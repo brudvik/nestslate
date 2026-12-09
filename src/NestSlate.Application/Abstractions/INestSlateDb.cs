@@ -1,13 +1,27 @@
 using Microsoft.EntityFrameworkCore;
 using NestSlate.Domain.Devices;
 using NestSlate.Domain.Families;
+using NestSlate.Domain.Platform;
 
 namespace NestSlate.Application.Abstractions;
 
-/// <summary>The write model as the application layer sees it. Implemented by the EF Core context in Infrastructure.</summary>
+/// <summary>
+/// The write model as command handlers see it. Implemented by the EF Core context in Infrastructure, so the
+/// application layer never depends on the database provider.
+/// </summary>
 public interface INestSlateDb
 {
+    /// <summary>All families.</summary>
     DbSet<Family> Families { get; }
+
+    /// <summary>All paired displays.</summary>
     DbSet<Device> Devices { get; }
+
+    /// <summary>The platform's e-mail server settings; at most one row.</summary>
+    DbSet<EmailSettings> EmailSettings { get; }
+
+    /// <summary>Saves the unit of work, including outbox messages for raised domain events.</summary>
+    /// <param name="ct">Cancels the save.</param>
+    /// <returns>The number of rows written.</returns>
     Task<int> SaveChangesAsync(CancellationToken ct = default);
 }
