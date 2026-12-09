@@ -74,12 +74,18 @@ export class SignInPage {
     this.error.set(null);
   }
 
+  /** Where to go after signing in: a local path from `?returnUrl=` (for example an invitation), else home. */
+  private returnUrl(): string {
+    const target = new URLSearchParams(location.search).get('returnUrl') ?? '';
+    return target.startsWith('/') && !target.startsWith('//') && !target.includes('\\') ? target : '/';
+  }
+
   private async run(action: () => Promise<void>, openPortal = false): Promise<void> {
     this.busy.set(true);
     this.error.set(null);
     try {
       await action();
-      if (openPortal) await this.router.navigateByUrl('/');
+      if (openPortal) await this.router.navigateByUrl(this.returnUrl());
     } catch (e) {
       this.error.set(errorKey(e));
     } finally {

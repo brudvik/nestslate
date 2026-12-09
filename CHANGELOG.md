@@ -36,6 +36,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   palette and asset copies, and nb/en translation parity.
 - `build/check.ps1` runs every check locally.
 
+- Families: family administrators create families and become their first administrator. Members are listed with
+  their role; administrators change roles and remove members, anyone can leave, and a family always keeps at least
+  one administrator.
+- Invitations by link and QR code (and e-mail when an e-mail server is configured): to a family as member or
+  administrator, or, from NestSlate Admin, to become a family administrator. Links work once, expire after seven days,
+  can be revoked, and only a hash of the token is stored. Accepting creates the account with a passkey, or joins with
+  the signed-in account.
+- NestSlate Admin › Family administrators: invite, list, revoke invitations and remove the role, without access to
+  family content.
+- Sign-in returns to the page that asked for it (for example an invitation).
+
 ### Changed
 
 - Data Protection keys default to `{DataPath}/keys`, protected with machine-wide DPAPI on Windows, so the API and the

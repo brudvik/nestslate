@@ -61,7 +61,8 @@ public static class IdentityRegistration
             .AddPolicy(AuthClaims.SiteAdminPolicy, p => p
                 .RequireAuthenticatedUser()
                 .RequireRole(PlatformRoles.SiteAdmin)
-                .RequireClaim(AuthClaims.Method, AuthClaims.Passkey));
+                .RequireClaim(AuthClaims.Method, AuthClaims.Passkey))
+            .AddPolicy(AuthClaims.FamilyAdminPolicy, p => p.RequireAuthenticatedUser().RequireRole(PlatformRoles.FamilyAdmin));
 
         services.AddSingleton<SetupState>();
         services.Configure<SetupOptions>(configuration.GetSection("Setup"));

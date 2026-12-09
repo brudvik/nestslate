@@ -14,4 +14,7 @@ public static class AuthClaims
 
     /// <summary>Authorization policy: site administrator signed in with a passkey.</summary>
     public const string SiteAdminPolicy = "SiteAdmin";
+
+    /// <summary>Authorization policy: family administrators, who may create families.</summary>
+    public const string FamilyAdminPolicy = "FamilyAdmin";
 }

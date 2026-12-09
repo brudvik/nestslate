@@ -2,6 +2,17 @@
 
 Nyeste først. Hver beslutning har dato, hva som ble bestemt og hvorfor.
 
+## 2026-12-09 – Familier og invitasjoner med lenke og QR-kode
+
+**Bestemt:**
+- **Roller:** plattformrollen FamilyAdmin (gitt av SiteAdmin) lar en person opprette familier. Inne i en familie er man Administrator eller Medlem; den som oppretter familien blir første administrator. En familie har alltid minst én administrator. SiteAdmin kan ikke bli med i familier og ser aldri familieinnhold.
+- **Invitasjoner** deles som lenke og QR-kode, og sendes på e-post bare når e-post er satt opp. En lenke virker én gang, utløper etter 7 dager og kan trekkes tilbake. Bare SHA-256 av tokenet lagres; lenken vises én gang.
+- **Godta:** ny konto lages med passnøkkel, eller man blir med som innlogget. Konto, passnøkkel og medlemskap lagres i én transaksjon. E-posten regnes som bekreftet bare når invitasjonen ble sendt til akkurat den adressen.
+- En familie man ikke er medlem av svarer «finnes ikke» (404), så ingen kan prøve seg fram til andres familier.
+- QR-koden tegnes som SVG i appen (biblioteket `qrcode`, MIT) i merkevarefargene.
+
+**Hvorfor:** NestSlate skal virke uten e-post, og QR-kode er raskest når man sitter sammen.
+
 ## 2026-12-09 – Databasen settes opp i nettleseren
 
 **Bestemt:** API-et starter uten database. Første steg i `/setup` spør etter MySQL-server, port, database, bruker og passord, tester tilkoblingen (bare MySQL 8.4 godtas) og lagrer i `database.json` i datamappen (`NestSlate:DataPath`, standard `App_Data`). Passordet krypteres med Data Protection; nøklene ligger i `{DataPath}/keys`, beskyttet med DPAPI for maskinen, så API og workers på samme server kan lese dem. Tilkoblingen tas i bruk med en gang, uten omstart.

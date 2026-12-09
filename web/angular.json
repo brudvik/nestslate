@@ -46,7 +46,10 @@
               "includePaths": [
                 "styles"
               ]
-            }
+            },
+            "allowedCommonJsDependencies": [
+              "qrcode"
+            ]
           },
           "configurations": {
             "production": {

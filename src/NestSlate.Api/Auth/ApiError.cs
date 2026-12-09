@@ -11,4 +11,9 @@ public sealed record ApiError(string Code)
     /// <param name="code">Translation key of the error.</param>
     /// <returns>The HTTP result.</returns>
     public static IResult BadRequest(string code) => Results.BadRequest(new ApiError(code));
+
+    /// <summary>A 404 response carrying the error key.</summary>
+    /// <param name="code">Translation key of the error.</param>
+    /// <returns>The HTTP result.</returns>
+    public static IResult NotFound(string code) => Results.NotFound(new ApiError(code));
 }

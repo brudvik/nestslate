@@ -36,6 +36,7 @@ public static class DependencyInjection
         services.AddDbContext<NestSlateDbContext>((sp, o) => UseNestSlateMySql(o,
             sp.GetRequiredService<DatabaseConnection>().Current ?? throw new DatabaseNotConfiguredException()));
         services.AddScoped<INestSlateDb>(sp => sp.GetRequiredService<NestSlateDbContext>());
+        services.AddScoped<IPeopleDirectory, Identity.PeopleDirectory>();
         services.AddScoped<IEmailSender, SmtpEmailSender>();
         return services;
     }

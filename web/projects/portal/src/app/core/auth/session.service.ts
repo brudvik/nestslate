@@ -22,6 +22,9 @@ export class SessionService {
   /** Whether someone is signed in. */
   readonly signedIn = computed(() => !!this.me());
 
+  /** Whether the signed-in account may create families. */
+  readonly isFamilyAdmin = computed(() => this.me()?.roles.includes('FamilyAdmin') ?? false);
+
   /** Whether the signed-in account is the site administrator. */
   readonly isSiteAdmin = computed(() => this.me()?.roles.includes('SiteAdmin') ?? false);
 

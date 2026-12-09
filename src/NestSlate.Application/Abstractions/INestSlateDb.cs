@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using NestSlate.Domain.Devices;
 using NestSlate.Domain.Families;
+using NestSlate.Domain.Invitations;
 using NestSlate.Domain.Platform;
 
 namespace NestSlate.Application.Abstractions;
@@ -16,6 +17,12 @@ public interface INestSlateDb
 
     /// <summary>All paired displays.</summary>
     DbSet<Device> Devices { get; }
+
+    /// <summary>Family memberships; changed only through <see cref="Family"/>, read directly for lists.</summary>
+    DbSet<FamilyMember> FamilyMembers { get; }
+
+    /// <summary>Invitations to join a family or become a family administrator.</summary>
+    DbSet<Invitation> Invitations { get; }
 
     /// <summary>The platform's e-mail server settings; at most one row.</summary>
     DbSet<EmailSettings> EmailSettings { get; }

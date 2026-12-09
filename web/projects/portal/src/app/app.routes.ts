@@ -5,6 +5,18 @@ import { setupGuard, signedInGuard, signedOutGuard, siteAdminGuard } from './cor
 export const routes: Routes = [
   { path: 'setup', canActivate: [setupGuard], loadComponent: () => import('./features/setup/setup.page').then((m) => m.SetupPage) },
   { path: 'sign-in', canActivate: [signedOutGuard], loadComponent: () => import('./features/sign-in/sign-in.page').then((m) => m.SignInPage) },
+  { path: 'invite/:token', loadComponent: () => import('./features/invite/invite.page').then((m) => m.InvitePage) },
+  {
+    path: 'families/:id',
+    canActivate: [signedInGuard],
+    loadComponent: () => import('./features/families/family.page').then((m) => m.FamilyPage),
+  },
+  {
+    path: 'admin/family-admins',
+    canActivate: [signedInGuard, siteAdminGuard],
+    loadComponent: () => import('./features/admin/family-admins.page').then((m) => m.FamilyAdminsPage),
+  },
+  { path: 'admin', pathMatch: 'full', redirectTo: 'admin/family-admins' },
   {
     path: 'admin/email',
     canActivate: [signedInGuard, siteAdminGuard],

@@ -1,7 +1,9 @@
 using NestSlate.Api.Admin;
 using NestSlate.Api.Auth;
 using NestSlate.Api.Hosting;
+using NestSlate.Api.Families;
 using NestSlate.Api.Hubs;
+using NestSlate.Api.Invitations;
 using NestSlate.Api.Setup;
 using NestSlate.Application;
 using NestSlate.Infrastructure;
@@ -17,6 +19,7 @@ builder.Services.AddNestSlateIdentity(builder.Configuration);
 builder.Services.AddNestSlateRateLimits();
 builder.Services.AddNestSlateReverseProxy(builder.Configuration);
 builder.Services.AddSingleton<SetupCodeFile>();
+builder.Services.AddSingleton<NestSlate.Api.Invitations.InvitationLinks>();
 builder.Services.AddScoped<SessionIssuer>();
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddSignalR();
@@ -38,6 +41,7 @@ app.UseDatabaseErrors();
 app.UseRateLimiter();
 app.UseAuthentication();
 app.UseAuthorization();
+app.UseApplicationErrors();
 
 app.MapGet("/health", async (DatabaseConnection connection, IServiceProvider services, CancellationToken ct) =>
     connection.HasSettings
@@ -50,6 +54,9 @@ app.MapEmailCodeEndpoints();
 app.MapPasskeyEndpoints();
 app.MapAccountPasskeyEndpoints();
 app.MapEmailAdminEndpoints();
+app.MapFamilyAdminEndpoints();
+app.MapFamilyEndpoints();
+app.MapInvitationEndpoints();
 app.MapHub<DisplayHub>("/hubs/display");
 
 await app.RunAsync();

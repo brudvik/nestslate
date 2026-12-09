@@ -55,7 +55,9 @@ public sealed class MySqlTests(MySqlFixture mysql) : IClassFixture<MySqlFixture>
         await using (var db = NewContext())
         {
             await db.Database.MigrateAsync();
-            var family = new Family("Familien Berg", Guid.NewGuid());
+            var owner = new NestSlateUser { UserName = "owner@berg.no", Email = "owner@berg.no", DisplayName = "Kari Berg" };
+            db.Users.Add(owner);
+            var family = new Family(Guid.CreateVersion7(), "Familien Berg", owner.Id, DateTime.UtcNow);
             var device = new Device(family.Id, Guid.NewGuid(), "Gang 1. etg", new byte[32], Guid.NewGuid(), DateTime.UtcNow);
             device.Revoke(Guid.NewGuid(), DateTime.UtcNow);
             db.AddRange(family, device);
