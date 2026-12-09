@@ -16,5 +16,6 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\src\NestSlate.Infrastructure\NestSlate.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\src\NestSlate.Application\NestSlate.Application.csproj" />
   </ItemGroup>
 </Project>

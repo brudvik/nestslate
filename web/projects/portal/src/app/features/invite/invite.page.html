@@ -1,0 +1,54 @@
+<ns-brand-panel />
+<main class="form-side" *transloco="let t">
+  <header><ns-language-picker /></header>
+  <div class="form">
+    @if (preview(); as p) {
+      @if (p.purpose === 'FamilyMember') {
+        <h1>{{ t('invite.familyTitle', { family: p.familyName }) }}</h1>
+        <p class="lead">{{ t(p.role === 'Admin' ? 'invite.familyLeadAdmin' : 'invite.familyLead', { inviter: p.invitedBy, family: p.familyName }) }}</p>
+      } @else {
+        <h1>{{ t('invite.adminTitle') }}</h1>
+        <p class="lead">{{ t('invite.adminLead', { inviter: p.invitedBy }) }}</p>
+      }
+
+      @if (!p.problem) {
+        @if (session.signedIn()) {
+          <p class="lead">{{ t('invite.signedInAs', { name: session.me()?.displayName }) }}</p>
+          <button class="ns-button wide" type="button" [disabled]="busy()" (click)="join()">{{ t('invite.join') }}</button>
+        } @else if (passkeys) {
+          <form class="form" (ngSubmit)="create()">
+            <div>
+              <label for="invite-name">{{ t('invite.name') }}</label>
+              <input id="invite-name" name="name" autocomplete="name" required [ngModel]="name()" (ngModelChange)="name.set($event)" />
+            </div>
+            <div>
+              <label for="invite-email">{{ t('invite.email') }}</label>
+              <input id="invite-email" name="email" type="email" autocomplete="username webauthn" required
+                [ngModel]="email()" (ngModelChange)="email.set($event)" />
+              <p class="hint">{{ t('invite.emailHint') }}</p>
+            </div>
+            <button class="ns-button wide" type="submit" [disabled]="busy()">
+              {{ busy() ? t('setup.working') : t('invite.create') }}
+            </button>
+            <p class="hint">{{ t('setup.passkeyNote') }}</p>
+          </form>
+          <p class="hint">
+            {{ t('invite.haveAccount') }}
+            <a [routerLink]="['/sign-in']" [queryParams]="{ returnUrl: '/invite/' + token() }">{{ t('invite.signInFirst') }}</a>
+          </p>
+        } @else {
+          <p class="ns-error">{{ t('errors.passkeyUnsupported') }}</p>
+        }
+      }
+    } @else {
+      <h1>{{ t('invite.title') }}</h1>
+      @if (!error()) {
+        <p class="lead">{{ t('setup.checking') }}</p>
+      }
+    }
+
+    @if (error(); as key) {
+      <p class="ns-error" role="alert">{{ t(key) }}</p>
+    }
+  </div>
+</main>

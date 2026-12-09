@@ -1,0 +1,55 @@
+<ns-top-bar />
+<main class="page" *transloco="let t">
+  <h1>{{ t('admin.title') }}</h1>
+  <ns-admin-tabs />
+  <p class="lead">{{ t('familyAdmins.lead') }}</p>
+
+  <section class="card">
+    <h2>{{ t('familyAdmins.inviteTitle') }}</h2>
+    @if (created(); as invitation) {
+      <ns-share-invitation [invitation]="invitation" />
+      <div class="buttons">
+        <button class="ns-button secondary" type="button" (click)="created.set(null)">{{ t('family.inviteAnother') }}</button>
+      </div>
+    } @else {
+      <form class="row" (ngSubmit)="invite()">
+        <div class="grow">
+          <label for="family-admin-email">{{ t('family.inviteEmail') }}</label>
+          <input id="family-admin-email" name="email" type="email" [ngModel]="email()" (ngModelChange)="email.set($event)" />
+          <p class="hint">{{ t('family.inviteEmailHint') }}</p>
+        </div>
+        <div class="buttons">
+          <button class="ns-button" type="submit" [disabled]="busy()">{{ t('family.inviteCreate') }}</button>
+        </div>
+      </form>
+    }
+  </section>
+
+  @if (overview(); as o) {
+    <section class="card">
+      <h2>{{ t('familyAdmins.listTitle', { count: o.administrators.length }) }}</h2>
+      @if (!o.administrators.length) {
+        <p class="hint">{{ t('familyAdmins.none') }}</p>
+      }
+      @for (a of o.administrators; track a.userId) {
+        <div class="row item">
+          <span class="grow"><strong>{{ a.displayName }}</strong><br /><span class="hint">{{ a.email }}</span></span>
+          <button class="ns-button danger" type="button" [disabled]="busy()" (click)="removeRole(a)">{{ t('familyAdmins.removeRole') }}</button>
+        </div>
+      }
+      @if (o.invitations.length) {
+        <h2>{{ t('family.openInvitations') }}</h2>
+        @for (i of o.invitations; track i.id) {
+          <div class="row item">
+            <span class="grow"><strong>{{ i.email || t('family.linkInvitation') }}</strong><br />
+              <span class="hint">{{ t('family.expires', { date: (i.expiresAtUtc | date: 'mediumDate') }) }}</span></span>
+            <button class="ns-button secondary" type="button" [disabled]="busy()" (click)="revoke(i.id)">{{ t('family.revoke') }}</button>
+          </div>
+        }
+      }
+    </section>
+  }
+  @if (error(); as key) {
+    <p class="ns-error" role="alert">{{ t(key) }}</p>
+  }
+</main>

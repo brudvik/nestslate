@@ -1,11 +1,11 @@
 import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { RouterLink } from '@angular/router';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { AuthApi, EmailSettings } from '../../core/auth/auth-api';
 import { SessionService } from '../../core/auth/session.service';
 import { errorKey } from '../../core/http/api-error';
 import { TopBar } from '../../shared/top-bar';
+import { AdminTabs } from './admin-tabs';
 
 /** Empty settings for a platform without an e-mail server. */
 const EMPTY: EmailSettings = { host: '', port: 587, security: 'StartTls', userName: '', fromAddress: '', fromName: 'NestSlate' };
@@ -16,7 +16,7 @@ const EMPTY: EmailSettings = { host: '', port: 587, security: 'StartTls', userNa
  */
 @Component({
   selector: 'ns-email-settings-page',
-  imports: [FormsModule, RouterLink, TranslocoDirective, TopBar],
+  imports: [FormsModule, TranslocoDirective, TopBar, AdminTabs],
   templateUrl: './email-settings.page.html',
   styleUrl: './email-settings.page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

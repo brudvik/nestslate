@@ -2,5 +2,9 @@
   "signInCode.subject": "Your NestSlate sign-in code: {code}",
   "signInCode.body": "Hi {name},\n\nYour sign-in code for NestSlate is:\n\n    {code}\n\nIt is valid for {minutes} minutes and can be used once. If you did not try to sign in, you can ignore this e-mail.\n\nNestSlate",
   "testEmail.subject": "Test e-mail from NestSlate",
-  "testEmail.body": "This is a test e-mail from NestSlate Admin. If you can read it, the e-mail server is set up correctly.\n\nNestSlate"
+  "testEmail.body": "This is a test e-mail from NestSlate Admin. If you can read it, the e-mail server is set up correctly.\n\nNestSlate",
+  "invitation.member.subject": "{inviter} invited you to {family} on NestSlate",
+  "invitation.member.body": "Hi,\n\n{inviter} has invited you to {family} on NestSlate, the family board.\n\nOpen this link to join:\n\n    {link}\n\nThe link works once and expires in {days} days. If you did not expect this, you can ignore this e-mail.\n\nNestSlate",
+  "invitation.admin.subject": "You are invited to be a family administrator on NestSlate",
+  "invitation.admin.body": "Hi,\n\n{inviter} has invited you to be a family administrator on NestSlate. As one, you can create families and invite their members.\n\nOpen this link to accept:\n\n    {link}\n\nThe link works once and expires in {days} days. If you did not expect this, you can ignore this e-mail.\n\nNestSlate"
 }

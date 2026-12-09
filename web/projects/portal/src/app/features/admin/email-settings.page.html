@@ -1,7 +1,8 @@
 <ns-top-bar />
 <main class="page" *transloco="let t">
-  <a routerLink="/" class="back">← {{ t('admin.back') }}</a>
-  <h1>{{ t('email.title') }}</h1>
+  <h1>{{ t('admin.title') }}</h1>
+  <ns-admin-tabs />
+  <h2>{{ t('email.title') }}</h2>
   <p class="lead">{{ t('email.lead') }}</p>
   @if (!configured()) {
     <p class="status">{{ t('email.notConfigured') }}</p>

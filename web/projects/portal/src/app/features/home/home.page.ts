@@ -3,12 +3,13 @@ import { RouterLink } from '@angular/router';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { SessionService } from '../../core/auth/session.service';
 import { TopBar } from '../../shared/top-bar';
+import { FamilyList } from './family-list';
 import { PasskeyList } from './passkey-list';
 
-/** The portal's start page after sign-in. NestSlate Studio will live here; for now: welcome, passkeys, Admin link. */
+/** The portal's start page after sign-in: my families (or the Admin link for the site administrator) and my passkeys. */
 @Component({
   selector: 'ns-home-page',
-  imports: [RouterLink, TranslocoDirective, TopBar, PasskeyList],
+  imports: [RouterLink, TranslocoDirective, TopBar, FamilyList, PasskeyList],
   template: `
     <ns-top-bar />
     <main class="page" *transloco="let t">
@@ -16,11 +17,14 @@ import { PasskeyList } from './passkey-list';
         <h1>{{ t('home.welcome', { name: session.me()?.displayName }) }}</h1>
         @if (session.isSiteAdmin()) {
           <p class="lead">{{ t('home.siteAdminLead') }}</p>
-          <a class="ns-button" routerLink="/admin/email">{{ t('home.admin') }}</a>
+          <a class="ns-button" routerLink="/admin/family-admins">{{ t('home.admin') }}</a>
         } @else {
           <p class="lead">{{ t('home.lead') }}</p>
         }
       </section>
+      @if (!session.isSiteAdmin()) {
+        <ns-family-list />
+      }
       <ns-passkey-list />
     </main>
   `,

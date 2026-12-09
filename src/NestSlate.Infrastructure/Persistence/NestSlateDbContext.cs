@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using NestSlate.Application.Abstractions;
 using NestSlate.Domain.Devices;
 using NestSlate.Domain.Families;
+using NestSlate.Domain.Invitations;
 using NestSlate.Domain.Platform;
 using NestSlate.Infrastructure.Identity;
 
@@ -25,6 +26,12 @@ public sealed class NestSlateDbContext(DbContextOptions<NestSlateDbContext> opti
 
     /// <inheritdoc />
     public DbSet<EmailSettings> EmailSettings => Set<EmailSettings>();
+
+    /// <inheritdoc />
+    public DbSet<FamilyMember> FamilyMembers => Set<FamilyMember>();
+
+    /// <inheritdoc />
+    public DbSet<Invitation> Invitations => Set<Invitation>();
 
     /// <summary>
     /// Every Guid is a UUIDv7 stored as BINARY(16), big-endian; every DateTime is DATETIME(6) in UTC. Character set and

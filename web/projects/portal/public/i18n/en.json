@@ -57,8 +57,8 @@
   },
   "home": {
     "welcome": "Welcome, {{name}}",
-    "lead": "NestSlate Studio is coming here: build your family board and connect screens.",
-    "siteAdminLead": "You are the site administrator. Configure the platform in NestSlate Admin.",
+    "lead": "Your families are below. NestSlate Studio, where you build the family board and connect screens, comes next.",
+    "siteAdminLead": "You are the site administrator. Invite family administrators and configure the platform in NestSlate Admin.",
     "admin": "NestSlate Admin",
     "signOut": "Sign out"
   },
@@ -73,7 +73,9 @@
   },
   "admin": {
     "title": "NestSlate Admin",
-    "back": "Back"
+    "back": "Back",
+    "familyAdmins": "Family administrators",
+    "email": "E-mail"
   },
   "email": {
     "title": "E-mail server",
@@ -130,6 +132,85 @@
     "database.wrong_version": "NestSlate needs MySQL 8.4, but the server runs {{ version }}. Check the port.",
     "database.failed": "The database could not be prepared. See the server log.",
     "database.not_configured": "NestSlate has no database yet. Finish setup first.",
-    "database.unavailable": "The database is not answering right now. Try again in a moment."
+    "database.unavailable": "The database is not answering right now. Try again in a moment.",
+    "access.denied": "You are not allowed to do that.",
+    "family.not_found": "The family was not found.",
+    "family.name_required": "Give the family a name.",
+    "family.name_too_long": "The name is too long (at most 120 characters).",
+    "family.already_member": "You are already a member of this family.",
+    "family.not_member": "That person is not a member.",
+    "family.last_admin": "The family needs at least one administrator. Make someone else administrator first.",
+    "invitation.not_found": "This invitation link is not valid.",
+    "invitation.expired": "This invitation has expired. Ask for a new one.",
+    "invitation.used": "This invitation has already been used.",
+    "invitation.revoked": "This invitation has been withdrawn.",
+    "invitation.family_gone": "The family no longer exists.",
+    "invitation.family_required": "Choose a family.",
+    "invitation.invalid_email": "Enter a valid e-mail address.",
+    "invitation.invalid_role": "Choose a role.",
+    "invitation.name_required": "Enter your name.",
+    "invitation.email_taken": "That e-mail address already has an account. Sign in first, then open the link again.",
+    "invitation.site_admin": "The site administrator cannot join families. Use another account."
+  },
+  "families": {
+    "title": "Your families",
+    "summary": "{{ count }} members",
+    "none": "You are not in a family yet. Ask a family administrator for an invitation.",
+    "noneAdmin": "You have no families yet. Create the first one below.",
+    "newName": "New family",
+    "newPlaceholder": "For example «The Berg family»",
+    "create": "Create family"
+  },
+  "family": {
+    "members": "Members ({{ count }})",
+    "you": "you",
+    "roleAdmin": "Administrator",
+    "roleMember": "Member",
+    "makeAdmin": "Make administrator",
+    "makeMember": "Make member",
+    "remove": "Remove",
+    "leave": "Leave family",
+    "openInvitations": "Open invitations",
+    "linkInvitation": "Link or QR code",
+    "expires": "Expires {{ date }}",
+    "revoke": "Revoke",
+    "inviteTitle": "Invite someone",
+    "role": "Role",
+    "inviteEmail": "E-mail (optional)",
+    "inviteEmailHint": "If NestSlate has an e-mail server, the invitation is also sent there. Either way you get a link and a QR code to share.",
+    "inviteCreate": "Create invitation",
+    "inviteAnother": "Invite someone else"
+  },
+  "familyAdmins": {
+    "lead": "Family administrators create families and invite their members. You see who they are, never what is in their families.",
+    "inviteTitle": "Invite a family administrator",
+    "listTitle": "Family administrators ({{ count }})",
+    "none": "No family administrators yet.",
+    "removeRole": "Remove role"
+  },
+  "invite": {
+    "qrLabel": "QR code with the invitation link",
+    "link": "Invitation link",
+    "copy": "Copy link",
+    "copied": "Copied",
+    "share": "Share…",
+    "shareTitle": "Invitation to NestSlate",
+    "expires": "Works until {{ date }}.",
+    "emailed": "The invitation was also sent by e-mail.",
+    "once": "The link works once. It is shown only now; you can revoke it later.",
+    "familyTitle": "Join {{ family }}",
+    "familyLead": "{{ inviter }} has invited you to {{ family }} on NestSlate.",
+    "familyLeadAdmin": "{{ inviter }} has invited you to {{ family }} on NestSlate, as an administrator.",
+    "adminTitle": "Become a family administrator",
+    "adminLead": "{{ inviter }} has invited you to be a family administrator on NestSlate. You will be able to create families and invite their members.",
+    "signedInAs": "You are signed in as {{ name }}.",
+    "join": "Accept invitation",
+    "name": "Your name",
+    "email": "E-mail address",
+    "emailHint": "Used as your account name.",
+    "create": "Create passkey and join",
+    "haveAccount": "Already have NestSlate?",
+    "signInFirst": "Sign in first.",
+    "title": "Invitation"
   }
 }

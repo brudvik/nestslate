@@ -167,7 +167,7 @@ Fargene i husmerket har fast betydning overalt (app, skjerm, e-post):
 **Fase 1 – Kjernen**
 - Første oppstart i nettleseren, passnøkler og valgfri e-postkode (ferdig)
 - Admin: valgfri e-postserver med kryptert passord (ferdig)
-- Roller, familier og invitasjoner med lenke eller QR
+- Roller, familier og invitasjoner med lenke eller QR (ferdig)
 - NestSlate Connect med tilbaketrekking
 - Studio med rutenett og fire widgets: klokke, vær, kalender (ICS), tømming
 - Display som PWA, norsk og engelsk
