@@ -21,8 +21,8 @@ internal sealed class AcceptInvitationHandler(INestSlateDb db, IClock clock) : I
     /// <inheritdoc />
     public async Task Handle(AcceptInvitation command, CancellationToken ct)
     {
-        if (!InvitationToken.IsWellFormed(command.Token)) throw new NotFoundException("invitation.not_found");
-        var hash = InvitationToken.Hash(command.Token);
+        if (!SecretToken.IsWellFormed(command.Token)) throw new NotFoundException("invitation.not_found");
+        var hash = SecretToken.Hash(command.Token);
         var invitation = await db.Invitations.SingleOrDefaultAsync(i => i.TokenHash == hash, ct)
             ?? throw new NotFoundException("invitation.not_found");
 

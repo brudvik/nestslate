@@ -14,7 +14,8 @@ internal sealed class DeviceConfiguration : IEntityTypeConfiguration<Device>
         b.ToTable("Devices", t => t.HasCheckConstraint("CK_Devices_Revoked",
             "(`RevokedAtUtc` IS NULL AND `RevokedBy` IS NULL) OR (`RevokedAtUtc` IS NOT NULL AND `RevokedBy` IS NOT NULL)"));
         b.HasKey(x => x.Id);
-        b.Property(x => x.Name).HasMaxLength(80).IsRequired();
+        b.Property(x => x.Id).ValueGeneratedNever();
+        b.Property(x => x.Name).HasMaxLength(Device.MaxNameLength).IsRequired();
         b.Property(x => x.TokenHash).HasColumnType("binary(32)").IsRequired();
         b.HasIndex(x => x.TokenHash).IsUnique();
         b.HasIndex(x => new { x.FamilyId, x.RevokedAtUtc });

@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using NestSlate.Domain.Devices;
 using NestSlate.Domain.Families;
 using NestSlate.Domain.Invitations;
+using NestSlate.Domain.Pairing;
 using NestSlate.Domain.Platform;
 
 namespace NestSlate.Application.Abstractions;
@@ -26,6 +27,9 @@ public interface INestSlateDb
 
     /// <summary>The platform's e-mail server settings; at most one row.</summary>
     DbSet<EmailSettings> EmailSettings { get; }
+
+    /// <summary>Displays waiting to be connected (NestSlate Connect).</summary>
+    DbSet<PairingSession> PairingSessions { get; }
 
     /// <summary>Saves the unit of work, including outbox messages for raised domain events.</summary>
     /// <param name="ct">Cancels the save.</param>

@@ -149,11 +149,9 @@ namespace NestSlate.Infrastructure.Persistence.Migrations
             modelBuilder.Entity("NestSlate.Domain.Devices.Device", b =>
                 {
                     b.Property<byte[]>("Id")
-                        .ValueGeneratedOnAdd()
                         .HasColumnType("binary(16)");
 
                     b.Property<byte[]>("DashboardId")
-                        .IsRequired()
                         .HasColumnType("binary(16)");
 
                     b.Property<byte[]>("FamilyId")
@@ -312,6 +310,52 @@ namespace NestSlate.Infrastructure.Persistence.Migrations
                     b.HasIndex("Purpose", "CreatedAtUtc");
 
                     b.ToTable("Invitations", (string)null);
+                });
+
+            modelBuilder.Entity("NestSlate.Domain.Pairing.PairingSession", b =>
+                {
+                    b.Property<byte[]>("Id")
+                        .HasColumnType("binary(16)");
+
+                    b.Property<DateTime?>("ApprovedAtUtc")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<byte[]>("ApprovedBy")
+                        .HasColumnType("binary(16)");
+
+                    b.Property<byte[]>("CodeHash")
+                        .IsRequired()
+                        .HasColumnType("binary(32)");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<byte[]>("DeviceId")
+                        .HasColumnType("binary(16)");
+
+                    b.Property<string>("DeviceInfo")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("varchar(200)");
+
+                    b.Property<DateTime>("ExpiresAtUtc")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<byte[]>("TokenHash")
+                        .IsRequired()
+                        .HasColumnType("binary(32)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CodeHash")
+                        .IsUnique();
+
+                    b.HasIndex("ExpiresAtUtc");
+
+                    b.HasIndex("TokenHash")
+                        .IsUnique();
+
+                    b.ToTable("PairingSessions", (string)null);
                 });
 
             modelBuilder.Entity("NestSlate.Domain.Platform.EmailSettings", b =>

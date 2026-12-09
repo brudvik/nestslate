@@ -6,7 +6,7 @@ public class DeviceTests
 {
     private static readonly DateTime Now = new(2026, 12, 9, 7, 42, 0, DateTimeKind.Utc);
 
-    private static Device NewDevice() => new(Guid.NewGuid(), Guid.NewGuid(), "Gang 1. etg", new byte[32], Guid.NewGuid(), Now);
+    private static Device NewDevice() => new(Guid.CreateVersion7(), Guid.NewGuid(), null, "Gang 1. etg", new byte[32], Guid.NewGuid(), Now);
 
     [Fact]
     public void Revoke_marks_device_inactive_and_raises_event()
@@ -36,6 +36,15 @@ public class DeviceTests
     [Fact]
     public void Token_hash_must_be_sha256()
     {
-        Assert.Throws<ArgumentException>(() => new Device(Guid.NewGuid(), Guid.NewGuid(), "Kjøkken", new byte[16], Guid.NewGuid(), Now));
+        Assert.Throws<ArgumentException>(() => new Device(Guid.CreateVersion7(), Guid.NewGuid(), null, "Kjøkken", new byte[16], Guid.NewGuid(), Now));
+    }
+
+    [Theory]
+    [InlineData("  ", "device.name_required")]
+    [InlineData("Et altfor langt navn på en skjerm som henger i gangen i andre etasje ved siden av trappa", "device.name_too_long")]
+    public void Name_is_required_and_short(string name, string code)
+    {
+        var e = Assert.Throws<NestSlate.Domain.Common.DomainException>(() => new Device(Guid.CreateVersion7(), Guid.NewGuid(), null, name, new byte[32], Guid.NewGuid(), Now));
+        Assert.Equal(code, e.Code);
     }
 }

@@ -1,5 +1,8 @@
 using NestSlate.Api.Admin;
 using NestSlate.Api.Auth;
+using NestSlate.Api.Connect;
+using NestSlate.Api.Devices;
+using NestSlate.Api.Display;
 using NestSlate.Api.Hosting;
 using NestSlate.Api.Families;
 using NestSlate.Api.Hubs;
@@ -23,6 +26,8 @@ builder.Services.AddSingleton<NestSlate.Api.Invitations.InvitationLinks>();
 builder.Services.AddScoped<SessionIssuer>();
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddSignalR();
+builder.Services.AddSingleton<DisplayConnections>();
+builder.Services.AddSingleton<NestSlate.Application.Abstractions.IDisplayNotifier, DisplayNotifier>();
 builder.Services.AddOpenApi();
 
 var app = builder.Build();
@@ -57,6 +62,9 @@ app.MapEmailAdminEndpoints();
 app.MapFamilyAdminEndpoints();
 app.MapFamilyEndpoints();
 app.MapInvitationEndpoints();
+app.MapConnectEndpoints();
+app.MapDisplayEndpoints();
+app.MapDeviceEndpoints();
 app.MapHub<DisplayHub>("/hubs/display");
 
 await app.RunAsync();
