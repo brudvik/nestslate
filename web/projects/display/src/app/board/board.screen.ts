@@ -1,15 +1,19 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { BoardGrid } from 'widgets';
+import { BurnIn } from '../core/burn-in';
 import { DisplayStateService } from '../core/display-state.service';
 
-/** The family board, full screen. A small note shows while the server cannot be reached. */
+/**
+ * The family board, full screen, moved a few pixels now and then against burn-in. A small note shows while the server
+ * cannot be reached.
+ */
 @Component({
   selector: 'nsd-board-screen',
   imports: [TranslocoDirective, BoardGrid],
   template: `
     <main class="board" *transloco="let t">
-      <nsw-board-grid [widgets]="state.board()?.widgets ?? []" [data]="state.board()?.data ?? {}" [timeZone]="state.device()?.timeZone" [locale]="state.device()?.locale" />
+      <nsw-board-grid [style.transform]="burnIn.transform()" [widgets]="state.board()?.widgets ?? []" [data]="state.board()?.data ?? {}" [timeZone]="state.device()?.timeZone" [locale]="state.device()?.locale" />
       @if (state.stale()) {
         <p class="stale" role="status">{{ t('paired.offline') }}</p>
       }
@@ -25,4 +29,7 @@ import { DisplayStateService } from '../core/display-state.service';
 export class BoardScreen {
   /** The display's state, read by the template. */
   protected readonly state = inject(DisplayStateService);
+
+  /** The burn-in offset, read by the template. */
+  protected readonly burnIn = inject(BurnIn);
 }

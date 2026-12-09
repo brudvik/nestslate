@@ -171,7 +171,7 @@ Fargene i husmerket har fast betydning overalt (app, skjerm, e-post):
 - Roller, familier og invitasjoner med lenke eller QR (ferdig)
 - NestSlate Connect med tilbaketrekking (ferdig; token-rotasjon og varsel om ny skjerm gjenstår)
 - Studio med rutenett og fire widgets: klokke, vær, kalender (ICS), tømming (ferdig; CalDAV, Sunrise og egne kommune-API-er gjenstår)
-- Display som PWA, norsk og engelsk
+- Display som PWA, norsk og engelsk (ferdig; eget språk og egen tidssone per skjerm gjenstår)
 - Admin for SuperAdmin (ferdig: oversikt, databaseoppdatering, e-post, kilder og familieadministratorer)
 
 **Fase 2 – Hverdagen**
