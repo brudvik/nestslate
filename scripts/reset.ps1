@@ -6,7 +6,7 @@
     After setup the browser no longer offers to create a site administrator. If that account is lost (for example
     every passkey is gone), run this script on the machine that hosts the API. It deletes every SiteAdmin account
     and its passkeys; families, displays and data are kept. On the next start the API writes a new setup code to its
-    log, and /setup is open again.
+    log and to App_Data/setup-code.txt, and /setup is open again.
 
     The script runs the API's own `reset-setup` command, so it uses the same configuration as the API:
     appsettings.json, appsettings.{Environment}.json and environment variables (ConnectionStrings__NestSlate).
@@ -49,4 +49,4 @@ if ($LASTEXITCODE -ne 0) {
     throw "reset-setup failed with exit code $LASTEXITCODE."
 }
 
-Write-Host 'Setup is open again. Start (or restart) the API and use the setup code it writes to the log.' -ForegroundColor Green
+Write-Host 'Setup is open again. Restart the API, then open the portal: from the local network no code is needed for an hour; otherwise use the code in App_Data/setup-code.txt.' -ForegroundColor Green

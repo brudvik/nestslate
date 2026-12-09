@@ -12,14 +12,15 @@
     "title": "Sett opp NestSlate",
     "lead": "Opprett siteadministratoren. Siteadministratoren konfigurerer NestSlate og oppretter familieadministratorer, og logger alltid inn med passnøkkel.",
     "code": "Oppsettkode",
-    "codeHint": "Står i serverloggen når NestSlate starter.",
+    "codeHint": "Du er ikke på samme nettverk som serveren, så NestSlate trenger oppsettkoden. Den står i filen {file} i NestSlate-mappen på serveren, og i serverloggen.",
     "email": "E-postadresse",
     "emailHint": "Brukes som kontonavn. NestSlate trenger ikke sende deg e-post.",
     "name": "Navnet ditt",
     "submit": "Lag passnøkkel og fullfør",
     "working": "Venter på passnøkkelen din …",
     "closed": "Oppsettet er allerede gjort. Logg inn i stedet.",
-    "passkeyNote": "Enheten din ber deg lage en passnøkkel med fingeravtrykk, ansikt eller skjermlås."
+    "passkeyNote": "Enheten din ber deg lage en passnøkkel med fingeravtrykk, ansikt eller skjermlås.",
+    "checking": "Sjekker …"
   },
   "signIn": {
     "title": "Logg inn",
@@ -81,7 +82,7 @@
     "rateLimited": "For mange forsøk. Vent et minutt og prøv igjen.",
     "passkeyCancelled": "Passnøkkelforespørselen ble avbrutt.",
     "passkeyUnsupported": "Denne nettleseren støtter ikke passnøkler.",
-    "setup.invalid_code": "Oppsettkoden er feil. Sjekk serverloggen.",
+    "setup.invalid_code": "Oppsettkoden er feil. Sjekk filen setup-code.txt på serveren.",
     "setup.invalid_email": "Skriv inn en gyldig e-postadresse.",
     "setup.name_required": "Skriv inn navnet ditt.",
     "setup.email_taken": "Den e-postadressen er allerede i bruk.",

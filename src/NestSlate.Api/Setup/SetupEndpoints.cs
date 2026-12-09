@@ -1,5 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.Options;
 using NestSlate.Api.Auth;
 using NestSlate.Api.Hosting;
 using NestSlate.Infrastructure.Identity;
@@ -7,7 +8,7 @@ using NestSlate.Infrastructure.Identity;
 namespace NestSlate.Api.Setup;
 
 /// <summary>Starts first-run setup: the setup code from the server log and who the site administrator will be.</summary>
-/// <param name="Code">The setup code written to the server log at start-up.</param>
+/// <param name="Code">The setup code from the server, when <c>GET /api/setup</c> says it is required; otherwise empty.</param>
 /// <param name="Email">The site administrator's e-mail address (used as the account name).</param>
 /// <param name="DisplayName">The site administrator's name.</param>
 public sealed record SetupStartRequest(string Code, string Email, string DisplayName);
@@ -19,8 +20,9 @@ public sealed record SetupStartRequest(string Code, string Email, string Display
 public sealed record SetupCompleteRequest(string Code, System.Text.Json.JsonElement Credential, string? Locale);
 
 /// <summary>
-/// First-run setup in the browser. While no site administrator exists, a person with the setup code creates one,
-/// with a passkey (required). Then setup closes for good; <c>reset.ps1</c> reopens it.
+/// First-run setup in the browser. While no site administrator exists, one can be created with a passkey (required).
+/// From the local network during the first hour no code is needed; otherwise the setup code is (see
+/// <see cref="SetupAccess"/>). Then setup closes for good; <c>reset.ps1</c> reopens it.
 /// </summary>
 public static class SetupEndpoints
 {
@@ -29,16 +31,25 @@ public static class SetupEndpoints
     public static void MapSetupEndpoints(this IEndpointRouteBuilder app)
     {
         var group = app.MapGroup("/api/setup").RequireRateLimiting(RateLimits.Auth);
-        group.MapGet("/", async (UserManager<NestSlateUser> users) => Results.Ok(new { open = await SetupState.IsOpenAsync(users) }));
+        group.MapGet("/", Status);
         group.MapPost("/passkey/options", Start);
         group.MapPost("/complete", Complete);
     }
 
-    /// <summary>Checks the setup code and returns WebAuthn creation options for the new site administrator.</summary>
-    private static async Task<IResult> Start(SetupStartRequest request, SetupState setup, UserManager<NestSlateUser> users,
-        SignInManager<NestSlateUser> signIn)
+    /// <summary>Whether setup is open, whether this browser must give the code, and where the code is on the server.</summary>
+    private static async Task<IResult> Status(HttpContext http, SetupState setup, UserManager<NestSlateUser> users,
+        IOptions<SetupOptions> options, SetupCodeFile codeFile, TimeProvider time)
     {
-        if (await Guard(request.Code, setup, users) is { } refused) return refused;
+        var open = await SetupState.IsOpenAsync(users);
+        var codeRequired = !open || CodeRequired(http, setup, options.Value, time);
+        return Results.Ok(new { open, codeRequired, codeFile = open && codeRequired ? codeFile.DisplayPath : null });
+    }
+
+    /// <summary>Checks the setup code (when required) and returns WebAuthn creation options for the new site administrator.</summary>
+    private static async Task<IResult> Start(SetupStartRequest request, HttpContext http, SetupState setup, UserManager<NestSlateUser> users,
+        SignInManager<NestSlateUser> signIn, IOptions<SetupOptions> options, TimeProvider time)
+    {
+        if (await Guard(request.Code, http, setup, users, options.Value, time) is { } refused) return refused;
         var email = request.Email?.Trim() ?? "";
         if (!new EmailAddressAttribute().IsValid(email)) return ApiError.BadRequest("setup.invalid_email");
         if (string.IsNullOrWhiteSpace(request.DisplayName)) return ApiError.BadRequest("setup.name_required");
@@ -50,10 +61,11 @@ public static class SetupEndpoints
     }
 
     /// <summary>Verifies the new passkey, creates the site administrator, stores the passkey and signs in.</summary>
-    private static async Task<IResult> Complete(SetupCompleteRequest request, SetupState setup, UserManager<NestSlateUser> users,
-        SignInManager<NestSlateUser> signIn, SessionIssuer sessions, TimeProvider time, ILogger<SetupState> log)
+    private static async Task<IResult> Complete(SetupCompleteRequest request, HttpContext http, SetupState setup,
+        UserManager<NestSlateUser> users, SignInManager<NestSlateUser> signIn, SessionIssuer sessions, TimeProvider time,
+        IOptions<SetupOptions> options, SetupCodeFile codeFile, ILogger<SetupState> log)
     {
-        if (await Guard(request.Code, setup, users) is { } refused) return refused;
+        if (await Guard(request.Code, http, setup, users, options.Value, time) is { } refused) return refused;
 
         var attestation = await signIn.PerformPasskeyAttestationAsync(request.Credential.GetRawText());
         if (!attestation.Succeeded) return ApiError.BadRequest("setup.passkey_failed");
@@ -74,15 +86,23 @@ public static class SetupEndpoints
         attestation.Passkey.Name = "Setup";
         await users.AddOrUpdatePasskeyAsync(admin, attestation.Passkey);
 
+        codeFile.Delete();
         log.LogWarning("First-run setup completed: site administrator {AdminId} created. Setup is now closed.", admin.Id);
         await sessions.SignInAsync(admin, AuthClaims.Passkey);
         return Results.NoContent();
     }
 
-    /// <summary>Refuses when setup is closed (404, so a finished site does not advertise it) or the code is wrong.</summary>
-    private static async Task<IResult?> Guard(string? code, SetupState setup, UserManager<NestSlateUser> users)
+    /// <summary>Refuses when setup is closed (404, so a finished site does not advertise it) or a required code is wrong.</summary>
+    private static async Task<IResult?> Guard(string? code, HttpContext http, SetupState setup, UserManager<NestSlateUser> users,
+        SetupOptions options, TimeProvider time)
     {
         if (!await SetupState.IsOpenAsync(users)) return Results.NotFound();
+        if (!CodeRequired(http, setup, options, time)) return null;
         return setup.Matches(code) ? null : ApiError.BadRequest("setup.invalid_code");
     }
+
+    /// <summary>Applies <see cref="SetupAccess.CodeRequired"/> to this request.</summary>
+    private static bool CodeRequired(HttpContext http, SetupState setup, SetupOptions options, TimeProvider time) =>
+        SetupAccess.CodeRequired(options, setup.StartedAtUtc, time.GetUtcNow().UtcDateTime,
+            http.Connection.RemoteIpAddress, ReverseProxy.HasUntrustedForwarding(http.Request));
 }

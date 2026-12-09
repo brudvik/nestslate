@@ -10,9 +10,14 @@ Nyeste først. Hver beslutning har dato, hva som ble bestemt og hvorfor.
 
 ## 2026-12-09 – Første oppstart: SiteAdmin opprettes i nettleseren
 
-**Bestemt:** så lenge ingen SiteAdmin med passnøkkel finnes, skriver API-et en engangs oppsettkode til loggen, og `/setup` lar første person opprette SiteAdmin med passnøkkel. Deretter er oppsettet stengt. `scripts/reset.ps1` (API-kommandoen `reset-setup`) sletter SiteAdmin-kontoene og åpner oppsettet igjen; familier og skjermer beholdes.
+**Bestemt:** så lenge ingen SiteAdmin med passnøkkel finnes, lar `/setup` første person opprette SiteAdmin med passnøkkel. Deretter er oppsettet stengt. `scripts/reset.ps1` (API-kommandoen `reset-setup`) sletter SiteAdmin-kontoene og åpner oppsettet igjen; familier og skjermer beholdes.
 
-**Hvorfor:** enkelt å komme i gang uten konfigurasjonsfiler, men koden i loggen hindrer at en fremmed som finner en ny installasjon tar den over.
+- **Fra samme maskin eller hjemmenettet** (loopback, 10/8, 172.16/12, 192.168/16, fc00::/7, fe80::/10) trengs ingen kode den første timen etter oppstart (`Setup:OpenWindowMinutes`, standard 60).
+- **Ellers kreves oppsettkoden:** fra internett, etter tidsvinduet, eller når forespørselen kom via en proxy som ikke står i `ReverseProxy:KnownProxies` (en `X-Forwarded-For`/`Forwarded`-header som ikke er brukt). Koden skrives til `App_Data/setup-code.txt` (`Setup:CodeFile`) og loggen, og siden sier hvor filen ligger. Filen slettes når oppsettet er ferdig.
+- `Setup:RequireCode = true` krever koden alltid, for installasjoner som står på internett fra start.
+- **Restrisiko:** en reverse proxy på samme maskin som ikke sender `X-Forwarded-For` får alle forespørsler til å se lokale ut. Da beskytter bare tidsvinduet; dokumentert, og `RequireCode` anbefales bak proxy.
+
+**Hvorfor:** den som installerer hjemme skal ikke lete i logger etter en kode, men en ny installasjon som er synlig på nett skal ikke kunne tas over av den første fremmede.
 
 ## 2026-12-09 – SiteAdmin bare med passnøkkel
 

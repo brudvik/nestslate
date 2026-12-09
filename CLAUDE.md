@@ -30,8 +30,9 @@ tablets and TVs pair by QR code (NestSlate Connect) and can be revoked instantly
   `assets/colors/palette.json`) and used as `var(--ns-…)` everywhere else. Tested by `BrandTests`.
 - **E-mail is optional.** Only through `IEmailSender`; the site administrator configures it in Admin and its password
   is encrypted with `ISecretProtector`. Without e-mail, notifications are in-app. Never log recipients or bodies.
-- **Site administrator:** created through first-run setup, passkey only, never e-mail codes. `scripts/reset.ps1`
-  reopens setup.
+- **Site administrator:** created through first-run setup, passkey only, never e-mail codes. No setup code from the
+  local network in the first hour; otherwise the code from `App_Data/setup-code.txt` (`SetupAccess`). Forwarded
+  headers are trusted only from `ReverseProxy:KnownProxies`. `scripts/reset.ps1` reopens setup.
 - **CHANGELOG.md** (Keep a Changelog): every user-visible change gets a line under `[Unreleased]` in the same PR.
 - **Git:** feature branch, commit after each finished and tested piece, run `.\build\check.ps1`, open a PR with `gh`.
   No GitHub Actions: the PR says what was run locally. The owner merges. Never push directly to `main`.

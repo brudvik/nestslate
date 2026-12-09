@@ -15,6 +15,8 @@ builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration);
 builder.Services.AddNestSlateIdentity(builder.Configuration);
 builder.Services.AddNestSlateRateLimits();
+builder.Services.AddNestSlateReverseProxy(builder.Configuration);
+builder.Services.AddSingleton<SetupCodeFile>();
 builder.Services.AddScoped<SessionIssuer>();
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddSignalR();
@@ -31,6 +33,7 @@ await StartupTasks.RunAsync(app);
 
 if (app.Environment.IsDevelopment()) app.MapOpenApi();
 
+app.UseForwardedHeaders();
 app.UseRateLimiter();
 app.UseAuthentication();
 app.UseAuthorization();

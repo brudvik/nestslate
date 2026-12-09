@@ -20,7 +20,7 @@ public static class IdentityRegistration
 
     /// <summary>Registers Identity, authentication, authorization and Data Protection.</summary>
     /// <param name="services">The service collection.</param>
-    /// <param name="configuration">Reads <c>Passkeys:*</c>, <c>Identity:*</c> and <c>DataProtection:*</c>.</param>
+    /// <param name="configuration">Reads <c>Passkeys:*</c>, <c>Identity:*</c>, <c>DataProtection:*</c> and <c>Setup:*</c>.</param>
     /// <returns>The same service collection.</returns>
     public static IServiceCollection AddNestSlateIdentity(this IServiceCollection services, IConfiguration configuration)
     {
@@ -72,6 +72,7 @@ public static class IdentityRegistration
                 .RequireClaim(AuthClaims.Method, AuthClaims.Passkey));
 
         services.AddSingleton<SetupState>();
+        services.Configure<SetupOptions>(configuration.GetSection("Setup"));
         return services;
     }
 

@@ -41,7 +41,7 @@ Tilgang følger familien, ikke plattformen. SuperAdmin forvalter kontoer, men se
 
 Mål: fra invitasjon til familietavle på under ett minutt. Egen ASP.NET Core Identity, uten passord.
 
-**Første oppstart:** API-et skriver en oppsettkode til loggen; første person åpner `/setup` og oppretter SiteAdmin med passnøkkel. Deretter er oppsettet stengt; `scripts/reset.ps1` åpner det igjen.
+**Første oppstart:** første person åpner `/setup` og oppretter SiteAdmin med passnøkkel. Fra hjemmenettet trengs ingen kode den første timen; ellers står oppsettkoden i `App_Data/setup-code.txt` på serveren. Deretter er oppsettet stengt; `scripts/reset.ps1` åpner det igjen.
 
 **E-post er valgfritt.** SiteAdmin setter opp SMTP i Admin (passordet krypteres). Uten e-post brukes bare passnøkler og varsler i appen.
 

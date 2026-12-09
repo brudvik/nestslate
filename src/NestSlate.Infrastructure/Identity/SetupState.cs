@@ -5,14 +5,19 @@ using Microsoft.EntityFrameworkCore;
 namespace NestSlate.Infrastructure.Identity;
 
 /// <summary>
-/// First-run setup. While no site administrator with a passkey exists, anyone who knows the setup code may create
-/// one in the browser. The code is random, made at start-up and written only to the server log, so a stranger who
-/// finds the site first cannot take it over. Once a site administrator exists, setup is closed for good;
-/// <c>reset.ps1</c> reopens it.
+/// First-run setup. While no site administrator with a passkey exists, one can be created in the browser. From this
+/// machine or the local network that needs nothing more during the first hour (see <see cref="SetupAccess"/>); otherwise
+/// the setup code is required. The code is random, made at start-up and written to a file on the server and to the log,
+/// so a stranger who finds the site first cannot take it over. Once a site administrator exists, setup is closed for
+/// good; <c>reset.ps1</c> reopens it.
 /// </summary>
-public sealed class SetupState
+/// <param name="time">The clock; the system clock when omitted.</param>
+public sealed class SetupState(TimeProvider? time = null)
 {
     private const string Alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // no 0/O, 1/I
+
+    /// <summary>When this process started, which is when the no-code window for the local network begins.</summary>
+    public DateTime StartedAtUtc { get; } = (time ?? TimeProvider.System).GetUtcNow().UtcDateTime;
 
     /// <summary>The one-time setup code for this process, for example <c>K7Q4-MX2P</c>.</summary>
     public string Code { get; } = NewCode();

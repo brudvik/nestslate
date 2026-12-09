@@ -11,6 +11,16 @@ export interface AuthOptions {
   emailCodes: boolean;
 }
 
+/** First-run setup status (`GET /api/setup`). */
+export interface SetupStatus {
+  /** No site administrator exists yet. */
+  open: boolean;
+  /** This browser must give the setup code (not on the local network, after the first hour, or required by the operator). */
+  codeRequired: boolean;
+  /** Where the code is on the server, relative to the NestSlate folder; `null` when no code is needed. */
+  codeFile: string | null;
+}
+
 /** The signed-in account (`GET /api/auth/me`). */
 export interface Me {
   /** Account id. */
@@ -88,10 +98,10 @@ export class AuthApi {
   /** Signs in with a one-time e-mail code. */
   verifyEmailCode = (email: string, code: string): Promise<void> => this.post('/api/auth/email-code/verify', { email, code });
 
-  /** @returns Whether first-run setup is open. */
-  setupStatus = (): Promise<{ open: boolean }> => firstValueFrom(this.http.get<{ open: boolean }>('/api/setup'));
+  /** @returns Whether first-run setup is open and whether this browser needs the setup code. */
+  setupStatus = (): Promise<SetupStatus> => firstValueFrom(this.http.get<SetupStatus>('/api/setup'));
 
-  /** @returns WebAuthn creation options for the new site administrator, after checking the setup code. */
+  /** @returns WebAuthn creation options for the new site administrator, after checking the setup code when required. */
   setupOptions = (code: string, email: string, displayName: string): Promise<Json> =>
     this.post('/api/setup/passkey/options', { code, email, displayName });
 

@@ -5,12 +5,14 @@
     <h1>{{ t('setup.title') }}</h1>
     <p class="lead">{{ t('setup.lead') }}</p>
 
-    <div>
-      <label for="setup-code">{{ t('setup.code') }}</label>
-      <input id="setup-code" name="code" autocomplete="off" autocapitalize="characters" required
-        [ngModel]="code()" (ngModelChange)="code.set($event)" />
-      <p class="hint">{{ t('setup.codeHint') }}</p>
-    </div>
+    @if (status()?.codeRequired) {
+      <div>
+        <label for="setup-code">{{ t('setup.code') }}</label>
+        <input id="setup-code" name="code" autocomplete="off" autocapitalize="characters" required
+          [ngModel]="code()" (ngModelChange)="code.set($event)" />
+        <p class="hint">{{ t('setup.codeHint', { file: status()?.codeFile }) }}</p>
+      </div>
+    }
     <div>
       <label for="setup-email">{{ t('setup.email') }}</label>
       <input id="setup-email" name="email" type="email" autocomplete="username webauthn" required
@@ -27,8 +29,8 @@
       <p class="ns-error" role="alert">{{ t(key) }}</p>
     }
 
-    <button class="ns-button wide" type="submit" [disabled]="busy()">
-      {{ busy() ? t('setup.working') : t('setup.submit') }}
+    <button class="ns-button wide" type="submit" [disabled]="busy() || !status()">
+      {{ !status() ? t('setup.checking') : busy() ? t('setup.working') : t('setup.submit') }}
     </button>
     <p class="hint">{{ t('setup.passkeyNote') }}</p>
   </form>

@@ -67,8 +67,11 @@ npx ng serve portal
 npx ng serve display     # http://localhost:4300
 ```
 
-On the first start the API writes a **setup code** to its log. Open <http://localhost:4200/setup>, enter the code,
-and create the site administrator with a passkey. Setup closes as soon as that account exists.
+Open <http://localhost:4200> and create the site administrator with a passkey. From the server itself or your home
+network that is all, during the first hour after start-up. From anywhere else NestSlate asks for the **setup code**,
+which is in `App_Data/setup-code.txt` in the NestSlate folder on the server (and in the log). Setup closes as soon as
+the site administrator exists. Behind a reverse proxy, list it in `ReverseProxy:KnownProxies` or set
+`Setup:RequireCode` to `true`.
 
 Lost access to the site administrator? `./scripts/reset.ps1` deletes the site administrator account(s) and reopens
 setup; families and displays are kept.

@@ -12,14 +12,15 @@
     "title": "Set up NestSlate",
     "lead": "Create the site administrator. The site administrator configures NestSlate and creates family administrators, and always signs in with a passkey.",
     "code": "Setup code",
-    "codeHint": "Shown in the server log when NestSlate starts.",
+    "codeHint": "You are not on the same network as the server, so NestSlate needs the setup code. It is in the file {file} in the NestSlate folder on the server, and in the server log.",
     "email": "E-mail address",
     "emailHint": "Used as your account name. NestSlate does not need to send you e-mail.",
     "name": "Your name",
     "submit": "Create passkey and finish",
     "working": "Waiting for your passkey…",
     "closed": "Setup is already done. Sign in instead.",
-    "passkeyNote": "Your device will ask you to create a passkey with your fingerprint, face or screen lock."
+    "passkeyNote": "Your device will ask you to create a passkey with your fingerprint, face or screen lock.",
+    "checking": "Checking…"
   },
   "signIn": {
     "title": "Sign in",
@@ -81,7 +82,7 @@
     "rateLimited": "Too many attempts. Wait a minute and try again.",
     "passkeyCancelled": "The passkey request was cancelled.",
     "passkeyUnsupported": "This browser does not support passkeys.",
-    "setup.invalid_code": "The setup code is wrong. Check the server log.",
+    "setup.invalid_code": "The setup code is wrong. Check the file setup-code.txt on the server.",
     "setup.invalid_email": "Enter a valid e-mail address.",
     "setup.name_required": "Enter your name.",
     "setup.email_taken": "That e-mail address is already in use.",
