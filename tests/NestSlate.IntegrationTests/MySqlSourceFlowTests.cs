@@ -85,6 +85,10 @@ public sealed class MySqlSourceFlowTests(MySqlFixture mysql) : IClassFixture<MyS
         Assert.Equal("source.denied", shown.Data[agenda.Id].Status);
         Assert.NotNull(shown.Data[agenda.Id].Data); // the last good events stay on screen
 
+        var counts = await InScopeAsync(p, d => d.Query<GetPlatformCounts, PlatformCounts>(new GetPlatformCounts()));
+        Assert.True(counts is { WeatherEnabled: true, Families: > 0, Displays: > 0, DisplaysOnline: > 0, Sources: > 0, SnapshotsFailing: > 0 });
+        Assert.NotNull(counts.LastFetchUtc);
+
         await InScopeAsync(p, d => d.Send(new DeleteFamilySource(family, calendar, admin)));
         Assert.Equal("no_source", (await BoardAsync(p, token)).Data[agenda.Id].Status);
     }

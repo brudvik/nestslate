@@ -33,6 +33,15 @@ public sealed record DatabaseSettings(string Host, int Port, string Database, st
     /// <returns>A copy with the account replaced.</returns>
     public DatabaseSettings WithAccount(string userName, string password) => this with { UserName = userName, Password = password };
 
+    /// <summary>Reads settings back from a connection string (from configuration or the saved settings).</summary>
+    /// <param name="connectionString">A MySQL connection string.</param>
+    /// <returns>The settings.</returns>
+    public static DatabaseSettings FromConnectionString(string connectionString)
+    {
+        var b = new MySqlConnectionStringBuilder(connectionString);
+        return new DatabaseSettings(b.Server, (int)b.Port, b.Database, b.UserID, b.Password);
+    }
+
     /// <summary>Text with the password removed, safe to log or show.</summary>
     /// <returns>For example <c>nestslate_app@db.local:3306/nestslate</c>.</returns>
     public override string ToString() => $"{UserName}@{Host}:{Port}/{Database}";

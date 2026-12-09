@@ -8,6 +8,7 @@ import { TranslocoDirective } from '@jsverse/transloco';
   imports: [RouterLink, RouterLinkActive, TranslocoDirective],
   template: `
     <nav *transloco="let t" [attr.aria-label]="t('admin.title')">
+      <a routerLink="/admin/overview" routerLinkActive="active" ariaCurrentWhenActive="page">{{ t('admin.overview') }}</a>
       <a routerLink="/admin/family-admins" routerLinkActive="active" ariaCurrentWhenActive="page">{{ t('admin.familyAdmins') }}</a>
       <a routerLink="/admin/email" routerLinkActive="active" ariaCurrentWhenActive="page">{{ t('admin.email') }}</a>
       <a routerLink="/admin/sources" routerLinkActive="active" ariaCurrentWhenActive="page">{{ t('admin.sources') }}</a>

@@ -63,6 +63,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Calendar widget (upcoming events by day, repeats expanded) and waste collection widget (next pickups, the first one
   large), both from ICS links a family administrator adds on the family page. Links are stored encrypted and never
   shown again; the page shows the host and whether the last fetch worked.
+- Admin › Overview for the site administrator: version, runtime, database server and connection, whether the tables
+  are up to date, and usage and health in numbers only (accounts, families, displays online, boards, failing
+  sources, last fetch, e-mail and weather on or off). Nothing inside a family is shown.
+- When a new version needs new tables, Admin › Overview lists the pending migrations and applies them, with a
+  database administrator account that is used once and never stored. Before, they ran only in Development.
 - NestSlate Display is an installable app (PWA): it opens full screen from the home screen, starts without network
   after the first visit, and updates itself to new versions within an hour. Tablets are kept awake while a board
   shows, and the board moves a few pixels every quarter of an hour against burn-in.

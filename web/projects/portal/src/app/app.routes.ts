@@ -27,7 +27,12 @@ export const routes: Routes = [
     canActivate: [signedInGuard, siteAdminGuard],
     loadComponent: () => import('./features/admin/family-admins.page').then((m) => m.FamilyAdminsPage),
   },
-  { path: 'admin', pathMatch: 'full', redirectTo: 'admin/family-admins' },
+  { path: 'admin', pathMatch: 'full', redirectTo: 'admin/overview' },
+  {
+    path: 'admin/overview',
+    canActivate: [signedInGuard, siteAdminGuard],
+    loadComponent: () => import('./features/admin/system-overview.page').then((m) => m.SystemOverviewPage),
+  },
   {
     path: 'admin/email',
     canActivate: [signedInGuard, siteAdminGuard],
