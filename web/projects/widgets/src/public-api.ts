@@ -1,5 +1,7 @@
 /*
- * Public API of NestSlate Widgets: the widget frame and the widget kinds with their brand colours.
+ * Public API of NestSlate Widgets: the widget frame, the widget kinds with their brand colours, and the QR code
+ * shared by the portal (invitations) and the display (NestSlate Connect).
  */
 export * from './lib/widget-kind';
 export * from './lib/widget-tile';
+export * from './lib/qr-code';

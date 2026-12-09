@@ -1,8 +1,7 @@
 import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
-import { provideRouter } from '@angular/router';
-import { routes } from './app.routes';
+import { provideDisplayI18n } from './core/display-i18n';
 
-/** Application-wide providers for NestSlate Display. */
+/** Application-wide providers for NestSlate Display. No router: what to show follows the connection state. */
 export const appConfig: ApplicationConfig = {
-  providers: [provideBrowserGlobalErrorListeners(), provideRouter(routes)],
+  providers: [provideBrowserGlobalErrorListeners(), ...provideDisplayI18n()],
 };

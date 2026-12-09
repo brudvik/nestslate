@@ -46,9 +46,12 @@
         }
       </section>
 
-      @if (isAdmin()) {
-        <ns-invite-member [familyId]="f.id" (invited)="reload()" />
-      }
+      <div class="side">
+        @if (isAdmin()) {
+          <ns-invite-member [familyId]="f.id" (invited)="reload()" />
+        }
+        <ns-family-devices [familyId]="f.id" />
+      </div>
     </div>
   }
   @if (error(); as key) {

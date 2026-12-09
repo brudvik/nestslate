@@ -1,0 +1,63 @@
+<ns-top-bar />
+<main class="page" *transloco="let t">
+  <h1>{{ t('connect.title') }}</h1>
+
+  @if (connectedTo(); as familyId) {
+    <section class="card done">
+      <p class="lead">{{ t('connect.done') }}</p>
+      <div class="buttons">
+        <a class="ns-button" [routerLink]="['/families', familyId]">{{ t('connect.toFamily') }}</a>
+        <button class="ns-button secondary" type="button" (click)="reset()">{{ t('connect.another') }}</button>
+      </div>
+    </section>
+  } @else if (request(); as r) {
+    <section class="card">
+      <p class="hint">{{ t('connect.compare') }}</p>
+      <p class="code">{{ r.code }}</p>
+      <p class="hint">{{ t('connect.deviceInfo', { info: r.deviceInfo || '—' }) }} ·
+        {{ t('connect.expires', { time: (r.expiresAtUtc | date: 'shortTime') }) }}</p>
+
+      @if (!r.problem) {
+        @if (r.families.length) {
+          <form (ngSubmit)="approve()">
+            <label class="check">
+              <input type="checkbox" name="matches" [ngModel]="matches()" (ngModelChange)="matches.set($event)" />
+              {{ t('connect.matches') }}
+            </label>
+            <label for="connect-family">{{ t('connect.family') }}</label>
+            <select id="connect-family" name="family" required [ngModel]="familyId()" (ngModelChange)="familyId.set($event)">
+              <option value="" disabled>{{ t('connect.chooseFamily') }}</option>
+              @for (f of r.families; track f.id) {
+                <option [value]="f.id">{{ f.name }}</option>
+              }
+            </select>
+            <label for="connect-name">{{ t('connect.name') }}</label>
+            <input id="connect-name" name="name" required maxlength="80" [placeholder]="t('connect.namePlaceholder')"
+              [ngModel]="name()" (ngModelChange)="name.set($event)" />
+            <button class="ns-button" type="submit" [disabled]="busy() || !matches() || !familyId() || !name().trim()">
+              {{ t('connect.approve') }}
+            </button>
+          </form>
+        } @else {
+          <p class="ns-error">{{ t('connect.noFamilies') }}</p>
+        }
+      }
+    </section>
+  } @else {
+    <section class="card">
+      <p class="lead">{{ t('connect.lead') }}</p>
+      <form class="row" (ngSubmit)="lookUp()">
+        <div class="grow">
+          <label for="connect-code">{{ t('connect.code') }}</label>
+          <input id="connect-code" name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="9"
+            placeholder="ABCD-EFGH" [ngModel]="typed()" (ngModelChange)="typed.set($event)" />
+        </div>
+        <button class="ns-button" type="submit" [disabled]="busy() || typed().trim().length < 8">{{ t('connect.find') }}</button>
+      </form>
+    </section>
+  }
+
+  @if (error(); as key) {
+    <p class="ns-error" role="alert">{{ t(key) }}</p>
+  }
+</main>

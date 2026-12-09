@@ -150,7 +150,13 @@
     "invitation.invalid_role": "Choose a role.",
     "invitation.name_required": "Enter your name.",
     "invitation.email_taken": "That e-mail address already has an account. Sign in first, then open the link again.",
-    "invitation.site_admin": "The site administrator cannot join families. Use another account."
+    "invitation.site_admin": "The site administrator cannot join families. Use another account.",
+    "pairing.not_found": "No screen is waiting with that code. Check the code on the screen.",
+    "pairing.expired": "The code has expired. The screen shows a new one; scan it again.",
+    "pairing.used": "This screen is already connected.",
+    "device.not_found": "The screen was not found.",
+    "device.name_required": "Give the screen a name.",
+    "device.name_too_long": "The name is too long (at most 80 characters)."
   },
   "families": {
     "title": "Your families",
@@ -212,5 +218,32 @@
     "haveAccount": "Already have NestSlate?",
     "signInFirst": "Sign in first.",
     "title": "Invitation"
+  },
+  "connect": {
+    "title": "Connect a screen",
+    "lead": "Open NestSlate on the tablet or TV. It shows a QR code and a code: scan the QR code with your phone, or type the code here.",
+    "code": "Code from the screen",
+    "find": "Find screen",
+    "compare": "Check that the screen shows this code:",
+    "deviceInfo": "Screen: {{ info }}",
+    "expires": "valid until {{ time }}",
+    "matches": "The code matches the screen in front of me",
+    "family": "Family",
+    "chooseFamily": "Choose family",
+    "name": "Name of the screen",
+    "namePlaceholder": "For example «Kitchen» or «Hallway»",
+    "approve": "Connect screen",
+    "noFamilies": "You are not in a family yet, so there is nothing to connect the screen to.",
+    "done": "The screen is connected and switches over in a moment.",
+    "toFamily": "Go to the family",
+    "another": "Connect another screen"
+  },
+  "devices": {
+    "title": "Screens ({{ count }})",
+    "none": "No screens connected yet.",
+    "pairedBy": "Connected by {{ name }} {{ date }}",
+    "lastSeen": "last seen {{ time }}",
+    "revoke": "Disconnect",
+    "connect": "Connect a screen"
   }
 }

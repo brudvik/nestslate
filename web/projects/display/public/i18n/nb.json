@@ -1,0 +1,21 @@
+{
+  "locked": {
+    "title": "Koble til denne skjermen",
+    "scan": "Skann koden med telefonen",
+    "orOpen": "eller åpne {{ url }} og skriv inn",
+    "step1": "Logg inn i NestSlate på telefonen.",
+    "step2": "Sjekk at koden på telefonen er den samme som her.",
+    "step3": "Velg familie og gi skjermen et navn.",
+    "renews": "Koden byttes hvert femte minutt.",
+    "qrLabel": "QR-kode for å koble til denne skjermen"
+  },
+  "paired": {
+    "device": "Denne skjermen: {{ name }}",
+    "noBoard": "Tilkoblet. Velg en tavle for denne skjermen i NestSlate Studio.",
+    "offline": "Ingen kontakt med NestSlate akkurat nå. Viser det skjermen hadde."
+  },
+  "status": {
+    "starting": "Starter …",
+    "offline": "Får ikke kontakt med NestSlate. Prøver igjen snart …"
+  }
+}

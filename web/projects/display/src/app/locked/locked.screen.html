@@ -1,0 +1,31 @@
+<main class="locked" *transloco="let t">
+  <section class="intro">
+    <img src="brand/nestslate-logo-horizontal-dark.svg" alt="NestSlate" class="logo" />
+    @switch (state.phase()) {
+      @case ('pairing') {
+        <h1>{{ t('locked.title') }}</h1>
+        <ol>
+          <li>{{ t('locked.step1') }}</li>
+          <li>{{ t('locked.step2') }}</li>
+          <li>{{ t('locked.step3') }}</li>
+        </ol>
+      }
+      @case ('offline') {
+        <p class="status" role="status">{{ t('status.offline') }}</p>
+      }
+      @default {
+        <p class="status" role="status">{{ t('status.starting') }}</p>
+      }
+    }
+  </section>
+
+  @if (state.phase() === 'pairing' && state.pairing(); as p) {
+    <section class="code">
+      <p class="scan">{{ t('locked.scan') }}</p>
+      <ns-qr-code [value]="p.link" [label]="t('locked.qrLabel')" />
+      <p class="manual">{{ t('locked.orOpen', { url: manualUrl() }) }}</p>
+      <p class="pairing-code" aria-live="polite">{{ p.code }}</p>
+      <p class="renews">{{ t('locked.renews') }}</p>
+    </section>
+  }
+</main>

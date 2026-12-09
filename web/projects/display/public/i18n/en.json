@@ -1,0 +1,21 @@
+{
+  "locked": {
+    "title": "Connect this screen",
+    "scan": "Scan the code with your phone",
+    "orOpen": "or open {{ url }} and enter",
+    "step1": "Sign in to NestSlate on your phone.",
+    "step2": "Check that the code on your phone matches this screen.",
+    "step3": "Choose the family and give the screen a name.",
+    "renews": "The code changes every five minutes.",
+    "qrLabel": "QR code for connecting this screen"
+  },
+  "paired": {
+    "device": "This screen: {{ name }}",
+    "noBoard": "Connected. Choose a board for this screen in NestSlate Studio.",
+    "offline": "No contact with NestSlate right now. Showing what this screen had."
+  },
+  "status": {
+    "starting": "Starting…",
+    "offline": "Cannot reach NestSlate. Trying again shortly…"
+  }
+}

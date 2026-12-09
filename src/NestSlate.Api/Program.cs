@@ -25,6 +25,8 @@ builder.Services.AddSingleton<SetupCodeFile>();
 builder.Services.AddSingleton<NestSlate.Api.Invitations.InvitationLinks>();
 builder.Services.AddScoped<SessionIssuer>();
 builder.Services.AddSingleton(TimeProvider.System);
+// Enums travel as names ("Admin", "Paired"), which the Angular apps compare against and send back.
+builder.Services.ConfigureHttpJsonOptions(o => o.SerializerOptions.Converters.Add(new System.Text.Json.Serialization.JsonStringEnumConverter()));
 builder.Services.AddSignalR();
 builder.Services.AddSingleton<DisplayConnections>();
 builder.Services.AddSingleton<NestSlate.Application.Abstractions.IDisplayNotifier, DisplayNotifier>();

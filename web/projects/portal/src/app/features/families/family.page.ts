@@ -6,6 +6,7 @@ import { SessionService } from '../../core/auth/session.service';
 import { FamiliesApi, FamilyDetails, FamilyRole, Member } from '../../core/families/families-api';
 import { errorKey } from '../../core/http/api-error';
 import { TopBar } from '../../shared/top-bar';
+import { FamilyDevices } from './family-devices';
 import { InviteMember } from './invite-member';
 
 /**
@@ -14,7 +15,7 @@ import { InviteMember } from './invite-member';
  */
 @Component({
   selector: 'ns-family-page',
-  imports: [DatePipe, RouterLink, TranslocoDirective, TopBar, InviteMember],
+  imports: [DatePipe, RouterLink, TranslocoDirective, TopBar, InviteMember, FamilyDevices],
   templateUrl: './family.page.html',
   styleUrl: './family.page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

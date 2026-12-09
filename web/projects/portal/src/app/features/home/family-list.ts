@@ -25,6 +25,7 @@ import { LanguageService } from '../../core/i18n/language.service';
             </li>
           }
         </ul>
+        <a class="ns-button secondary" routerLink="/connect">{{ t('devices.connect') }}</a>
       } @else if (loaded()) {
         <p class="muted">{{ t(session.isFamilyAdmin() ? 'families.noneAdmin' : 'families.none') }}</p>
       }
@@ -48,6 +49,7 @@ import { LanguageService } from '../../core/i18n/language.service';
       border-radius: var(--ns-radius); background: var(--ns-surface); }
     h2 { font-size: 20px; }
     ul { list-style: none; margin: 0; padding: 0; }
+    ul + a { align-self: flex-start; }
     li a { display: flex; flex-direction: column; padding: 10px 0; border-bottom: 1px solid var(--ns-line); text-decoration: none; color: inherit; }
     small, .muted { color: var(--ns-muted); }
     .muted { margin: 0; }

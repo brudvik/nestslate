@@ -5,8 +5,8 @@ using NestSlate.Application.Display;
 namespace NestSlate.Api.Hubs;
 
 /// <summary>
-/// Real-time channel for NestSlate Display. The display connects with its device token as <c>access_token</c>
-/// (browsers cannot set headers on WebSockets). While pairing it joins <c>pairing:{sessionId}</c> and hears
+/// Real-time channel for NestSlate Display. The display connects with its device token: <c>access_token</c> in the
+/// query on WebSockets, a bearer header on the other transports. While pairing it joins <c>pairing:{sessionId}</c> and hears
 /// <c>paired</c>; once paired it joins <c>device:{deviceId}</c> and hears <c>revoked</c> (and board updates later).
 /// Any other token is disconnected at once. The hub has no methods a display can call.
 /// </summary>
@@ -30,7 +30,10 @@ public sealed class DisplayHub(IDispatcher dispatcher, DisplayConnections connec
     /// <returns>A task.</returns>
     public override async Task OnConnectedAsync()
     {
-        var token = Context.GetHttpContext()?.Request.Query["access_token"].ToString();
+        // WebSockets carry the token in the query (browsers cannot set headers there); long polling and server-sent
+        // events send it as a bearer header.
+        var request = Context.GetHttpContext()?.Request;
+        var token = request is null ? null : Display.DisplayEndpoints.BearerToken(request) ?? request.Query["access_token"].ToString();
         var status = await dispatcher.Query<GetDisplayStatus, DisplayStatus>(new GetDisplayStatus(token), Context.ConnectionAborted);
         switch (status)
         {

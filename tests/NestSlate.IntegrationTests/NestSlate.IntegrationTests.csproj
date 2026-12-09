@@ -13,9 +13,12 @@
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Testcontainers.MySql" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" />
+    <PackageReference Include="Microsoft.AspNetCore.SignalR.Client" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\src\NestSlate.Infrastructure\NestSlate.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\src\NestSlate.Api\NestSlate.Api.csproj" />
     <ProjectReference Include="..\..\src\NestSlate.Application\NestSlate.Application.csproj" />
   </ItemGroup>
 </Project>
