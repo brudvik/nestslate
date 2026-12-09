@@ -5,3 +5,6 @@
 export * from './lib/widget-kind';
 export * from './lib/widget-tile';
 export * from './lib/qr-code';
+export * from './lib/board-layout';
+export * from './lib/clock-widget';
+export * from './lib/board-grid';

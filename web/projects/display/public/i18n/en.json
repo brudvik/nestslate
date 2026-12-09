@@ -17,5 +17,12 @@
   "status": {
     "starting": "Starting…",
     "offline": "Cannot reach NestSlate. Trying again shortly…"
+  },
+  "widgets": {
+    "clock": "Clock",
+    "weather": "Weather · Yr",
+    "calendar": "Calendar",
+    "waste": "Waste collection",
+    "waiting": "Waiting for data…"
   }
 }

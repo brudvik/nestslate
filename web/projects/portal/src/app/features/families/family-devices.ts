@@ -1,7 +1,9 @@
 import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, OnInit, inject, input, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { TranslocoDirective } from '@jsverse/transloco';
+import { DashboardSummary, DashboardsApi } from '../../core/dashboards/dashboards-api';
 import { ConnectedDevice, DevicesApi } from '../../core/devices/devices-api';
 import { errorKey } from '../../core/http/api-error';
 
@@ -11,7 +13,7 @@ import { errorKey } from '../../core/http/api-error';
  */
 @Component({
   selector: 'ns-family-devices',
-  imports: [DatePipe, RouterLink, TranslocoDirective],
+  imports: [DatePipe, FormsModule, RouterLink, TranslocoDirective],
   template: `
     <section class="card" *transloco="let t">
       <h2>{{ t('devices.title', { count: devices().length }) }}</h2>
@@ -27,6 +29,13 @@ import { errorKey } from '../../core/http/api-error';
                 {{ t('devices.lastSeen', { time: (d.lastSeenUtc | date: 'short') }) }}</small>
             </span>
             @if (d.canRevoke) {
+              <select [attr.aria-label]="t('devices.board', { name: d.name })" [disabled]="busy()"
+                [ngModel]="d.dashboardId ?? ''" (ngModelChange)="choose(d, $event)">
+                <option value="">{{ t('devices.noBoard') }}</option>
+                @for (b of boards(); track b.id) {
+                  <option [value]="b.id">{{ b.name }}</option>
+                }
+              </select>
               <button class="ns-button danger" type="button" [disabled]="busy()" (click)="revoke(d)">{{ t('devices.revoke') }}</button>
             }
           </li>
@@ -43,6 +52,7 @@ import { errorKey } from '../../core/http/api-error';
       border-radius: var(--ns-radius); background: var(--ns-surface); }
     h2 { font-size: 20px; }
     ul { list-style: none; margin: 0; padding: 0; align-self: stretch; }
+    select { width: auto; max-width: 14em; }
     li { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 10px 0;
       border-bottom: 1px solid var(--ns-line); }
     .who { display: flex; flex-direction: column; }
@@ -53,12 +63,16 @@ import { errorKey } from '../../core/http/api-error';
 })
 export class FamilyDevices implements OnInit {
   private readonly api = inject(DevicesApi);
+  private readonly dashboards = inject(DashboardsApi);
 
   /** The family. */
   readonly familyId = input.required<string>();
 
   /** Its connected displays. */
   protected readonly devices = signal<ConnectedDevice[]>([]);
+
+  /** The family's boards, to choose from. */
+  protected readonly boards = signal<DashboardSummary[]>([]);
 
   /** Whether the list has loaded once. */
   protected readonly loaded = signal(false);
@@ -95,8 +109,28 @@ export class FamilyDevices implements OnInit {
     }
   }
 
+  /**
+   * Chooses the board a display shows; it switches at once.
+   * @param device The display.
+   * @param dashboardId The board, or an empty string for none.
+   */
+  protected async choose(device: ConnectedDevice, dashboardId: string): Promise<void> {
+    this.busy.set(true);
+    this.error.set(null);
+    try {
+      await this.dashboards.choose(this.familyId(), device.id, dashboardId || null);
+      await this.load();
+    } catch (e) {
+      this.error.set(errorKey(e));
+    } finally {
+      this.busy.set(false);
+    }
+  }
+
   private async load(): Promise<void> {
-    this.devices.set(await this.api.list(this.familyId()));
+    const [devices, boards] = await Promise.all([this.api.list(this.familyId()), this.dashboards.list(this.familyId())]);
+    this.boards.set(boards);
+    this.devices.set(devices);
     this.loaded.set(true);
   }
 }

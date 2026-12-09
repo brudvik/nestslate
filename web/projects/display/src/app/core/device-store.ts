@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { DisplayStatus, PairingStarted } from './display-api';
+import { DisplayBoard, DisplayStatus, PairingStarted } from './display-api';
 
 /** What the display remembers between reloads. */
 export interface StoredDevice {
@@ -9,6 +9,8 @@ export interface StoredDevice {
   pairing?: PairingStarted;
   /** The last status while paired, so the board can show while the server is unreachable. */
   paired?: DisplayStatus;
+  /** The last board, so it keeps showing while the server is unreachable. */
+  board?: DisplayBoard | null;
 }
 
 const KEY = 'nestslate.display';

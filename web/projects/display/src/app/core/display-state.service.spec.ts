@@ -32,7 +32,7 @@ describe('DisplayStateService', () => {
     saved = null;
     TestBed.configureTestingModule({
       providers: [
-        { provide: DisplayApi, useValue: { startPairing: vi.fn(async () => pairing), status: vi.fn(() => status()) } },
+        { provide: DisplayApi, useValue: { startPairing: vi.fn(async () => pairing), status: vi.fn(() => status()), board: vi.fn(async () => null) } },
         { provide: DeviceStore, useValue: { load: () => saved, save: (d: StoredDevice) => (saved = d), clear: () => (saved = null) } },
       ],
     });

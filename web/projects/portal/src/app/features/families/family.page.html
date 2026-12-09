@@ -50,6 +50,7 @@
         @if (isAdmin()) {
           <ns-invite-member [familyId]="f.id" (invited)="reload()" />
         }
+        <ns-family-dashboards [familyId]="f.id" [isAdmin]="isAdmin()" />
         <ns-family-devices [familyId]="f.id" />
       </div>
     </div>

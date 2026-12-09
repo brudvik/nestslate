@@ -1,0 +1,106 @@
+// Studio: palette on the left, the canvas in the middle, the inspector on the right; stacked on narrow screens.
+.studio {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 20px max(3vw, 16px) 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.back {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.name {
+  flex: 1 1 240px;
+
+  input {
+    font-size: 20px;
+    font-weight: 700;
+  }
+}
+
+h1 {
+  flex: 1;
+  font-size: 26px;
+  font-weight: 800;
+}
+
+.state {
+  font-size: 14px;
+  color: var(--ns-muted);
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr) 260px;
+  gap: 20px;
+  align-items: start;
+
+  &.readonly {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.palette,
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid var(--ns-line);
+  border-radius: var(--ns-radius);
+  background: var(--ns-surface);
+}
+
+.palette h2 {
+  font-size: 16px;
+}
+
+.kind {
+  padding: 10px 12px;
+  border: 1px solid var(--ns-line);
+  border-left: 5px solid var(--accent);
+  border-radius: var(--ns-radius-small);
+  background: var(--ns-bg);
+  color: var(--ns-ink);
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.hint {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ns-muted);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@media (max-width: 1100px) {
+  .workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .palette {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+}

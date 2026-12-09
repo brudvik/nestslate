@@ -1,0 +1,63 @@
+// The board at screen proportions on the night background, with faint cell lines while editing.
+.surface {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  border-radius: var(--ns-radius);
+  background: var(--ns-night);
+  color: var(--ns-night-ink);
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  font-size: clamp(10px, 1.4vw, 18px);
+}
+
+.lines {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--ns-dark-text) 8%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--ns-dark-text) 8%, transparent) 1px, transparent 1px);
+  background-size: calc(100% / var(--cols)) calc(100% / var(--rows));
+}
+
+.widget {
+  position: absolute;
+  box-sizing: border-box;
+  padding: 0.35%;
+  cursor: grab;
+  transition: left 80ms, top 80ms, width 80ms, height 80ms;
+
+  nsw-widget-tile {
+    height: 100%;
+  }
+
+  &.selected nsw-widget-tile,
+  &:focus-visible nsw-widget-tile {
+    outline: 3px solid var(--ns-dark-accent);
+    outline-offset: -1px;
+    border-radius: var(--ns-radius);
+  }
+
+  &:active {
+    cursor: grabbing;
+  }
+}
+
+.handle {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  width: 16px;
+  height: 16px;
+  border-right: 3px solid var(--ns-dark-accent);
+  border-bottom: 3px solid var(--ns-dark-accent);
+  border-radius: 0 0 4px;
+  cursor: nwse-resize;
+  opacity: 0;
+}
+
+.widget.selected .handle,
+.widget:hover .handle {
+  opacity: 1;
+}

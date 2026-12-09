@@ -13,6 +13,11 @@ export const routes: Routes = [
     loadComponent: () => import('./features/connect/connect.page').then((m) => m.ConnectPage),
   },
   {
+    path: 'families/:familyId/dashboards/:dashboardId',
+    canActivate: [signedInGuard],
+    loadComponent: () => import('./features/studio/studio.page').then((m) => m.StudioPage),
+  },
+  {
     path: 'families/:id',
     canActivate: [signedInGuard],
     loadComponent: () => import('./features/families/family.page').then((m) => m.FamilyPage),

@@ -42,14 +42,14 @@ public sealed class NestSlateDbContext(DbContextOptions<NestSlateDbContext> opti
     public DbSet<Dashboard> Dashboards => Set<Dashboard>();
 
     /// <summary>
-    /// Every Guid is a UUIDv7 stored as BINARY(16), big-endian; every DateTime is DATETIME(6) in UTC. Character set and
+    /// Every Guid is a UUIDv7 stored as BINARY(16), big-endian; every DateTime is DATETIME(6) in UTC and read back as UTC (<see cref="UtcDateTimeConverter"/>). Character set and
     /// collation come from the database (utf8mb4 / utf8mb4_0900_ai_ci).
     /// </summary>
     /// <param name="configurationBuilder">The model conventions.</param>
     protected override void ConfigureConventions(ModelConfigurationBuilder configurationBuilder)
     {
         configurationBuilder.Properties<Guid>().HaveConversion<GuidToBinaryConverter>().HaveColumnType("binary(16)");
-        configurationBuilder.Properties<DateTime>().HaveColumnType("datetime(6)");
+        configurationBuilder.Properties<DateTime>().HaveConversion<UtcDateTimeConverter>().HaveColumnType("datetime(6)");
     }
 
     /// <summary>

@@ -53,9 +53,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   screen, members the ones they connected; the screen locks at once and shows a new code.
 - NestSlate Display shows the family name and a large clock until NestSlate Studio gives it a board, keeps showing
   it when the server is briefly unreachable, and follows the family's language.
+- NestSlate Studio: family administrators create boards and build them on a 12×8 grid at screen proportions. Widgets
+  are added from a palette, dragged into place and resized from the corner, snapping to cells and never overlapping;
+  position, size and options can also be set with the keyboard. Members see boards read-only.
+- Clock widget (time, optional seconds and date, in the family's time zone and language). Weather, calendar and waste
+  collection can be placed now and get their data in the next version.
+- Each screen can be given a board on the family page. Screens switch at once when given a board or when the board is
+  saved, and draw it full screen.
 
 ### Fixed
 
+- Times from the database (expiry, last seen, saved) were shown an hour wrong in the browser: they are now marked as
+  UTC.
 - The API now sends enums as names (`"Admin"`, `"Member"`). Before, roles arrived as numbers, so family pages never
   showed administrator actions and inviting with a role failed.
 

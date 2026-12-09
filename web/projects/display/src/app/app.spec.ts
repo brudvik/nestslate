@@ -11,6 +11,7 @@ describe('App', () => {
     pairing: signal(null),
     device: signal<{ deviceName: string; familyName: string; locale: string; timeZone: string } | null>(null),
     stale: signal(false),
+    board: signal(null),
     start: vi.fn(async () => undefined),
   };
 

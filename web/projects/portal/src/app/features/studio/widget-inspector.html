@@ -1,0 +1,37 @@
+<section class="inspector" *transloco="let t">
+  <h2>{{ t('widgets.' + widget().kind) }}</h2>
+
+  <fieldset class="cells">
+    <legend>{{ t('studio.position') }}</legend>
+    <label>{{ t('studio.column') }}
+      <input type="number" min="1" [max]="columns" [ngModel]="widget().x + 1" (ngModelChange)="place('x', $event)" />
+    </label>
+    <label>{{ t('studio.row') }}
+      <input type="number" min="1" [max]="rows" [ngModel]="widget().y + 1" (ngModelChange)="place('y', $event)" />
+    </label>
+    <label>{{ t('studio.width') }}
+      <input type="number" [min]="min().w" [max]="columns" [ngModel]="widget().width" (ngModelChange)="place('width', $event)" />
+    </label>
+    <label>{{ t('studio.height') }}
+      <input type="number" [min]="min().h" [max]="rows" [ngModel]="widget().height" (ngModelChange)="place('height', $event)" />
+    </label>
+  </fieldset>
+  @if (refused()) {
+    <p class="ns-error" role="alert">{{ t('studio.noRoom') }}</p>
+  }
+
+  @if (widget().kind === 'clock') {
+    <label class="check">
+      <input type="checkbox" [ngModel]="widget().settings['showSeconds'] === true" (ngModelChange)="setting('showSeconds', $event)" />
+      {{ t('studio.clock.showSeconds') }}
+    </label>
+    <label class="check">
+      <input type="checkbox" [ngModel]="widget().settings['showDate'] !== false" (ngModelChange)="setting('showDate', $event)" />
+      {{ t('studio.clock.showDate') }}
+    </label>
+  } @else {
+    <p class="hint">{{ t('studio.sourcesSoon') }}</p>
+  }
+
+  <button class="ns-button danger" type="button" (click)="removed.emit(widget().id)">{{ t('studio.remove') }}</button>
+</section>

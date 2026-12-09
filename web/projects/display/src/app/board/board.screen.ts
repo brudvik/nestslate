@@ -1,0 +1,28 @@
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { TranslocoDirective } from '@jsverse/transloco';
+import { BoardGrid } from 'widgets';
+import { DisplayStateService } from '../core/display-state.service';
+
+/** The family board, full screen. A small note shows while the server cannot be reached. */
+@Component({
+  selector: 'nsd-board-screen',
+  imports: [TranslocoDirective, BoardGrid],
+  template: `
+    <main class="board" *transloco="let t">
+      <nsw-board-grid [widgets]="state.board()?.widgets ?? []" [timeZone]="state.device()?.timeZone" [locale]="state.device()?.locale" />
+      @if (state.stale()) {
+        <p class="stale" role="status">{{ t('paired.offline') }}</p>
+      }
+    </main>
+  `,
+  styles: `
+    .board { position: relative; height: 100%; padding: 1.6vmin; box-sizing: border-box; background: var(--ns-night);
+      color: var(--ns-night-ink); font-family: var(--ns-font); font-size: clamp(14px, 2.2vmin, 30px); }
+    .stale { position: absolute; right: 2vmin; bottom: 1vmin; margin: 0; font-size: 0.7em; color: var(--ns-dark-accent); }
+  `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class BoardScreen {
+  /** The display's state, read by the template. */
+  protected readonly state = inject(DisplayStateService);
+}

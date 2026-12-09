@@ -2,6 +2,17 @@
 
 Nyeste først. Hver beslutning har dato, hva som ble bestemt og hvorfor.
 
+## 2026-12-09 – NestSlate Studio og tavler
+
+**Bestemt:**
+- **Rutenett 12 × 8** som fyller skjermen, uten rulling. Én layout per tavle i første versjon; egne layouter per skjermtype kommer senere.
+- **Hele layouten lagres samlet** som én JSON-kolonne og sjekkes som helhet: innenfor rutenettet, ingen overlapp, kjente widgets, minstestørrelser, innstillinger som JSON-objekt. Studio bruker de samme reglene, så den lager aldri noe serveren avviser.
+- **Rettigheter:** familieadministratorer lager, endrer og sletter tavler; medlemmer ser dem. Hvilken tavle en skjerm viser, velger administratorer for alle skjermer og medlemmer for skjermer de selv koblet til.
+- **Skjermer får `board` over SignalR** når tavla lagres eller byttes, og henter hele tavla i ett kall (`/api/display/board`).
+- **Widget-innstillinger inneholder aldri hemmeligheter.** Nøkler og private lenker hører til kilder (neste steg).
+
+**Hvorfor:** enkelt å forstå for familier, lett å validere, og én tavle tegnes med ett kall.
+
 ## 2026-12-09 – NestSlate Connect
 
 **Bestemt:**
