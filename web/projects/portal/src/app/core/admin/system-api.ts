@@ -22,6 +22,8 @@ export interface PlatformCounts {
   emailConfigured: boolean;
   /** Whether the MET contact is set. */
   weatherEnabled: boolean;
+  /** Whether the Entur client name is set. */
+  transitEnabled: boolean;
 }
 
 /** NestSlate Admin's overview. */

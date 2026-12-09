@@ -7,7 +7,7 @@ export const BOARD_COLUMNS = 12;
 export const BOARD_ROWS = 8;
 
 /** The kinds a board can hold today, in the order Studio offers them. */
-export const BOARD_KINDS = ['clock', 'weather', 'calendar', 'waste'] as const satisfies readonly WidgetKind[];
+export const BOARD_KINDS = ['clock', 'weather', 'calendar', 'waste', 'power', 'transit'] as const satisfies readonly WidgetKind[];
 
 /** One of {@link BOARD_KINDS}. */
 export type BoardKind = (typeof BOARD_KINDS)[number];
@@ -18,6 +18,8 @@ export const MIN_SIZE: Readonly<Record<BoardKind, { w: number; h: number }>> = {
   weather: { w: 3, h: 2 },
   calendar: { w: 3, h: 3 },
   waste: { w: 2, h: 2 },
+  power: { w: 3, h: 2 },
+  transit: { w: 3, h: 3 },
 };
 
 /** A widget placed on a board, as the API sends and receives it. */

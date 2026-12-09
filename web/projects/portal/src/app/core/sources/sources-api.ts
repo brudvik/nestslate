@@ -35,6 +35,26 @@ export interface Place {
   longitude: number;
 }
 
+/** A stop from Entur, for the transit widget. */
+export interface Stop {
+  /** National stop id, `NSR:StopPlace:…`. */
+  id: string;
+  /** Its name. */
+  name: string;
+  /** Its municipality. */
+  locality: string | null;
+  /** Kinds of stop, for example `onstreetBus` or `railStation`. */
+  modes: string[];
+}
+
+/** The platform-wide source settings. */
+export interface SourceSettings {
+  /** The MET contact, or `null` while weather is off. */
+  metContact: string | null;
+  /** The Entur client name, or `null` while transit is off. */
+  enturClientName: string | null;
+}
+
 /** Typed calls for sources: a family's ICS links, the place search, and the site administrator's MET contact. */
 @Injectable({ providedIn: 'root' })
 export class SourcesApi {
@@ -52,19 +72,21 @@ export class SourcesApi {
   delete = (familyId: string, sourceId: string): Promise<void> =>
     firstValueFrom(this.http.delete<void>(`/api/families/${familyId}/sources/${sourceId}`));
 
-  /** @returns Whether the site administrator has turned weather on. */
-  status = (): Promise<{ weatherEnabled: boolean }> =>
-    firstValueFrom(this.http.get<{ weatherEnabled: boolean }>('/api/sources/status'));
+  /** @returns Whether the site administrator has turned weather and transit on. */
+  status = (): Promise<{ weatherEnabled: boolean; transitEnabled: boolean }> =>
+    firstValueFrom(this.http.get<{ weatherEnabled: boolean; transitEnabled: boolean }>('/api/sources/status'));
+
+  /** @returns Stops matching the text (at most eight). */
+  stops = (q: string): Promise<Stop[]> =>
+    firstValueFrom(this.http.get<Stop[]>('/api/stops', { params: new HttpParams().set('q', q) }));
 
   /** @returns Places matching the text (at most eight). */
   places = (q: string): Promise<Place[]> =>
     firstValueFrom(this.http.get<Place[]>('/api/places', { params: new HttpParams().set('q', q) }));
 
-  /** @returns The MET contact, or `null` while weather is off (site administrator only). */
-  settings = (): Promise<{ metContact: string | null }> =>
-    firstValueFrom(this.http.get<{ metContact: string | null }>('/api/admin/sources'));
+  /** @returns The MET contact and Entur client name (site administrator only). */
+  settings = (): Promise<SourceSettings> => firstValueFrom(this.http.get<SourceSettings>('/api/admin/sources'));
 
-  /** Saves the MET contact (site administrator only). */
-  saveSettings = (metContact: string): Promise<void> =>
-    firstValueFrom(this.http.put<void>('/api/admin/sources', { metContact }));
+  /** Saves the MET contact and Entur client name; empty turns one off (site administrator only). */
+  saveSettings = (settings: SourceSettings): Promise<void> => firstValueFrom(this.http.put<void>('/api/admin/sources', settings));
 }

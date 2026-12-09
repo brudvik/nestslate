@@ -40,7 +40,9 @@
       "source_forbidden_address": "The link points to an address NestSlate does not fetch from.",
       "source_too_large": "The calendar is too large.",
       "source_invalid_ics": "The link is not a calendar NestSlate can read.",
-      "weather_refused": "MET refused the request. Check the contact in Admin."
+      "weather_refused": "MET refused the request. Check the contact in Admin.",
+      "transit_off": "Transit is not set up. The site administrator must enter a client name for Entur.",
+      "transit_refused": "Entur refused the request. Check the client name in Admin."
     },
     "symbol": {
       "thunder": "Thunder",
@@ -55,6 +57,28 @@
       "fair": "Fair",
       "clearsky": "Clear sky",
       "unknown": "Unknown weather"
+    },
+    "power": "Power price",
+    "transit": "Departures · Entur",
+    "powerInfo": {
+      "unit": "øre/kWh",
+      "cheap": "Cheap right now",
+      "normal": "Usual price now",
+      "expensive": "Expensive right now",
+      "coming": "Price for the coming hours",
+      "cheapest": "Cheapest at {{ hour }}: {{ price }} øre",
+      "credit": "Power prices from hvakosterstrommen.no",
+      "none": "No prices for now."
+    },
+    "transitInfo": {
+      "none": "No departures in the next few hours.",
+      "platform": "platform {{ platform }}",
+      "cancelled": "Cancelled",
+      "approx": "approx.",
+      "now": "now",
+      "minutes": "{{ minutes }} min",
+      "late": "late",
+      "credit": "Real time from Entur"
     }
   }
 }

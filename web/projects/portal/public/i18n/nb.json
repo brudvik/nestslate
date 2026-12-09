@@ -178,7 +178,10 @@
     "sources.contact_invalid": "Skriv en e-postadresse eller en nettadresse (https://…).",
     "dashboard.unknown_source": "En widget bruker en kilde som ikke finnes i familien.",
     "device.invalid_locale": "Velg norsk eller engelsk.",
-    "device.invalid_time_zone": "Ukjent tidssone."
+    "device.invalid_time_zone": "Ukjent tidssone.",
+    "sources.client_name_invalid": "Klientnavnet må ha formen «firma-applikasjon», uten mellomrom.",
+    "sources.transit_off": "Kollektivtrafikk er ikke satt opp. Siteadministratoren må legge inn klientnavn til Entur.",
+    "transit.refused": "Entur avviste søket. Sjekk klientnavnet i Admin."
   },
   "families": {
     "title": "Familiene dine",
@@ -302,7 +305,9 @@
       "source_forbidden_address": "Lenken peker til en adresse NestSlate ikke henter fra.",
       "source_too_large": "Kalenderen er for stor.",
       "source_invalid_ics": "Lenken er ikke en kalender NestSlate kan lese.",
-      "weather_refused": "MET avviste forespørselen. Sjekk kontaktinfoen i Admin."
+      "weather_refused": "MET avviste forespørselen. Sjekk kontaktinfoen i Admin.",
+      "transit_off": "Kollektivtrafikk er ikke satt opp. Siteadministratoren må legge inn klientnavn til Entur.",
+      "transit_refused": "Entur avviste forespørselen. Sjekk klientnavnet i Admin."
     },
     "symbol": {
       "thunder": "Torden",
@@ -317,6 +322,28 @@
       "fair": "Lettskyet",
       "clearsky": "Klarvær",
       "unknown": "Ukjent vær"
+    },
+    "power": "Strømpris",
+    "transit": "Avganger · Entur",
+    "powerInfo": {
+      "unit": "øre/kWh",
+      "cheap": "Billig akkurat nå",
+      "normal": "Vanlig pris nå",
+      "expensive": "Dyrt akkurat nå",
+      "coming": "Pris de neste timene",
+      "cheapest": "Billigst kl. {{ hour }}: {{ price }} øre",
+      "credit": "Strømpriser fra hvakosterstrommen.no",
+      "none": "Ingen priser for nå."
+    },
+    "transitInfo": {
+      "none": "Ingen avganger de neste timene.",
+      "platform": "spor {{ platform }}",
+      "cancelled": "Innstilt",
+      "approx": "ca.",
+      "now": "nå",
+      "minutes": "{{ minutes }} min",
+      "late": "forsinket",
+      "credit": "Sanntid fra Entur"
     }
   },
   "studio": {
@@ -350,6 +377,23 @@
       "search": "Søk etter sted, for eksempel «Horten»",
       "results": "Steder",
       "none": "Fant ingen steder med det navnet."
+    },
+    "power": {
+      "area": "Prisområde",
+      "chooseArea": "Velg prisområde …",
+      "NO1": "Øst-Norge",
+      "NO2": "Sør-Norge",
+      "NO3": "Midt-Norge",
+      "NO4": "Nord-Norge",
+      "NO5": "Vest-Norge",
+      "includeVat": "Vis pris med mva. (ikke i Nord-Norge)"
+    },
+    "transit": {
+      "stop": "Holdeplass",
+      "chosen": "Viser avganger fra {{ name }}",
+      "search": "Søk etter holdeplass, for eksempel «Horten stasjon»",
+      "results": "Holdeplasser",
+      "none": "Fant ingen holdeplasser med det navnet."
     }
   },
   "dashboards": {
@@ -371,7 +415,13 @@
     "placeholder": "drift@eksempel.no",
     "hint": "Sendes til api.met.no med hver værforespørsel. Bruk en adresse du som drifter følger med på.",
     "save": "Lagre",
-    "saved": "Lagret. Været hentes innen et minutt for tavler som vises."
+    "saved": "Lagret. Data hentes innen et minutt for tavler som vises.",
+    "enturTitle": "Kollektivtrafikk fra Entur",
+    "enturLead": "Avgangene kommer fra Entur. De ber alle som bruker API-et om å oppgi et klientnavn på formen «firma-applikasjon», så de vet hvem trafikken kommer fra.",
+    "enturOff": "Kollektivtrafikk er av til et klientnavn er lagt inn.",
+    "enturClient": "Klientnavn",
+    "enturPlaceholder": "familienberg-nestslate",
+    "enturHint": "Sendes til Entur som ET-Client-Name med hver forespørsel. La feltet stå tomt for å slå av kollektivtrafikk."
   },
   "sources": {
     "title": "Kalendere og tømming ({{ count }})",
@@ -428,6 +478,8 @@
     "sourcesValue": "{{ total }} lenker, {{ failing }} med feil",
     "lastFetch": "Sist hentet",
     "never": "Aldri. Kjører NestSlate.Workers?",
-    "privacy": "Oversikten viser bare tall. Hva som ligger i familiene, er familienes sak."
+    "privacy": "Oversikten viser bare tall. Hva som ligger i familiene, er familienes sak.",
+    "transit": "Kollektiv (Entur)",
+    "transitOff": "Av, klientnavn mangler under Kilder"
   }
 }

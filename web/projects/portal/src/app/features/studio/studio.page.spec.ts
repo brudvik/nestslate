@@ -15,7 +15,7 @@ describe('StudioPage', () => {
       providers: [
         provideRouter([]),
         { provide: SessionService, useValue: { me: () => null, signedIn: () => false, isSiteAdmin: () => false, signOut: vi.fn() } },
-        { provide: SourcesApi, useValue: { list: vi.fn(async () => []), status: vi.fn(async () => ({ weatherEnabled: true })) } },
+        { provide: SourcesApi, useValue: { list: vi.fn(async () => []), status: vi.fn(async () => ({ weatherEnabled: true, transitEnabled: true })) } },
         {
           provide: DashboardsApi,
           useValue: { get: vi.fn(async () => ({ id: 'd', name: 'Kjøkken', widgets: [], updatedAtUtc: '', canEdit: true })), save },

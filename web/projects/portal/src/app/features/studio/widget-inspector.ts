@@ -3,15 +3,17 @@ import { FormsModule } from '@angular/forms';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { BOARD_COLUMNS, BOARD_ROWS, BoardWidget, Cells, MIN_SIZE, fits } from 'widgets';
 import { FamilySource } from '../../core/sources/sources-api';
+import { ChosenStop, TransitStop } from './transit-stop';
 import { ChosenPlace, WeatherPlace } from './weather-place';
 
 /**
  * Settings for the selected widget: exact position and size (the keyboard way to do what dragging does), the widget's
- * own options (the clock's, the weather widget's place, the calendar or waste source), and removing it. A position that would overlap or leave the grid is refused with a message.
+ * own options (the clock's, the weather widget's place, the calendar or waste source, the power price area, the
+ * transit stop), and removing it. A position that would overlap or leave the grid is refused with a message.
  */
 @Component({
   selector: 'ns-widget-inspector',
-  imports: [FormsModule, TranslocoDirective, WeatherPlace],
+  imports: [FormsModule, TranslocoDirective, WeatherPlace, TransitStop],
   templateUrl: './widget-inspector.html',
   styleUrl: './widget-inspector.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -28,6 +30,12 @@ export class WidgetInspector {
 
   /** Whether weather is turned on for this installation. */
   readonly weatherEnabled = input(true);
+
+  /** Whether transit is turned on for this installation. */
+  readonly transitEnabled = input(true);
+
+  /** The power price areas. */
+  protected readonly areas = ['NO1', 'NO2', 'NO3', 'NO4', 'NO5'] as const;
 
   /** Emitted with the changed widget. */
   readonly changed = output<BoardWidget>();
@@ -51,10 +59,17 @@ export class WidgetInspector {
   });
 
   /** The weather widget's place name, if chosen. */
-  protected readonly placeName = computed(() => {
-    const name = this.widget().settings['placeName'];
-    return typeof name === 'string' ? name : null;
-  });
+  protected readonly placeName = computed(() => this.text('placeName'));
+
+  /**
+   * A text setting of the selected widget.
+   * @param key The setting.
+   * @returns Its value, or `null`.
+   */
+  protected text(key: string): string | null {
+    const value = this.widget().settings[key];
+    return typeof value === 'string' ? value : null;
+  }
 
   /** @returns The minimum size of the selected widget's kind. */
   protected min() {
@@ -87,10 +102,10 @@ export class WidgetInspector {
   }
 
   /**
-   * Changes several settings at once (a chosen place sets name and position together).
+   * Changes several settings at once (a chosen place sets name and position together, a stop its id and name).
    * @param values The new values.
    */
-  protected settings(values: ChosenPlace): void {
+  protected settings(values: ChosenPlace | ChosenStop): void {
     const w = this.widget();
     this.changed.emit({ ...w, settings: { ...w.settings, ...values } });
   }

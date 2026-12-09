@@ -32,4 +32,23 @@ describe('WidgetInspector', () => {
     select.dispatchEvent(new Event('change'));
     expect(changed).toHaveBeenCalledWith(expect.objectContaining({ settings: { sourceId: 'w' } }));
   });
+
+  it('chooses a power price area', () => {
+    TestBed.configureTestingModule({
+      imports: [WidgetInspector, TranslocoTestingModule.forRoot({ langs: { nb: {} } })],
+      providers: [{ provide: SourcesApi, useValue: { stops: vi.fn() } }],
+    });
+    const fixture = TestBed.createComponent(WidgetInspector);
+    fixture.componentRef.setInput('widget', { id: '2', kind: 'power', x: 0, y: 0, width: 3, height: 2, settings: {} });
+    fixture.componentRef.setInput('others', []);
+    const changed = vi.fn();
+    fixture.componentInstance.changed.subscribe(changed);
+    fixture.detectChanges();
+
+    const select = fixture.nativeElement.querySelector('#power-area') as HTMLSelectElement;
+    expect(select.options.length).toBe(6);
+    select.value = 'NO5';
+    select.dispatchEvent(new Event('change'));
+    expect(changed).toHaveBeenCalledWith(expect.objectContaining({ settings: { area: 'NO5' } }));
+  });
 });

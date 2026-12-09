@@ -15,7 +15,8 @@ internal sealed class SourceSettingsConfiguration : IEntityTypeConfiguration<Sou
         b.ToTable("SourceSettings");
         b.HasKey(x => x.Id);
         b.Property(x => x.Id).ValueGeneratedNever();
-        b.Property(x => x.MetContact).HasMaxLength(SourceSettings.MaxContactLength).IsRequired();
+        b.Property(x => x.MetContact).HasMaxLength(SourceSettings.MaxContactLength);
+        b.Property(x => x.EnturClientName).HasMaxLength(SourceSettings.MaxClientNameLength);
         b.Ignore(x => x.DomainEvents);
     }
 }

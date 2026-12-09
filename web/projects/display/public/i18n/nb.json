@@ -40,7 +40,9 @@
       "source_forbidden_address": "Lenken peker til en adresse NestSlate ikke henter fra.",
       "source_too_large": "Kalenderen er for stor.",
       "source_invalid_ics": "Lenken er ikke en kalender NestSlate kan lese.",
-      "weather_refused": "MET avviste forespørselen. Sjekk kontaktinfoen i Admin."
+      "weather_refused": "MET avviste forespørselen. Sjekk kontaktinfoen i Admin.",
+      "transit_off": "Kollektivtrafikk er ikke satt opp. Siteadministratoren må legge inn klientnavn til Entur.",
+      "transit_refused": "Entur avviste forespørselen. Sjekk klientnavnet i Admin."
     },
     "symbol": {
       "thunder": "Torden",
@@ -55,6 +57,28 @@
       "fair": "Lettskyet",
       "clearsky": "Klarvær",
       "unknown": "Ukjent vær"
+    },
+    "power": "Strømpris",
+    "transit": "Avganger · Entur",
+    "powerInfo": {
+      "unit": "øre/kWh",
+      "cheap": "Billig akkurat nå",
+      "normal": "Vanlig pris nå",
+      "expensive": "Dyrt akkurat nå",
+      "coming": "Pris de neste timene",
+      "cheapest": "Billigst kl. {{ hour }}: {{ price }} øre",
+      "credit": "Strømpriser fra hvakosterstrommen.no",
+      "none": "Ingen priser for nå."
+    },
+    "transitInfo": {
+      "none": "Ingen avganger de neste timene.",
+      "platform": "spor {{ platform }}",
+      "cancelled": "Innstilt",
+      "approx": "ca.",
+      "now": "nå",
+      "minutes": "{{ minutes }} min",
+      "late": "forsinket",
+      "credit": "Sanntid fra Entur"
     }
   }
 }

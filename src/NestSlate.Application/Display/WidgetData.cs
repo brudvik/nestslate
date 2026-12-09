@@ -8,8 +8,8 @@ namespace NestSlate.Application.Display;
 
 /// <summary>The data for one widget on a display.</summary>
 /// <param name="Status">
-/// <c>ok</c>, <c>waiting</c> (not fetched yet), <c>no_source</c> (nothing chosen in Studio), <c>weather_off</c> (the
-/// site administrator has not set the MET contact) or an error code; data may still be there from an earlier fetch.
+/// <c>ok</c>, <c>waiting</c> (not fetched yet), <c>no_source</c> (nothing chosen in Studio), <c>weather_off</c> or
+/// <c>transit_off</c> (the site administrator has not set the MET contact or Entur client name) or an error code; data may still be there from an earlier fetch.
 /// </param>
 /// <param name="Data">The data in the widget's shape, or <c>null</c>.</param>
 /// <param name="FetchedAtUtc">When it was fetched.</param>
@@ -27,7 +27,9 @@ internal static class WidgetDataReader
     public static async Task<Dictionary<Guid, WidgetData>> ReadAsync(INestSlateDb db, Guid familyId, IReadOnlyList<WidgetPlacement> widgets,
         CancellationToken ct)
     {
-        var weatherOn = await db.SourceSettings.AnyAsync(ct);
+        var settings = await db.SourceSettings.AsNoTracking().SingleOrDefaultAsync(ct);
+        var weatherOn = settings?.MetContact is not null;
+        var transitOn = settings?.EnturClientName is not null;
         var sources = await db.FamilySources.AsNoTracking().Where(s => s.FamilyId == familyId).ToDictionaryAsync(s => s.Id, ct);
         var keys = new Dictionary<Guid, string?>();
         var result = new Dictionary<Guid, WidgetData>();
@@ -39,6 +41,18 @@ internal static class WidgetDataReader
                 if (place is null) result[w.Id] = new WidgetData("no_source");
                 else if (!weatherOn) result[w.Id] = new WidgetData("weather_off");
                 else keys[w.Id] = place.Key;
+            }
+            else if (w.Kind == "power")
+            {
+                if (WidgetSources.PowerAreaOf(w) is { } area) keys[w.Id] = WidgetSources.PowerKey(area);
+                else result[w.Id] = new WidgetData("no_source");
+            }
+            else if (w.Kind == "transit")
+            {
+                var stop = WidgetSources.StopOf(w);
+                if (stop is null) result[w.Id] = new WidgetData("no_source");
+                else if (!transitOn) result[w.Id] = new WidgetData("transit_off");
+                else keys[w.Id] = WidgetSources.TransitKey(stop);
             }
             else if (w.Kind is "calendar" or "waste")
             {

@@ -2,10 +2,12 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { BOARD_COLUMNS, BOARD_ROWS, BoardWidget } from './board-layout';
 import { CalendarWidget } from './calendar-widget';
+import { PowerWidget } from './power-widget';
+import { TransitWidget } from './transit-widget';
 import { ClockWidget } from './clock-widget';
 import { WasteWidget } from './waste-widget';
 import { WeatherWidget } from './weather-widget';
-import { CalendarData, WasteData, WeatherData, WidgetData, statusKey } from './widget-data';
+import { CalendarData, PowerData, TransitData, WasteData, WeatherData, WidgetData, statusKey } from './widget-data';
 import { WidgetTile } from './widget-tile';
 
 /**
@@ -16,7 +18,7 @@ import { WidgetTile } from './widget-tile';
  */
 @Component({
   selector: 'nsw-board-grid',
-  imports: [TranslocoDirective, ClockWidget, WeatherWidget, CalendarWidget, WasteWidget, WidgetTile],
+  imports: [TranslocoDirective, ClockWidget, WeatherWidget, CalendarWidget, WasteWidget, PowerWidget, TransitWidget, WidgetTile],
   template: `
     <div class="grid" [style.--cols]="columns" [style.--rows]="rows" *transloco="let t">
       @for (w of widgets(); track w.id) {
@@ -36,6 +38,13 @@ import { WidgetTile } from './widget-tile';
               }
               @case ('waste') {
                 <nsw-waste-widget [data]="asWaste(d)" [height]="w.height" [timeZone]="timeZone()" [locale]="locale()" />
+              }
+              @case ('power') {
+                <nsw-power-widget [data]="asPower(d)" [includeVat]="w.settings['includeVat'] !== false" [width]="w.width" [height]="w.height"
+                  [timeZone]="timeZone()" [locale]="locale()" />
+              }
+              @case ('transit') {
+                <nsw-transit-widget [data]="asTransit(d)" [width]="w.width" [height]="w.height" [timeZone]="timeZone()" [locale]="locale()" />
               }
             }
           } @else {
@@ -101,6 +110,24 @@ export class BoardGrid {
    */
   protected asCalendar(d: WidgetData): CalendarData {
     return d.data as CalendarData;
+  }
+
+  /**
+   * Power data, typed for the template.
+   * @param d The widget's data.
+   * @returns The prices.
+   */
+  protected asPower(d: WidgetData): PowerData {
+    return d.data as PowerData;
+  }
+
+  /**
+   * Transit data, typed for the template.
+   * @param d The widget's data.
+   * @returns The departures.
+   */
+  protected asTransit(d: WidgetData): TransitData {
+    return d.data as TransitData;
   }
 
   /**

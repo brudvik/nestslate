@@ -16,8 +16,9 @@ namespace NestSlate.Application.Platform;
 /// <param name="LastFetchUtc">The latest successful fetch of any source, or <c>null</c>; shows whether the workers run.</param>
 /// <param name="EmailConfigured">Whether an e-mail server is set.</param>
 /// <param name="WeatherEnabled">Whether the MET contact is set.</param>
+/// <param name="TransitEnabled">Whether the Entur client name is set.</param>
 public sealed record PlatformCounts(int Families, int Displays, int DisplaysOnline, int Boards, int Sources, int SnapshotsFailing,
-    DateTime? LastFetchUtc, bool EmailConfigured, bool WeatherEnabled);
+    DateTime? LastFetchUtc, bool EmailConfigured, bool WeatherEnabled, bool TransitEnabled);
 
 /// <summary>Counts for NestSlate Admin's overview.</summary>
 public sealed record GetPlatformCounts : IQuery<PlatformCounts>;
@@ -43,6 +44,7 @@ internal sealed class GetPlatformCountsHandler(INestSlateDb db, IClock clock) : 
             await db.SourceSnapshots.CountAsync(s => s.Error != null, ct),
             await db.SourceSnapshots.MaxAsync(s => s.FetchedAtUtc, ct),
             await db.EmailSettings.AnyAsync(ct),
-            await db.SourceSettings.AnyAsync(ct));
+            await db.SourceSettings.AnyAsync(s => s.MetContact != null, ct),
+            await db.SourceSettings.AnyAsync(s => s.EnturClientName != null, ct));
     }
 }
