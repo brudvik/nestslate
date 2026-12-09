@@ -39,17 +39,21 @@ Tilgang følger familien, ikke plattformen. SuperAdmin forvalter kontoer, men se
 
 ## Innlogging
 
-Mål: fra invitasjon til familietavle på under ett minutt. Egen ASP.NET Core Identity, uten passord som standard.
+Mål: fra invitasjon til familietavle på under ett minutt. Egen ASP.NET Core Identity, uten passord.
+
+**Første oppstart:** API-et skriver en oppsettkode til loggen; første person åpner `/setup` og oppretter SiteAdmin med passnøkkel. Deretter er oppsettet stengt; `scripts/reset.ps1` åpner det igjen.
+
+**E-post er valgfritt.** SiteAdmin setter opp SMTP i Admin (passordet krypteres). Uten e-post brukes bare passnøkler og varsler i appen.
 
 1. **Inviter:** administratoren skriver inn navn og e-post, eller viser en invitasjons-QR.
 2. **Åpne:** lenken bekrefter e-posten, så ingen egen verifisering trengs.
-3. **Konto:** Google, Apple, Microsoft eller 6-sifret e-postkode. Navnet er fylt ut.
+3. **Konto:** passnøkkel, eller 6-sifret e-postkode når e-post er satt opp. Navnet er fylt ut.
 4. **Inne:** medlemmet ser tavla med en gang; administratoren får varsel.
 
 - E-postkode i stedet for bare lenke, så det virker når e-posten leses på PC og innloggingen skjer på mobil.
 - Passnøkler etter første innlogging, med den innebygde støtten i Identity 10 (som i Mimir).
 - 90 dagers glidende økt på egen mobil; ny bekreftelse for å slette familie, legge inn API-nøkler eller trekke tilbake alle skjermer.
-- SuperAdmin og familieadministratorer må ha passnøkkel eller tofaktor.
+- SiteAdmin logger inn bare med passnøkkel (økt på maks 8 timer). Familieadministratorer må ha passnøkkel.
 - Barneprofiler uten innlogging (navn, farge, avatar). Besteforeldre kan få begrenset tilgang til én tavle.
 - Vipps Login vurderes i fase 2.
 
@@ -161,7 +165,8 @@ Fargene i husmerket har fast betydning overalt (app, skjerm, e-post):
 ## Veikart
 
 **Fase 1 – Kjernen**
-- Innlogging med e-postkode, Google, Apple, Microsoft og passnøkler
+- Første oppstart i nettleseren, passnøkler og valgfri e-postkode (ferdig)
+- Admin: valgfri e-postserver med kryptert passord (ferdig)
 - Roller, familier og invitasjoner med lenke eller QR
 - NestSlate Connect med tilbaketrekking
 - Studio med rutenett og fire widgets: klokke, vær, kalender (ICS), tømming
@@ -173,7 +178,8 @@ Fargene i husmerket har fast betydning overalt (app, skjerm, e-post):
 - Handleliste og gjøremål med avkryssing på skjerm
 - Google- og Microsoft 365-kalender
 - Flere oppsett per tavle, dag/natt-modus
-- Varsel ved ny enhet, Vipps Login
+- Varsel ved ny enhet, Vipps Login, Google/Apple/Microsoft-innlogging
+- Automatisk oppdatering fra GitHub Releases med sikkerhetskopi og tilbakerulling
 
 **Fase 3 – Smarthus**
 - Home Assistant og Homey: status og enkle brytere

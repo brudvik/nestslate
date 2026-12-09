@@ -1,0 +1,54 @@
+// Passkey card: list rows with name and date, and the add form below.
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 22px;
+  border: 1px solid var(--ns-line);
+  border-radius: var(--ns-radius);
+  background: var(--ns-surface);
+}
+
+h2 {
+  font-size: 20px;
+}
+
+.muted {
+  margin: 0;
+  color: var(--ns-muted);
+}
+
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--ns-line);
+}
+
+li span {
+  display: flex;
+  flex-direction: column;
+}
+
+small {
+  color: var(--ns-muted);
+}
+
+.add {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.add > div {
+  flex: 1 1 220px;
+}

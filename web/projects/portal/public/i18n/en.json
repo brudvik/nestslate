@@ -1,0 +1,102 @@
+{
+  "app": {
+    "name": "NestSlate",
+    "tagline": "One family board, built online, shown on every screen in the house."
+  },
+  "language": {
+    "label": "Language",
+    "nb": "Norsk",
+    "en": "English"
+  },
+  "setup": {
+    "title": "Set up NestSlate",
+    "lead": "Create the site administrator. The site administrator configures NestSlate and creates family administrators, and always signs in with a passkey.",
+    "code": "Setup code",
+    "codeHint": "Shown in the server log when NestSlate starts.",
+    "email": "E-mail address",
+    "emailHint": "Used as your account name. NestSlate does not need to send you e-mail.",
+    "name": "Your name",
+    "submit": "Create passkey and finish",
+    "working": "Waiting for your passkey…",
+    "closed": "Setup is already done. Sign in instead.",
+    "passkeyNote": "Your device will ask you to create a passkey with your fingerprint, face or screen lock."
+  },
+  "signIn": {
+    "title": "Sign in",
+    "lead": "Use the passkey on this device, or get a one-time code by e-mail.",
+    "passkey": "Sign in with passkey",
+    "or": "or",
+    "email": "E-mail address",
+    "sendCode": "Send code",
+    "code": "Code from the e-mail",
+    "codeSent": "If {{email}} has an account, a six-digit code is on its way. It is valid for 10 minutes.",
+    "verify": "Sign in",
+    "otherEmail": "Use another address",
+    "noEmail": "Sign-in by e-mail is not available on this NestSlate. Ask your family administrator for a new invitation if you have lost your passkey."
+  },
+  "home": {
+    "welcome": "Welcome, {{name}}",
+    "lead": "NestSlate Studio is coming here: build your family board and connect screens.",
+    "siteAdminLead": "You are the site administrator. Configure the platform in NestSlate Admin.",
+    "admin": "NestSlate Admin",
+    "signOut": "Sign out"
+  },
+  "passkeys": {
+    "title": "Your passkeys",
+    "lead": "A passkey lets you sign in with your fingerprint, face or screen lock. Add one on each device you use.",
+    "add": "Add passkey on this device",
+    "name": "Name (for example «iPhone»)",
+    "remove": "Remove",
+    "added": "Added {{date}}",
+    "unnamed": "Passkey"
+  },
+  "admin": {
+    "title": "NestSlate Admin",
+    "back": "Back"
+  },
+  "email": {
+    "title": "E-mail server",
+    "lead": "Optional. Without an e-mail server NestSlate runs with passkeys and in-app notifications only. With one, members can also sign in with a one-time code and get notifications by e-mail.",
+    "host": "SMTP server",
+    "port": "Port",
+    "security": "Security",
+    "securityNone": "None (test server only)",
+    "securityStartTls": "STARTTLS (port 587)",
+    "securitySsl": "TLS from the start (port 465)",
+    "userName": "User name",
+    "password": "Password",
+    "passwordKeep": "Leave empty to keep the stored password",
+    "passwordStored": "A password is stored, encrypted.",
+    "fromAddress": "Sender address",
+    "fromName": "Sender name",
+    "save": "Save",
+    "saved": "Saved.",
+    "test": "Send test e-mail to me",
+    "testSent": "Test e-mail sent. Check your inbox.",
+    "notConfigured": "No e-mail server is configured. NestSlate sends no e-mail."
+  },
+  "errors": {
+    "generic": "Something went wrong. Try again.",
+    "network": "Could not reach NestSlate. Check your connection.",
+    "rateLimited": "Too many attempts. Wait a minute and try again.",
+    "passkeyCancelled": "The passkey request was cancelled.",
+    "passkeyUnsupported": "This browser does not support passkeys.",
+    "setup.invalid_code": "The setup code is wrong. Check the server log.",
+    "setup.invalid_email": "Enter a valid e-mail address.",
+    "setup.name_required": "Enter your name.",
+    "setup.email_taken": "That e-mail address is already in use.",
+    "setup.passkey_failed": "The passkey could not be created. Try again.",
+    "auth.invalid_code": "The code is wrong or has expired.",
+    "auth.locked_out": "Too many wrong attempts. Try again in 15 minutes.",
+    "auth.passkey_failed": "The passkey could not be verified.",
+    "auth.email_unavailable": "Sign-in by e-mail is not available.",
+    "passkey.registration_failed": "The passkey could not be added.",
+    "passkey.last_one": "This is your only way to sign in, so it cannot be removed. Add another passkey first.",
+    "email.host_required": "Enter the SMTP server.",
+    "email.port_invalid": "Enter a port between 1 and 65535.",
+    "email.from_invalid": "Enter a valid sender address.",
+    "email.from_name_required": "Enter a sender name.",
+    "email.not_configured": "Save the settings first.",
+    "email.test_failed": "The test e-mail could not be sent. Check the settings."
+  }
+}

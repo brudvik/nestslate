@@ -1,0 +1,49 @@
+<ns-brand-panel />
+<main class="form-side" *transloco="let t">
+  <header><ns-language-picker /></header>
+  <div class="form">
+    <h1>{{ t('signIn.title') }}</h1>
+    <p class="lead">{{ t('signIn.lead') }}</p>
+
+    @if (passkeys) {
+      <button class="ns-button wide" type="button" [disabled]="busy()" (click)="signInWithPasskey()">
+        {{ t('signIn.passkey') }}
+      </button>
+    } @else {
+      <p class="ns-error">{{ t('errors.passkeyUnsupported') }}</p>
+    }
+
+    @if (emailCodes()) {
+      <div class="divider">{{ t('signIn.or') }}</div>
+      @if (step() === 'address') {
+        <form (ngSubmit)="sendCode()">
+          <label for="sign-in-email">{{ t('signIn.email') }}</label>
+          <input id="sign-in-email" name="email" type="email" autocomplete="username" required
+            [ngModel]="email()" (ngModelChange)="email.set($event)" />
+          <button class="ns-button secondary wide" type="submit" [disabled]="busy()" style="margin-top: 12px">
+            {{ t('signIn.sendCode') }}
+          </button>
+        </form>
+      } @else {
+        <form (ngSubmit)="verifyCode()">
+          <p class="lead">{{ t('signIn.codeSent', { email: email() }) }}</p>
+          <label for="sign-in-code" style="margin-top: 12px">{{ t('signIn.code') }}</label>
+          <input id="sign-in-code" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="7" required
+            [ngModel]="code()" (ngModelChange)="code.set($event)" />
+          <button class="ns-button wide" type="submit" [disabled]="busy()" style="margin-top: 12px">
+            {{ t('signIn.verify') }}
+          </button>
+          <button class="ns-button secondary wide" type="button" (click)="otherAddress()" style="margin-top: 8px">
+            {{ t('signIn.otherEmail') }}
+          </button>
+        </form>
+      }
+    } @else {
+      <p class="hint">{{ t('signIn.noEmail') }}</p>
+    }
+
+    @if (error(); as key) {
+      <p class="ns-error" role="alert">{{ t(key) }}</p>
+    }
+  </div>
+</main>

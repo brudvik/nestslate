@@ -3,6 +3,7 @@ using NestSlate.Application.Abstractions;
 
 namespace NestSlate.Application;
 
+/// <summary>Registers the application layer: the dispatcher, the clock and every handler in this assembly.</summary>
 public static class DependencyInjection
 {
     /// <summary>Registers the dispatcher and every command and query handler in this assembly.</summary>

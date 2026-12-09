@@ -1,23 +1,54 @@
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using NestSlate.Application.Abstractions;
 using NestSlate.Domain.Devices;
 using NestSlate.Domain.Families;
+using NestSlate.Domain.Platform;
+using NestSlate.Infrastructure.Identity;
 
 namespace NestSlate.Infrastructure.Persistence;
 
-public sealed class NestSlateDbContext(DbContextOptions<NestSlateDbContext> options) : DbContext(options), INestSlateDb
+/// <summary>
+/// The NestSlate database: ASP.NET Core Identity's tables (accounts, roles, passkeys) and the domain's write model.
+/// MySQL 8.4 through Oracle's provider; see <see cref="DependencyInjection.UseNestSlateMySql"/>.
+/// </summary>
+/// <param name="options">Provider and connection, set up by <see cref="DependencyInjection.AddInfrastructure"/>.</param>
+public sealed class NestSlateDbContext(DbContextOptions<NestSlateDbContext> options)
+    : IdentityDbContext<NestSlateUser, NestSlateRole, Guid>(options), INestSlateDb
 {
+    /// <inheritdoc />
     public DbSet<Family> Families => Set<Family>();
+
+    /// <inheritdoc />
     public DbSet<Device> Devices => Set<Device>();
 
+    /// <inheritdoc />
+    public DbSet<EmailSettings> EmailSettings => Set<EmailSettings>();
+
+    /// <summary>
+    /// Every Guid is a UUIDv7 stored as BINARY(16), big-endian; every DateTime is DATETIME(6) in UTC. Character set and
+    /// collation come from the database (utf8mb4 / utf8mb4_0900_ai_ci).
+    /// </summary>
+    /// <param name="configurationBuilder">The model conventions.</param>
     protected override void ConfigureConventions(ModelConfigurationBuilder configurationBuilder)
     {
-        // Every Guid is a UUIDv7 stored as BINARY(16), big-endian. Character set and collation come from the database
-        // (utf8mb4 / utf8mb4_0900_ai_ci, created by deploy/mysql/init locally and by the DBA on the server).
         configurationBuilder.Properties<Guid>().HaveConversion<GuidToBinaryConverter>().HaveColumnType("binary(16)");
         configurationBuilder.Properties<DateTime>().HaveColumnType("datetime(6)");
     }
 
-    protected override void OnModelCreating(ModelBuilder modelBuilder)
-        => modelBuilder.ApplyConfigurationsFromAssembly(typeof(NestSlateDbContext).Assembly);
+    /// <summary>
+    /// Builds Identity's model (passkey data as a JSON column, see <see cref="PasskeyDataJson"/>), then applies every
+    /// <c>IEntityTypeConfiguration</c> in this assembly.
+    /// </summary>
+    /// <param name="builder">The model builder.</param>
+    protected override void OnModelCreating(ModelBuilder builder)
+    {
+        base.OnModelCreating(builder);
+        builder.Ignore<IdentityPasskeyData>();
+        builder.Entity<IdentityUserPasskey<Guid>>().Property(p => p.Data)
+            .HasConversion(PasskeyDataJson.Converter, PasskeyDataJson.Comparer)
+            .HasColumnType("json");
+        builder.ApplyConfigurationsFromAssembly(typeof(NestSlateDbContext).Assembly);
+    }
 }

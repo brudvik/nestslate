@@ -1,0 +1,35 @@
+<ns-brand-panel />
+<main class="form-side" *transloco="let t">
+  <header><ns-language-picker /></header>
+  <form class="form" (ngSubmit)="submit()">
+    <h1>{{ t('setup.title') }}</h1>
+    <p class="lead">{{ t('setup.lead') }}</p>
+
+    <div>
+      <label for="setup-code">{{ t('setup.code') }}</label>
+      <input id="setup-code" name="code" autocomplete="off" autocapitalize="characters" required
+        [ngModel]="code()" (ngModelChange)="code.set($event)" />
+      <p class="hint">{{ t('setup.codeHint') }}</p>
+    </div>
+    <div>
+      <label for="setup-email">{{ t('setup.email') }}</label>
+      <input id="setup-email" name="email" type="email" autocomplete="username webauthn" required
+        [ngModel]="email()" (ngModelChange)="email.set($event)" />
+      <p class="hint">{{ t('setup.emailHint') }}</p>
+    </div>
+    <div>
+      <label for="setup-name">{{ t('setup.name') }}</label>
+      <input id="setup-name" name="name" autocomplete="name" required
+        [ngModel]="name()" (ngModelChange)="name.set($event)" />
+    </div>
+
+    @if (error(); as key) {
+      <p class="ns-error" role="alert">{{ t(key) }}</p>
+    }
+
+    <button class="ns-button wide" type="submit" [disabled]="busy()">
+      {{ busy() ? t('setup.working') : t('setup.submit') }}
+    </button>
+    <p class="hint">{{ t('setup.passkeyNote') }}</p>
+  </form>
+</main>

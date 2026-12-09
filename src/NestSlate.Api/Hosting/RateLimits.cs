@@ -1,0 +1,22 @@
+using System.Threading.RateLimiting;
+
+namespace NestSlate.Api.Hosting;
+
+/// <summary>Rate-limit policies. Sign-in and setup endpoints are limited per client address to slow down guessing.</summary>
+public static class RateLimits
+{
+    /// <summary>Policy for sign-in and setup: 10 requests per minute per client address.</summary>
+    public const string Auth = "auth";
+
+    /// <summary>Registers the policies.</summary>
+    /// <param name="services">The service collection.</param>
+    /// <returns>The same service collection.</returns>
+    public static IServiceCollection AddNestSlateRateLimits(this IServiceCollection services) =>
+        services.AddRateLimiter(o =>
+        {
+            o.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+            o.AddPolicy(Auth, http => RateLimitPartition.GetFixedWindowLimiter(
+                http.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+                _ => new FixedWindowRateLimiterOptions { PermitLimit = 10, Window = TimeSpan.FromMinutes(1), QueueLimit = 0 }));
+        });
+}

@@ -27,9 +27,26 @@
               {
                 "glob": "**/*",
                 "input": "projects/portal/public"
+              },
+              {
+                "glob": "*.svg",
+                "input": "brand/svg",
+                "output": "brand"
+              },
+              {
+                "glob": "*",
+                "input": "brand/ico",
+                "output": "icons"
               }
             ],
-            "styles": ["projects/portal/src/styles.scss"]
+            "styles": [
+              "projects/portal/src/styles.scss"
+            ],
+            "stylePreprocessorOptions": {
+              "includePaths": [
+                "styles"
+              ]
+            }
           },
           "configurations": {
             "production": {
@@ -65,7 +82,11 @@
               "buildTarget": "portal:build:development"
             }
           },
-          "defaultConfiguration": "development"
+          "defaultConfiguration": "development",
+          "options": {
+            "proxyConfig": "projects/portal/proxy.conf.json",
+            "port": 4200
+          }
         },
         "test": {
           "builder": "@angular/build:unit-test"
@@ -93,9 +114,26 @@
               {
                 "glob": "**/*",
                 "input": "projects/display/public"
+              },
+              {
+                "glob": "*.svg",
+                "input": "brand/svg",
+                "output": "brand"
+              },
+              {
+                "glob": "*",
+                "input": "brand/ico",
+                "output": "icons"
               }
             ],
-            "styles": ["projects/display/src/styles.scss"]
+            "styles": [
+              "projects/display/src/styles.scss"
+            ],
+            "stylePreprocessorOptions": {
+              "includePaths": [
+                "styles"
+              ]
+            }
           },
           "configurations": {
             "production": {
@@ -131,7 +169,10 @@
               "buildTarget": "display:build:development"
             }
           },
-          "defaultConfiguration": "development"
+          "defaultConfiguration": "development",
+          "options": {
+            "port": 4300
+          }
         },
         "test": {
           "builder": "@angular/build:unit-test"

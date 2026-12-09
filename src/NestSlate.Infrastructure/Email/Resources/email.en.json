@@ -1,0 +1,6 @@
+{
+  "signInCode.subject": "Your NestSlate sign-in code: {code}",
+  "signInCode.body": "Hi {name},\n\nYour sign-in code for NestSlate is:\n\n    {code}\n\nIt is valid for {minutes} minutes and can be used once. If you did not try to sign in, you can ignore this e-mail.\n\nNestSlate",
+  "testEmail.subject": "Test e-mail from NestSlate",
+  "testEmail.body": "This is a test e-mail from NestSlate Admin. If you can read it, the e-mail server is set up correctly.\n\nNestSlate"
+}
