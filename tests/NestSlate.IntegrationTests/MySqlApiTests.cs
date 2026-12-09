@@ -87,6 +87,7 @@ public sealed class MySqlApiTests(MySqlFixture mysql) : IClassFixture<MySqlFixtu
     [InlineData("GET", "/api/admin/sources")]
     [InlineData("PUT", "/api/admin/sources")]
     [InlineData("GET", "/api/places?q=Horten")]
+    [InlineData("GET", "/api/stops?q=Horten")]
     public async Task Admin_and_source_endpoints_need_sign_in(string method, string path)
     {
         await using var api = Api();
