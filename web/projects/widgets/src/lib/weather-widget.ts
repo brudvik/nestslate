@@ -1,0 +1,116 @@
+import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { TranslocoPipe } from '@jsverse/transloco';
+import { WeatherData, localeTag } from './widget-data';
+import { weatherSymbol } from './weather-symbol';
+
+/**
+ * The weather widget (data from MET Norway, shown as Yr): temperature and weather now, then the next hours when the
+ * tile is wide enough and the next days when it is tall enough. MET's terms require the credit, so it is always
+ * shown. Temperatures are rounded; text scales with the tile.
+ */
+@Component({
+  selector: 'nsw-weather-widget',
+  imports: [TranslocoPipe],
+  template: `
+    @let w = data();
+    <div class="weather">
+      <div class="now">
+        <span class="icon" aria-hidden="true">{{ symbol(w.now.symbol).icon }}</span>
+        <span class="temp" [class.cold]="w.now.temperature < 0">{{ round(w.now.temperature) }}°</span>
+        <span class="words">
+          {{ symbol(w.now.symbol).key | transloco }}
+          @if (placeName()) { <span class="place">· {{ placeName() }}</span> }
+        </span>
+      </div>
+      @if (width() >= 4) {
+        <ol class="hours">
+          @for (h of w.hours.slice(0, width() >= 6 ? 6 : 3); track h.time) {
+            <li><span class="label">{{ hour(h.time) }}</span><span aria-hidden="true">{{ symbol(h.symbol).icon }}</span>
+              <span [class.cold]="h.temperature < 0">{{ round(h.temperature) }}°</span></li>
+          }
+        </ol>
+      }
+      @if (height() >= 3) {
+        <ol class="days">
+          @for (d of w.days; track d.date) {
+            <li><span class="label">{{ weekday(d.date) }}</span><span aria-hidden="true">{{ symbol(d.symbol).icon }}</span>
+              <span>{{ round(d.min) }}° / {{ round(d.max) }}°</span></li>
+          }
+        </ol>
+      }
+      <small class="credit">{{ 'widgets.weatherCredit' | transloco }}</small>
+    </div>
+  `,
+  styles: `
+    :host { display: block; height: 100%; container-type: size; }
+    .weather { height: 100%; display: flex; flex-direction: column; gap: 0.6em; }
+    .now { display: flex; align-items: center; gap: 0.3em; flex-wrap: wrap; }
+    .icon { font-size: min(22cqw, 40cqh); line-height: 1; }
+    .temp { font-size: min(22cqw, 40cqh); font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+    .cold { color: var(--ns-calendar); }
+    .words { flex-basis: 100%; color: color-mix(in srgb, var(--ns-dark-text) 78%, transparent); }
+    .place { opacity: 0.8; }
+    ol { list-style: none; margin: 0; padding: 0; display: flex; gap: 0.5em; }
+    .hours li { flex: 1; display: grid; justify-items: center; gap: 0.1em; font-variant-numeric: tabular-nums; }
+    .days { flex-direction: column; gap: 0.25em; }
+    .days li { display: grid; grid-template-columns: 1fr auto auto; gap: 0.6em; align-items: center; }
+    .label { color: color-mix(in srgb, var(--ns-dark-text) 65%, transparent); text-transform: capitalize; }
+    .credit { margin-top: auto; font-size: 0.65em; opacity: 0.6; }
+  `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class WeatherWidget {
+  /** The forecast. */
+  readonly data = input.required<WeatherData>();
+
+  /** The place name chosen in Studio. */
+  readonly placeName = input<string | null | undefined>(null);
+
+  /** Tile width in columns: hours appear from 4. */
+  readonly width = input(3);
+
+  /** Tile height in rows: days appear from 3. */
+  readonly height = input(2);
+
+  /** The family's time zone. */
+  readonly timeZone = input<string | null | undefined>(null);
+
+  /** The family's language. */
+  readonly locale = input<string | null | undefined>('nb');
+
+  private readonly hourFormat = computed(() =>
+    new Intl.DateTimeFormat(localeTag(this.locale()), { hour: '2-digit', timeZone: this.timeZone() ?? undefined }));
+
+  private readonly dayFormat = computed(() =>
+    new Intl.DateTimeFormat(localeTag(this.locale()), { weekday: 'short', timeZone: 'UTC' }));
+
+  /** The emoji and key for a symbol code. */
+  protected readonly symbol = weatherSymbol;
+
+  /**
+   * A temperature without decimals, never «-0».
+   * @param value Degrees.
+   * @returns The rounded value.
+   */
+  protected round(value: number): number {
+    return Math.round(value) || 0;
+  }
+
+  /**
+   * The hour of a time step.
+   * @param time UTC time.
+   * @returns For example «14».
+   */
+  protected hour(time: string): string {
+    return this.hourFormat().format(new Date(time));
+  }
+
+  /**
+   * The short weekday of a date.
+   * @param date `yyyy-MM-dd`.
+   * @returns For example «tor.».
+   */
+  protected weekday(date: string): string {
+    return this.dayFormat().format(new Date(`${date}T12:00:00Z`));
+  }
+}

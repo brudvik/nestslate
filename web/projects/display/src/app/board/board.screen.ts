@@ -9,7 +9,7 @@ import { DisplayStateService } from '../core/display-state.service';
   imports: [TranslocoDirective, BoardGrid],
   template: `
     <main class="board" *transloco="let t">
-      <nsw-board-grid [widgets]="state.board()?.widgets ?? []" [timeZone]="state.device()?.timeZone" [locale]="state.device()?.locale" />
+      <nsw-board-grid [widgets]="state.board()?.widgets ?? []" [data]="state.board()?.data ?? {}" [timeZone]="state.device()?.timeZone" [locale]="state.device()?.locale" />
       @if (state.stale()) {
         <p class="stale" role="status">{{ t('paired.offline') }}</p>
       }

@@ -4,6 +4,7 @@ import { RouterLink } from '@angular/router';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { BOARD_KINDS, BoardKind, BoardWidget, Cells, WIDGET_ACCENT, firstFreeSpot } from 'widgets';
 import { DashboardsApi } from '../../core/dashboards/dashboards-api';
+import { FamilySource, SourcesApi } from '../../core/sources/sources-api';
 import { errorKey } from '../../core/http/api-error';
 import { TopBar } from '../../shared/top-bar';
 import { StudioCanvas } from './studio-canvas';
@@ -23,6 +24,7 @@ import { WidgetInspector } from './widget-inspector';
 })
 export class StudioPage implements OnInit {
   private readonly api = inject(DashboardsApi);
+  private readonly sourcesApi = inject(SourcesApi);
 
   /** The family, from the route. */
   readonly familyId = input.required<string>();
@@ -51,6 +53,12 @@ export class StudioPage implements OnInit {
   /** Whether a request is running. */
   protected readonly busy = signal(false);
 
+  /** The family's sources, for calendar and waste widgets. */
+  protected readonly sources = signal<FamilySource[]>([]);
+
+  /** Whether weather is turned on for this installation. */
+  protected readonly weatherEnabled = signal(true);
+
   /** Translation key of the last error, or `null`. */
   protected readonly error = signal<string | null>(null);
 
@@ -73,6 +81,13 @@ export class StudioPage implements OnInit {
       this.name.set(board.name);
       this.widgets.set(board.widgets);
       this.canEdit.set(board.canEdit);
+      // The inspector's choices; a failure here should not stop the board from loading.
+      const [sources, status] = await Promise.all([
+        this.sourcesApi.list(this.familyId()).catch(() => []),
+        this.sourcesApi.status().catch(() => ({ weatherEnabled: true })),
+      ]);
+      this.sources.set(sources);
+      this.weatherEnabled.set(status.weatherEnabled);
     });
   }
 

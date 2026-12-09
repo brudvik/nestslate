@@ -1,15 +1,17 @@
-import { ChangeDetectionStrategy, Component, input, output, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input, output, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { BOARD_COLUMNS, BOARD_ROWS, BoardWidget, Cells, MIN_SIZE, fits } from 'widgets';
+import { FamilySource } from '../../core/sources/sources-api';
+import { ChosenPlace, WeatherPlace } from './weather-place';
 
 /**
  * Settings for the selected widget: exact position and size (the keyboard way to do what dragging does), the widget's
- * own options, and removing it. A position that would overlap or leave the grid is refused with a message.
+ * own options (the clock's, the weather widget's place, the calendar or waste source), and removing it. A position that would overlap or leave the grid is refused with a message.
  */
 @Component({
   selector: 'ns-widget-inspector',
-  imports: [FormsModule, TranslocoDirective],
+  imports: [FormsModule, TranslocoDirective, WeatherPlace],
   templateUrl: './widget-inspector.html',
   styleUrl: './widget-inspector.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -20,6 +22,12 @@ export class WidgetInspector {
 
   /** The other widgets, to check for overlap. */
   readonly others = input.required<readonly BoardWidget[]>();
+
+  /** The family's sources, to choose from. */
+  readonly sources = input<readonly FamilySource[]>([]);
+
+  /** Whether weather is turned on for this installation. */
+  readonly weatherEnabled = input(true);
 
   /** Emitted with the changed widget. */
   readonly changed = output<BoardWidget>();
@@ -35,6 +43,18 @@ export class WidgetInspector {
 
   /** Grid size, for the inputs' limits. */
   protected readonly rows = BOARD_ROWS;
+
+  /** The sources that fit the selected widget: calendars for the calendar, waste calendars for waste. */
+  protected readonly choices = computed(() => {
+    const kind = this.widget().kind === 'waste' ? 'Waste' : 'Calendar';
+    return this.sources().filter((s) => s.kind === kind);
+  });
+
+  /** The weather widget's place name, if chosen. */
+  protected readonly placeName = computed(() => {
+    const name = this.widget().settings['placeName'];
+    return typeof name === 'string' ? name : null;
+  });
 
   /** @returns The minimum size of the selected widget's kind. */
   protected min() {
@@ -64,5 +84,14 @@ export class WidgetInspector {
   protected setting(key: string, value: unknown): void {
     const w = this.widget();
     this.changed.emit({ ...w, settings: { ...w.settings, [key]: value } });
+  }
+
+  /**
+   * Changes several settings at once (a chosen place sets name and position together).
+   * @param values The new values.
+   */
+  protected settings(values: ChosenPlace): void {
+    const w = this.widget();
+    this.changed.emit({ ...w, settings: { ...w.settings, ...values } });
   }
 }

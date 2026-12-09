@@ -33,6 +33,11 @@ export const routes: Routes = [
     canActivate: [signedInGuard, siteAdminGuard],
     loadComponent: () => import('./features/admin/email-settings.page').then((m) => m.EmailSettingsPage),
   },
+  {
+    path: 'admin/sources',
+    canActivate: [signedInGuard, siteAdminGuard],
+    loadComponent: () => import('./features/admin/source-settings.page').then((m) => m.SourceSettingsPage),
+  },
   { path: '', pathMatch: 'full', canActivate: [signedInGuard], loadComponent: () => import('./features/home/home.page').then((m) => m.HomePage) },
   { path: '**', redirectTo: '' },
 ];

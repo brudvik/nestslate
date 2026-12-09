@@ -1,29 +1,45 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { BOARD_COLUMNS, BOARD_ROWS, BoardWidget } from './board-layout';
+import { CalendarWidget } from './calendar-widget';
 import { ClockWidget } from './clock-widget';
+import { WasteWidget } from './waste-widget';
+import { WeatherWidget } from './weather-widget';
+import { CalendarData, WasteData, WeatherData, WidgetData, statusKey } from './widget-data';
 import { WidgetTile } from './widget-tile';
 
 /**
  * Draws a board: a 12×8 grid that fills its container, each widget in its tile. Used by NestSlate Display (full
- * screen) and by Studio's preview. Widgets whose data comes from sources show a waiting note until data arrives.
- * Headings use the host app's translation keys `widgets.*`.
+ * screen) and by Studio's preview. Widgets whose data comes from sources draw it from {@link BoardGrid.data}; until
+ * there is data they show why (waiting, no source chosen, weather not set up, or the fetch error). Headings and
+ * notes use the host app's translation keys `widgets.*`.
  */
 @Component({
   selector: 'nsw-board-grid',
-  imports: [TranslocoDirective, ClockWidget, WidgetTile],
+  imports: [TranslocoDirective, ClockWidget, WeatherWidget, CalendarWidget, WasteWidget, WidgetTile],
   template: `
     <div class="grid" [style.--cols]="columns" [style.--rows]="rows" *transloco="let t">
       @for (w of widgets(); track w.id) {
         <nsw-widget-tile [kind]="w.kind" [heading]="w.kind === 'clock' ? '' : t('widgets.' + w.kind)"
           [style.grid-column]="w.x + 1 + ' / span ' + w.width" [style.grid-row]="w.y + 1 + ' / span ' + w.height">
-          @switch (w.kind) {
-            @case ('clock') {
-              <nsw-clock-widget [settings]="w.settings" [timeZone]="timeZone()" [locale]="locale()" />
+          @let d = data()[w.id];
+          @if (w.kind === 'clock') {
+            <nsw-clock-widget [settings]="w.settings" [timeZone]="timeZone()" [locale]="locale()" />
+          } @else if (d?.data) {
+            @switch (w.kind) {
+              @case ('weather') {
+                <nsw-weather-widget [data]="asWeather(d)" [placeName]="placeName(w)" [width]="w.width" [height]="w.height"
+                  [timeZone]="timeZone()" [locale]="locale()" />
+              }
+              @case ('calendar') {
+                <nsw-calendar-widget [data]="asCalendar(d)" [width]="w.width" [height]="w.height" [timeZone]="timeZone()" [locale]="locale()" />
+              }
+              @case ('waste') {
+                <nsw-waste-widget [data]="asWaste(d)" [height]="w.height" [timeZone]="timeZone()" [locale]="locale()" />
+              }
             }
-            @default {
-              <p class="waiting">{{ t('widgets.waiting') }}</p>
-            }
+          } @else {
+            <p class="waiting">{{ t(statusKey(d?.status ?? 'waiting')) }}</p>
           }
         </nsw-widget-tile>
       }
@@ -42,6 +58,9 @@ export class BoardGrid {
   /** The widgets to draw. */
   readonly widgets = input.required<readonly BoardWidget[]>();
 
+  /** Data for the widgets that use a source, by widget id. */
+  readonly data = input<Readonly<Record<string, WidgetData>>>({});
+
   /** The family's time zone. */
   readonly timeZone = input<string | null | undefined>(null);
 
@@ -53,4 +72,43 @@ export class BoardGrid {
 
   /** Grid rows, for the template. */
   protected readonly rows = BOARD_ROWS;
+
+  /** The translation key of a status, for the template. */
+  protected readonly statusKey = statusKey;
+
+  /**
+   * The place name a weather widget was given in Studio.
+   * @param w The widget.
+   * @returns The name, or nothing.
+   */
+  protected placeName(w: BoardWidget): string | null {
+    return typeof w.settings['placeName'] === 'string' ? w.settings['placeName'] : null;
+  }
+
+  /**
+   * Weather data, typed for the template.
+   * @param d The widget's data.
+   * @returns The forecast.
+   */
+  protected asWeather(d: WidgetData): WeatherData {
+    return d.data as WeatherData;
+  }
+
+  /**
+   * Calendar data, typed for the template.
+   * @param d The widget's data.
+   * @returns The events.
+   */
+  protected asCalendar(d: WidgetData): CalendarData {
+    return d.data as CalendarData;
+  }
+
+  /**
+   * Waste data, typed for the template.
+   * @param d The widget's data.
+   * @returns The pickups.
+   */
+  protected asWaste(d: WidgetData): WasteData {
+    return d.data as WasteData;
+  }
 }
