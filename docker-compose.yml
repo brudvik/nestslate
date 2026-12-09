@@ -1,0 +1,51 @@
+# Kun lokal utvikling. Ikke brukt på serveren (der kjører MySQL 8.4 på port 3308 ved siden av 5.7).
+# Bruk: kopier .env.example til .env, så `docker compose up -d --wait`.
+# Portene kolliderer ikke med lokal MySQL 5.7 (3306/3307) eller Mimir (3310, 1025/8025).
+name: nestslate
+
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: nestslate-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${NS_DB_ROOT_PASSWORD:?Sett NS_DB_ROOT_PASSWORD i .env}
+      # Lokal utviklerbruker for API og workers (appsettings.Development.json). Ikke hemmelig: porten er bundet til 127.0.0.1.
+      NS_DB_APP_PASSWORD: ${NS_DB_APP_PASSWORD:-dev-only-not-secret}
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_0900_ai_ci
+    ports:
+      - "127.0.0.1:${NS_DB_PORT:-3311}:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./deploy/mysql/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-p$${MYSQL_ROOT_PASSWORD}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      # Første oppstart initialiserer datakatalogen (midlertidig server, så omstart): feilede sjekker da teller ikke.
+      start_period: 90s
+      start_interval: 3s
+
+  mailpit:
+    # Fanger all utgående e-post lokalt: invitasjoner, innloggingskoder, varsel om ny enhet. UI: http://localhost:8026
+    image: axllent/mailpit:v1.34.1
+    container_name: nestslate-mailpit
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${NS_SMTP_PORT:-1026}:1025"
+      - "127.0.0.1:${NS_MAIL_UI_PORT:-8026}:8025"
+
+  redis:
+    # Valgfri: SignalR-backplane og delt cache med flere API-noder. Start med `--profile scale`.
+    profiles: ["scale"]
+    image: redis:8.8.6-alpine
+    container_name: nestslate-redis
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${NS_REDIS_PORT:-6380}:6379"
+
+volumes:
+  mysql-data:

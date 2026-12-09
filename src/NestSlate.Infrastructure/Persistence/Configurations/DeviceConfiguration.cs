@@ -1,0 +1,23 @@
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using NestSlate.Domain.Devices;
+using NestSlate.Domain.Families;
+
+namespace NestSlate.Infrastructure.Persistence.Configurations;
+
+internal sealed class DeviceConfiguration : IEntityTypeConfiguration<Device>
+{
+    public void Configure(EntityTypeBuilder<Device> b)
+    {
+        b.ToTable("Devices", t => t.HasCheckConstraint("CK_Devices_Revoked",
+            "(`RevokedAtUtc` IS NULL AND `RevokedBy` IS NULL) OR (`RevokedAtUtc` IS NOT NULL AND `RevokedBy` IS NOT NULL)"));
+        b.HasKey(x => x.Id);
+        b.Property(x => x.Name).HasMaxLength(80).IsRequired();
+        b.Property(x => x.TokenHash).HasColumnType("binary(32)").IsRequired();
+        b.HasIndex(x => x.TokenHash).IsUnique();
+        b.HasIndex(x => new { x.FamilyId, x.RevokedAtUtc });
+        b.HasOne<Family>().WithMany().HasForeignKey(x => x.FamilyId).OnDelete(DeleteBehavior.Cascade);
+        b.Ignore(x => x.DomainEvents);
+        b.Ignore(x => x.IsActive);
+    }
+}

@@ -1,0 +1,17 @@
+GIMP Palette
+Name: NestSlate
+Columns: 4
+#
+ 32  45  69  navy
+117  64 172  slate-purple
+ 80  65 215  indigo
+251 118  87  coral
+255 148  80  orange
+255 185  84  weather
+ 64 142 241  calendar
+ 21 151 127  waste
+140 113 226  agenda
+255 255 255  white
+ 16  24  39  dark-background
+241 245 252  dark-text
+191 164 255  dark-accent

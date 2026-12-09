@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NestSlate konsept</title>
+<meta name="claude:search" content="Design-konsept og løsningsforslag for NestSlate, en nettbasert familietavle der familier bygger dashboard med datakilder som vær, kalender, søppeltømming og strømpriser, og kobler nettbrett og TV-skjermer til med QR-kode. Siden har en interaktiv demo av QR-tilkobling og tilbaketrekking, rollemodell, passordløs innlogging, arkitektur i .NET med CQRS og Angular, datamodell, designsystem og veikart. Ligner et produktkonsept eller en teknisk løsningsbeskrivelse.">
+<link rel="icon" href="assets/nestslate-favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: et produktkonsept og en teknisk løsningsbeskrivelse for et utviklerteam og beslutningstakere
+   IDEA NestSlate selv: siden oppfører seg som produktet, med husmerkets fire fargede ruter som rød tråd
+   PICTURE en levende demo øverst: nettbrett i låst QR-modus + mobil som godkjenner og trekker tilbake
+   COLOUR merkevarens palett: natt #101827 og navy, lilla/indigo som ledende, widgetfarger gul, blå, grønn, lilla
+   TYPE Plus Jakarta Sans 800 for titler, 400/500 for tekst
+   LAYOUT mørkt toppfelt med tittel over nettbrett + mobil side om side; under 600px stables nettbrett, mobil, tekst */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#101827);--ink:light-dark(#1a2236,#f1f5fc);--mut:light-dark(#5a6378,#a7b0c4);
+--panel:light-dark(#f5f3fc,#172036);--line:light-dark(#e2def0,#2a3550);--acc:light-dark(#7540ac,#bfa4ff);
+--night:#101827;--navy:#202d45;--indigo:#5041d7;--purple:#7540ac;--coral:#fb7657;--orange:#ff9450;
+--wx:#ffb954;--cal:#408ef1;--bin:#15977f;--ag:#8c71e2}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+img{max-width:100%}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h2{font-size:clamp(26px,3.2vw,36px);font-weight:800;margin-bottom:12px}
+h3{font-size:19px;font-weight:700;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}
+a{color:var(--acc)}
+.band{padding-block:clamp(32px,4.5vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.lead{font-size:17px;color:var(--mut)}
+.scroll{overflow-x:auto}
+pre{overflow-x:auto;background:var(--night);color:#e4e8f5;border-radius:12px;padding:16px 18px;font:13.5px/1.55 ui-monospace,Consolas,monospace;margin:0}
+code{overflow-wrap:anywhere}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;background:color-mix(in srgb,var(--c,var(--acc)) 16%,transparent);color:var(--ink);white-space:nowrap}
+.chip::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--c,var(--acc))}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:700}
+td.c,th.c{text-align:center}
+.y{color:var(--bin);font-weight:800}.n{color:var(--mut)}
+/* header */
+.hero{background:var(--night);color:#f1f5fc;padding-bottom:clamp(36px,5vw,72px)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:clamp(20px,3vw,36px)}
+.top img{height:44px;width:auto}
+.top span{color:#a7b0c4;font-size:14px}
+.hero h1{font-size:clamp(32px,4.6vw,52px);font-weight:800;max-width:18ch}
+.hero .lead{color:#c3cadb;margin-top:14px;max-width:62ch}
+.htxt{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:end;margin-bottom:28px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.stats div{border-top:2px solid #3a4560;padding-top:8px;font-size:14px;color:#a7b0c4}
+.stats b{display:block;font-size:24px;color:#fff;font-weight:800}
+.stage{display:grid;grid-template-columns:minmax(0,3fr) minmax(220px,1fr);gap:clamp(16px,2.5vw,32px);align-items:center}
+/* tablet */
+.tab{background:linear-gradient(160deg,#2a3550,#0a0f1a);border-radius:28px;padding:14px;box-shadow:0 2px 0 #3d4866 inset,0 24px 50px -24px #000}
+.scr{aspect-ratio:16/10;border-radius:16px;overflow:hidden;background:#0d1424;container-type:inline-size;position:relative}
+.lock{position:absolute;inset:0;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:5cqw;padding:6cqw;background:radial-gradient(circle at 80% 10%,#2b2466,#0d1424 60%);transition:opacity .4s}
+.qr{width:30cqw;background:#fff;border-radius:2cqw;padding:1.6cqw}
+.qr svg{display:block;width:100%;height:auto}
+.lock img{width:9cqw;margin-bottom:2cqw}
+.lock h4{font-size:4.2cqw;line-height:1.1;margin:0 0 2cqw;color:#fff;font-weight:800}
+.lock p{font-size:2cqw;color:#b9c1d6;margin:0 0 1.4cqw}
+.code{font-size:3.6cqw;font-weight:800;letter-spacing:.12em;color:#bfa4ff}
+.dash{position:absolute;inset:0;padding:2.2cqw;display:grid;gap:1.4cqw;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:auto 1fr 1fr;grid-template-areas:"clk wx wx bin" "cal cal pwr pwr" "cal cal trn shp";background:#0d1424;color:#eef1f8;opacity:0;transition:opacity .4s}
+.on .dash{opacity:1}.on .lock{opacity:0;pointer-events:none}
+.t{background:#18213a;border-radius:1.4cqw;padding:1.4cqw 1.6cqw;font-size:1.65cqw;line-height:1.35;overflow:hidden;border-top:.4cqw solid var(--c)}
+.t h5{margin:0 0 .8cqw;font-size:1.45cqw;color:#a7b0c4;font-weight:700}
+.clk{grid-area:clk;border-top-color:transparent;background:none;padding-left:.4cqw}
+.clk b{display:block;font-size:6cqw;line-height:1;font-weight:800}
+.wx{grid-area:wx;display:grid;grid-template-columns:auto minmax(0,1fr);gap:1.6cqw;align-items:center}
+.wx .tmp{font-size:5.4cqw;font-weight:800;line-height:1}
+.hrs{display:flex;gap:1.2cqw;color:#c3cadb}.hrs span{white-space:nowrap}
+.bin{grid-area:bin}.cal{grid-area:cal}.pwr{grid-area:pwr}.trn{grid-area:trn}.shp{grid-area:shp}
+.row{display:flex;justify-content:space-between;gap:1cqw;padding:.45cqw 0;border-bottom:1px solid #26304a}
+.row:last-child{border:0}.row i{font-style:normal;color:#a7b0c4;white-space:nowrap}
+.bars{display:flex;align-items:flex-end;gap:.35cqw;height:9cqw;margin-top:.8cqw}
+.bars span{flex:1;background:#3a4363;border-radius:.3cqw .3cqw 0 0}.bars span.now{background:var(--coral)}
+.big{font-size:3cqw;font-weight:800}
+.lng{position:absolute;right:1.6cqw;top:1.4cqw;display:flex;gap:.6cqw;z-index:3}
+.lng button{font-family:inherit;font-weight:700;font-size:1.4cqw;line-height:1;padding:.6cqw .9cqw;border-radius:.8cqw;border:0;background:#26304a;color:#c3cadb;cursor:pointer}
+.lng button[aria-pressed=true]{background:#bfa4ff;color:#101827}
+/* phone */
+.ph{background:linear-gradient(160deg,#2a3550,#0a0f1a);border-radius:36px;padding:10px;max-width:280px;width:100%;justify-self:center;box-shadow:0 24px 50px -24px #000}
+.pscr{background:#fff;color:#1a2236;border-radius:28px;min-height:440px;padding:18px 16px;display:flex;flex-direction:column;gap:10px}
+.pbar{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:#5a6378}
+.pscr h6{font-size:19px;margin:6px 0 2px;line-height:1.15}
+.pscr p{font-size:14px;color:#5a6378;margin:0}
+.fld{display:flex;justify-content:space-between;gap:8px;font-size:14px;padding:9px 0;border-bottom:1px solid #eceaf4}
+.fld b{text-align:right}
+.btn{font-family:inherit;font-weight:700;font-size:15px;line-height:1;min-height:44px;border-radius:12px;border:0;padding:0 16px;cursor:pointer;background:var(--purple);color:#fff;width:100%}
+.btn.sec{background:#efeaf8;color:#4a2d78}
+.btn.red{background:#fde8e3;color:#a8341b}
+.btn:focus-visible,.lng button:focus-visible,.nav a:focus-visible{outline:3px solid #ffb954;outline-offset:2px}
+.vf{flex:1;border-radius:18px;background:#1a2236;display:grid;place-items:center;min-height:200px}
+.vf div{width:60%;aspect-ratio:1;border:3px solid #bfa4ff;border-radius:14px}
+.dev{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #eceaf4;font-size:14px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--bin);margin-right:6px}
+.log{margin-top:14px;font-size:14px;color:#a7b0c4;min-height:1.6em}
+.log b{color:#ffb954}
+/* nav */
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .in{display:flex;gap:4px;overflow-x:auto;padding:6px max(5vw,16px)}
+.nav a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;font-weight:700;padding:10px 12px;border-radius:10px}
+.nav a:hover{background:var(--panel)}
+/* products */
+.prods{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
+.prod{border-radius:16px;padding:18px;background:var(--panel);border:1px solid var(--line);position:relative;overflow:hidden}
+.prod b{display:block;font-size:17px}.prod b em{font-style:normal;color:var(--c)}
+.prod p{font-size:15px;color:var(--mut);margin:6px 0 0}
+.prod::after{content:"";position:absolute;right:-18px;top:-18px;width:56px;height:56px;border-radius:14px;background:var(--c);opacity:.22;transform:rotate(12deg)}
+/* roles */
+.ladder{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0 26px}
+.ladder div{border-radius:14px;padding:14px;color:#fff;background:var(--c)}
+.ladder b{display:block;font-size:16px}.ladder span{font-size:13.5px;opacity:.92}
+/* flow */
+.lanes th{font-size:14px;color:var(--ink)}
+.lanes td{font-size:14.5px}
+.lanes td.k{font-weight:800;white-space:nowrap;color:var(--acc)}
+.mk{display:inline-block;background:color-mix(in srgb,var(--c) 15%,transparent);border-left:3px solid var(--c);padding:4px 8px;border-radius:6px}
+/* studio mock */
+.studio{display:grid;grid-template-columns:200px minmax(0,1fr) 220px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel)}
+.studio aside{padding:14px;border-right:1px solid var(--line);font-size:14px}
+.studio aside:last-child{border-right:0;border-left:1px solid var(--line)}
+.studio h4{margin:0 0 10px;font-size:14px;color:var(--mut)}
+.pal{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;background:var(--bg);border:1px solid var(--line);margin-bottom:6px;cursor:grab;font-weight:500}
+.pal i{width:12px;height:12px;border-radius:3px;background:var(--c)}
+.canvas{padding:14px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:54px;gap:8px;background-image:radial-gradient(var(--line) 1.2px,transparent 1.2px);background-size:22px 22px}
+.w{border-radius:12px;background:var(--bg);border:1px solid var(--line);border-top:4px solid var(--c);padding:8px 10px;font-size:13px;font-weight:700}
+.w.sel{outline:2px dashed var(--acc);outline-offset:2px}
+.w.ghost{border:2px dashed var(--c);background:color-mix(in srgb,var(--c) 10%,transparent);color:var(--mut)}
+.prop{font-size:13.5px}.prop label{display:block;color:var(--mut);margin:10px 0 3px}
+.prop .v{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 9px}
+/* arch */
+.layers{display:grid;gap:10px}
+.lay{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:stretch}
+.lay>b{display:flex;align-items:center;font-size:14px;color:var(--mut)}
+.boxes{display:flex;flex-wrap:wrap;gap:8px}
+.bx{flex:1 1 160px;border-radius:12px;padding:10px 12px;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--c);font-size:14px}
+.bx b{display:block;font-size:15px}
+.bx span{color:var(--mut)}
+.sw{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:10px}
+.sw div{border-radius:12px;overflow:hidden;border:1px solid var(--line);font-size:13.5px}
+.sw i{display:block;height:56px;background:var(--c)}
+.sw span{display:block;padding:7px 10px}
+.phase{border-left:4px solid var(--c);padding:4px 0 4px 16px;margin-bottom:18px}
+.phase ul,.card ul{margin:6px 0 0;padding-left:20px}
+.phase li,.card li{margin-bottom:4px}
+.copy{float:right;font-family:inherit;font-weight:700;font-size:13px;line-height:1;padding:8px 12px;min-height:34px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;margin-bottom:8px}
+.note{font-size:13.5px;color:var(--mut)}
+footer{background:var(--night);color:#a7b0c4;font-size:14px}
+footer img{height:34px;width:auto;margin-bottom:8px}
+@media(max-width:980px){.studio{grid-template-columns:minmax(0,1fr)}.studio aside{border:0!important;border-bottom:1px solid var(--line)!important}.studio aside:first-child{display:flex;flex-wrap:wrap;gap:6px}.studio aside:first-child h4{width:100%}.pal{margin:0}.htxt{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.stage,.grid2,.grid3{grid-template-columns:minmax(0,1fr)}.ladder{grid-template-columns:repeat(2,minmax(0,1fr))}.lay{grid-template-columns:minmax(0,1fr)}.canvas{grid-template-columns:repeat(3,minmax(0,1fr))}.canvas .w{grid-column:span 3!important}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:7px 5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mut);font-weight:700;text-align:left}.stats b{font-size:20px}.tab{border-radius:18px;padding:8px}}
+@media(prefers-reduced-motion:reduce){.lock,.dash{transition:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band hero">
+ <div class="in">
+  <div class="top"><img src="assets/nestslate-logo-horizontal-dark.svg" alt="NestSlate"><span>Design-konsept og løsningsforslag · desember 2026</span></div>
+  <div class="htxt">
+   <div>
+    <h1>Én familietavle, bygget på nett, vist på alle skjermer i huset</h1>
+    <p class="lead">Familien setter sammen tavla i NestSlate Studio. En skjerm i gangen viser en QR-kode til et familiemedlem skanner den, og låser seg igjen i samme sekund tilgangen trekkes tilbake. Prøv det under.</p>
+   </div>
+   <div class="stats">
+    <div><b>7</b>produktmoduler</div>
+    <div><b>4</b>roller</div>
+    <div><b>&lt;1 s</b>fra tilbaketrekking til låst skjerm</div>
+   </div>
+  </div>
+  <div class="stage">
+   <div>
+    <div class="tab"><div class="scr" id="scr">
+     <div class="lng" role="group" aria-label="Språk på skjermen"><button type="button" data-l="nb" aria-pressed="true">NO</button><button type="button" data-l="en" aria-pressed="false">EN</button></div>
+     <div class="lock" id="lock"></div>
+     <div class="dash" id="dash"></div>
+    </div></div>
+    <div class="log" id="log" aria-live="polite"></div>
+   </div>
+   <div class="ph"><div class="pscr" id="phone"></div></div>
+  </div>
+ </div>
+</header>
+
+<nav class="nav" aria-label="Seksjoner"><div class="in">
+ <a href="#moduler">Moduler</a><a href="#roller">Roller</a><a href="#innlogging">Innlogging</a><a href="#connect">Connect</a><a href="#studio">Studio</a><a href="#kilder">Kilder</a><a href="#arkitektur">Arkitektur</a><a href="#datamodell">Datamodell</a><a href="#sprak">Språk</a><a href="#design">Designsystem</a><a href="#veikart">Veikart</a><a href="#risiko">Risiko</a>
+</div></nav>
+
+<main>
+<section class="band" id="moduler"><div class="in">
+ <h2>Sju moduler, ett merke</h2>
+ <p class="lead">Navnene brukes likt i kode, dokumentasjon og grensesnitt, slik at et Angular-bibliotek, et .NET-prosjekt og en menyoppføring heter det samme.</p>
+ <div class="prods" id="prods"></div>
+</div></section>
+
+<section class="band" id="roller" style="background:var(--panel)"><div class="in">
+ <h2>Tilgang følger familien, ikke plattformen</h2>
+ <p class="lead">SuperAdmin forvalter kontoer, men ser ikke innholdet i familiene. Supporttilgang gis tidsbegrenset av familieadministratoren og logges.</p>
+ <div class="ladder">
+  <div style="--c:var(--navy)"><b>SuperAdmin</b><span>Oppretter familieadministratorer, ser drift og kvoter</span></div>
+  <div style="--c:var(--purple)"><b>Familieadministrator</b><span>Oppretter familier, inviterer medlemmer, eier kilder</span></div>
+  <div style="--c:var(--indigo)"><b>Familiemedlem</b><span>Ser og bruker tavler, kobler til skjermer</span></div>
+  <div style="--c:var(--bin)"><b>Skjerm</b><span>Enhet uten bruker, leser én tavle med eget token</span></div>
+ </div>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>Handling</th><th class="c">SuperAdmin</th><th class="c">Familieadmin</th><th class="c">Medlem</th><th class="c">Skjerm</th></tr></thead>
+  <tbody id="perm"></tbody>
+ </table></div>
+ <p class="note" style="margin-top:10px">«Valgfritt» betyr at familieadministratoren gir rettigheten per medlem, for eksempel «kan redigere tavler». En administrator kan ha flere familier, og en bruker kan være medlem i flere familier.</p>
+</div></section>
+
+<section class="band" id="innlogging"><div class="in">
+ <h2>Innlogging: fra invitasjon til familietavle på under ett minutt</h2>
+ <div class="grid2">
+  <p class="lead">Det som stopper familier er ikke sikkerhet, men passord som glemmes, skjemaer og apper som må lastes ned. Forslaget er egen ASP.NET Core Identity uten passord som standard: e-postkode, «Logg inn med Google, Apple eller Microsoft», og passnøkkel etter første innlogging.</p>
+  <p class="lead">Egen Identity gir ingen kostnad per aktiv bruker, data og innloggingsside under eget merke, og full kontroll over invitasjonsflyten. Entra External ID eller Auth0 passer bedre for bedriftskunder, og kan kobles på senere som ekstern innlogging uten å bygge om.</p>
+ </div>
+ <div class="scroll" style="margin-top:20px"><table class="lanes">
+  <thead><tr><th>Steg</th><th>Familieadministrator</th><th>Nytt familiemedlem</th></tr></thead>
+  <tbody>
+   <tr><td class="k">Inviter</td><td><span class="mk" style="--c:var(--purple)">Skriver inn navn og e-post, eller viser en invitasjons-QR på mobilen</span></td><td></td></tr>
+   <tr><td class="k">Åpne</td><td></td><td><span class="mk" style="--c:var(--indigo)">Trykker lenken. Invitasjonen bekrefter e-posten, så det trengs ingen egen verifisering</span></td></tr>
+   <tr><td class="k">Konto</td><td></td><td><span class="mk" style="--c:var(--indigo)">Velger Google, Apple, Microsoft eller e-postkode. Navnet er fylt ut fra invitasjonen</span></td></tr>
+   <tr><td class="k">Inne</td><td><span class="mk" style="--c:var(--bin)">Får varsel om at medlemmet er med</span></td><td><span class="mk" style="--c:var(--bin)">Ser familietavla med en gang, og får tilbud om passnøkkel til neste gang</span></td></tr>
+  </tbody>
+ </table></div>
+ <div class="grid3" style="margin-top:24px">
+  <div class="card"><h3>Uten passord</h3><ul><li>E-postkode på 6 siffer i stedet for bare lenke, så det virker når e-posten leses på PC og innloggingen skjer på mobil</li><li>Passnøkler med den innebygde støtten i Identity 10, som i Mimir</li><li>Passord kan velges, men tilbys ikke først</li></ul></div>
+  <div class="card"><h3>Lange økter, ekstra sjekk ved store endringer</h3><ul><li>90 dagers glidende økt på egen mobil</li><li>Ny bekreftelse for å slette familie, legge inn API-nøkler eller trekke tilbake alle skjermer</li><li>SuperAdmin og familieadministratorer må ha passnøkkel eller tofaktor</li></ul></div>
+  <div class="card"><h3>Barn og resten av familien</h3><ul><li>Barneprofiler uten innlogging: navn, farge og avatar til kalender og gjøremål</li><li>Besteforeldre kan inviteres med begrenset tilgang til én tavle</li><li>Vipps Login vurderes i fase 2, siden de fleste i Norge allerede bruker Vipps</li></ul></div>
+ </div>
+</div></section>
+
+<section class="band" id="connect" style="background:var(--panel)"><div class="in">
+ <h2>NestSlate Connect: koden alene gir ingen tilgang</h2>
+ <div class="grid2">
+  <p class="lead">En skjerm får bare data etter at en innlogget person i familien har godkjent den. QR-koden er en kortlivet invitasjon til å godkjenne, ikke en nøkkel. Tokenet skjermen får lagres bare som hash i databasen, og hver forespørsel sjekker at enheten ikke er trukket tilbake.</p>
+  <p class="lead">Den største risikoen er QR-bytte: noen viser sin egen skjerm sin kode til et familiemedlem og får familiens tavle. Derfor viser godkjenningen skjermens kode og enhetsinfo, ber om bekreftelse på at de stemmer, og varsler familieadministratoren om hver ny enhet.</p>
+ </div>
+ <div class="scroll" style="margin-top:20px"><table class="lanes">
+  <thead><tr><th>Steg</th><th>NestSlate Display (skjerm)</th><th>API og SignalR</th><th>Mobil (innlogget medlem)</th></tr></thead>
+  <tbody id="flow"></tbody>
+ </table></div>
+ <div class="grid3" style="margin-top:24px">
+  <div class="card"><h3>Paringskode</h3><ul><li>8 tegn, base32 uten O/0/I/1</li><li>Gyldig 5 minutter, fornyes automatisk</li><li>Rate-limit per IP og per kode</li><li>Engangsbruk, bundet til skjermens sesjonshemmelighet</li></ul></div>
+  <div class="card"><h3>Enhetstoken</h3><ul><li>256 bit tilfeldig, lagres som SHA-256-hash</li><li>Kun lesetilgang til én tavle i én familie</li><li>Roteres ved hver ny tilkobling og hver 30. dag</li><li>Lagres i IndexedDB på skjermen</li></ul></div>
+  <div class="card"><h3>Tilbaketrekking</h3><ul><li>SignalR sender «revoked» og lukker forbindelsen</li><li>Mellomvare avviser tokenet på alle kall</li><li>Frakoblet skjerm låses ved neste kontakt</li><li>Valgfri grense: lås etter 24 t uten kontakt</li></ul></div>
+ </div>
+</div></section>
+
+<section class="band" id="studio"><div class="in">
+ <h2>NestSlate Studio: dra inn en widget, velg kilde, ferdig</h2>
+ <p class="lead">Tavla er et rutenett med 12 kolonner som skaleres til skjermen. Hver widget har en minste og største størrelse, og et skjema som bygger innstillingene automatisk. En tavle kan ha egne oppsett for liggende nettbrett, TV og stående skjerm.</p>
+ <div class="studio" style="margin-top:18px;background:var(--bg)">
+  <aside><h4>Widgets</h4><div id="pal" style="display:contents"></div></aside>
+  <div class="canvas" id="canvas"></div>
+  <aside class="prop"><h4>Innstillinger: Avganger</h4>
+   <label>Kilde</label><div class="v">Entur · Kollektivtrafikk</div>
+   <label>Holdeplass</label><div class="v">Storgata (2 retninger)</div>
+   <label>Vis</label><div class="v">Neste 4 avganger, skjul under 2 min</div>
+   <label>Oppdatering</label><div class="v">Hvert 30. sekund</div>
+   <label>På delte skjermer</label><div class="v">Vis</div>
+  </aside>
+ </div>
+ <p class="note" style="margin-top:10px">Eksempeltavle. Personlige widgets, som en privat kalender, kan merkes «skjul på delte skjermer» slik at de bare vises i appen.</p>
+</div></section>
+
+<section class="band" id="kilder" style="background:var(--panel)"><div class="in">
+ <h2>NestSlate Sources: hentes på serveren, aldri fra skjermen</h2>
+ <p class="lead">Alle kilder hentes av bakgrunnsjobber, caches og sendes ferdig til skjermene. Da holdes API-nøkler og private kalenderlenker på serveren, kvoter respekteres, og 20 skjermer gir ett kall i stedet for 20.</p>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>Kilde</th><th>Widget</th><th>Hentes fra</th><th>Intervall</th><th>Merknad</th></tr></thead>
+  <tbody id="src"></tbody>
+ </table></div>
+</div></section>
+
+<section class="band" id="arkitektur"><div class="in">
+ <h2>Arkitektur: CQRS i .NET, sanntid med SignalR, to Angular-apper</h2>
+ <p class="lead">Skrivesiden går gjennom kommandoer med domenelogikk og validering. Lesesiden bygger ferdige tavle-pakker per skjerm, som caches og skyves ut når noe endres. En skjerm gjør aldri mer enn ett kall for å tegne hele tavla.</p>
+ <div class="layers" id="layers" style="margin-top:18px"></div>
+ <div class="grid2" style="margin-top:28px">
+  <div>
+   <h3>Kommandoer og spørringer</h3>
+   <p>Hver handling er én klasse med én handler. Eksempler: <code>CreateFamily</code>, <code>InviteMember</code>, <code>SaveDashboardLayout</code>, <code>ApprovePairing</code>, <code>RevokeDevice</code>; spørringer som <code>GetDisplayPayload</code> og <code>GetFamilyDevices</code>. Domenehendelser skrives til en outbox-tabell i samme transaksjon og publiseres av en bakgrunnstjeneste, slik at ingen tilbaketrekking går tapt om prosessen restarter.</p>
+   <p>MediatR har kommersiell lisens fra versjon 13. Forslaget er en tynn egen dispatcher (et par hundre linjer) med pipeline for validering, logging og transaksjon.</p>
+  </div>
+  <div>
+   <button class="copy" type="button" data-c="code1">Kopier</button>
+<pre id="code1">public sealed record RevokeDevice(Guid FamilyId, Guid DeviceId) : ICommand;
+
+internal sealed class RevokeDeviceHandler(
+    NestSlateDb db, ICurrentUser user, IClock clock) : ICommandHandler&lt;RevokeDevice&gt;
+{
+    public async Task Handle(RevokeDevice cmd, CancellationToken ct)
+    {
+        var device = await db.Devices.SingleAsync(
+            d =&gt; d.Id == cmd.DeviceId &amp;&amp; d.FamilyId == cmd.FamilyId, ct);
+
+        user.Demand(Permission.ManageDevices, cmd.FamilyId);
+        device.Revoke(user.Id, clock.UtcNow);   // legger DeviceRevoked i outbox
+        await db.SaveChangesAsync(ct);
+    }
+}
+
+// Outbox-publisher -&gt; DisplayHub:
+// Clients.Group($"device:{id}").SendAsync("revoked") + Abort()</pre>
+  </div>
+ </div>
+ <div class="grid2" style="margin-top:28px">
+  <div>
+   <h3>Kildetilkoblinger som programtillegg</h3>
+   <p>Hver kilde er en klasse som beskriver innstillingene sine som JSON Schema. Studio bygger skjemaet automatisk, og nye kilder kan legges til uten å endre resten av løsningen.</p>
+   <button class="copy" type="button" data-c="code2">Kopier</button>
+<pre id="code2">public interface ISourceProvider
+{
+    string Key { get; }                    // "yr", "ics", "entur" ...
+    JsonSchema ConfigSchema { get; }
+    TimeSpan DefaultRefresh { get; }
+    Task&lt;SourceResult&gt; FetchAsync(SourceConfig cfg, CancellationToken ct);
+}</pre>
+  </div>
+  <div>
+   <h3>Løsningsstruktur</h3>
+<pre>NestSlate.sln
+├─ src/NestSlate.Domain          entiteter, regler, hendelser
+├─ src/NestSlate.Application     kommandoer, spørringer, dispatcher
+├─ src/NestSlate.Infrastructure  EF Core, MySQL, outbox, e-post
+├─ src/NestSlate.Sources         ISourceProvider per kilde
+├─ src/NestSlate.Api             ASP.NET Core, auth, SignalR-hub
+├─ src/NestSlate.Workers         henting av kilder, outbox
+└─ web/                          Angular-arbeidsområde
+   ├─ apps/portal                Studio + Admin
+   ├─ apps/display               lett PWA for skjermer
+   └─ libs/widgets, ui, i18n, api-client</pre>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="datamodell" style="background:var(--panel)"><div class="in">
+ <h2>Datamodell: familien er grensen for alt</h2>
+ <p class="lead">Alle tabeller med familieinnhold har <code>FamilyId</code>, og EF Core har et globalt filter på den. Da kan ikke en feil i en spørring lekke data mellom familier.</p>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>Tabell</th><th>Viktige felt</th><th>Formål</th></tr></thead>
+  <tbody id="dm"></tbody>
+ </table></div>
+ <div class="grid2" style="margin-top:20px">
+ <div class="card"><h3>MySQL 8.4 LTS</h3>
+  <ul>
+   <li>Oracles <code>MySql.EntityFrameworkCore</code> med EF Core 10, som i Mimir. Pomelo har ingen EF Core 10-versjon.</li>
+   <li><code>utf8mb4</code> med <code>utf8mb4_0900_ai_ci</code>. Den skiller ikke mellom aksenter, så søk etter «Hakon» finner «Håkon». Sortering i norsk eller engelsk rekkefølge skjer i klienten med <code>Intl.Collator</code> etter brukerens språk.</li>
+   <li>CTE-er og vindusfunksjoner kan brukes i lesemodellen, for eksempel «neste tømming per type» og løpende strømpris.</li>
+   <li><code>CHECK</code>-regler i databasen for enkle invarianter, som at en enhet enten er aktiv eller har <code>RevokedAt</code>.</li>
+   <li>Appbrukeren bruker <code>caching_sha2_password</code>, som er standard i 8.4 og støttes av MySqlConnector.</li>
+   <li><code>DATETIME(6)</code> i UTC, UUIDv7 som <code>BINARY(16)</code> i big-endian så nye rader havner sist i indeksen.</li>
+   <li>Integrasjonstestene kjører mot <code>mysql:8.4</code> med Testcontainers i CI.</li>
+   <li><b>Server:</b> 5.7 og 8.4 kjører side om side, og 8.4 lytter på port <code>3308</code>. Tilkoblingsstrengen i produksjon har alltid <code>Port=3308</code>, og API-et sjekker <code>SELECT VERSION()</code> ved oppstart og nekter å starte hvis svaret ikke begynner med 8.4. Da kan en glemt port aldri sende migreringer til 5.7-instansen på 3306.</li>
+   <li>Hemmeligheter i kilder krypteres i applikasjonen med ASP.NET Data Protection før de lagres.</li>
+  </ul>
+ </div>
+ <div><h3>Lokalt utviklingsmiljø i Docker</h3>
+  <p>Samme oppsett som Mimir: MySQL 8.4 og Mailpit i Docker Compose, bundet til <code>127.0.0.1</code>. Portene er valgt så de ikke kolliderer med lokal 5.7 (3306/3307) eller Mimir (3310, 1025/8025), og alle tre kan kjøre samtidig. Mailpit fanger all e-post: invitasjoner, innloggingskoder og varsler om ny enhet vises på <code>localhost:8026</code>.</p>
+  <button class="copy" type="button" data-c="code3">Kopier</button>
+<pre id="code3"># Kun lokal utvikling. Kopier .env.example til .env, så `docker compose up -d --wait`.
+name: nestslate
+
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: nestslate-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${NS_DB_ROOT_PASSWORD:?Sett NS_DB_ROOT_PASSWORD i .env}
+      NS_DB_APP_PASSWORD: ${NS_DB_APP_PASSWORD:-dev-only-not-secret}
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_0900_ai_ci
+    ports:
+      - "127.0.0.1:${NS_DB_PORT:-3311}:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./deploy/mysql/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-p$${MYSQL_ROOT_PASSWORD}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 90s
+      start_interval: 3s
+
+  mailpit:
+    image: axllent/mailpit:latest   # TODO: fest versjon
+    container_name: nestslate-mailpit
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:1026:1025"   # SMTP
+      - "127.0.0.1:8026:8025"   # UI
+
+  redis:
+    # Valgfri: test SignalR-backplane og delt cache med flere API-noder.
+    profiles: ["scale"]
+    image: redis:7-alpine
+    container_name: nestslate-redis
+    ports:
+      - "127.0.0.1:6380:6379"
+
+volumes:
+  mysql-data:</pre>
+  <p class="note" style="margin-top:8px"><code>deploy/mysql/init</code> oppretter databasen <code>nestslate</code> og appbrukeren med passordet fra <code>NS_DB_APP_PASSWORD</code>. Redis startes bare med <code>--profile scale</code>.</p>
+ </div>
+ </div>
+</div></section>
+
+<section class="band" id="sprak"><div class="in">
+ <h2>Norsk og engelsk overalt, valgt per bruker og per skjerm</h2>
+ <div class="grid3">
+  <div class="card"><h3>Angular</h3><p>Transloco med språkfiler <code>nb.json</code> og <code>en.json</code>, bytte uten ny innlasting, ICU for flertall («1 avgang», «3 avganger»). Datoer, tall og valuta via Angular-locale <code>nb</code> og <code>en</code>.</p></div>
+  <div class="card"><h3>.NET</h3><p>Ressursfiler for e-post, valideringsmeldinger og feilmeldinger. Språket velges fra brukerprofilen, deretter <code>Accept-Language</code>. API-et returnerer koder, ikke ferdige tekster, der det går.</p></div>
+  <div class="card"><h3>Skjermen</h3><p>Hver skjerm har eget språk og egen tidssone. Kjøkkenskjermen kan stå på engelsk for au pairen mens gangen er på norsk. Værsymboler fra Yr oversettes fra symbolkode til egen tekst.</p></div>
+ </div>
+</div></section>
+
+<section class="band" id="design" style="background:var(--panel)"><div class="in">
+ <h2>Designsystem: husets fire ruter blir widgetfargene</h2>
+ <p class="lead">Fargene i merket har hver sin faste betydning, så en vær-widget er alltid gul og en kalender alltid blå, i appen, på skjermen og i e-post. Lilla og indigo er merkets egne farger og brukes til handlinger og valg.</p>
+ <div class="sw" id="sw" style="margin-top:18px"></div>
+ <div class="grid3" style="margin-top:24px">
+  <div class="card"><h3>Typografi</h3><p>Plus Jakarta Sans, som ligger nær ordmerkets avrundede geometri. Fire størrelser i appen. På skjerm skaleres alt etter bredden, og ingen tekst er under 24 px på en 1080p-skjerm sett fra tre meter.</p></div>
+  <div class="card"><h3>Dag og natt</h3><p>Skjermen bytter til mørkt tema og dempet lysstyrke etter solnedgang, beregnet fra METs soloppgangs-API for familiens adresse. Nattmodus kan også styres av tidsplan.</p></div>
+  <div class="card"><h3>Skjermer som står på hele døgnet</h3><p>Innholdet flyttes noen piksler hvert kvarter mot innbrenning, klokka tegnes uten sekunder, og animasjoner holdes til ett skifte per oppdatering.</p></div>
+ </div>
+</div></section>
+
+<section class="band" id="veikart"><div class="in">
+ <h2>Veikart i tre faser, med det som gjør produktet unikt først</h2>
+ <div class="grid3">
+  <div class="phase" style="--c:var(--purple)"><h3>Fase 1: Kjernen</h3><ul><li>Innlogging med e-postkode, Google, Apple, Microsoft og passnøkler</li><li>Roller, familier og invitasjoner med lenke eller QR</li><li>NestSlate Connect med tilbaketrekking</li><li>Studio med rutenett og fire widgets: klokke, vær, kalender (ICS), tømming</li><li>Display som PWA, norsk og engelsk</li><li>Admin for SuperAdmin</li></ul></div>
+  <div class="phase" style="--c:var(--cal)"><h3>Fase 2: Hverdagen</h3><ul><li>Strømpris og kollektivtrafikk</li><li>Handleliste og gjøremål med avkryssing på skjerm</li><li>Google- og Microsoft 365-kalender</li><li>Flere oppsett per tavle, dag/natt-modus</li><li>Varsel ved ny enhet</li></ul></div>
+  <div class="phase" style="--c:var(--bin)"><h3>Fase 3: Smarthus</h3><ul><li>Home Assistant og Homey: status og enkle brytere</li><li>Rotasjon mellom flere tavler</li><li>Bilder og bursdager</li><li>Widget-SDK for tredjeparter</li><li>Native innpakning for TV ved behov</li></ul></div>
+ </div>
+</div></section>
+
+<section class="band" id="risiko" style="background:var(--panel)"><div class="in">
+ <h2>Risiko og åpne spørsmål</h2>
+ <div class="grid2">
+  <div class="card"><h3>Avklart</h3><ul>
+   <li><b>Database:</b> MySQL 8.4 LTS. Lokalt kjører den i Docker sammen med Mailpit (port 3311). På serveren kjører den ved siden av 5.7 på port 3308.</li>
+   <li><b>Søppeltømming:</b> start med ICS og to–tre kommunale kilder, flere legges til som egne kildetilkoblinger.</li>
+   <li><b>Innlogging:</b> egen ASP.NET Core Identity uten passord som standard, se <a href="#innlogging">Innlogging</a>.</li>
+  </ul></div>
+  <div class="card"><h3>Tekniske risikoer</h3><ul>
+   <li><b>TV-nettlesere</b> (Tizen, webOS) kjører eldre Chromium. Display-appen bygges med lav målversjon og testes på faktiske apparater tidlig.</li>
+   <li><b>Personvern på delte skjermer:</b> kalenderinnhold i en gang ses av gjester. Widget-flagget «skjul på delte skjermer» og egne tavler per rom løser det.</li>
+   <li><b>Kvoter hos kilder:</b> MET og Entur krever identifiserende klient-header og at cache-regler følges, noe sentral henting gjør enkelt.</li>
+  </ul></div>
+ </div>
+</div></section>
+</main>
+
+<footer class="band"><div class="in">
+ <img src="assets/nestslate-logo-horizontal-dark.svg" alt="NestSlate">
+ <p>Design-konsept og løsningsforslag. Familier, navn, tider og priser i demoen og eksemplene er eksempeldata.</p>
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const prods=[
+ ["NestSlate","","Hovedplattformen: kontoer, familier, API og drift.","var(--navy)"],
+ ["NestSlate ","Studio","Dashboardbyggeren med dra-og-slipp, oppsett per skjermtype og forhåndsvisning.","var(--purple)"],
+ ["NestSlate ","Display","Visningsklienten: lett PWA for nettbrett, TV og stående skjermer, fungerer frakoblet fra cache.","var(--indigo)"],
+ ["NestSlate ","Connect","QR-kobling, enhetstoken og tilbaketrekking i sanntid.","var(--coral)"],
+ ["NestSlate ","Sources","Integrasjoner som henter, normaliserer og cacher data på serveren.","var(--bin)"],
+ ["NestSlate ","Admin","Administrasjon for SuperAdmin og familieadministratorer.","var(--cal)"],
+ ["NestSlate ","Widgets","Komponentbiblioteket i Angular med felles størrelser, farger og språk.","var(--wx)"]];
+$('#prods').innerHTML=prods.map(p=>`<div class="prod" style="--c:${p[3]}"><b>${p[0]}<em>${p[1]}</em></b><p>${p[2]}</p></div>`).join('');
+
+const Y='<span class="y">Ja</span>',N='<span class="n">Nei</span>',O='Valgfritt';
+const perm=[["Opprette familieadministratorer",Y,N,N,N],["Opprette og slette familier",N,Y,N,N],["Invitere og fjerne medlemmer",N,Y,N,N],["Legge til kilder med nøkler",N,Y,O,N],["Bygge og redigere tavler",N,Y,O,N],["Koble til skjerm (skanne QR)",N,Y,Y,N],["Trekke tilbake skjerm",N,Y,"Egne",N],["Se tavler",N,Y,Y,"Én"],["Krysse av handleliste og gjøremål",N,Y,Y,O],["Se familiens innhold","Med samtykke",Y,Y,"Én tavle"]];
+$('#perm').innerHTML=perm.map(r=>`<tr><td>${r[0]}</td>${r.slice(1).map(c=>`<td class="c">${c}</td>`).join('')}</tr>`).join('');
+
+const flow=[
+ ["Start",["var(--indigo)","Åpner /display, har ikke token"],["var(--navy)","Oppretter paringssesjon med kode og sesjonshemmelighet"],null],
+ ["Vis",["var(--indigo)","Viser QR til /koble/K7Q4MX2P og koden i klartekst"],["var(--navy)","Skjermen lytter i gruppen pairing:{id}"],null],
+ ["Skann",null,null,["var(--purple)","Skanner, logger inn om nødvendig"]],
+ ["Bekreft",null,["var(--navy)","Viser kode, enhetsinfo og familiens tavler"],["var(--purple)","Velger familie, tavle og navn, bekrefter at koden stemmer"]],
+ ["Godkjenn",null,["var(--navy)","ApprovePairing: oppretter Device, lagrer token-hash, logger"],null],
+ ["Lever",["var(--indigo)","Mottar token én gang, lagrer det og henter tavla"],["var(--navy)","Sender token til pairing-gruppen, varsler familieadmin"],null],
+ ["Vis tavle",["var(--indigo)","Kobler til hub som device:{id}, får oppdateringer"],["var(--navy)","Skyver nye data når kilder eller oppsett endres"],null],
+ ["Trekk tilbake",["var(--coral)","Sletter token og cache, ny paringssesjon, ny QR"],["var(--coral)","RevokeDevice: sender «revoked», lukker forbindelsen"],["var(--purple)","Trykker «Trekk tilbake» på enheten"]]];
+const cell=c=>`<td>${c?`<span class="mk" style="--c:${c[0]}">${c[1]}</span>`:''}</td>`;
+$('#flow').innerHTML=flow.map(r=>`<tr><td class="k">${r[0]}</td>${cell(r[1])}${cell(r[2])}${cell(r[3])}</tr>`).join('');
+
+const pal=[["Klokke","var(--navy)"],["Vær","var(--wx)"],["Kalender","var(--cal)"],["Tømming","var(--bin)"],["Strømpris","var(--coral)"],["Avganger","var(--indigo)"],["Handleliste","var(--ag)"],["Gjøremål","var(--ag)"],["Smarthus","var(--purple)"]];
+$('#pal').innerHTML=pal.map(p=>`<div class="pal" style="--c:${p[1]}"><i></i>${p[0]}</div>`).join('');
+const cv=[["Klokke og dato","var(--navy)",2,1],["Vær · Yr","var(--wx)",3,2],["Tømming","var(--bin)",1,2],["Kalender · Familien","var(--cal)",3,3],["Strømpris · NO1","var(--coral)",3,1],["Avganger · Entur","var(--indigo)",2,2,"sel"],["Slipp her","var(--ag)",1,2,"ghost"]];
+$('#canvas').innerHTML=cv.map(w=>`<div class="w ${w[4]||''}" style="--c:${w[1]};grid-column:span ${w[2]};grid-row:span ${w[3]}">${w[0]}</div>`).join('');
+
+const src=[
+ ["Yr / MET Norway","Vær","Locationforecast 2.0, Sunrise 3.0","30 min, følger Expires","Krever identifiserende User-Agent"],
+ ["Kalender (ICS)","Kalender","iCal-lenke, CalDAV","15 min","Private lenker lagres kryptert"],
+ ["Google / Microsoft 365","Kalender","Google Calendar API, Microsoft Graph","Push eller 10 min","OAuth per familiemedlem"],
+ ["Søppeltømming","Tømming","Kommunale ICS-feeder og API-er","1 gang per døgn","Varierer per kommune"],
+ ["Strømpriser","Strømpris","hvakosterstrommen.no, ENTSO-E","Time for time, ny dag ca. 13:00","Prisområde NO1–NO5"],
+ ["Kollektivtrafikk","Avganger","Entur Journey Planner (GraphQL)","30 s mens skjermen er aktiv","Krever ET-Client-Name-header"],
+ ["Smarthus","Smarthus","Home Assistant (REST/WebSocket), Homey, MQTT","Sanntid via relé","Langtidstoken, lokal agent ved behov"],
+ ["Handleliste og gjøremål","Lister","NestSlate (internt)","Sanntid","Kan krysses av på skjermen"],
+ ["Nyheter og bilder","Nyheter, Bilder","RSS, opplastede album","15 min","Bilder skaleres for skjermen"]];
+$('#src').innerHTML=src.map(r=>`<tr>${r.map((c,i)=>`<td${i==0?' style="font-weight:700"':''}>${c}</td>`).join('')}</tr>`).join('');
+
+const layers=[
+ ["Klienter",[["Portal (Angular)","Studio + Admin, nb/en","var(--purple)"],["Display (Angular PWA)","nettbrett, TV, kiosk","var(--indigo)"],["Mobil","samme portal, responsiv","var(--purple)"]]],
+ ["API",[["ASP.NET Core (.NET 10 LTS)","REST, cookie/OIDC for brukere, token for skjermer","var(--navy)"],["SignalR DisplayHub","pairing:{id}, device:{id}, family:{id}","var(--coral)"]]],
+ ["Applikasjon",[["Kommandoer","validering, tilgang, domene","var(--navy)"],["Spørringer","DisplayPayload, lister","var(--cal)"],["Outbox","hendelser i samme transaksjon","var(--coral)"]]],
+ ["Bakgrunn",[["Workers","henter kilder etter intervall","var(--bin)"],["Projeksjoner","bygger tavle-pakker per skjerm","var(--bin)"]]],
+ ["Lagring",[["MySQL 8.4 LTS via EF Core","skriv og lesemodeller","var(--navy)"],["Cache","minne, Redis ved flere noder","var(--ag)"]]],
+ ["Eksternt",[["MET, Entur, strømpris","åpne API-er","var(--wx)"],["ICS, Google, Microsoft","kalendere","var(--cal)"],["Home Assistant, Homey","smarthus","var(--purple)"]]]];
+$('#layers').innerHTML=layers.map(l=>`<div class="lay"><b>${l[0]}</b><div class="boxes">${l[1].map(b=>`<div class="bx" style="--c:${b[2]}"><b>${b[0]}</b><span>${b[1]}</span></div>`).join('')}</div></div>`).join('');
+
+const dm=[["User","Id, Email, DisplayName, Locale, IsSuperAdmin","Konto, ASP.NET Core Identity med passnøkler og eksterne innlogginger"],["ChildProfile","FamilyId, Name, Color, Avatar","Barn i kalender og gjøremål, uten innlogging"],["Family","Id, Name, OwnerId, TimeZone, Locale, Address","Familien, grensen for alle data"],["FamilyMember","FamilyId, UserId, Role, Permissions","Medlemskap og rettigheter"],["Invitation","FamilyId, Email, TokenHash, ExpiresAt","Invitasjon via e-post"],["Dashboard","Id, FamilyId, Name, Layouts (JSON)","Tavle med oppsett per skjermtype"],["WidgetInstance","DashboardId, Type, SourceConnectionId, Config (JSON), Position","En plassert widget"],["SourceConnection","FamilyId, ProviderKey, Config, SecretEnc","Konfigurert kilde med kryptert hemmelighet"],["SourceSnapshot","SourceConnectionId, Data (JSON), FetchedAt, ExpiresAt","Siste hentede data"],["PairingSession","Id, CodeHash, SecretHash, ExpiresAt, ApprovedBy","Kortlivet QR-sesjon"],["Device","Id, FamilyId, DashboardId, Name, TokenHash, LastSeen, RevokedAt","Tilkoblet skjerm"],["OutboxMessage","Id, Type, Payload, OccurredAt, ProcessedAt","Hendelser som skal publiseres"],["AuditLog","FamilyId, ActorId, Action, At","Hvem gjorde hva"]];
+$('#dm').innerHTML=dm.map(r=>`<tr><td style="font-weight:700">${r[0]}</td><td><code>${r[1]}</code></td><td>${r[2]}</td></tr>`).join('');
+
+const sw=[["Navy","#202D45","Tekst, struktur","var(--navy)"],["Slate-lilla","#7540AC","Primærhandling","var(--purple)"],["Indigo","#5041D7","Valgt, fokus","var(--indigo)"],["Korall","#FB7657","Strøm, varsler","var(--coral)"],["Vær","#FFB954","Vær","var(--wx)"],["Kalender","#408EF1","Kalender","var(--cal)"],["Tømming","#15977F","Tømming, OK","var(--bin)"],["Agenda","#8C71E2","Lister, gjøremål","var(--ag)"],["Natt","#101827","Skjermbakgrunn","var(--night)"]];
+$('#sw').innerHTML=sw.map(s=>`<div style="--c:${s[3]}"><i></i><span><b>${s[0]}</b> ${s[1]}<br>${s[2]}</span></div>`).join('');
+
+document.addEventListener('click',e=>{const b=e.target.closest('.copy');if(!b)return;navigator.clipboard?.writeText($('#'+b.dataset.c).textContent).then(()=>{b.textContent='Kopiert';setTimeout(()=>b.textContent='Kopier',1500)},()=>{b.textContent='Ikke tillatt'})});
+
+/* demo */
+const T={nb:{lt:'Skann for å vise familietavla',lp:'Eller gå til nestslate.no/koble og skriv inn koden.',lr:'Koden fornyes om 4:32',day:'onsdag 9. desember',wx:'Vær',wxs:'Lettskyet, svak vind',cal:'I dag',bin:'Tømming',pwr:'Strømpris NO1',now:'nå',trn:'Avganger',shp:'Handleliste',
+ cals:[['07:30','Svømming, Emma'],['15:00','Tannlege, Jonas'],['17:30','Fotballtrening'],['19:00','Foreldremøte']],bins:[['Restavfall','i morgen'],['Papir','fre 18.']],trns:[['20 Sentrum','3 min'],['20 Sentrum','14 min'],['31 Stasjonen','8 min']],shps:['Melk','Brød','Epler','Kaffe'],kr:'kr/kWh'},
+ en:{lt:'Scan to show your family board',lp:'Or go to nestslate.no/connect and enter the code.',lr:'Code renews in 4:32',day:'Wednesday 9 December',wx:'Weather',wxs:'Partly cloudy, light wind',cal:'Today',bin:'Collection',pwr:'Power price NO1',now:'now',trn:'Departures',shp:'Shopping list',
+ cals:[['07:30','Swimming, Emma'],['15:00','Dentist, Jonas'],['17:30','Football practice'],['19:00','Parent meeting']],bins:[['General waste','tomorrow'],['Paper','Fri 18']],trns:[['20 City centre','3 min'],['20 City centre','14 min'],['31 Station','8 min']],shps:['Milk','Bread','Apples','Coffee'],kr:'NOK/kWh'}};
+const prices=[.62,.58,.55,.54,.57,.71,1.05,1.42,1.38,1.12,.96,.9,.86,.84,.88,.99,1.18,1.46,1.51,1.27,1.02,.88,.76,.68];
+const st={on:false,lang:'nb',seed:7,step:'scan'};
+const codes=['K7Q-4MX2P','R3H-9TWEB','M8C-2KVQA','D5N-7XJRF','P2W-6HGMT'];
+const code=()=>codes[st.seed%codes.length];
+function qr(seed){let s=seed*7919+13,r=()=>(s=s*16807%2147483647)/2147483647,n=25,p='';
+ const fin=(x,y)=>{p+=`M${x} ${y}h7v7h-7zM${x+1} ${y+1}v5h5v-5zM${x+2} ${y+2}h3v3h-3z`};
+ const inF=(x,y)=>(x<8&&y<8)||(x>16&&y<8)||(x<8&&y>16);
+ for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(!inF(x,y)&&r()>.52)p+=`M${x} ${y}h1v1h-1z`;
+ fin(0,0);fin(18,0);fin(0,18);
+ return `<svg viewBox="0 0 25 25" shape-rendering="crispEdges" aria-label="QR-kode"><path fill-rule="evenodd" fill="#101827" d="${p}"/></svg>`}
+function draw(){const t=T[st.lang];
+ $('#lock').innerHTML=`<div class="qr">${qr(st.seed)}</div><div><img src="assets/nestslate-mark.svg" alt=""><h4>${t.lt}</h4><p>${t.lp}</p><div class="code">${code()}</div><p style="margin-top:1.4cqw">${t.lr}</p></div>`;
+ const mx=Math.max(...prices);
+ $('#dash').innerHTML=`<div class="t clk"><b>07:42</b>${t.day}</div>
+ <div class="t wx" style="--c:var(--wx)"><div><h5>${t.wx} · Yr</h5><div class="tmp">2°</div></div><div>${t.wxs}<div class="hrs"><span>09 · 1°</span><span>12 · 4°</span><span>15 · 3°</span><span>18 · 0°</span></div></div></div>
+ <div class="t bin" style="--c:var(--bin)"><h5>${t.bin}</h5>${t.bins.map(b=>`<div class="row"><span>${b[0]}</span><i>${b[1]}</i></div>`).join('')}</div>
+ <div class="t cal" style="--c:var(--cal)"><h5>${t.cal}</h5>${t.cals.map(c=>`<div class="row"><i>${c[0]}</i><span style="flex:1">${c[1]}</span></div>`).join('')}</div>
+ <div class="t pwr" style="--c:var(--coral)"><h5>${t.pwr}</h5><span class="big">1,42</span> ${t.kr} · ${t.now}<div class="bars">${prices.map((v,i)=>`<span class="${i==7?'now':''}" style="height:${v/mx*100}%"></span>`).join('')}</div></div>
+ <div class="t trn" style="--c:var(--indigo)"><h5>${t.trn}</h5>${t.trns.map(r=>`<div class="row"><span>${r[0]}</span><i>${r[1]}</i></div>`).join('')}</div>
+ <div class="t shp" style="--c:var(--ag)"><h5>${t.shp}</h5>${t.shps.map(s=>`<div class="row"><span>${s}</span></div>`).join('')}</div>`;
+ $('#scr').classList.toggle('on',st.on);
+ const P=$('#phone'),bar=`<div class="pbar"><span>07:42</span><span>NestSlate</span></div>`;
+ if(st.step=='scan')P.innerHTML=`${bar}<h6>Koble til skjerm</h6><p>Rett kameraet mot QR-koden på skjermen.</p><div class="vf"><div></div></div><button class="btn" type="button" data-a="scanned">Skann koden</button>`;
+ else if(st.step=='confirm')P.innerHTML=`${bar}<h6>Koble til ny skjerm?</h6><p>Sjekk at koden står på skjermen du vil koble til.</p><div class="fld"><span>Kode</span><b>${code()}</b></div><div class="fld"><span>Enhet</span><b>Chrome på Android-nettbrett</b></div><div class="fld"><span>Familie</span><b>Familien Berg</b></div><div class="fld"><span>Tavle</span><b>Hverdag</b></div><div class="fld"><span>Navn</span><b>Gang 1. etg</b></div><div style="flex:1"></div><button class="btn" type="button" data-a="approve">Godkjenn</button><button class="btn sec" type="button" data-a="cancel">Avbryt</button>`;
+ else P.innerHTML=`${bar}<h6>Skjermer i Familien Berg</h6><p>Trekk tilbake for å låse en skjerm med en gang.</p><div class="dev"><span><span class="dot"></span><b>Gang 1. etg</b><br><small>Hverdag · aktiv nå</small></span></div><div class="dev"><span><span class="dot"></span><b>Kjøkken</b><br><small>Middag · aktiv nå</small></span></div><div class="dev"><span><span class="dot" style="background:#a7b0c4"></span><b>Stue-TV</b><br><small>Helg · sist sett i går</small></span></div><div style="flex:1"></div><button class="btn red" type="button" data-a="revoke">Trekk tilbake «Gang 1. etg»</button>`;
+ document.querySelectorAll('.lng button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==st.lang));}
+const log=h=>{$('#log').innerHTML=h};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a],.lng button');if(!b)return;
+ if(b.dataset.l){st.lang=b.dataset.l;draw();return}
+ const a=b.dataset.a;
+ if(a=='scanned'){st.step='confirm';log('Mobil åpnet <b>/koble/'+code().replace('-','')+'</b>: skjermen venter på godkjenning.')}
+ if(a=='cancel'){st.step='scan';log('Avbrutt. Koden utløper av seg selv etter 5 minutter.')}
+ if(a=='approve'){st.step='list';st.on=true;log('<b>ApprovePairing</b> → token levert til skjermen → tavla vises. Familieadmin varslet om ny enhet.')}
+ if(a=='revoke'){st.step='scan';st.on=false;st.seed++;log('<b>RevokeDevice</b> → DeviceRevoked → SignalR «revoked» → skjermen låst med ny kode.')}
+ draw()});
+draw();log('Skjermen er låst. Trykk «Skann koden» på mobilen for å koble den til.');
+}
+</script>
+</body>
+</html>

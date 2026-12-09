@@ -1,0 +1,15 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/NestSlate.Domain/NestSlate.Domain.csproj" />
+    <Project Path="src/NestSlate.Application/NestSlate.Application.csproj" />
+    <Project Path="src/NestSlate.Infrastructure/NestSlate.Infrastructure.csproj" />
+    <Project Path="src/NestSlate.Sources/NestSlate.Sources.csproj" />
+    <Project Path="src/NestSlate.Api/NestSlate.Api.csproj" />
+    <Project Path="src/NestSlate.Workers/NestSlate.Workers.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/NestSlate.Domain.Tests/NestSlate.Domain.Tests.csproj" />
+    <Project Path="tests/NestSlate.Application.Tests/NestSlate.Application.Tests.csproj" />
+    <Project Path="tests/NestSlate.IntegrationTests/NestSlate.IntegrationTests.csproj" />
+  </Folder>
+</Solution>

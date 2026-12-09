@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\NestSlate.Application\NestSlate.Application.csproj" />
+    <ProjectReference Include="..\NestSlate.Sources\NestSlate.Sources.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="MySql.EntityFrameworkCore" />
+    <PackageReference Include="MySql.Data" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" />
+  </ItemGroup>
+</Project>
