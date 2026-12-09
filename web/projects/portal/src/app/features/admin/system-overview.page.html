@@ -1,0 +1,84 @@
+<ns-top-bar />
+<main class="page" *transloco="let t">
+  <h1>{{ t('admin.title') }}</h1>
+  <ns-admin-tabs />
+
+  @if (overview(); as o) {
+    @if (o.database.pending.length) {
+      <section class="card warning" aria-labelledby="pending-title">
+        <h2 id="pending-title">{{ t('system.pendingTitle', { count: o.database.pending.length }) }}</h2>
+        <p class="lead">{{ t('system.pendingLead') }}</p>
+        <ul class="migrations">
+          @for (m of o.database.pending; track m) { <li><code>{{ m }}</code></li> }
+        </ul>
+        <form (ngSubmit)="migrate()">
+          <div class="row">
+            <div class="grow">
+              <label for="db-admin">{{ t('system.adminUser') }}</label>
+              <input id="db-admin" name="adminUser" autocomplete="off" [ngModel]="adminUser()" (ngModelChange)="adminUser.set($event)" />
+            </div>
+            <div class="grow">
+              <label for="db-admin-password">{{ t('system.adminPassword') }}</label>
+              <input id="db-admin-password" name="adminPassword" type="password" autocomplete="off"
+                [ngModel]="adminPassword()" (ngModelChange)="adminPassword.set($event)" />
+            </div>
+          </div>
+          <small class="hint">{{ t('system.adminHint') }}</small>
+          <button class="ns-button" type="submit" [disabled]="busy()">{{ t('system.migrate') }}</button>
+        </form>
+      </section>
+    }
+
+    <div class="grid">
+      <section class="card">
+        <h2>{{ t('system.installation') }}</h2>
+        <dl>
+          <dt>{{ t('system.version') }}</dt><dd>{{ o.version }}</dd>
+          <dt>{{ t('system.runtime') }}</dt><dd>{{ o.runtime }}</dd>
+          <dt>{{ t('system.started') }}</dt><dd>{{ o.startedAtUtc | date: 'short' }}</dd>
+        </dl>
+      </section>
+      <section class="card">
+        <h2>{{ t('system.database') }}</h2>
+        <dl>
+          <dt>{{ t('system.server') }}</dt><dd>MySQL {{ o.database.version }}</dd>
+          <dt>{{ t('system.target') }}</dt><dd><code>{{ o.database.target }}</code></dd>
+          <dt>{{ t('system.settings') }}</dt><dd>{{ t(o.database.fromConfiguration ? 'system.fromConfiguration' : 'system.fromSetup') }}</dd>
+          <dt>{{ t('system.schema') }}</dt>
+          <dd [class.ok]="!o.database.pending.length">{{ t(o.database.pending.length ? 'system.schemaPending' : 'system.schemaOk') }}</dd>
+        </dl>
+      </section>
+      @if (o.counts; as c) {
+        <section class="card">
+          <h2>{{ t('system.usage') }}</h2>
+          <dl>
+            <dt>{{ t('system.users') }}</dt><dd>{{ o.users }}</dd>
+            <dt>{{ t('system.families') }}</dt><dd>{{ c.families }}</dd>
+            <dt>{{ t('system.displays') }}</dt><dd>{{ t('system.displaysValue', { total: c.displays, online: c.displaysOnline }) }}</dd>
+            <dt>{{ t('system.boards') }}</dt><dd>{{ c.boards }}</dd>
+          </dl>
+        </section>
+        <section class="card">
+          <h2>{{ t('system.services') }}</h2>
+          <dl>
+            <dt>{{ t('system.email') }}</dt>
+            <dd [class.ok]="c.emailConfigured">{{ t(c.emailConfigured ? 'system.on' : 'system.emailOff') }}</dd>
+            <dt>{{ t('system.weather') }}</dt>
+            <dd [class.ok]="c.weatherEnabled">{{ t(c.weatherEnabled ? 'system.on' : 'system.weatherOff') }}</dd>
+            <dt>{{ t('system.sources') }}</dt>
+            <dd [class.problem]="c.snapshotsFailing > 0">{{ t('system.sourcesValue', { total: c.sources, failing: c.snapshotsFailing }) }}</dd>
+            <dt>{{ t('system.lastFetch') }}</dt>
+            <dd>{{ c.lastFetchUtc ? (c.lastFetchUtc | date: 'short') : t('system.never') }}</dd>
+          </dl>
+        </section>
+      }
+    </div>
+    <p class="hint">{{ t('system.privacy') }}</p>
+  }
+  @if (notice(); as key) {
+    <p class="notice" role="status">{{ t(key) }}</p>
+  }
+  @if (error(); as key) {
+    <p class="ns-error" role="alert">{{ t(key) }}</p>
+  }
+</main>

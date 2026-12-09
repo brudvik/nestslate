@@ -74,6 +74,10 @@ which is in `App_Data/setup-code.txt` in the NestSlate folder on the server (and
 the site administrator exists. Behind a reverse proxy, list it in `ReverseProxy:KnownProxies` or set
 `Setup:RequireCode` to `true`.
 
+After updating NestSlate outside Development, open **Admin › Overview**. If the new version needs new tables, it lists
+them and applies them, with a MySQL account that may change tables when the app account may not. That account is used
+once and never stored.
+
 Lost access to the site administrator? `./scripts/reset.ps1` deletes the site administrator account(s) and reopens
 setup; families and displays are kept.
 

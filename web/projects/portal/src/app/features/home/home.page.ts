@@ -17,7 +17,7 @@ import { PasskeyList } from './passkey-list';
         <h1>{{ t('home.welcome', { name: session.me()?.displayName }) }}</h1>
         @if (session.isSiteAdmin()) {
           <p class="lead">{{ t('home.siteAdminLead') }}</p>
-          <a class="ns-button" routerLink="/admin/family-admins">{{ t('home.admin') }}</a>
+          <a class="ns-button" routerLink="/admin">{{ t('home.admin') }}</a>
         } @else {
           <p class="lead">{{ t('home.lead') }}</p>
         }

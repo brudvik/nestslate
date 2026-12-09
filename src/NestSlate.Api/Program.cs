@@ -72,6 +72,7 @@ app.MapDisplayEndpoints();
 app.MapDeviceEndpoints();
 app.MapDashboardEndpoints();
 app.MapSourceAdminEndpoints();
+app.MapSystemAdminEndpoints();
 app.MapSourceEndpoints();
 app.MapHub<DisplayHub>("/hubs/display");
 

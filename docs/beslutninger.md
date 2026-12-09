@@ -2,6 +2,15 @@
 
 Nyeste først. Hver beslutning har dato, hva som ble bestemt og hvorfor.
 
+## 2026-12-09 – Admin › Oversikt og databaseoppdatering
+
+**Bestemt:**
+- **Oversikten viser bare tall og systemstatus:** versjon, kjøremiljø, MySQL-versjon, tilkobling (uten passord), om tabellene er oppdatert, antall kontoer, familier, tavler og skjermer (på nett siste 10 minutter), kilder med feil, siste henting, og om e-post og vær er på. Aldri familienavn, personer, tavler eller lenker: siteadministratoren drifter, men ser ikke inn i familiene.
+- **Migreringer kjøres fra Admin** utenfor Development. Oversikten viser ventende migreringer, og siteadministratoren kjører dem med en MySQL-konto som kan endre tabeller (eller appkontoen hvis den kan). Kontoen brukes én gang, lagres aldri, og passordet tømmes i skjemaet. Loggen sier hvem som gjorde det og med hvilken konto, aldri passordet. Dette følger beslutningen om egen DDL-bruker.
+- Tallene hentes ikke mens migreringer venter, fordi tabellene kan mangle; oversikten fungerer da likevel.
+
+**Hvorfor:** en ny versjon med nye tabeller skal kunne tas i bruk uten kommandolinje, uten at appkontoen får mer rettigheter enn den trenger. Oppdateringstjenesten (foreslått over) kan senere gjøre det samme automatisk.
+
 ## 2026-12-09 – Kilder: Yr, kalender og tømming
 
 **Bestemt:**
