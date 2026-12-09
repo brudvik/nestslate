@@ -2,6 +2,17 @@
 
 Nyeste først. Hver beslutning har dato, hva som ble bestemt og hvorfor.
 
+## 2026-12-09 – NestSlate Display som PWA
+
+**Bestemt:**
+- **Angulars service worker** (bare i produksjonsbygg) lagrer selve appen, så en skjerm starter uten nett etter første besøk. API og hub (`/api`, `/hubs`) går aldri via cachen; tavla og tokenet ligger fortsatt i local storage.
+- **Oppdaterer seg selv:** skjermen spør etter ny versjon hver time og laster siden på nytt når den er klar. Ingen knapp å trykke på en vegg.
+- **Skjermen holdes våken** med Screen Wake Lock så lenge den er koblet til, og låsen hentes på nytt når siden blir synlig igjen. TV-er uten API-et sover ikke uansett.
+- **Mot innbrenning** flyttes tavla (og klokkeskjermen) maks 4 piksler hvert kvarter i en fast sløyfe.
+- **Manifest:** fullskjerm, nattbakgrunn og ikoner fra `assets/ico`.
+
+**Hvorfor:** en veggskjerm skal ikke trenge et menneske etter at den er koblet til.
+
 ## 2026-12-09 – Kilder: Yr, kalender og tømming
 
 **Bestemt:**

@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, signal } from '@angular/core';
 import { TranslocoDirective } from '@jsverse/transloco';
+import { BurnIn } from '../core/burn-in';
 import { DisplayStateService } from '../core/display-state.service';
 
 /**
@@ -10,7 +11,7 @@ import { DisplayStateService } from '../core/display-state.service';
   selector: 'nsd-paired-screen',
   imports: [TranslocoDirective],
   template: `
-    <main class="paired" *transloco="let t">
+    <main class="paired" [style.transform]="burnIn.transform()" *transloco="let t">
       <header>
         <img src="brand/nestslate-logo-horizontal-dark.svg" alt="NestSlate" class="logo" />
         <span>{{ t('paired.device', { name: state.device()?.deviceName }) }}</span>
@@ -49,6 +50,9 @@ import { DisplayStateService } from '../core/display-state.service';
 export class PairedScreen {
   /** The display's state, read by the template. */
   protected readonly state = inject(DisplayStateService);
+
+  /** The burn-in offset: this screen can stand for days before a board is chosen. */
+  protected readonly burnIn = inject(BurnIn);
 
   /** The current moment, ticking every second. */
   private readonly now = signal(new Date());
