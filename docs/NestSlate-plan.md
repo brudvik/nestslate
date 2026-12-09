@@ -134,7 +134,7 @@ Alle tabeller med familieinnhold har `FamilyId`, og EF Core får et globalt filt
 | OutboxMessage | Id, Type, Payload, OccurredAt, ProcessedAt | Hendelser som skal publiseres |
 | AuditLog | FamilyId, ActorId, Action, At | Hvem gjorde hva |
 
-Implementert så langt: `Family`, `FamilyMember`, `Invitation`, `Device`, `PairingSession`.
+Implementert så langt: `Family`, `FamilyMember`, `Invitation`, `Device`, `PairingSession`, `Dashboard` (widgets som JSON-kolonne).
 
 ## Språk
 
@@ -169,7 +169,7 @@ Fargene i husmerket har fast betydning overalt (app, skjerm, e-post):
 - Admin: valgfri e-postserver med kryptert passord (ferdig)
 - Roller, familier og invitasjoner med lenke eller QR (ferdig)
 - NestSlate Connect med tilbaketrekking (ferdig; token-rotasjon og varsel om ny skjerm gjenstår)
-- Studio med rutenett og fire widgets: klokke, vær, kalender (ICS), tømming
+- Studio med rutenett og fire widgets: klokke, vær, kalender (ICS), tømming (Studio og klokke ferdig; kildene gjenstår)
 - Display som PWA, norsk og engelsk
 - Admin for SuperAdmin
 

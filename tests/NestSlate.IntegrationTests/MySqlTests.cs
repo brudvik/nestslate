@@ -67,6 +67,9 @@ public sealed class MySqlTests(MySqlFixture mysql) : IClassFixture<MySqlFixture>
         await using var read = NewContext();
         var stored = await read.Devices.SingleAsync();
         Assert.NotNull(stored.RevokedAtUtc);
+        // Read back as UTC, so JSON carries "Z" and browsers show the right local time.
+        Assert.Equal(DateTimeKind.Utc, stored.PairedAtUtc.Kind);
+        Assert.Equal(DateTimeKind.Utc, stored.RevokedAtUtc!.Value.Kind);
         Assert.Equal(7, stored.Id.Version);
     }
 }

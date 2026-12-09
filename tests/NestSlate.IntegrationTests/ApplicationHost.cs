@@ -14,11 +14,18 @@ namespace NestSlate.IntegrationTests;
 /// <summary>Remembers what displays would have been told, instead of SignalR.</summary>
 public sealed class RecordingDisplayNotifier : IDisplayNotifier
 {
-    /// <summary>Messages sent, as <c>paired:{sessionId}</c> or <c>revoked:{deviceId}</c>.</summary>
+    /// <summary>Messages sent, as <c>paired:{sessionId}</c>, <c>board:{deviceId}</c> or <c>revoked:{deviceId}</c>.</summary>
     public List<string> Sent { get; } = [];
 
     /// <inheritdoc />
     public Task PairedAsync(Guid sessionId, CancellationToken ct) { lock (Sent) Sent.Add($"paired:{sessionId}"); return Task.CompletedTask; }
+
+    /// <inheritdoc />
+    public Task BoardChangedAsync(IReadOnlyCollection<Guid> deviceIds, CancellationToken ct)
+    {
+        lock (Sent) Sent.AddRange(deviceIds.Select(id => $"board:{id}"));
+        return Task.CompletedTask;
+    }
 
     /// <inheritdoc />
     public Task RevokedAsync(Guid deviceId, CancellationToken ct) { lock (Sent) Sent.Add($"revoked:{deviceId}"); return Task.CompletedTask; }

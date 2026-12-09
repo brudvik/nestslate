@@ -1,0 +1,19 @@
+<div class="surface" #surface *transloco="let t" (pointerdown)="select.emit(null)" (pointermove)="move($event)"
+  (pointerup)="end()" (pointercancel)="end()">
+  <div class="lines" [style.--cols]="columns" [style.--rows]="rows" aria-hidden="true"></div>
+  @for (w of widgets(); track w.id) {
+    @let c = cellsOf(w);
+    <div class="widget" [class.selected]="w.id === selected()" tabindex="0" role="button"
+      [attr.aria-label]="t('widgets.' + w.kind)" [attr.aria-pressed]="w.id === selected()"
+      [style.left.%]="(c.x / columns) * 100" [style.top.%]="(c.y / rows) * 100"
+      [style.width.%]="(c.width / columns) * 100" [style.height.%]="(c.height / rows) * 100"
+      (pointerdown)="start($event, w, 'move')" (keydown.enter)="select.emit(w.id)" (keydown.space)="select.emit(w.id)">
+      <nsw-widget-tile [kind]="w.kind" [heading]="w.kind === 'clock' ? '' : t('widgets.' + w.kind)">
+        @if (w.kind === 'clock') {
+          <nsw-clock-widget [settings]="w.settings" [timeZone]="timeZone()" />
+        }
+      </nsw-widget-tile>
+      <span class="handle" (pointerdown)="start($event, w, 'resize')" [attr.aria-hidden]="true"></span>
+    </div>
+  }
+</div>

@@ -36,8 +36,10 @@ export interface ConnectedDevice {
   pairedAtUtc: string;
   /** Last contact. */
   lastSeenUtc: string;
-  /** Whether I may disconnect it. */
+  /** Whether I may disconnect it or choose its board. */
   canRevoke: boolean;
+  /** The board it shows, or `null`. */
+  dashboardId: string | null;
 }
 
 /** Typed calls for NestSlate Connect: approving displays and a family's display list. */

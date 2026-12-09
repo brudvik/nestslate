@@ -156,7 +156,17 @@
     "pairing.used": "This screen is already connected.",
     "device.not_found": "The screen was not found.",
     "device.name_required": "Give the screen a name.",
-    "device.name_too_long": "The name is too long (at most 80 characters)."
+    "device.name_too_long": "The name is too long (at most 80 characters).",
+    "dashboard.not_found": "The board was not found.",
+    "dashboard.name_required": "Give the board a name.",
+    "dashboard.name_too_long": "The name is too long (at most 80 characters).",
+    "dashboard.too_many_widgets": "A board can hold at most 24 widgets.",
+    "dashboard.unknown_widget": "Unknown widget.",
+    "dashboard.outside_grid": "A widget is outside the board.",
+    "dashboard.too_small": "A widget is smaller than it can be.",
+    "dashboard.overlap": "Two widgets overlap.",
+    "dashboard.duplicate_widget": "The same widget is on the board twice.",
+    "dashboard.invalid_settings": "A widget has invalid settings."
   },
   "families": {
     "title": "Your families",
@@ -244,6 +254,49 @@
     "pairedBy": "Connected by {{ name }} {{ date }}",
     "lastSeen": "last seen {{ time }}",
     "revoke": "Disconnect",
-    "connect": "Connect a screen"
+    "connect": "Connect a screen",
+    "board": "Board for {{ name }}",
+    "noBoard": "No board"
+  },
+  "widgets": {
+    "clock": "Clock",
+    "weather": "Weather · Yr",
+    "calendar": "Calendar",
+    "waste": "Waste collection",
+    "waiting": "Waiting for data…"
+  },
+  "studio": {
+    "name": "Board name",
+    "save": "Save",
+    "saved": "Saved. Screens showing this board update now.",
+    "unsaved": "Unsaved changes",
+    "add": "Add widget",
+    "dragHint": "Drag a widget to move it, and its corner to resize it.",
+    "selectHint": "Select a widget to adjust it.",
+    "emptyHint": "Add a widget from the list to start.",
+    "position": "Position and size",
+    "column": "Column",
+    "row": "Row",
+    "width": "Width",
+    "height": "Height",
+    "noRoom": "There is no room there. Move or shrink another widget first.",
+    "remove": "Remove widget",
+    "full": "The board is full. Make room first.",
+    "sourcesSoon": "This widget gets its data from a source, which you can set up in the next version.",
+    "clock": {
+      "showSeconds": "Show seconds",
+      "showDate": "Show date"
+    }
+  },
+  "dashboards": {
+    "title": "Boards ({{ count }})",
+    "none": "No boards yet. A family administrator can make one.",
+    "noneAdmin": "No boards yet. Create one and build it in Studio.",
+    "summary": "{{ widgets }} widgets · {{ screens }} screens",
+    "updated": "saved {{ date }}",
+    "delete": "Delete",
+    "newName": "New board",
+    "newPlaceholder": "For example «Kitchen»",
+    "create": "Create and open Studio"
   }
 }

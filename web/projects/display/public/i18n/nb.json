@@ -17,5 +17,12 @@
   "status": {
     "starting": "Starter …",
     "offline": "Får ikke kontakt med NestSlate. Prøver igjen snart …"
+  },
+  "widgets": {
+    "clock": "Klokke",
+    "weather": "Vær · Yr",
+    "calendar": "Kalender",
+    "waste": "Tømming",
+    "waiting": "Venter på data …"
   }
 }

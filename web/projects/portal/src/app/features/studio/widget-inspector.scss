@@ -1,0 +1,51 @@
+// The inspector: a compact column of fields next to the canvas.
+.inspector {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+h2 {
+  font-size: 18px;
+}
+
+.cells {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 12px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  width: 100%;
+
+  legend {
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+
+  label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 14px;
+    font-weight: 400;
+  }
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 400;
+
+  input {
+    width: auto;
+  }
+}
+
+.hint {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ns-muted);
+}

@@ -2,18 +2,22 @@ import { ChangeDetectionStrategy, Component, OnInit, effect, inject } from '@ang
 import { TranslocoService } from '@jsverse/transloco';
 import { DisplayStateService } from './core/display-state.service';
 import { useLanguage } from './core/display-i18n';
+import { BoardScreen } from './board/board.screen';
 import { LockedScreen } from './locked/locked.screen';
 import { PairedScreen } from './paired/paired.screen';
 
 /**
- * NestSlate Display's root: the locked screen until a family member connects the display, then the paired screen.
+ * NestSlate Display's root: the locked screen until a family member connects the display, then its board (or a
+ * clock with a hint while no board is chosen).
  * Once paired the family's language is used.
  */
 @Component({
   selector: 'nsd-root',
-  imports: [LockedScreen, PairedScreen],
+  imports: [BoardScreen, LockedScreen, PairedScreen],
   template: `
-    @if (state.phase() === 'paired') {
+    @if (state.phase() === 'paired' && state.board()) {
+      <nsd-board-screen />
+    } @else if (state.phase() === 'paired') {
       <nsd-paired-screen />
     } @else {
       <nsd-locked-screen />

@@ -1,6 +1,7 @@
 using NestSlate.Api.Admin;
 using NestSlate.Api.Auth;
 using NestSlate.Api.Connect;
+using NestSlate.Api.Dashboards;
 using NestSlate.Api.Devices;
 using NestSlate.Api.Display;
 using NestSlate.Api.Hosting;
@@ -67,6 +68,7 @@ app.MapInvitationEndpoints();
 app.MapConnectEndpoints();
 app.MapDisplayEndpoints();
 app.MapDeviceEndpoints();
+app.MapDashboardEndpoints();
 app.MapHub<DisplayHub>("/hubs/display");
 
 await app.RunAsync();

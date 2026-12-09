@@ -1,4 +1,5 @@
 import { Injectable } from '@angular/core';
+import { BoardWidget } from 'widgets';
 
 /** What the API answers when a display asks to be connected. */
 export interface PairingStarted {
@@ -33,8 +34,20 @@ export interface DisplayStatus {
   timeZone?: string | null;
 }
 
+/** The board a paired display draws. */
+export interface DisplayBoard {
+  /** The board. */
+  id: string;
+  /** Its name. */
+  name: string;
+  /** When it was last saved. */
+  updatedAtUtc: string;
+  /** Its widgets. */
+  widgets: BoardWidget[];
+}
+
 /**
- * The two HTTP calls a display makes. Plain `fetch` with the token as a bearer header: a display has no cookies and
+ * The HTTP calls a display makes. Plain `fetch` with the token as a bearer header: a display has no cookies and
  * no account. Errors (no network, server down) reject, so the caller can show «no contact» and retry.
  */
 @Injectable({ providedIn: 'root' })
@@ -51,6 +64,18 @@ export class DisplayApi {
       body: JSON.stringify({ deviceInfo }),
     });
     if (!response.ok) throw new Error(`pairing ${response.status}`);
+    return response.json();
+  }
+
+  /**
+   * Fetches the board to draw.
+   * @param token The device token.
+   * @returns The board, or `null` when the display has none yet.
+   */
+  async board(token: string): Promise<DisplayBoard | null> {
+    const response = await fetch('/api/display/board', { headers: { Authorization: `Bearer ${token}` } });
+    if (response.status === 204) return null;
+    if (!response.ok) throw new Error(`board ${response.status}`);
     return response.json();
   }
 

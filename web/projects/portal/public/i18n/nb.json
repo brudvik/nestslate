@@ -156,7 +156,17 @@
     "pairing.used": "Denne skjermen er allerede koblet til.",
     "device.not_found": "Fant ikke skjermen.",
     "device.name_required": "Gi skjermen et navn.",
-    "device.name_too_long": "Navnet er for langt (maks 80 tegn)."
+    "device.name_too_long": "Navnet er for langt (maks 80 tegn).",
+    "dashboard.not_found": "Fant ikke tavla.",
+    "dashboard.name_required": "Gi tavla et navn.",
+    "dashboard.name_too_long": "Navnet er for langt (maks 80 tegn).",
+    "dashboard.too_many_widgets": "En tavle kan ha maks 24 widgets.",
+    "dashboard.unknown_widget": "Ukjent widget.",
+    "dashboard.outside_grid": "En widget er utenfor tavla.",
+    "dashboard.too_small": "En widget er mindre enn den kan være.",
+    "dashboard.overlap": "To widgets overlapper.",
+    "dashboard.duplicate_widget": "Samme widget er på tavla to ganger.",
+    "dashboard.invalid_settings": "En widget har ugyldige innstillinger."
   },
   "families": {
     "title": "Familiene dine",
@@ -244,6 +254,49 @@
     "pairedBy": "Koblet til av {{ name }} {{ date }}",
     "lastSeen": "sist sett {{ time }}",
     "revoke": "Koble fra",
-    "connect": "Koble til en skjerm"
+    "connect": "Koble til en skjerm",
+    "board": "Tavle for {{ name }}",
+    "noBoard": "Ingen tavle"
+  },
+  "widgets": {
+    "clock": "Klokke",
+    "weather": "Vær · Yr",
+    "calendar": "Kalender",
+    "waste": "Tømming",
+    "waiting": "Venter på data …"
+  },
+  "studio": {
+    "name": "Navn på tavla",
+    "save": "Lagre",
+    "saved": "Lagret. Skjermer som viser tavla oppdateres nå.",
+    "unsaved": "Ulagrede endringer",
+    "add": "Legg til widget",
+    "dragHint": "Dra en widget for å flytte den, og hjørnet for å endre størrelsen.",
+    "selectHint": "Velg en widget for å justere den.",
+    "emptyHint": "Legg til en widget fra lista for å begynne.",
+    "position": "Plassering og størrelse",
+    "column": "Kolonne",
+    "row": "Rad",
+    "width": "Bredde",
+    "height": "Høyde",
+    "noRoom": "Det er ikke plass der. Flytt eller krymp en annen widget først.",
+    "remove": "Fjern widget",
+    "full": "Tavla er full. Gjør plass først.",
+    "sourcesSoon": "Denne widgeten henter data fra en kilde, som du kan sette opp i neste versjon.",
+    "clock": {
+      "showSeconds": "Vis sekunder",
+      "showDate": "Vis dato"
+    }
+  },
+  "dashboards": {
+    "title": "Tavler ({{ count }})",
+    "none": "Ingen tavler ennå. En familieadministrator kan lage en.",
+    "noneAdmin": "Ingen tavler ennå. Lag en og bygg den i Studio.",
+    "summary": "{{ widgets }} widgets · {{ screens }} skjermer",
+    "updated": "lagret {{ date }}",
+    "delete": "Slett",
+    "newName": "Ny tavle",
+    "newPlaceholder": "For eksempel «Kjøkken»",
+    "create": "Lag og åpne Studio"
   }
 }

@@ -1,7 +1,7 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { HubConnection, HubConnectionBuilder, HubConnectionState, LogLevel } from '@microsoft/signalr';
 import { DeviceStore, StoredDevice } from './device-store';
-import { DisplayApi, DisplayStatus, PairingStarted, describeDevice } from './display-api';
+import { DisplayApi, DisplayBoard, DisplayStatus, PairingStarted, describeDevice } from './display-api';
 
 /** What the display shows. */
 export type Phase = 'starting' | 'pairing' | 'paired' | 'offline';
@@ -33,6 +33,9 @@ export class DisplayStateService {
 
   /** Who the display belongs to, once paired. */
   readonly device = signal<DisplayStatus | null>(null);
+
+  /** The board to draw once paired, or `null` when none is chosen yet. */
+  readonly board = signal<DisplayBoard | null>(null);
 
   /** Whether a paired display is showing remembered data because the server cannot be reached. */
   readonly stale = signal(false);
@@ -71,7 +74,9 @@ export class DisplayStateService {
   }
 
   private async showBoard(stored: StoredDevice, status: DisplayStatus): Promise<void> {
-    this.store.save({ token: stored.token, paired: status });
+    const board = await this.api.board(stored.token);
+    this.store.save({ token: stored.token, paired: status, board });
+    this.board.set(board);
     this.device.set(status);
     this.stale.set(false);
     this.pairing.set(null);
@@ -84,6 +89,7 @@ export class DisplayStateService {
     // A paired display keeps showing what it had; an unpaired one says it cannot reach NestSlate.
     if (stored?.paired) {
       this.device.set(stored.paired);
+      this.board.set(stored.board ?? null);
       this.stale.set(true);
       this.phase.set('paired');
     } else {
@@ -103,6 +109,7 @@ export class DisplayStateService {
       .build();
     hub.on('paired', () => void this.start());
     hub.on('revoked', () => void this.revoked());
+    hub.on('board', () => void this.start());
     // Closed for good (for example refused after a revoke): let the server say where we stand.
     hub.onclose(() => {
       if (this.hub === hub) this.schedule(RETRY_MS);
@@ -120,6 +127,7 @@ export class DisplayStateService {
     await this.disconnect();
     this.store.clear();
     this.device.set(null);
+    this.board.set(null);
     await this.start();
   }
 

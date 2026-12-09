@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using NestSlate.Domain.Dashboards;
 using NestSlate.Domain.Devices;
 using NestSlate.Domain.Families;
 
@@ -20,6 +21,8 @@ internal sealed class DeviceConfiguration : IEntityTypeConfiguration<Device>
         b.HasIndex(x => x.TokenHash).IsUnique();
         b.HasIndex(x => new { x.FamilyId, x.RevokedAtUtc });
         b.HasOne<Family>().WithMany().HasForeignKey(x => x.FamilyId).OnDelete(DeleteBehavior.Cascade);
+        // Deleting a board leaves its displays connected, showing no board.
+        b.HasOne<Dashboard>().WithMany().HasForeignKey(x => x.DashboardId).OnDelete(DeleteBehavior.SetNull);
         b.Ignore(x => x.DomainEvents);
         b.Ignore(x => x.IsActive);
     }
