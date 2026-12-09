@@ -7,13 +7,17 @@ import { SessionService } from './session.service';
  * first-run setup wins over everything while it is open.
  */
 
-/** Pages for signed-in people: redirects to `/setup` while setup is open, otherwise to `/sign-in`. */
-export const signedInGuard: CanActivateFn = async () => {
+/**
+ * Pages for signed-in people: redirects to `/setup` while setup is open, otherwise to `/sign-in` with a `returnUrl`,
+ * so a scanned link (for example connecting a display) opens again after signing in.
+ */
+export const signedInGuard: CanActivateFn = async (_route, state) => {
   const session = inject(SessionService);
   const router = inject(Router);
   await session.ensureLoaded();
   if (session.options()?.setupOpen) return router.parseUrl('/setup');
-  return session.signedIn() ? true : router.parseUrl('/sign-in');
+  if (session.signedIn()) return true;
+  return router.createUrlTree(['/sign-in'], state.url && state.url !== '/' ? { queryParams: { returnUrl: state.url } } : {});
 };
 
 /** The sign-in page: redirects to `/setup` while setup is open, and home when already signed in. */

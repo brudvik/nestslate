@@ -46,6 +46,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - NestSlate Admin › Family administrators: invite, list, revoke invitations and remove the role, without access to
   family content.
 - Sign-in returns to the page that asked for it (for example an invitation).
+- NestSlate Connect: an unconnected display shows a QR code and an eight-character code. A family member scans it
+  (or types the code at `/connect`), checks that the code matches, chooses the family and names the screen. The
+  display switches over at once.
+- Screens on the family page: who connected each screen and when it was last seen. Administrators can disconnect any
+  screen, members the ones they connected; the screen locks at once and shows a new code.
+- NestSlate Display shows the family name and a large clock until NestSlate Studio gives it a board, keeps showing
+  it when the server is briefly unreachable, and follows the family's language.
+
+### Fixed
+
+- The API now sends enums as names (`"Admin"`, `"Member"`). Before, roles arrived as numbers, so family pages never
+  showed administrator actions and inviting with a role failed.
 
 ### Changed
 

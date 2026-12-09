@@ -27,8 +27,8 @@ internal sealed class GetInvitationHandler(INestSlateDb db, IPeopleDirectory peo
     /// <inheritdoc />
     public async Task<InvitationPreview?> Handle(GetInvitation query, CancellationToken ct)
     {
-        if (!InvitationToken.IsWellFormed(query.Token)) return null;
-        var hash = InvitationToken.Hash(query.Token);
+        if (!SecretToken.IsWellFormed(query.Token)) return null;
+        var hash = SecretToken.Hash(query.Token);
         var invitation = await db.Invitations.AsNoTracking().SingleOrDefaultAsync(i => i.TokenHash == hash, ct);
         if (invitation is null) return null;
 

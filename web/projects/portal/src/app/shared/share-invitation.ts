@@ -2,7 +2,7 @@ import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, input, signal } from '@angular/core';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { CreatedInvitation } from '../core/families/families-api';
-import { QrCode } from './qr-code';
+import { QrCode } from 'widgets';
 
 /**
  * Shows a new invitation so it can be shared: QR code to scan, the link to copy or send with the phone's share sheet,

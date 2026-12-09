@@ -1,11 +1,38 @@
 import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { signal } from '@angular/core';
+import { TranslocoTestingModule } from '@jsverse/transloco';
 import { App } from './app';
+import { DisplayStateService } from './core/display-state.service';
 
-/** Smoke test: the display's root component starts. */
+/** The root shows the locked screen until the display is paired, then the paired screen. */
 describe('App', () => {
-  it('creates the root component', async () => {
-    await TestBed.configureTestingModule({ imports: [App], providers: [provideRouter([])] }).compileComponents();
-    expect(TestBed.createComponent(App).componentInstance).toBeTruthy();
+  const state = {
+    phase: signal<'starting' | 'pairing' | 'paired' | 'offline'>('starting'),
+    pairing: signal(null),
+    device: signal<{ deviceName: string; familyName: string; locale: string; timeZone: string } | null>(null),
+    stale: signal(false),
+    start: vi.fn(async () => undefined),
+  };
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [App, TranslocoTestingModule.forRoot({ langs: { nb: {}, en: {} }, translocoConfig: { availableLangs: ['nb', 'en'], defaultLang: 'nb' } })],
+      providers: [{ provide: DisplayStateService, useValue: state }],
+    }).compileComponents();
+  });
+
+  it('starts NestSlate Connect and shows the locked screen', () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    expect(state.start).toHaveBeenCalled();
+    expect(fixture.nativeElement.querySelector('nsd-locked-screen')).not.toBeNull();
+  });
+
+  it('shows the paired screen once connected', () => {
+    state.phase.set('paired');
+    state.device.set({ deviceName: 'Kjøkken', familyName: 'Familien Berg', locale: 'nb', timeZone: 'Europe/Oslo' });
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('nsd-paired-screen')?.textContent).toContain('Familien Berg');
   });
 });

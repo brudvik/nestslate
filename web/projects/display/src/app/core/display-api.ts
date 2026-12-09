@@ -1,0 +1,82 @@
+import { Injectable } from '@angular/core';
+
+/** What the API answers when a display asks to be connected. */
+export interface PairingStarted {
+  /** The pairing session. */
+  sessionId: string;
+  /** The code to show, `ABCD-EFGH`. */
+  code: string;
+  /** Portal link for the QR code. */
+  link: string;
+  /** The display's device token; works once a family member approves. */
+  token: string;
+  /** When the code stops working (ISO 8601). */
+  expiresAtUtc: string;
+}
+
+/** Where the display stands, judged by the server from its token. */
+export type DisplayState = 'Unknown' | 'Pairing' | 'Expired' | 'Paired' | 'Revoked';
+
+/** The display's status. */
+export interface DisplayStatus {
+  /** Where it stands. */
+  state: DisplayState;
+  /** The device, once paired. */
+  deviceId?: string | null;
+  /** The display's name, once paired. */
+  deviceName?: string | null;
+  /** The family's name, once paired. */
+  familyName?: string | null;
+  /** The family's language, once paired. */
+  locale?: string | null;
+  /** The family's time zone, once paired. */
+  timeZone?: string | null;
+}
+
+/**
+ * The two HTTP calls a display makes. Plain `fetch` with the token as a bearer header: a display has no cookies and
+ * no account. Errors (no network, server down) reject, so the caller can show «no contact» and retry.
+ */
+@Injectable({ providedIn: 'root' })
+export class DisplayApi {
+  /**
+   * Asks for a pairing code and a future device token.
+   * @param deviceInfo Browser and platform, shown to the person approving.
+   * @returns The code, link and token.
+   */
+  async startPairing(deviceInfo: string): Promise<PairingStarted> {
+    const response = await fetch('/api/connect/sessions', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ deviceInfo }),
+    });
+    if (!response.ok) throw new Error(`pairing ${response.status}`);
+    return response.json();
+  }
+
+  /**
+   * Asks where the display stands.
+   * @param token The device token, or `null`.
+   * @returns The status.
+   */
+  async status(token: string | null): Promise<DisplayStatus> {
+    const response = await fetch('/api/display/status', { headers: token ? { Authorization: `Bearer ${token}` } : {} });
+    if (!response.ok) throw new Error(`status ${response.status}`);
+    return response.json();
+  }
+}
+
+/**
+ * Short description of this browser for the approver («Chrome on Android»), so a QR code from another screen stands
+ * out. Coarse on purpose: nothing that identifies the household.
+ * @param userAgent `navigator.userAgent`.
+ * @returns The description.
+ */
+export function describeDevice(userAgent: string): string {
+  const browser = /Edg\//.test(userAgent) ? 'Edge' : /Firefox\//.test(userAgent) ? 'Firefox'
+    : /Chrome\//.test(userAgent) ? 'Chrome' : /Safari\//.test(userAgent) ? 'Safari' : 'Browser';
+  const platform = /Android/.test(userAgent) ? 'Android' : /iPad|iPhone/.test(userAgent) ? 'iOS'
+    : /Tizen|Web0S|SMART-TV|SmartTV/i.test(userAgent) ? 'TV' : /CrOS/.test(userAgent) ? 'ChromeOS'
+    : /Windows/.test(userAgent) ? 'Windows' : /Mac OS X/.test(userAgent) ? 'macOS' : /Linux/.test(userAgent) ? 'Linux' : '';
+  return platform ? `${browser} · ${platform}` : browser;
+}

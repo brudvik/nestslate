@@ -1,23 +1,26 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { TranslocoDirective } from '@jsverse/transloco';
+import { QrCode } from 'widgets';
+import { DisplayStateService } from '../core/display-state.service';
 
 /**
- * The locked screen: what an unpaired display shows. NestSlate Connect (QR code, pairing code and live revocation)
- * replaces this placeholder in the next slice.
+ * What an unconnected display shows: a large QR code to the portal, the code in plain text for typing, and three
+ * short steps. Readable from across a room on a TV, and on a small tablet in portrait.
  */
 @Component({
   selector: 'nsd-locked-screen',
-  template: `
-    <main class="locked">
-      <img src="brand/nestslate-logo-stacked-dark.svg" alt="NestSlate" />
-      <p>NestSlate Display</p>
-    </main>
-  `,
-  styles: `
-    .locked { height: 100%; display: grid; place-content: center; justify-items: center; gap: 24px;
-      background: radial-gradient(circle at 80% 10%, color-mix(in srgb, var(--ns-indigo) 40%, transparent), transparent 60%), var(--ns-night);
-      color: var(--ns-night-muted); font: 600 2vw var(--ns-font); }
-    img { width: min(40vw, 420px); height: auto; }
-  `,
+  imports: [TranslocoDirective, QrCode],
+  templateUrl: './locked.screen.html',
+  styleUrl: './locked.screen.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class LockedScreen {}
+export class LockedScreen {
+  /** The display's state, read by the template. */
+  protected readonly state = inject(DisplayStateService);
+
+  /** Where to type the code by hand: the portal's connect page, without scheme. */
+  protected readonly manualUrl = computed(() => {
+    const link = this.state.pairing()?.link ?? '';
+    return link.replace(/^https?:\/\//, '').replace(/\/[^/]*$/, '');
+  });
+}

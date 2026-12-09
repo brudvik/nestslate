@@ -1,0 +1,90 @@
+// The locked screen: dark night background, steps on the left and the code on the right; stacked on portrait screens.
+// Sizes follow the viewport so the code is readable across a room on a TV and still fits a small tablet.
+.locked {
+  height: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 5vmin;
+  padding: 6vmin 7vmin;
+  background:
+    radial-gradient(circle at 85% 10%, color-mix(in srgb, var(--ns-indigo) 40%, transparent), transparent 60%),
+    var(--ns-night);
+  color: var(--ns-night-ink);
+  font-family: var(--ns-font);
+}
+
+.logo {
+  width: min(38vmin, 360px);
+  height: auto;
+  margin-bottom: 5vmin;
+}
+
+h1 {
+  margin: 0 0 3vmin;
+  font-size: clamp(28px, 5.4vmin, 72px);
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+ol {
+  margin: 0;
+  padding-left: 1.2em;
+  display: grid;
+  gap: 1.6vmin;
+  font-size: clamp(16px, 2.8vmin, 34px);
+  color: var(--ns-night-muted);
+}
+
+.status {
+  font-size: clamp(18px, 3.4vmin, 40px);
+  color: var(--ns-night-muted);
+}
+
+.code {
+  display: grid;
+  justify-items: center;
+  gap: 1.6vmin;
+  text-align: center;
+}
+
+ns-qr-code {
+  width: min(46vmin, 520px);
+  color: var(--ns-navy);
+}
+
+.scan {
+  margin: 0;
+  font-size: clamp(16px, 2.8vmin, 32px);
+  font-weight: 600;
+}
+
+.manual,
+.renews {
+  margin: 0;
+  font-size: clamp(14px, 2.2vmin, 26px);
+  color: var(--ns-night-muted);
+}
+
+.pairing-code {
+  margin: 0;
+  font-size: clamp(36px, 8vmin, 112px);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ns-dark-accent);
+}
+
+@media (orientation: portrait) {
+  .locked {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    text-align: center;
+  }
+
+  ol {
+    justify-items: center;
+    padding-left: 0;
+    list-style-position: inside;
+  }
+}

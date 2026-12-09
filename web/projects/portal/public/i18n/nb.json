@@ -150,7 +150,13 @@
     "invitation.invalid_role": "Velg en rolle.",
     "invitation.name_required": "Skriv inn navnet ditt.",
     "invitation.email_taken": "Den e-postadressen har allerede en konto. Logg inn først, og åpne lenken igjen.",
-    "invitation.site_admin": "Siteadministratoren kan ikke bli med i familier. Bruk en annen konto."
+    "invitation.site_admin": "Siteadministratoren kan ikke bli med i familier. Bruk en annen konto.",
+    "pairing.not_found": "Ingen skjerm venter med den koden. Sjekk koden på skjermen.",
+    "pairing.expired": "Koden har utløpt. Skjermen viser en ny; skann den på nytt.",
+    "pairing.used": "Denne skjermen er allerede koblet til.",
+    "device.not_found": "Fant ikke skjermen.",
+    "device.name_required": "Gi skjermen et navn.",
+    "device.name_too_long": "Navnet er for langt (maks 80 tegn)."
   },
   "families": {
     "title": "Familiene dine",
@@ -212,5 +218,32 @@
     "haveAccount": "Har du NestSlate allerede?",
     "signInFirst": "Logg inn først.",
     "title": "Invitasjon"
+  },
+  "connect": {
+    "title": "Koble til en skjerm",
+    "lead": "Åpne NestSlate på nettbrettet eller TV-en. Den viser en QR-kode og en kode: skann QR-koden med telefonen, eller skriv inn koden her.",
+    "code": "Kode fra skjermen",
+    "find": "Finn skjermen",
+    "compare": "Sjekk at skjermen viser denne koden:",
+    "deviceInfo": "Skjerm: {{ info }}",
+    "expires": "gyldig til {{ time }}",
+    "matches": "Koden er den samme som på skjermen foran meg",
+    "family": "Familie",
+    "chooseFamily": "Velg familie",
+    "name": "Navn på skjermen",
+    "namePlaceholder": "For eksempel «Kjøkken» eller «Gang»",
+    "approve": "Koble til skjermen",
+    "noFamilies": "Du er ikke med i noen familie ennå, så det finnes ingenting å koble skjermen til.",
+    "done": "Skjermen er koblet til og bytter bilde om et øyeblikk.",
+    "toFamily": "Gå til familien",
+    "another": "Koble til en skjerm til"
+  },
+  "devices": {
+    "title": "Skjermer ({{ count }})",
+    "none": "Ingen skjermer er koblet til ennå.",
+    "pairedBy": "Koblet til av {{ name }} {{ date }}",
+    "lastSeen": "sist sett {{ time }}",
+    "revoke": "Koble fra",
+    "connect": "Koble til en skjerm"
   }
 }

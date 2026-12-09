@@ -6,6 +6,12 @@ export const routes: Routes = [
   { path: 'setup', canActivate: [setupGuard], loadComponent: () => import('./features/setup/setup.page').then((m) => m.SetupPage) },
   { path: 'sign-in', canActivate: [signedOutGuard], loadComponent: () => import('./features/sign-in/sign-in.page').then((m) => m.SignInPage) },
   { path: 'invite/:token', loadComponent: () => import('./features/invite/invite.page').then((m) => m.InvitePage) },
+  { path: 'connect', canActivate: [signedInGuard], loadComponent: () => import('./features/connect/connect.page').then((m) => m.ConnectPage) },
+  {
+    path: 'connect/:code',
+    canActivate: [signedInGuard],
+    loadComponent: () => import('./features/connect/connect.page').then((m) => m.ConnectPage),
+  },
   {
     path: 'families/:id',
     canActivate: [signedInGuard],

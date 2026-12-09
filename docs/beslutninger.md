@@ -2,6 +2,20 @@
 
 Nyeste først. Hver beslutning har dato, hva som ble bestemt og hvorfor.
 
+## 2026-12-09 – NestSlate Connect
+
+**Bestemt:**
+- **Skjermen får sitt token med en gang**, sammen med koden. Tokenet virker først når et familiemedlem godkjenner. Serveren lagrer bare SHA-256 av kode og token, så tokenet sendes aldri på nytt og ingen egen sesjonshemmelighet trengs (erstatter `SecretHash` i planen).
+- **Koden:** 8 tegn uten 0/O/1/I, vist som `ABCD-EFGH`, gyldig 5 minutter, engangsbruk. Den gir ingen tilgang alene, bare lar et innlogget familiemedlem finne forespørselen. Rate-limit per adresse både for å hente kode og for å slå opp eller godkjenne.
+- **Godkjenning:** alle medlemmer kan koble til en skjerm. Siden viser koden og nettleser/plattform fra skjermen og krever avkrysning for at koden stemmer (mot QR-bytte).
+- **Tilbaketrekking:** administratorer kan koble fra alle skjermer, medlemmer de de selv koblet til. Serveren sender `revoked` og lukker forbindelsene; alle senere kall med tokenet avvises.
+- **Skjermen** lagrer tokenet i `localStorage` (enklere enn IndexedDB og like godt beskyttet for et token som bare leser én tavle). Den tåler korte brudd og viser det den hadde.
+- En skjerm kan kobles til uten tavle (`DashboardId` er valgfri) til Studio finnes.
+
+**Utsatt:** rotasjon av enhetstoken hver 30. dag, varsel til familieadministrator om ny skjerm (krever varsler i appen), lås etter 24 t uten kontakt.
+
+**Hvorfor:** færrest mulig hemmeligheter i omløp, og tilbaketrekking som virker selv om skjermen ikke samarbeider.
+
 ## 2026-12-09 – Familier og invitasjoner med lenke og QR-kode
 
 **Bestemt:**

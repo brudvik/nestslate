@@ -23,38 +23,13 @@ namespace NestSlate.IntegrationTests;
 /// <param name="mysql">The shared container.</param>
 public sealed class MySqlFamilyFlowTests(MySqlFixture mysql) : IClassFixture<MySqlFixture>
 {
-    private async Task<IServiceProvider> ServicesAsync()
-    {
-        // A real (empty) host, like the API's, so every service the infrastructure expects is there.
-        var builder = Host.CreateEmptyApplicationBuilder(new HostApplicationBuilderSettings { EnvironmentName = "Production" });
-        builder.Configuration.AddInMemoryCollection(new Dictionary<string, string?> { ["ConnectionStrings:NestSlate"] = mysql.ConnectionString });
-        builder.Services.AddLogging();
-        builder.Services.AddApplication();
-        builder.Services.AddInfrastructure(builder.Configuration);
-        builder.Services.AddNestSlateIdentity(builder.Configuration);
-        var provider = builder.Build().Services;
-        await using var scope = provider.CreateAsyncScope();
-        await scope.ServiceProvider.GetRequiredService<NestSlateDbContext>().Database.MigrateAsync();
-        await SiteAdminReset.EnsureRolesAsync(scope.ServiceProvider.GetRequiredService<RoleManager<NestSlateRole>>());
-        return provider;
-    }
+    private Task<IServiceProvider> ServicesAsync() => ApplicationHost.StartAsync(mysql);
 
-    private static async Task<Guid> AccountAsync(IServiceProvider provider, string name)
-    {
-        await using var scope = provider.CreateAsyncScope();
-        var user = new NestSlateUser { UserName = $"{Guid.NewGuid():N}@test.no", Email = $"{Guid.NewGuid():N}@test.no", DisplayName = name };
-        Assert.True((await scope.ServiceProvider.GetRequiredService<UserManager<NestSlateUser>>().CreateAsync(user)).Succeeded);
-        return user.Id;
-    }
+    private static Task<Guid> AccountAsync(IServiceProvider provider, string name) => ApplicationHost.AccountAsync(provider, name);
 
-    private static async Task<T> InScopeAsync<T>(IServiceProvider provider, Func<IDispatcher, Task<T>> work)
-    {
-        await using var scope = provider.CreateAsyncScope();
-        return await work(scope.ServiceProvider.GetRequiredService<IDispatcher>());
-    }
+    private static Task<T> InScopeAsync<T>(IServiceProvider provider, Func<IDispatcher, Task<T>> work) => ApplicationHost.InScopeAsync(provider, work);
 
-    private static Task InScopeAsync(IServiceProvider provider, Func<IDispatcher, Task> work) =>
-        InScopeAsync(provider, async d => { await work(d); return 0; });
+    private static Task InScopeAsync(IServiceProvider provider, Func<IDispatcher, Task> work) => ApplicationHost.InScopeAsync(provider, work);
 
     /// <summary>The whole way: a family administrator invites, the invitee accepts, both see the family.</summary>
     [Fact]
@@ -66,7 +41,7 @@ public sealed class MySqlFamilyFlowTests(MySqlFixture mysql) : IClassFixture<MyS
         var familyId = Guid.CreateVersion7();
         await InScopeAsync(provider, d => d.Send(new CreateFamily(familyId, "Familien Berg", kari, "nb")));
 
-        var token = InvitationToken.New();
+        var token = SecretToken.New();
         await InScopeAsync(provider, d => d.Send(new CreateInvitation(Guid.CreateVersion7(), InvitationPurpose.FamilyMember, familyId,
             FamilyRole.Member, token, null, null, kari)));
 
@@ -98,14 +73,14 @@ public sealed class MySqlFamilyFlowTests(MySqlFixture mysql) : IClassFixture<MyS
         var stranger = await AccountAsync(provider, "Fremmed");
         var familyId = Guid.CreateVersion7();
         await InScopeAsync(provider, d => d.Send(new CreateFamily(familyId, "Familien", kari, "nb")));
-        var token = InvitationToken.New();
+        var token = SecretToken.New();
         await InScopeAsync(provider, d => d.Send(new CreateInvitation(Guid.CreateVersion7(), InvitationPurpose.FamilyMember, familyId,
             FamilyRole.Member, token, null, null, kari)));
         await InScopeAsync(provider, d => d.Send(new AcceptInvitation(token, ola)));
 
         await Assert.ThrowsAsync<NotFoundException>(() => InScopeAsync(provider, d => d.Query<GetFamily, FamilyDetails>(new GetFamily(familyId, stranger))));
         await Assert.ThrowsAsync<AccessDeniedException>(() => InScopeAsync(provider, d => d.Send(new CreateInvitation(Guid.CreateVersion7(),
-            InvitationPurpose.FamilyMember, familyId, FamilyRole.Member, InvitationToken.New(), null, null, ola))));
+            InvitationPurpose.FamilyMember, familyId, FamilyRole.Member, SecretToken.New(), null, null, ola))));
         var rule = await Assert.ThrowsAsync<DomainException>(() => InScopeAsync(provider, d => d.Send(new RemoveMember(familyId, kari, kari))));
         Assert.Equal("family.last_admin", rule.Code);
 
@@ -121,7 +96,7 @@ public sealed class MySqlFamilyFlowTests(MySqlFixture mysql) : IClassFixture<MyS
         var admin = await AccountAsync(provider, "Site admin");
         var id = Guid.CreateVersion7();
         await InScopeAsync(provider, d => d.Send(new CreateInvitation(id, InvitationPurpose.FamilyAdministrator, null, FamilyRole.Admin,
-            InvitationToken.New(), "ny@berg.no", null, admin)));
+            SecretToken.New(), "ny@berg.no", null, admin)));
 
         var overview = await InScopeAsync(provider, d => d.Query<ListFamilyAdministrators, FamilyAdministratorOverview>(new ListFamilyAdministrators()));
         Assert.Contains(overview.Invitations, i => i.Id == id && i.Email == "ny@berg.no");

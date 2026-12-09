@@ -79,7 +79,7 @@ public static class FamilyEndpoints
 
         var actor = user.UserId();
         var family = await d.Query<GetFamily, FamilyDetails>(new GetFamily(familyId, actor), ct); // 404 for outsiders
-        var token = InvitationToken.New();
+        var token = SecretToken.New();
         var link = links.For(token);
         var sendMail = address is not null && await email.IsConfiguredAsync(ct);
         var inviter = await users.FindByIdAsync(actor.ToString());

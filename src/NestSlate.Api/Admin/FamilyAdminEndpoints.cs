@@ -45,7 +45,7 @@ public static class FamilyAdminEndpoints
         if (address is not null && !new EmailAddressAttribute().IsValid(address)) return ApiError.BadRequest("invitation.invalid_email");
 
         var actor = user.UserId();
-        var token = InvitationToken.New();
+        var token = SecretToken.New();
         var link = links.For(token);
         var sendMail = address is not null && await email.IsConfiguredAsync(ct);
         var admin = await users.FindByIdAsync(actor.ToString());

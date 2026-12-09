@@ -25,6 +25,12 @@ h1 {
   align-items: start;
 }
 
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
 .card {
   display: flex;
   flex-direction: column;

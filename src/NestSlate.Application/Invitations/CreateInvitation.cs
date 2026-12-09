@@ -40,7 +40,7 @@ internal sealed class CreateInvitationHandler(INestSlateDb db, IEmailSender emai
         {
             await db.ForAdminAsync(command.FamilyId ?? Guid.Empty, command.CreatedBy, ct);
         }
-        var invitation = new Invitation(command.InvitationId, command.Purpose, command.FamilyId, command.Role, InvitationToken.Hash(command.Token),
+        var invitation = new Invitation(command.InvitationId, command.Purpose, command.FamilyId, command.Role, SecretToken.Hash(command.Token),
             command.Email, command.CreatedBy, clock.UtcNow);
         db.Invitations.Add(invitation);
         await db.SaveChangesAsync(ct);
