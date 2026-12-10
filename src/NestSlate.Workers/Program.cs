@@ -6,6 +6,9 @@ using NestSlate.Sources;
 using NestSlate.Workers;
 
 var builder = Host.CreateApplicationBuilder(args);
+// As a Windows service or a systemd unit on a server; both do nothing when run from a terminal.
+builder.Services.AddWindowsService(o => o.ServiceName = "nestslate-workers");
+builder.Services.AddSystemd();
 builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration);
 builder.Services.AddNestSlateIdentityStores();

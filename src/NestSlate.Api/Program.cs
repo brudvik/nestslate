@@ -57,6 +57,7 @@ app.UseRateLimiter();
 app.UseAuthentication();
 app.UseAuthorization();
 app.UseApplicationErrors();
+app.UseNestSlateApps();
 
 app.MapGet("/health", async (DatabaseConnection connection, IServiceProvider services, CancellationToken ct) =>
     connection.HasSettings
@@ -78,6 +79,7 @@ app.MapDeviceEndpoints();
 app.MapDashboardEndpoints();
 app.MapSourceAdminEndpoints();
 app.MapSystemAdminEndpoints();
+app.MapUpdateAdminEndpoints();
 app.MapSourceEndpoints();
 app.MapMessageEndpoints();
 app.MapOccasionEndpoints();

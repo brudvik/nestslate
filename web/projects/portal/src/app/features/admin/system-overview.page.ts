@@ -5,6 +5,7 @@ import { SystemApi, SystemOverview } from '../../core/admin/system-api';
 import { errorKey } from '../../core/http/api-error';
 import { PageHeader } from '../../shared/page-header';
 import { LocalDatePipe } from '../../shared/local-date.pipe';
+import { UpdatePanel } from './update-panel';
 
 /**
  * NestSlate Admin › Overview: version, database and usage in numbers. When a new version needs new tables, the site
@@ -12,7 +13,7 @@ import { LocalDatePipe } from '../../shared/local-date.pipe';
  */
 @Component({
   selector: 'ns-system-overview-page',
-  imports: [LocalDatePipe, FormsModule, TranslocoDirective, PageHeader],
+  imports: [LocalDatePipe, FormsModule, TranslocoDirective, PageHeader, UpdatePanel],
   templateUrl: './system-overview.page.html',
   styleUrl: './system-overview.page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

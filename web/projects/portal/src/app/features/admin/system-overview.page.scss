@@ -9,7 +9,7 @@ h2 { font-size: 16px; }
 .value { font-size: 34px; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
 .value small { font-size: 18px; font-weight: 600; color: var(--ns-muted); }
 .name { font-size: 14px; color: var(--ns-muted); }
-.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: start; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
 .card { display: flex; flex-direction: column; gap: 10px; padding: 20px; border: 1px solid var(--ns-line);
   border-radius: var(--ns-radius); background: var(--ns-surface); }
 .card.warning { border-color: var(--ns-orange); background: color-mix(in srgb, var(--ns-orange) 8%, var(--ns-surface)); }

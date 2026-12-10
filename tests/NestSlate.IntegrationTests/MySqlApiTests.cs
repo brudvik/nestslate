@@ -86,6 +86,9 @@ public sealed class MySqlApiTests(MySqlFixture mysql) : IClassFixture<MySqlFixtu
     [InlineData("POST", "/api/admin/system/migrate")]
     [InlineData("GET", "/api/admin/sources")]
     [InlineData("PUT", "/api/admin/sources")]
+    [InlineData("GET", "/api/admin/updates")]
+    [InlineData("POST", "/api/admin/updates/check")]
+    [InlineData("POST", "/api/admin/updates/install")]
     [InlineData("GET", "/api/places?q=Horten")]
     [InlineData("GET", "/api/stops?q=Horten")]
     public async Task Admin_and_source_endpoints_need_sign_in(string method, string path)

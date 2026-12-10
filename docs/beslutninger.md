@@ -2,6 +2,23 @@
 
 Nyeste først. Hver beslutning har dato, hva som ble bestemt og hvorfor.
 
+## 2026-12-10 – Automatisk oppdatering: egen tjeneste, signerte pakker, Windows og Linux
+
+**Bestemt:** automatisk oppdatering bygges som forslaget fra 2026-12-09, med disse avklaringene:
+- **Egen tjeneste, `NestSlate.Updater`:** Windows-tjeneste (LocalSystem) ved siden av IIS, eller systemd-enhet (root) på Linux. Plattformforskjellen ligger bare i hvordan NestSlate stoppes og startes: `app_offline.htm` og tjenesten `nestslate-workers` på Windows, `systemctl stop/start nestslate-api nestslate-workers` på Linux. Alt annet er felles kode.
+- **API-et får ingen nye rettigheter.** Admin skriver bare en forespørsel (`{DataPath}/update/request.json`) og leser status (`status.json`). Tjenesten stoler ikke på noe i forespørselen utover handlingen: den installerer bare den nyeste utgivelsen, og bare hvis versjonen er den Admin viste.
+- **Pakkene signeres** med ECDSA P-256 over SHA-256. Den offentlige nøkkelen bygges inn i tjenesten (`src/NestSlate.Updater/release-key.pem`), den private ligger bare hos eieren (`build/new-release-key.ps1`, utenfor repoet). Uten nøkkel installeres ingenting. Signaturen sjekkes før noe på serveren røres.
+- **Aldri automatisk installasjon:** tjenesten sjekker GitHub hver sjette time, men installerer bare når siteadministratoren trykker (to ganger). Ingen omstart midt i middagen.
+- **Sikkerhetskopi før hver oppdatering:** forrige versjons filer, og databasen med `mysqldump` hvis det finnes (passordet i en midlertidig fil, aldri på kommandolinjen). De tre siste beholdes.
+- **Tilbakerulling:** svarer ikke `/health` innen to minutter etter start, legges forrige versjon tilbake.
+- **Migreringer kjøres ikke av tjenesten.** Databaseoppdatering skjer fortsatt i Admin med en DDL-konto, som bestemt 2026-12-09. Det er derfor nye versjoner må tåle å starte mot en database som mangler de nyeste migreringene.
+- **Én nettside kjører alt:** i en utgivelse serverer API-et portalen på `/` og NestSlate Display på `/display/` fra `wwwroot`. Ett IIS-nettsted eller én nginx/Caddy-blokk holder.
+- **Felles datamappe** (`{root}/data`) for API, workers og tjenesten: databaseinnstillinger, nøkler, oppsettkode og oppdateringsstatus. Hver dels `appsettings.Production.json` peker dit og byttes aldri ut ved oppdatering.
+- **Repoet må være offentlig** når første utgivelse lages; tjenesten bruker ikke token.
+- **Tjenesten oppdaterer ikke seg selv.** En ny versjon av den installeres ved å kjøre installasjonsskriptet på nytt.
+
+**Hvorfor:** familier som drifter selv skal kunne oppdatere uten å kunne IIS eller systemd, og en kompromittert GitHub-konto eller nedlasting skal ikke kunne få servere til å kjøre annen kode. Webhotell uten egne tjenester støttes ikke; der må oppdatering gjøres for hånd.
+
 ## 2026-12-10 – Innlogging med Google, Microsoft, Apple og Vipps er utsatt
 
 **Bestemt:** vi bygger ikke innlogging med Google, Microsoft, Apple eller Vipps nå. Passnøkler og valgfri e-postkode er fortsatt måtene å logge inn på. Google- og Microsoft-kalender er utsatt av samme grunn.
@@ -228,7 +245,7 @@ Grensene kan justeres per widget i stabelen. En stabel flyttes og endrer større
 
 **Hvorfor:** «enkelt for hvermannsen»: ingen konfigurasjonsfiler å redigere for å komme i gang.
 
-## 2026-12-09 – Automatisk oppdatering fra GitHub Releases (forslag, fase 2)
+## 2026-12-09 – Automatisk oppdatering fra GitHub Releases (forslag, fase 2; avklart 2026-12-10)
 
 **Foreslått:** en egen oppdateringstjeneste (Windows-tjeneste ved siden av IIS) som sjekker GitHub Releases, laster ned en pakket build med sjekksum og signatur, tar sikkerhetskopi av databasen, legger ut `app_offline.htm`, bytter filer, kjører migreringer, sjekker `/health` og ruller tilbake hvis noe feiler. Admin viser «ny versjon tilgjengelig» og har knappen. Skjermer laster seg selv på nytt via SignalR når API-versjonen endres, og portalen bruker Angular service worker for nye filer. Privat repo krever et token, kryptert som e-postpassordet.
 
