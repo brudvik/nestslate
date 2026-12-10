@@ -54,7 +54,7 @@ import { CalendarData, PowerData, TransitData, WasteData, WeatherData, WidgetDat
           <nsw-shopping-widget [data]="asShopping(d)" [width]="w().width" [height]="w().height" />
         }
         @case ('tasks') {
-          <nsw-tasks-widget [data]="asTasks(d)" [height]="w().height" />
+          <nsw-tasks-widget [data]="asTasks(d)" [height]="w().height" [showStars]="w().settings['stars'] !== false" />
         }
         @case ('transit') {
           <nsw-transit-widget [data]="asTransit(d)" [width]="w().width" [height]="w().height" [timeZone]="timeZone()" [locale]="locale()" />

@@ -469,7 +469,8 @@
         "high": "high pollution",
         "veryHigh": "very high pollution"
       }
-    }
+    },
+    "stars": "{{ count }} stars this week"
   },
   "studio": {
     "name": "Board name",
@@ -568,7 +569,9 @@
       "remove": "Remove layout"
     },
     "private": "Private",
-    "privateHint": "Not shown on screens that stand in a shared space. Applies to this layout; mark it in other layouts where it appears too."
+    "privateHint": "Not shown on screens that stand in a shared space. Applies to this layout; mark it in other layouts where it appears too.",
+    "showStars": "Show this week's stars",
+    "starsHint": "One star for each finished task given to someone. Counted from Monday."
   },
   "dashboards": {
     "none": "No boards yet. A family administrator can make one.",

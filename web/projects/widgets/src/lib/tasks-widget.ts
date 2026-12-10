@@ -6,6 +6,7 @@ import { TasksData } from './family-data';
  * The task widget: for each member, how far they have come and what is next («Emma 3/5 › Vacuum»), with tasks for
  * anyone as their own line. Ticking off happens in the portal; the screen shows who has done their part. Rows line up
  * in columns (a subgrid), so names, counts and bars are read at a glance. A one-row tile shows only the counts.
+ * Stars earned this week (one per finished task given to someone) close each row, unless turned off in Studio.
  */
 @Component({
   selector: 'nsw-tasks-widget',
@@ -17,7 +18,7 @@ import { TasksData } from './family-data';
     } @else if (height() === 1) {
       <p class="line">
         @for (p of d.people; track $index) {
-          <span class="chip" [class.finished]="p.done === p.total">{{ p.name ?? ('widgets.anyone' | transloco) }} <strong>{{ p.done }}/{{ p.total }}</strong></span>
+          <span class="chip" [class.finished]="p.done === p.total">{{ p.name ?? ('widgets.anyone' | transloco) }} <strong>{{ p.done }}/{{ p.total }}</strong>@if (showStars() && p.stars) { <span class="stars">★{{ p.stars }}</span> }</span>
         }
       </p>
     } @else {
@@ -30,6 +31,9 @@ import { TasksData } from './family-data';
             <span class="next">
               @if (p.next) { › {{ p.next }} } @else { {{ 'widgets.allDone' | transloco }} }
             </span>
+            <span class="stars" [attr.aria-label]="p.stars ? ('widgets.stars' | transloco: { count: p.stars }) : null">
+              @if (showStars() && p.stars) { ★ {{ p.stars }} }
+            </span>
           </li>
         }
       </ul>
@@ -37,7 +41,7 @@ import { TasksData } from './family-data';
   `,
   styles: `
     :host { display: block; height: 100%; overflow: hidden; container-type: size; }
-    ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: auto auto minmax(3em, 6em) 1fr;
+    ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: auto auto minmax(3em, 6em) 1fr auto;
       column-gap: 0.7em; row-gap: 0.55em; align-items: center; }
     li { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; }
     .who { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 9em; }
@@ -52,6 +56,8 @@ import { TasksData } from './family-data';
     .chip { white-space: nowrap; }
     .chip.finished strong { color: var(--ns-waste); }
     .empty { margin: 0; opacity: 0.7; }
+    .stars { color: var(--ns-weather); font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .chip .stars { margin-left: 0.3em; }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -61,4 +67,7 @@ export class TasksWidget {
 
   /** Tile height in rows: a one-row tile shows only the counts. */
   readonly height = input(2);
+
+  /** Whether this week's stars are shown. */
+  readonly showStars = input(true);
 }

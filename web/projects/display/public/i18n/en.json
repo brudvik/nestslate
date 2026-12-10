@@ -139,6 +139,7 @@
         "high": "high pollution",
         "veryHigh": "very high pollution"
       }
-    }
+    },
+    "stars": "{{ count }} stars this week"
   }
 }
