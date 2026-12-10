@@ -2,6 +2,19 @@
 
 Nyeste først. Hver beslutning har dato, hva som ble bestemt og hvorfor.
 
+## 2026-12-10 – Innlogging med Google, Microsoft, Apple og Vipps er utsatt
+
+**Bestemt:** vi bygger ikke innlogging med Google, Microsoft, Apple eller Vipps nå. Passnøkler og valgfri e-postkode er fortsatt måtene å logge inn på. Google- og Microsoft-kalender er utsatt av samme grunn.
+
+**Hvorfor:**
+- **Google og Microsoft:** hver installasjon måtte selv registrert en app hos hver leverandør, med tilbakeadresse på HTTPS og eget domene. Microsoft-hemmeligheten må i tillegg fornyes minst hvert andre år.
+- **Apple:** krever betalt utviklermedlemskap.
+- **Vipps:** krever en avtale med organisasjonsnummer.
+
+Det er mer oppsett enn de fleste som driver NestSlate hjemme vil bruke tid på.
+
+**Hvis det tas opp igjen:** leverandørene settes opp i Admin, med hemmeligheten kryptert. En ekstern konto kobles bare til en eksisterende bruker fra kontosiden, aldri automatisk via e-postadressen. Siteadministratoren bruker fortsatt bare passnøkkel.
+
 ## 2026-12-10 – Flere oppsett per tavle
 
 **Bestemt:**
