@@ -17,6 +17,7 @@
                   <ns-icon name="screens" [size]="22" />
                   <span class="ns-row-text">
                     <strong>{{ d.name }}
+                      @if (d.sharedSpace) { <span class="shared" [attr.title]="t('devices.shared.label')">{{ t('devices.shared.badge') }}</span> }
                       @if (isNew(d)) { <span class="new" [attr.title]="t('devices.newHint', { name: d.pairedBy })">{{ t('devices.new') }}</span> }
                     </strong>
                     <small>{{ boardName(d.dashboardId) ?? t('devices.noBoard') }}@if (d.rotation.length) { {{ t('devices.rotation.more', { count: d.rotation.length }) }} } ·
@@ -42,6 +43,10 @@
                   @for (b of boards(); track b.id) { <option [value]="b.id">{{ b.name }}</option> }
                 </select>
               </div>
+              <label class="check">
+                <input type="checkbox" [disabled]="busy()" [ngModel]="d.sharedSpace" (ngModelChange)="share(d, $event)" />
+                <span>{{ t('devices.shared.label') }}<small class="ns-hint">{{ t('devices.shared.hint') }}</small></span>
+              </label>
               @for (current of [d]; track current.id) {
                 <ns-device-rotation [device]="current" [boards]="boards()" [busy]="busy()" (saved)="rotate(current, $event)" />
                 <ns-device-settings [device]="current" [busy]="busy()" (saved)="configure(current, $event)" />

@@ -241,6 +241,9 @@ namespace NestSlate.Infrastructure.Persistence.Migrations
                         .HasColumnType("int")
                         .HasDefaultValue(60);
 
+                    b.Property<bool>("SharedSpace")
+                        .HasColumnType("tinyint(1)");
+
                     b.Property<string>("TimeZone")
                         .HasMaxLength(64)
                         .HasColumnType("varchar(64)");

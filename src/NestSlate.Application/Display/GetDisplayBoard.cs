@@ -50,12 +50,19 @@ internal sealed class GetDisplayBoardHandler(INestSlateDb db, IPeopleDirectory p
             if (await db.Dashboards.AsNoTracking().SingleOrDefaultAsync(b => b.Id == id && b.FamilyId == device.FamilyId, ct) is { } other)
                 rotation.Add(other);
         }
+        // A display in a shared space never gets private widgets, nor their data.
+        var main = WidgetPrivacy.Visible(board, device.SharedSpace);
+        var others = rotation.Select(b => (Board: b, Shown: WidgetPrivacy.Visible(b, device.SharedSpace))).ToList();
         // Data for every layout of every board, so the display switches on time without asking.
-        var all = new[] { board }.Concat(rotation).SelectMany(b => b.Widgets.Concat(b.Layouts.SelectMany(l => l.Widgets))).ToList();
+        var all = new[] { main }.Concat(others.Select(o => o.Shown)).SelectMany(s => s.Widgets.Concat(s.Layouts.SelectMany(l => l.Widgets))).ToList();
         var data = await WidgetDataReader.ReadAsync(db, people, device.FamilyId, all, clock.UtcNow, ct);
-        return new DisplayBoard(board.Id, board.Name, board.UpdatedAtUtc, board.Widgets.Select(WidgetView.From).ToList(), data,
-            board.Layouts.Select(LayoutView.From).ToList(),
-            rotation.Select(b => new RotationBoard(b.Id, b.Name, b.Widgets.Select(WidgetView.From).ToList(), b.Layouts.Select(LayoutView.From).ToList())).ToList(),
+        var views = WidgetPrivacy.Views(main);
+        return new DisplayBoard(board.Id, board.Name, board.UpdatedAtUtc, views.Widgets, data, views.Layouts,
+            others.Select(o =>
+            {
+                var v = WidgetPrivacy.Views(o.Shown);
+                return new RotationBoard(o.Board.Id, o.Board.Name, v.Widgets, v.Layouts);
+            }).ToList(),
             device.RotationSeconds);
     }
 }

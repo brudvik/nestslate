@@ -49,3 +49,16 @@ h2 {
   font-size: 14px;
   color: var(--ns-muted);
 }
+
+// The privacy choice has a hint under it, so the box sits at the first line.
+.check.private {
+  align-items: flex-start;
+
+  input {
+    margin-top: 3px;
+  }
+
+  small {
+    display: block;
+  }
+}

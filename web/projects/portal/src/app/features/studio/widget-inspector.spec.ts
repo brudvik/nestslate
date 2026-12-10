@@ -51,4 +51,24 @@ describe('WidgetInspector', () => {
     select.dispatchEvent(new Event('change'));
     expect(changed).toHaveBeenCalledWith(expect.objectContaining({ settings: { area: 'NO5' } }));
   });
+
+  it('marks a widget private', async () => {
+    TestBed.configureTestingModule({
+      imports: [WidgetInspector, TranslocoTestingModule.forRoot({ langs: { nb: {} } })],
+      providers: [{ provide: SourcesApi, useValue: { places: vi.fn() } }],
+    });
+    const fixture = TestBed.createComponent(WidgetInspector);
+    fixture.componentRef.setInput('widget', { id: '3', kind: 'messages', x: 0, y: 0, width: 3, height: 2, settings: {} });
+    fixture.componentRef.setInput('others', []);
+    fixture.componentRef.setInput('sources', []);
+    const changed = vi.fn();
+    fixture.componentInstance.changed.subscribe(changed);
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    const box = fixture.nativeElement.querySelector('.private input') as HTMLInputElement;
+    expect(box.checked).toBe(false);
+    box.click();
+    expect(changed).toHaveBeenCalledWith(expect.objectContaining({ settings: { private: true } }));
+  });
 });

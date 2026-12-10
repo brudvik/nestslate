@@ -341,6 +341,11 @@
       "save": "Lagre veksling",
       "more": "+ {{ count }} til",
       "turn": "Nr. {{ n }}"
+    },
+    "shared": {
+      "label": "Står i et fellesrom",
+      "hint": "Widgeter merket som private i Studio vises ikke på denne skjermen, for eksempel i gangen når det er gjester.",
+      "badge": "Fellesrom"
     }
   },
   "widgets": {
@@ -529,7 +534,9 @@
       "from": "Fra",
       "to": "Til",
       "remove": "Fjern oppsett"
-    }
+    },
+    "private": "Privat",
+    "privateHint": "Vises ikke på skjermer som står i et fellesrom. Gjelder dette oppsettet; merk den også i andre oppsett der den finnes."
   },
   "dashboards": {
     "none": "Ingen tavler ennå. En familieadministrator kan lage en.",
