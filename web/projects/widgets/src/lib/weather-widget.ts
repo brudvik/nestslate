@@ -33,8 +33,8 @@ import { weatherSymbol } from './weather-symbol';
       @if (height() >= 3) {
         <ol class="days">
           @for (d of w.days; track d.date) {
-            <li><span class="label">{{ weekday(d.date) }}</span><span aria-hidden="true">{{ symbol(d.symbol).icon }}</span>
-              <span>{{ round(d.min) }}° / {{ round(d.max) }}°</span></li>
+            <li><span class="label">{{ weekday(d.date) }}</span><span class="symbol" aria-hidden="true">{{ symbol(d.symbol).icon }}</span>
+              <span class="min" [class.cold]="d.min < 0">{{ round(d.min) }}°</span><span class="max" [class.cold]="d.max < 0">{{ round(d.max) }}°</span></li>
           }
         </ol>
       }
@@ -52,8 +52,15 @@ import { weatherSymbol } from './weather-symbol';
     .place { opacity: 0.8; }
     ol { list-style: none; margin: 0; padding: 0; display: flex; gap: 0.5em; }
     .hours li { flex: 1; display: grid; justify-items: center; gap: 0.1em; font-variant-numeric: tabular-nums; }
-    .days { flex-direction: column; gap: 0.25em; }
-    .days li { display: grid; grid-template-columns: 1fr auto auto; gap: 0.6em; align-items: center; }
+    /* One grid for all days (subgrid): weekday, symbol, lowest and highest each in their own column, numbers right-aligned. */
+    .days { display: grid; grid-template-columns: minmax(0, 1fr) auto 4ch 4ch; column-gap: 0.8em; row-gap: 0.25em; }
+    .days li { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: center; }
+    .days .symbol { justify-self: center; }
+    .min, .max { text-align: right; font-variant-numeric: tabular-nums; }
+    .min { color: color-mix(in srgb, var(--ns-dark-text) 60%, transparent); }
+    .max { font-weight: 700; }
+    .min.cold, .max.cold { color: var(--ns-calendar); }
+    .min.cold { opacity: 0.75; }
     .label { color: color-mix(in srgb, var(--ns-dark-text) 65%, transparent); }
     .label::first-letter { text-transform: uppercase; }
     .credit { margin-top: auto; padding-top: 0.5em; font-size: 0.55em; opacity: 0.45; }
