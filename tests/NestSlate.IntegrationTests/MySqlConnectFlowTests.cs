@@ -61,7 +61,7 @@ public sealed class MySqlConnectFlowTests(MySqlFixture mysql) : IClassFixture<My
 
         var status = await StatusAsync(p, token);
         Assert.Equal(new DisplayStatus(DisplayState.Paired, DeviceId: deviceId, DeviceName: "Kjøkken", FamilyName: "Familien Berg",
-            Locale: "nb", TimeZone: "Europe/Oslo"), status);
+            Locale: "nb", TimeZone: "Europe/Oslo", Night: new NightView(NestSlate.Domain.Devices.NightMode.Off, 22 * 60, 6 * 60)), status);
 
         var again = await Assert.ThrowsAsync<DomainException>(() => InScopeAsync(p, d => d.Send(new ApprovePairing(code, Guid.CreateVersion7(), family, "Igjen", admin))));
         Assert.Equal("pairing.used", again.Code);
