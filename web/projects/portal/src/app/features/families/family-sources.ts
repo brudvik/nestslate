@@ -1,21 +1,29 @@
-import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { statusKey } from 'widgets';
 import { errorKey } from '../../core/http/api-error';
-import { FamilySource, SourceKind, SourcesApi } from '../../core/sources/sources-api';
+import { Address, FamilySource, SourcesApi } from '../../core/sources/sources-api';
 import { PageHeader } from '../../shared/page-header';
 import { FamilyContext } from './family-context';
 import { LocalDatePipe } from '../../shared/local-date.pipe';
+import { WasteAddress } from './waste-address';
+
+/** What the add form makes: an ICS calendar, an ICS waste calendar, or a Min Renovasjon address. */
+type AddKind = 'Calendar' | 'Waste' | 'MinRenovasjon';
+
+/** The host of Min Renovasjon sources, shown by name instead. */
+const MIN_RENOVASJON_HOST = 'komteksky.norkart.no';
 
 /**
- * The family's calendar and waste collection links (ICS). Everyone sees which exist and whether they work, so Studio
+ * The family's calendar and waste collection links (ICS), and Min Renovasjon addresses when the site administrator
+ * has entered a key. Everyone sees which exist and whether they work, so Studio
  * can use them; administrators add and remove them. A private calendar link is as good as a password, so after it is
  * saved only its host is ever shown.
  */
 @Component({
   selector: 'ns-family-sources',
-  imports: [LocalDatePipe, FormsModule, TranslocoDirective, PageHeader],
+  imports: [LocalDatePipe, FormsModule, TranslocoDirective, PageHeader, WasteAddress],
   template: `
     <section class="ns-view" *transloco="let t">
       <ns-page-header [heading]="t('nav.sources')" [context]="context.name()" />
@@ -32,7 +40,7 @@ import { LocalDatePipe } from '../../shared/local-date.pipe';
                   <li>
                     <span class="ns-row-text">
                       <strong>{{ s.name }}</strong>
-                      <small>{{ t(s.kind === 'Waste' ? 'sources.waste' : 'sources.calendar') }} · {{ s.host }}</small>
+                      <small>{{ t(s.kind === 'Waste' ? 'sources.waste' : 'sources.calendar') }} · {{ s.host === minRenovasjonHost ? 'Min Renovasjon' : s.host }}</small>
                       @if (s.error) {
                         <small class="problem">{{ t(statusKey(s.error)) }}</small>
                       } @else if (s.fetchedAtUtc) {
@@ -58,20 +66,26 @@ import { LocalDatePipe } from '../../shared/local-date.pipe';
                   <select id="source-kind" name="kind" [ngModel]="kind()" (ngModelChange)="kind.set($event)">
                     <option value="Calendar">{{ t('sources.calendar') }}</option>
                     <option value="Waste">{{ t('sources.waste') }}</option>
+                    @if (wasteEnabled()) { <option value="MinRenovasjon">{{ t('sources.minRenovasjon') }}</option> }
                   </select>
                 </div>
                 <div>
                   <label for="source-name">{{ t('sources.name') }}</label>
-                  <input id="source-name" name="name" maxlength="80" required [placeholder]="t(kind() === 'Waste' ? 'sources.wastePlaceholder' : 'sources.namePlaceholder')"
+                  <input id="source-name" name="name" maxlength="80" required [placeholder]="t(kind() === 'Calendar' ? 'sources.namePlaceholder' : 'sources.wastePlaceholder')"
                     [ngModel]="name()" (ngModelChange)="name.set($event)" />
                 </div>
-                <div>
-                  <label for="source-url">{{ t('sources.url') }}</label>
-                  <input id="source-url" name="url" type="url" required autocomplete="off" placeholder="https://…/calendar.ics"
-                    [ngModel]="url()" (ngModelChange)="url.set($event)" />
-                </div>
-                <p class="ns-hint">{{ t(kind() === 'Waste' ? 'sources.wasteHint' : 'sources.urlHint') }}</p>
-                <button class="ns-button" type="submit" [disabled]="busy() || !name().trim() || !url().trim()">{{ t('sources.add') }}</button>
+                @if (kind() === 'MinRenovasjon') {
+                  <ns-waste-address (chosen)="address.set($event)" />
+                  <p class="ns-hint">{{ t('sources.minRenovasjonHint') }}</p>
+                } @else {
+                  <div>
+                    <label for="source-url">{{ t('sources.url') }}</label>
+                    <input id="source-url" name="url" type="url" required autocomplete="off" placeholder="https://…/calendar.ics"
+                      [ngModel]="url()" (ngModelChange)="url.set($event)" />
+                  </div>
+                  <p class="ns-hint">{{ t(kind() === 'Waste' ? 'sources.wasteHint' : 'sources.urlHint') }}</p>
+                }
+                <button class="ns-button" type="submit" [disabled]="busy() || !ready()">{{ t('sources.add') }}</button>
                 @if (error(); as key) {
                   <p class="ns-error" role="alert">{{ t(key) }}</p>
                 }
@@ -107,13 +121,26 @@ export class FamilySources implements OnInit {
   protected readonly loaded = signal(false);
 
   /** Kind for a new source. */
-  protected readonly kind = signal<SourceKind>('Calendar');
+  protected readonly kind = signal<AddKind>('Calendar');
 
   /** Name for a new source. */
   protected readonly name = signal('');
 
   /** Link for a new source. */
   protected readonly url = signal('');
+
+  /** The chosen Min Renovasjon address. */
+  protected readonly address = signal<Address | null>(null);
+
+  /** Whether the site administrator has entered a Min Renovasjon key. */
+  protected readonly wasteEnabled = signal(false);
+
+  /** Whether the form has what the chosen kind needs. */
+  protected readonly ready = computed(() =>
+    !!this.name().trim() && (this.kind() === 'MinRenovasjon' ? !!this.address() : !!this.url().trim()));
+
+  /** Shown by name in the list. */
+  protected readonly minRenovasjonHost = MIN_RENOVASJON_HOST;
 
   /** Whether a request is running. */
   protected readonly busy = signal(false);
@@ -126,15 +153,22 @@ export class FamilySources implements OnInit {
 
   /** Loads the sources. */
   ngOnInit(): Promise<void> {
-    return this.run(() => this.load());
+    return this.run(async () => {
+      await this.load();
+      if (this.context.isAdmin()) this.wasteEnabled.set((await this.api.status()).wasteEnabled);
+    });
   }
 
   /** Adds a source and clears the form; the link is not kept in the page. */
   protected add(): Promise<void> {
     return this.run(async () => {
-      await this.api.add(this.context.id(), this.kind(), this.name().trim(), this.url().trim());
+      const kind = this.kind();
+      const address = this.address();
+      if (kind === 'MinRenovasjon' && address) await this.api.addWasteAddress(this.context.id(), this.name().trim(), address);
+      else if (kind !== 'MinRenovasjon') await this.api.add(this.context.id(), kind, this.name().trim(), this.url().trim());
       this.name.set('');
       this.url.set('');
+      this.address.set(null);
       await this.load();
     });
   }

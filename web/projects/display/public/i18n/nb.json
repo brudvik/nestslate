@@ -43,7 +43,9 @@
       "weather_refused": "MET avviste forespørselen. Sjekk kontaktinfoen i Admin.",
       "transit_off": "Kollektivtrafikk er ikke satt opp. Siteadministratoren må legge inn klientnavn til Entur.",
       "transit_refused": "Entur avviste forespørselen. Sjekk klientnavnet i Admin.",
-      "no_list": "Velg en liste i Studio."
+      "no_list": "Velg en liste i Studio.",
+      "waste_off": "Min Renovasjon er ikke satt opp. Siteadministratoren må legge inn en nøkkel fra Norkart.",
+      "waste_refused": "Min Renovasjon avviste nøkkelen. Siteadministratoren må sjekke den i Admin."
     },
     "symbol": {
       "thunder": "Torden",

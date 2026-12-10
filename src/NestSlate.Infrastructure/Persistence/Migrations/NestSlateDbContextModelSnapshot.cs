@@ -16,7 +16,7 @@ namespace NestSlate.Infrastructure.Persistence.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "10.0.15")
+                .HasAnnotation("ProductVersion", "10.0.16")
                 .HasAnnotation("Relational:MaxIdentifierLength", 64);
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<System.Guid>", b =>
@@ -648,6 +648,9 @@ namespace NestSlate.Infrastructure.Persistence.Migrations
                     b.Property<byte[]>("UpdatedBy")
                         .IsRequired()
                         .HasColumnType("binary(16)");
+
+                    b.Property<string>("WasteKeyProtected")
+                        .HasColumnType("text");
 
                     b.HasKey("Id");
 

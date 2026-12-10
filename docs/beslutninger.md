@@ -2,6 +2,17 @@
 
 Nyeste først. Hver beslutning har dato, hva som ble bestemt og hvorfor.
 
+## 2026-12-10 – Min Renovasjon med siteadministratorens egen nøkkel
+
+**Bestemt:** Min Renovasjon støttes, men bare med en nøkkel siteadministratoren selv får fra Norkart og legger inn i Admin → Kilder.
+- **Ingen innebygd nøkkel.** Norkart har ikke noe åpent API. Nøkkelen andre integrasjoner bruker er hentet ut av Norkarts egen app, og den legger vi ikke i et offentlig repo.
+- **Nøkkelen er en hemmelighet:** lagres kryptert med `ISecretProtector`, vises aldri igjen, sendes bare som header fra Workers. Loggen sier bare at den ble satt eller fjernet, og av hvem.
+- **Adressen finnes i Kartverkets åpne adresseregister** (`ws.geonorge.no/adresser`), så familien slipper å kjenne gatekoden. Søket krever innlogging, er hastighetsbegrenset og sender bare søketeksten.
+- **En adresse er en vanlig tømmekilde:** den lagres som lenken til adressens tømmekalender hos Norkart (kryptert som andre lenker), og Workers legger på nøkkelen når den henter. Widgeten, stabler og «innen dager» virker uendret. Hentes hver tolvte time.
+- **Uten nøkkel** kan ingen adresse legges til, og eksisterende adresser viser «Min Renovasjon er ikke satt opp». ICS-lenker virker som før.
+
+**Hvorfor:** Min Renovasjon dekker rundt 200 kommuner og er det familiene kjenner, men vi kan ikke distribuere en nøkkel vi ikke har fått. Med egen nøkkel er det siteadministratoren som har avtalen med Norkart.
+
 ## 2026-12-10 – Automatisk oppdatering: egen tjeneste, signerte pakker, Windows og Linux
 
 **Bestemt:** automatisk oppdatering bygges som forslaget fra 2026-12-09, med disse avklaringene:

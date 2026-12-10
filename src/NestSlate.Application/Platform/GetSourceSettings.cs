@@ -7,7 +7,8 @@ namespace NestSlate.Application.Platform;
 /// <param name="MetContact">The MET contact, or <c>null</c> while weather is off.</param>
 /// <param name="EnturClientName">The Entur client name, or <c>null</c> while transit is off.</param>
 /// <param name="Power">The rates for strømstøtte and Norgespris.</param>
-public sealed record SourceSettingsView(string? MetContact, string? EnturClientName, PowerRates Power);
+/// <param name="WasteKeySet">Whether a Min Renovasjon key is set; the key itself never leaves the server.</param>
+public sealed record SourceSettingsView(string? MetContact, string? EnturClientName, PowerRates Power, bool WasteKeySet = false);
 
 /// <summary>The rates for strømstøtte and Norgespris, NOK per kWh without VAT; the defaults until set.</summary>
 /// <param name="SupportThresholdNok">Strømstøtte threshold.</param>
@@ -35,6 +36,6 @@ internal sealed class GetSourceSettingsHandler(INestSlateDb db) : IQueryHandler<
     public async Task<SourceSettingsView> Handle(GetSourceSettings query, CancellationToken ct)
     {
         var s = await db.SourceSettings.AsNoTracking().SingleOrDefaultAsync(ct);
-        return new(s?.MetContact, s?.EnturClientName, PowerRates.Of(s));
+        return new(s?.MetContact, s?.EnturClientName, PowerRates.Of(s), s?.WasteKeyProtected is not null);
     }
 }

@@ -14,6 +14,7 @@ builder.Services.AddInfrastructure(builder.Configuration);
 builder.Services.AddNestSlateIdentityStores();
 // Family links go through the guarded handler; MET is a fixed, trusted address.
 builder.Services.AddSingleton(new IcsSource(new HttpClient(SafeHttp.CreateHandler()) { Timeout = TimeSpan.FromSeconds(20) }));
+builder.Services.AddSingleton(new MinRenovasjon(new HttpClient(SafeHttp.CreateHandler()) { Timeout = TimeSpan.FromSeconds(20) }));
 builder.Services.AddSingleton(new MetWeatherSource(new HttpClient { Timeout = TimeSpan.FromSeconds(20) }));
 builder.Services.AddSingleton(new PowerPriceSource(new HttpClient { Timeout = TimeSpan.FromSeconds(20) }));
 builder.Services.AddSingleton(new Entur(new HttpClient { Timeout = TimeSpan.FromSeconds(20) }));

@@ -26,6 +26,12 @@ public static class SourceErrors
 
     /// <summary>Entur asked us to slow down (429), or refused the request (403).</summary>
     public const string TransitRefused = "transit.refused";
+
+    /// <summary>Min Renovasjon refused the site administrator's key.</summary>
+    public const string WasteRefused = "waste.refused";
+
+    /// <summary>A Min Renovasjon address, but no key in Admin.</summary>
+    public const string WasteOff = "waste_off";
 }
 
 /// <summary>A fetch that failed with one of <see cref="SourceErrors"/>.</summary>

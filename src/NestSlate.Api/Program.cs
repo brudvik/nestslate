@@ -37,6 +37,7 @@ builder.Services.AddSignalR();
 builder.Services.AddSingleton<DisplayConnections>();
 builder.Services.AddSingleton(new NestSlate.Sources.PlaceSearch(new HttpClient { Timeout = TimeSpan.FromSeconds(8) }));
 builder.Services.AddSingleton(new NestSlate.Sources.Entur(new HttpClient { Timeout = TimeSpan.FromSeconds(8) }));
+builder.Services.AddSingleton(new NestSlate.Sources.AddressSearch(new HttpClient { Timeout = TimeSpan.FromSeconds(8) }));
 builder.Services.AddSingleton<NestSlate.Application.Abstractions.IDisplayNotifier, DisplayNotifier>();
 builder.Services.AddOpenApi();
 

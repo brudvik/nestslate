@@ -20,6 +20,7 @@ internal sealed class SourceSettingsConfiguration : IEntityTypeConfiguration<Sou
         b.Property(x => x.SupportThresholdNok).HasPrecision(8, 4).HasDefaultValue(SourceSettings.DefaultSupportThresholdNok);
         b.Property(x => x.SupportPercent).HasDefaultValue(SourceSettings.DefaultSupportPercent);
         b.Property(x => x.NorgesprisNok).HasPrecision(8, 4).HasDefaultValue(SourceSettings.DefaultNorgesprisNok);
+        b.Property(x => x.WasteKeyProtected).HasColumnType("text");
         b.Ignore(x => x.DomainEvents);
     }
 }

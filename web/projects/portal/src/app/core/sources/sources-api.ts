@@ -47,6 +47,32 @@ export interface Stop {
   modes: string[];
 }
 
+/** An address from Kartverket's address register, with what Min Renovasjon needs to find it. */
+export interface Address {
+  /** The address as written, for example `Storgata 12B`. */
+  text: string;
+  /** Postnummer and poststed. */
+  postalPlace: string;
+  /** Kommunenummer. */
+  municipality: string;
+  /** Adressenavn. */
+  streetName: string;
+  /** Adressekode. */
+  streetCode: number;
+  /** Husnummer. */
+  houseNumber: number;
+}
+
+/** What the site administrator has turned on; families see only these yes/no answers. */
+export interface SourceStatus {
+  /** MET contact set. */
+  weatherEnabled: boolean;
+  /** Entur client name set. */
+  transitEnabled: boolean;
+  /** Min Renovasjon key set. */
+  wasteEnabled: boolean;
+}
+
 /** The rates for strømstøtte and Norgespris, NOK per kWh without VAT. */
 export interface PowerRatesSettings {
   /** Strømstøtte threshold. */
@@ -65,6 +91,8 @@ export interface SourceSettings {
   enturClientName: string | null;
   /** The rates for strømstøtte and Norgespris; sent by the server, ignored when saving. */
   power?: PowerRatesSettings;
+  /** Whether a Min Renovasjon key is set; the key itself never comes back. */
+  wasteKeySet?: boolean;
 }
 
 /** Typed calls for sources: a family's ICS links, the place search, and the site administrator's MET contact. */
@@ -84,9 +112,18 @@ export class SourcesApi {
   delete = (familyId: string, sourceId: string): Promise<void> =>
     firstValueFrom(this.http.delete<void>(`/api/families/${familyId}/sources/${sourceId}`));
 
-  /** @returns Whether the site administrator has turned weather and transit on. */
-  status = (): Promise<{ weatherEnabled: boolean; transitEnabled: boolean }> =>
-    firstValueFrom(this.http.get<{ weatherEnabled: boolean; transitEnabled: boolean }>('/api/sources/status'));
+  /** @returns The new source's id; adds a Min Renovasjon address as a waste source. */
+  addWasteAddress = (familyId: string, name: string, a: Address): Promise<{ id: string }> =>
+    firstValueFrom(this.http.post<{ id: string }>(`/api/families/${familyId}/sources/min-renovasjon`, {
+      name, municipality: a.municipality, streetName: a.streetName, streetCode: a.streetCode, houseNumber: a.houseNumber,
+    }));
+
+  /** @returns Whether the site administrator has turned weather, transit and Min Renovasjon on. */
+  status = (): Promise<SourceStatus> => firstValueFrom(this.http.get<SourceStatus>('/api/sources/status'));
+
+  /** @returns Addresses matching the text (at most eight), for Min Renovasjon. */
+  addresses = (q: string): Promise<Address[]> =>
+    firstValueFrom(this.http.get<Address[]>('/api/addresses', { params: new HttpParams().set('q', q) }));
 
   /** @returns Stops matching the text (at most eight). */
   stops = (q: string): Promise<Stop[]> =>
@@ -104,4 +141,7 @@ export class SourcesApi {
 
   /** Saves the rates for strømstøtte and Norgespris (site administrator only). */
   savePowerRates = (rates: PowerRatesSettings): Promise<void> => firstValueFrom(this.http.put<void>('/api/admin/sources/power-rates', rates));
+
+  /** Sets the Min Renovasjon key from Norkart; empty clears it (site administrator only). */
+  saveWasteKey = (key: string): Promise<void> => firstValueFrom(this.http.put<void>('/api/admin/sources/waste-key', { key }));
 }
