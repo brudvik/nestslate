@@ -179,7 +179,8 @@
     "device.invalid_time_zone": "Unknown time zone.",
     "sources.client_name_invalid": "The client name must look like «company-application», without spaces.",
     "sources.transit_off": "Transit is not set up. The site administrator must enter a client name for Entur.",
-    "transit.refused": "Entur refused the search. Check the client name in Admin."
+    "transit.refused": "Entur refused the search. Check the client name in Admin.",
+    "dashboard.too_many_calendars": "A calendar widget can show at most five calendars."
   },
   "families": {
     "title": "Your families",
@@ -284,7 +285,7 @@
   },
   "widgets": {
     "clock": "Clock",
-    "weather": "Weather · Yr",
+    "weather": "Weather",
     "calendar": "Calendar",
     "waste": "Waste collection",
     "waiting": "Waiting for data …",
@@ -323,7 +324,7 @@
       "unknown": "Unknown weather"
     },
     "power": "Power price",
-    "transit": "Departures · Entur",
+    "transit": "Departures",
     "powerInfo": {
       "unit": "øre/kWh",
       "cheap": "Cheap right now",
@@ -332,7 +333,8 @@
       "coming": "Price for the coming hours",
       "cheapest": "Cheapest at {{ hour }}: {{ price }} øre",
       "credit": "Power prices from hvakosterstrommen.no",
-      "none": "No prices for now."
+      "none": "No prices for now.",
+      "creditShort": "hvakosterstrommen.no"
     },
     "transitInfo": {
       "none": "No departures in the next few hours.",
@@ -343,7 +345,8 @@
       "minutes": "{{ minutes }} min",
       "late": "late",
       "credit": "Real time from Entur"
-    }
+    },
+    "weatherCreditShort": "MET Norway"
   },
   "studio": {
     "name": "Board name",
@@ -367,8 +370,8 @@
     },
     "source": "Source",
     "noSource": "Choose a source …",
-    "addCalendarSource": "The family has no calendars yet. An administrator adds them on the family page.",
-    "addWasteSource": "The family has no waste collection calendar yet. An administrator adds it on the family page.",
+    "addCalendarSource": "The family has no calendars yet. An administrator adds them under Sources.",
+    "addWasteSource": "The family has no waste collection calendar yet. An administrator adds it under Sources.",
     "weather": {
       "place": "Place",
       "chosen": "Showing the weather for {{ name }}",
@@ -396,7 +399,10 @@
     "back": "Back to the boards",
     "title": "Studio",
     "minSize": "At least {{ w }} × {{ h }} cells",
-    "paletteHint": "Drag a widget onto the board, or click to put it in the first free place."
+    "paletteHint": "Drag a widget onto the board, or click to put it in the first free place.",
+    "calendars": "Calendars",
+    "calendarsHint": "Tick the calendars to show together in this widget, up to {{ max }}. Each gets its own colour on the screen, in the order you choose them.",
+    "calendarsFull": "{{ max }} calendars is the most one widget can show. Remove one to choose another."
   },
   "dashboards": {
     "none": "No boards yet. A family administrator can make one.",

@@ -1,10 +1,10 @@
-import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { SystemApi, SystemOverview } from '../../core/admin/system-api';
 import { errorKey } from '../../core/http/api-error';
 import { PageHeader } from '../../shared/page-header';
+import { LocalDatePipe } from '../../shared/local-date.pipe';
 
 /**
  * NestSlate Admin › Overview: version, database and usage in numbers. When a new version needs new tables, the site
@@ -12,7 +12,7 @@ import { PageHeader } from '../../shared/page-header';
  */
 @Component({
   selector: 'ns-system-overview-page',
-  imports: [DatePipe, FormsModule, TranslocoDirective, PageHeader],
+  imports: [LocalDatePipe, FormsModule, TranslocoDirective, PageHeader],
   templateUrl: './system-overview.page.html',
   styleUrl: './system-overview.page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

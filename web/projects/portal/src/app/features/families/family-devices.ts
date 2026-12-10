@@ -1,4 +1,3 @@
-import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, OnInit, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
@@ -10,6 +9,7 @@ import { Icon } from '../../shared/icon';
 import { PageHeader } from '../../shared/page-header';
 import { DeviceSettings, DeviceSettingsForm } from './device-settings';
 import { FamilyContext } from './family-context';
+import { LocalDatePipe } from '../../shared/local-date.pipe';
 
 /**
  * A family's displays (`/families/:id/screens`): the list on the left, and for the chosen one its board, settings
@@ -18,7 +18,7 @@ import { FamilyContext } from './family-context';
  */
 @Component({
   selector: 'ns-family-devices',
-  imports: [DatePipe, FormsModule, RouterLink, TranslocoDirective, DeviceSettingsForm, Icon, PageHeader],
+  imports: [LocalDatePipe, FormsModule, RouterLink, TranslocoDirective, DeviceSettingsForm, Icon, PageHeader],
   templateUrl: './family-devices.html',
   styles: `
     :host { display: contents; }

@@ -43,7 +43,7 @@
         <dl class="ns-panel-body">
           <dt>{{ t('system.version') }}</dt><dd>{{ o.version }}</dd>
           <dt>{{ t('system.runtime') }}</dt><dd>{{ o.runtime }}</dd>
-          <dt>{{ t('system.started') }}</dt><dd>{{ o.startedAtUtc | date: 'short' }}</dd>
+          <dt>{{ t('system.started') }}</dt><dd>{{ o.startedAtUtc | localDate: 'short' }}</dd>
         </dl>
       </section>
       <section class="ns-panel">
@@ -69,7 +69,7 @@
             <dt>{{ t('system.sources') }}</dt>
             <dd [class.problem]="c.snapshotsFailing > 0">{{ t('system.sourcesValue', { total: c.sources, failing: c.snapshotsFailing }) }}</dd>
             <dt>{{ t('system.lastFetch') }}</dt>
-            <dd>{{ c.lastFetchUtc ? (c.lastFetchUtc | date: 'short') : t('system.never') }}</dd>
+            <dd>{{ c.lastFetchUtc ? (c.lastFetchUtc | localDate: 'short') : t('system.never') }}</dd>
           </dl>
         </section>
       }

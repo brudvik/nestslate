@@ -45,6 +45,12 @@
     <ns-transit-stop [current]="text('stopName')" [enabled]="transitEnabled()" (chosen)="settings($event)" />
   } @else if (widget().kind === 'weather') {
     <ns-weather-place [current]="placeName()" [enabled]="weatherEnabled()" (chosen)="settings($event)" />
+  } @else if (widget().kind === 'calendar') {
+    @if (choices().length) {
+      <ns-calendar-picker [calendars]="choices()" [chosen]="calendarIds()" (changed)="chooseCalendars($event)" />
+    } @else {
+      <p class="hint">{{ t('studio.addCalendarSource') }}</p>
+    }
   } @else {
     <label for="widget-source">{{ t('studio.source') }}</label>
     <select id="widget-source" [ngModel]="widget().settings['sourceId'] ?? ''" (ngModelChange)="setting('sourceId', $event || null)">
@@ -54,7 +60,7 @@
       }
     </select>
     @if (!choices().length) {
-      <p class="hint">{{ t(widget().kind === 'waste' ? 'studio.addWasteSource' : 'studio.addCalendarSource') }}</p>
+      <p class="hint">{{ t('studio.addWasteSource') }}</p>
     }
   }
 

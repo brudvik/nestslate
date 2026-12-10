@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, input, signal } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { PowerData, PowerPrice, localeTag } from './widget-data';
+import { PowerData, PowerPrice, localeTag, wholeNumber } from './widget-data';
 
 /** VAT on electricity; Northern Norway (NO4) is exempt. */
 const VAT = 0.25;
@@ -32,10 +32,11 @@ interface Bar {
     @if (current(); as c) {
       <div class="power">
         <div class="now">
-          <span class="price">{{ c.ore }}</span>
+          <span class="price">{{ number(c.ore) }}</span>
           <span class="unit">{{ 'widgets.powerInfo.unit' | transloco }}</span>
           <span class="level">{{ 'widgets.powerInfo.' + level() | transloco }}</span>
         </div>
+        @if (height() >= 2) {
         <ol class="bars" [attr.aria-label]="'widgets.powerInfo.coming' | transloco">
           @for (b of bars(); track b.start) {
             <li [class.current]="b.now" [title]="b.label + ': ' + b.ore">
@@ -44,10 +45,11 @@ interface Bar {
             </li>
           }
         </ol>
-        @if (height() >= 3 && cheapest(); as low) {
-          <p class="low">{{ 'widgets.powerInfo.cheapest' | transloco: { hour: low.label, price: low.ore } }}</p>
         }
-        <small class="credit">{{ 'widgets.powerInfo.credit' | transloco }}</small>
+        @if (height() >= 3 && cheapest(); as low) {
+          <p class="low">{{ 'widgets.powerInfo.cheapest' | transloco: { hour: low.label, price: number(low.ore) } }}</p>
+        }
+        <small class="credit">{{ (height() === 1 ? 'widgets.powerInfo.creditShort' : 'widgets.powerInfo.credit') | transloco }}</small>
       </div>
     } @else {
       <p class="empty">{{ 'widgets.powerInfo.none' | transloco }}</p>
@@ -57,19 +59,27 @@ interface Bar {
     :host { display: block; height: 100%; container-type: size; }
     .power { height: 100%; display: flex; flex-direction: column; gap: 0.4em; }
     .now { display: flex; align-items: baseline; gap: 0.3em; flex-wrap: wrap; }
-    .price { font-size: min(20cqw, 34cqh); font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+    .price { font-size: min(18cqw, 30cqh); font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
     .unit { color: color-mix(in srgb, var(--ns-dark-text) 70%, transparent); }
-    .level { flex-basis: 100%; color: color-mix(in srgb, var(--ns-dark-text) 80%, transparent); }
-    .bars { flex: 1; min-height: 2.5em; list-style: none; margin: 0; padding: 0 0 1.1em; display: flex; align-items: flex-end; gap: 2px; }
+    .level { margin-left: 0.4em; padding: 0.1em 0.55em; border-radius: 999px; font-size: 0.7em;
+      background: color-mix(in srgb, var(--ns-coral) 16%, transparent); color: color-mix(in srgb, var(--ns-dark-text) 72%, transparent); }
+    .bars { flex: 1; min-height: 2.2em; list-style: none; margin: 0; padding: 0 0 1.1em; display: flex; align-items: flex-end; gap: 2px; }
     .bars li { position: relative; flex: 1; height: 100%; display: flex; align-items: flex-end; }
-    .bar { width: 100%; min-height: 2px; border-radius: 4px 4px 0 0; background: color-mix(in srgb, var(--ns-coral) 45%, transparent); }
-    .current .bar { background: var(--ns-coral); }
+    .bar { width: 100%; min-height: 2px; border-radius: 0.2em 0.2em 0.06em 0.06em; background: color-mix(in srgb, var(--ns-coral) 30%, transparent); }
+    .current .bar { background: var(--ns-coral); box-shadow: 0 0 0.8em color-mix(in srgb, var(--ns-coral) 50%, transparent); }
+    .current .hour { color: var(--ns-dark-text); font-weight: 700; }
     .hour { position: absolute; top: 100%; left: 0; font-size: 0.6em; color: color-mix(in srgb, var(--ns-dark-text) 60%, transparent);
       font-variant-numeric: tabular-nums; }
     .low { margin: 0; font-size: 0.8em; }
-    .credit { font-size: 0.6em; opacity: 0.6; }
+    .credit { margin-top: auto; padding-top: 0.5em; font-size: 0.55em; opacity: 0.45; }
     .empty { margin: 0; opacity: 0.7; }
+    :host(.compact) .power { flex-direction: row; align-items: center; gap: 0.6em; }
+    :host(.compact) .now { flex: 1; min-width: 0; flex-wrap: nowrap; align-items: center; }
+    :host(.compact) .price { font-size: min(15cqw, 72cqh); }
+    :host(.compact) .unit, :host(.compact) .level { white-space: nowrap; }
+    :host(.compact) .credit { margin: 0; padding: 0; align-self: flex-end; white-space: nowrap; }
   `,
+  host: { '[class.compact]': 'height() === 1' },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PowerWidget {
@@ -139,6 +149,15 @@ export class PowerWidget {
   constructor() {
     const tick = setInterval(() => this.now.set(new Date()), 60_000);
     inject(DestroyRef).onDestroy(() => clearInterval(tick));
+  }
+
+  /**
+   * A price written in the family's language.
+   * @param ore Øre.
+   * @returns The text.
+   */
+  protected number(ore: number): string {
+    return wholeNumber(ore, this.locale());
   }
 
   /**

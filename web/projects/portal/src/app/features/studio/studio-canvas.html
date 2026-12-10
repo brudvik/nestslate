@@ -14,10 +14,8 @@
       [style.left.%]="(c.x / columns) * 100" [style.top.%]="(c.y / rows) * 100"
       [style.width.%]="(c.width / columns) * 100" [style.height.%]="(c.height / rows) * 100"
       (pointerdown)="start($event, w, 'move')" (keydown.enter)="select.emit(w.id)" (keydown.space)="select.emit(w.id)">
-      <nsw-widget-tile [kind]="w.kind" [heading]="w.kind === 'clock' ? '' : t('widgets.' + w.kind)">
-        @if (w.kind === 'clock') {
-          <nsw-clock-widget [settings]="w.settings" [timeZone]="timeZone()" />
-        }
+      <nsw-widget-tile [kind]="w.kind" [heading]="w.kind === 'clock' ? '' : t('widgets.' + w.kind)" [compact]="w.height === 1">
+        <nsw-widget-content [widget]="w" [data]="data()[w.id]" [timeZone]="timeZone()" [locale]="locale()" />
       </nsw-widget-tile>
       <span class="handle" (pointerdown)="start($event, w, 'resize')" [attr.aria-hidden]="true"></span>
     </div>

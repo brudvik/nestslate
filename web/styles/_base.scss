@@ -53,6 +53,35 @@ select {
   font: 16px var(--ns-font);
 }
 
+// Selects draw their own chevron: the system arrow differs per browser, sits against the edge and ignores the theme.
+// Two thin diagonal strokes (gradients, so the colour stays a token) form a «v» with room to its right.
+select {
+  appearance: none;
+  padding-right: 40px;
+  cursor: pointer;
+  text-overflow: ellipsis;
+  background-image:
+    linear-gradient(45deg, transparent calc(50% - 0.9px), var(--ns-muted) calc(50% - 0.9px), var(--ns-muted) calc(50% + 0.9px), transparent calc(50% + 0.9px)),
+    linear-gradient(-45deg, transparent calc(50% - 0.9px), var(--ns-muted) calc(50% - 0.9px), var(--ns-muted) calc(50% + 0.9px), transparent calc(50% + 0.9px));
+  background-position: right 21px center, right 15px center;
+  background-size: 6px 6px;
+  background-repeat: no-repeat;
+
+  &:hover:not(:disabled) {
+    border-color: color-mix(in srgb, var(--ns-ink) 35%, var(--ns-line));
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+
+  option {
+    background: var(--ns-bg);
+    color: var(--ns-ink);
+  }
+}
+
 .ns-button {
   display: inline-flex;
   align-items: center;

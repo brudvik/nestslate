@@ -20,7 +20,7 @@
   },
   "widgets": {
     "clock": "Clock",
-    "weather": "Weather · Yr",
+    "weather": "Weather",
     "calendar": "Calendar",
     "waste": "Waste collection",
     "waiting": "Waiting for data …",
@@ -59,7 +59,7 @@
       "unknown": "Unknown weather"
     },
     "power": "Power price",
-    "transit": "Departures · Entur",
+    "transit": "Departures",
     "powerInfo": {
       "unit": "øre/kWh",
       "cheap": "Cheap right now",
@@ -68,7 +68,8 @@
       "coming": "Price for the coming hours",
       "cheapest": "Cheapest at {{ hour }}: {{ price }} øre",
       "credit": "Power prices from hvakosterstrommen.no",
-      "none": "No prices for now."
+      "none": "No prices for now.",
+      "creditShort": "hvakosterstrommen.no"
     },
     "transitInfo": {
       "none": "No departures in the next few hours.",
@@ -79,6 +80,7 @@
       "minutes": "{{ minutes }} min",
       "late": "late",
       "credit": "Real time from Entur"
-    }
+    },
+    "weatherCreditShort": "MET Norway"
   }
 }

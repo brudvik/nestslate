@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, ElementRef, input, output, signal, viewChild } from '@angular/core';
 import { TranslocoDirective } from '@jsverse/transloco';
-import { BOARD_COLUMNS, BOARD_ROWS, BoardKind, BoardWidget, Cells, ClockWidget, WIDGET_ACCENT, WidgetTile, fits } from 'widgets';
+import { BOARD_COLUMNS, BOARD_ROWS, BoardKind, BoardWidget, Cells, WIDGET_ACCENT, WidgetContent, WidgetData, WidgetTile, fits } from 'widgets';
 import { draggedKind, dropCells } from './widget-drag';
 
 /** A drag in progress: which widget, move or resize, and where it started. */
@@ -20,11 +20,12 @@ interface Drag {
 /**
  * Studio's canvas: the board at screen proportions (16:9) with its 12×8 grid. Widgets move by dragging and resize from
  * the corner, snapping to cells; a place that would overlap or leave the grid is simply not taken, so the layout is
- * always one the server accepts. Selection and exact positions are also reachable by keyboard in the inspector.
+ * always one the server accepts. Widgets are drawn with their real data, exactly as on a screen. Selection and exact
+ * positions are also reachable by keyboard in the inspector.
  */
 @Component({
   selector: 'ns-studio-canvas',
-  imports: [TranslocoDirective, ClockWidget, WidgetTile],
+  imports: [TranslocoDirective, WidgetContent, WidgetTile],
   templateUrl: './studio-canvas.html',
   styleUrl: './studio-canvas.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -38,6 +39,12 @@ export class StudioCanvas {
 
   /** The family's time zone, for the clock preview. */
   readonly timeZone = input<string | null>(null);
+
+  /** Data for the widgets that use a source, by widget id. */
+  readonly data = input<Readonly<Record<string, WidgetData>>>({});
+
+  /** The language to draw dates and numbers in. */
+  readonly locale = input<string | null>('nb');
 
   /** Emitted when a widget is clicked. */
   readonly select = output<string | null>();

@@ -20,7 +20,7 @@
   },
   "widgets": {
     "clock": "Klokke",
-    "weather": "Vær · Yr",
+    "weather": "Vær",
     "calendar": "Kalender",
     "waste": "Tømming",
     "waiting": "Venter på data …",
@@ -59,7 +59,7 @@
       "unknown": "Ukjent vær"
     },
     "power": "Strømpris",
-    "transit": "Avganger · Entur",
+    "transit": "Avganger",
     "powerInfo": {
       "unit": "øre/kWh",
       "cheap": "Billig akkurat nå",
@@ -68,7 +68,8 @@
       "coming": "Pris de neste timene",
       "cheapest": "Billigst kl. {{ hour }}: {{ price }} øre",
       "credit": "Strømpriser fra hvakosterstrommen.no",
-      "none": "Ingen priser for nå."
+      "none": "Ingen priser for nå.",
+      "creditShort": "hvakosterstrommen.no"
     },
     "transitInfo": {
       "none": "Ingen avganger de neste timene.",
@@ -79,6 +80,7 @@
       "minutes": "{{ minutes }} min",
       "late": "forsinket",
       "credit": "Sanntid fra Entur"
-    }
+    },
+    "weatherCreditShort": "MET Norge"
   }
 }

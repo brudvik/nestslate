@@ -3,17 +3,18 @@ import { FormsModule } from '@angular/forms';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { BOARD_COLUMNS, BOARD_ROWS, BoardWidget, Cells, MIN_SIZE, fits } from 'widgets';
 import { FamilySource } from '../../core/sources/sources-api';
+import { CalendarPicker } from './calendar-picker';
 import { ChosenStop, TransitStop } from './transit-stop';
 import { ChosenPlace, WeatherPlace } from './weather-place';
 
 /**
  * Settings for the selected widget: exact position and size (the keyboard way to do what dragging does), the widget's
- * own options (the clock's, the weather widget's place, the calendar or waste source, the power price area, the
+ * own options (the clock's, the weather widget's place, the calendars combined, the waste source, the power price area, the
  * transit stop), and removing it. A position that would overlap or leave the grid is refused with a message.
  */
 @Component({
   selector: 'ns-widget-inspector',
-  imports: [FormsModule, TranslocoDirective, WeatherPlace, TransitStop],
+  imports: [FormsModule, TranslocoDirective, WeatherPlace, TransitStop, CalendarPicker],
   templateUrl: './widget-inspector.html',
   styleUrl: './widget-inspector.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -56,6 +57,13 @@ export class WidgetInspector {
   protected readonly choices = computed(() => {
     const kind = this.widget().kind === 'waste' ? 'Waste' : 'Calendar';
     return this.sources().filter((s) => s.kind === kind);
+  });
+
+  /** The calendars a calendar widget combines, in order (boards saved before combining have one `sourceId`). */
+  protected readonly calendarIds = computed<string[]>(() => {
+    const s = this.widget().settings;
+    if (Array.isArray(s['sourceIds'])) return s['sourceIds'].filter((id): id is string => typeof id === 'string');
+    return typeof s['sourceId'] === 'string' ? [s['sourceId']] : [];
   });
 
   /** The weather widget's place name, if chosen. */
@@ -108,5 +116,15 @@ export class WidgetInspector {
   protected settings(values: ChosenPlace | ChosenStop): void {
     const w = this.widget();
     this.changed.emit({ ...w, settings: { ...w.settings, ...values } });
+  }
+
+  /**
+   * Sets the calendars a calendar widget combines, replacing a single `sourceId` from before.
+   * @param ids The calendars, in order.
+   */
+  protected chooseCalendars(ids: string[]): void {
+    const w = this.widget();
+    const rest = Object.fromEntries(Object.entries(w.settings).filter(([key]) => key !== 'sourceId'));
+    this.changed.emit({ ...w, settings: { ...rest, sourceIds: ids } });
   }
 }

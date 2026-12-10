@@ -32,6 +32,7 @@ internal static class WidgetDataReader
         var transitOn = settings?.EnturClientName is not null;
         var sources = await db.FamilySources.AsNoTracking().Where(s => s.FamilyId == familyId).ToDictionaryAsync(s => s.Id, ct);
         var keys = new Dictionary<Guid, string?>();
+        var calendars = new Dictionary<Guid, List<Domain.Sources.FamilySource>>();
         var result = new Dictionary<Guid, WidgetData>();
         foreach (var w in widgets)
         {
@@ -56,14 +57,16 @@ internal static class WidgetDataReader
             }
             else if (w.Kind is "calendar" or "waste")
             {
-                var source = WidgetSources.SourceOf(w);
                 // A source id from another family, or of the wrong kind, is treated as none.
-                if (source is { } s && sources.TryGetValue(s.Id, out var found) && found.Kind == s.Kind) keys[w.Id] = found.SnapshotKey;
-                else result[w.Id] = new WidgetData("no_source");
+                var own = WidgetSources.SourcesOf(w).Take(WidgetSources.MaxCalendars)
+                    .Select(s => sources.TryGetValue(s.Id, out var found) && found.Kind == s.Kind ? found : null).OfType<Domain.Sources.FamilySource>().ToList();
+                if (own.Count == 0) result[w.Id] = new WidgetData("no_source");
+                else if (w.Kind == "calendar") calendars[w.Id] = own;
+                else keys[w.Id] = own[0].SnapshotKey;
             }
         }
 
-        var wanted = keys.Values.OfType<string>().Distinct().ToList();
+        var wanted = keys.Values.OfType<string>().Concat(calendars.Values.SelectMany(c => c.Select(s => s.SnapshotKey))).Distinct().ToList();
         var snapshots = await db.SourceSnapshots.AsNoTracking().Where(s => wanted.Contains(s.Key)).ToDictionaryAsync(s => s.Key, ct);
         foreach (var (widgetId, key) in keys)
         {
@@ -72,6 +75,7 @@ internal static class WidgetDataReader
             using var doc = JsonDocument.Parse(snap.Data);
             result[widgetId] = new WidgetData(snap.Error ?? "ok", doc.RootElement.Clone(), snap.FetchedAtUtc);
         }
+        foreach (var (widgetId, chosen) in calendars) result[widgetId] = CalendarMerge.Combine(chosen, snapshots);
         return result;
     }
 }

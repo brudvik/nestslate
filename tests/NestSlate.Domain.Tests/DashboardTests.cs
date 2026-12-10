@@ -28,7 +28,7 @@ public class DashboardTests
     [InlineData("clock", 10, 0, 4, 2, "dashboard.outside_grid")]
     [InlineData("clock", 0, 7, 2, 2, "dashboard.outside_grid")]
     [InlineData("clock", -1, 0, 2, 2, "dashboard.outside_grid")]
-    [InlineData("calendar", 0, 0, 3, 2, "dashboard.too_small")]
+    [InlineData("calendar", 0, 0, 3, 1, "dashboard.too_small")]
     [InlineData("radio", 0, 0, 2, 2, "dashboard.unknown_widget")]
     public void Invalid_widgets_are_refused(string kind, int x, int y, int w, int h, string code)
     {

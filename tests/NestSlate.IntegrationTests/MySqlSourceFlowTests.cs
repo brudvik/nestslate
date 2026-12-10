@@ -53,8 +53,8 @@ public sealed class MySqlSourceFlowTests(MySqlFixture mysql) : IClassFixture<MyS
         var agenda = Widget("calendar", 3, 0, 3, 3, $$"""{"sourceId":"{{calendar}}"}""");
         await InScopeAsync(p, d => d.Send(new SaveDashboard(family, board, "Kjøkken", [weather, agenda], admin)));
 
-        // Nothing is on a screen yet, so nothing is due.
-        Assert.DoesNotContain(await DueAsync(p), j => j.Key == $"source:{calendar}");
+        // Not on a screen yet, but just saved in Studio: fetched so Studio's preview fills in.
+        Assert.Contains(await DueAsync(p), j => j.Key == $"source:{calendar}");
 
         var (code, token, device) = (PairingCode.New(), SecretToken.New(), Guid.CreateVersion7());
         await InScopeAsync(p, d => d.Send(new StartPairing(Guid.CreateVersion7(), code, token, "test")));
@@ -150,6 +150,57 @@ public sealed class MySqlSourceFlowTests(MySqlFixture mysql) : IClassFixture<MyS
 
         var bad = await Assert.ThrowsAsync<DomainException>(() => InScopeAsync(p, d => d.Send(new ConfigureSources(null, "ingen bindestrek", admin))));
         Assert.Equal("sources.client_name_invalid", bad.Code);
+    }
+
+    /// <summary>One widget combines several calendars; each screen's board picks its own; at most five, all the family's own.</summary>
+    [Fact]
+    public async Task A_calendar_widget_combines_the_calendars_chosen_for_it()
+    {
+        var p = await StartAsync(mysql);
+        var (family, admin) = await FamilyAsync(p);
+        var home = await SourceAsync(p, family, admin, SourceKind.Calendar, "https://cal.example.no/home.ics");
+        var school = await SourceAsync(p, family, admin, SourceKind.Calendar, "https://cal.example.no/school.ics");
+        var board = Guid.CreateVersion7();
+        await InScopeAsync(p, d => d.Send(new CreateDashboard(board, family, "Kjøkken", admin)));
+        var agenda = Widget("calendar", 0, 0, 4, 4, $$"""{"sourceIds":["{{school}}","{{home}}"]}""");
+        await InScopeAsync(p, d => d.Send(new SaveDashboard(family, board, "Kjøkken", [agenda], admin)));
+        var (code, token, device) = (PairingCode.New(), SecretToken.New(), Guid.CreateVersion7());
+        await InScopeAsync(p, d => d.Send(new StartPairing(Guid.CreateVersion7(), code, token, "test")));
+        await InScopeAsync(p, d => d.Send(new ApprovePairing(code, device, family, "Kjøkken", admin)));
+        await InScopeAsync(p, d => d.Send(new ChooseDeviceDashboard(family, device, board, admin)));
+
+        var due = await DueAsync(p);
+        Assert.Contains(due, j => j.Key == $"source:{home}");
+        Assert.Contains(due, j => j.Key == $"source:{school}");
+        var later = DateTime.UtcNow.AddMinutes(15);
+        await InScopeAsync(p, d => d.Send(new RecordSourceResult($"source:{home}",
+            """{"events":[{"title":"Middag","start":"2026-12-10T16:00:00Z","end":"2026-12-10T17:00:00Z","allDay":false}]}""", null, later)));
+        await InScopeAsync(p, d => d.Send(new RecordSourceResult($"source:{school}",
+            """{"events":[{"title":"Foreldremøte","start":"2026-12-10T18:00:00Z","end":"2026-12-10T19:00:00Z","allDay":false}]}""", null, later)));
+
+        var data = (await BoardAsync(p, token)).Data[agenda.Id];
+        Assert.Equal("ok", data.Status);
+        Assert.Equal(["Calendar", "Calendar"], data.Data!.Value.GetProperty("calendars").EnumerateArray().Select(c => c.GetProperty("name").GetString()));
+        var events = data.Data.Value.GetProperty("events").EnumerateArray().Select(e => (e.GetProperty("title").GetString(), e.GetProperty("calendar").GetInt32()));
+        Assert.Equal([("Middag", 1), ("Foreldremøte", 0)], events);
+
+        // Studio's preview: the same data for a layout not yet saved; a stranger is refused, another family's source is none.
+        var draft = Widget("calendar", 4, 0, 4, 3, $$"""{"sourceIds":["{{home}}"]}""");
+        var foreignDraft = Widget("calendar", 8, 0, 4, 3, $$"""{"sourceIds":["{{Guid.NewGuid()}}"]}""");
+        var preview = await InScopeAsync(p, d => d.Query<PreviewWidgetData, IReadOnlyDictionary<Guid, WidgetData>>(
+            new PreviewWidgetData(family, [draft, foreignDraft], admin)));
+        Assert.Equal(("ok", "no_source"), (preview[draft.Id].Status, preview[foreignDraft.Id].Status));
+        var stranger = await AccountAsync(p, "Siri");
+        await Assert.ThrowsAsync<NotFoundException>(() => InScopeAsync(p, d => d.Query<PreviewWidgetData, IReadOnlyDictionary<Guid, WidgetData>>(
+            new PreviewWidgetData(family, [draft], stranger))));
+
+        var six = string.Join(",", Enumerable.Range(0, 6).Select(_ => $"\"{Guid.NewGuid()}\""));
+        var tooMany = await Assert.ThrowsAsync<DomainException>(() => InScopeAsync(p, d => d.Send(new SaveDashboard(family, board, "Kjøkken",
+            [Widget("calendar", 0, 0, 4, 4, $$"""{"sourceIds":[{{six}}]}""")], admin))));
+        Assert.Equal("dashboard.too_many_calendars", tooMany.Code);
+        var foreign = await Assert.ThrowsAsync<DomainException>(() => InScopeAsync(p, d => d.Send(new SaveDashboard(family, board, "Kjøkken",
+            [Widget("calendar", 0, 0, 4, 4, $$"""{"sourceIds":["{{home}}","{{Guid.NewGuid()}}"]}""")], admin))));
+        Assert.Equal("dashboard.unknown_source", foreign.Code);
     }
 
     private static Task<IReadOnlyList<SourceJob>> DueAsync(IServiceProvider p) =>

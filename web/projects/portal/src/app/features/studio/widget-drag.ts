@@ -1,4 +1,4 @@
-import { BOARD_COLUMNS, BOARD_KINDS, BOARD_ROWS, BoardKind, Cells, MIN_SIZE } from 'widgets';
+import { BOARD_COLUMNS, BOARD_KINDS, BOARD_ROWS, BoardKind, Cells, START_SIZE } from 'widgets';
 
 /**
  * Dragging a new widget from Studio's palette onto the canvas. The kind travels in the drag's data type, because a
@@ -30,14 +30,14 @@ export function draggedKind(event: DragEvent): BoardKind | null {
 }
 
 /**
- * Where a new widget lands: at its minimum size, centred on the pointer and kept inside the board.
+ * Where a new widget lands: at its start size, centred on the pointer and kept inside the board.
  * @param kind The widget kind.
  * @param column The column under the pointer, with fractions.
  * @param row The row under the pointer, with fractions.
  * @returns The cells it would cover.
  */
 export function dropCells(kind: BoardKind, column: number, row: number): Cells {
-  const { w, h } = MIN_SIZE[kind];
+  const { w, h } = START_SIZE[kind];
   const clamp = (value: number, max: number) => Math.min(Math.max(value, 0), max);
   return {
     x: clamp(Math.round(column - w / 2), BOARD_COLUMNS - w),

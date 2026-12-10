@@ -1,4 +1,3 @@
-import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { TranslocoDirective } from '@jsverse/transloco';
@@ -9,6 +8,7 @@ import { errorKey } from '../../core/http/api-error';
 import { PageHeader } from '../../shared/page-header';
 import { FamilyContext } from './family-context';
 import { InviteMember } from './invite-member';
+import { LocalDatePipe } from '../../shared/local-date.pipe';
 
 /**
  * A family's members (`/families/:id/members`) with open invitations, and for administrators changing roles,
@@ -17,7 +17,7 @@ import { InviteMember } from './invite-member';
  */
 @Component({
   selector: 'ns-family-members',
-  imports: [DatePipe, TranslocoDirective, PageHeader, InviteMember],
+  imports: [LocalDatePipe, TranslocoDirective, PageHeader, InviteMember],
   templateUrl: './family-members.html',
   styles: `
     :host { display: contents; }

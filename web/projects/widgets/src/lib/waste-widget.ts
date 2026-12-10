@@ -15,8 +15,11 @@ import { WasteData, daysBetween, dayLabel, todayIn } from './widget-data';
       <p class="empty">{{ 'widgets.noPickups' | transloco }}</p>
     } @else {
       <div class="next" [class.soon]="list[0].days <= 1">
-        <span class="title">{{ list[0].title }}</span>
-        <span class="when">{{ list[0].label }}</span>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9.5 7V4.5h5V7M6 7l1 13h10l1-13M10 11v5M14 11v5" /></svg>
+        <span class="text">
+          <span class="title">{{ list[0].title }}</span>
+          <span class="when">{{ list[0].label }}</span>
+        </span>
       </div>
       <ul>
         @for (p of list.slice(1); track $index) {
@@ -27,14 +30,26 @@ import { WasteData, daysBetween, dayLabel, todayIn } from './widget-data';
   `,
   styles: `
     :host { display: block; height: 100%; overflow: hidden; container-type: size; }
-    .next { display: grid; gap: 0.1em; margin-bottom: 0.5em; }
+    .next { margin-bottom: 0.5em; }
+    .text { display: grid; gap: 0.1em; min-width: 0; }
+    .icon { display: none; }
     .next .title { font-size: min(12cqw, 22cqh); font-weight: 800; line-height: 1.1; }
     .next.soon .when { color: var(--ns-waste); font-weight: 700; }
     ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.2em; }
     li { display: flex; justify-content: space-between; gap: 0.5em; }
-    .when { color: color-mix(in srgb, var(--ns-dark-text) 70%, transparent); text-transform: capitalize; }
+    .when { color: color-mix(in srgb, var(--ns-dark-text) 70%, transparent); }
+    .when { display: inline-block; }
+    .when::first-letter { text-transform: uppercase; }
     .empty { margin: 0; opacity: 0.7; }
+    :host(.compact) .next { display: flex; align-items: center; gap: 0.6em; margin: 0; height: 100%; }
+    :host(.compact) .icon { display: block; flex: none; width: min(13cqw, 62cqh); height: min(13cqw, 62cqh); fill: none;
+      stroke: var(--ns-waste); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    :host(.compact) .text { gap: 0; line-height: 1.15; }
+    :host(.compact) .next .title { font-size: min(8cqw, 34cqh); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    :host(.compact) .next .when { font-size: min(5.5cqw, 22cqh); white-space: nowrap; }
+    :host(.compact) ul { display: none; }
   `,
+  host: { '[class.compact]': 'height() === 1' },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class WasteWidget {

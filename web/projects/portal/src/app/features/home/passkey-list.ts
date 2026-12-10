@@ -1,4 +1,3 @@
-import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslocoDirective } from '@jsverse/transloco';
@@ -6,11 +5,12 @@ import { AuthApi, Passkey } from '../../core/auth/auth-api';
 import { SessionService } from '../../core/auth/session.service';
 import { createPasskey } from '../../core/auth/webauthn';
 import { errorKey } from '../../core/http/api-error';
+import { LocalDatePipe } from '../../shared/local-date.pipe';
 
 /** The signed-in account's passkeys: list, add one on this device, remove. */
 @Component({
   selector: 'ns-passkey-list',
-  imports: [DatePipe, FormsModule, TranslocoDirective],
+  imports: [LocalDatePipe, FormsModule, TranslocoDirective],
   templateUrl: './passkey-list.html',
   styles: `
     :host { display: flex; flex-direction: column; min-height: 0; }

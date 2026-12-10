@@ -85,6 +85,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Each screen can be given a board on the family page. Screens switch at once when given a board or when the board is
   saved, and draw it full screen.
 
+- A calendar widget can combine up to five of the family's calendars, chosen per widget in Studio, so each screen can
+  show its own set. Events are merged by time; each calendar has a fixed colour and a legend names them. Boards saved
+  with one calendar keep working.
+
+- Studio draws the widgets with real data, exactly as a screen will, also before the board is saved. Boards saved
+  in the last day are fetched even before a screen shows them, so the preview fills in.
+
 ### Fixed
 
 - The workers start again: they lacked the Identity store options (passkey table) and a display notifier, so the
@@ -95,6 +102,22 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   showed administrator actions and inviting with a role failed.
 
 ### Changed
+
+- Dates and numbers in the portal and on the screens follow the chosen language: Norwegian `10.12.2026, 16:36`, true
+  minus signs and spaced thousands, instead of US formats.
+- The screen looks more finished: softly lit tiles with a glow and marker in each widget's colour, small uppercase
+  headings without provider names (the credit line names Yr and Entur), a faint glow behind the board, day headings
+  with a rule and an icon when the calendar is empty, row lines between departures and a clearer current hour for
+  power. Credit lines now always sit inside their tile.
+- Widgets can be smaller: clock, weather, power and waste down to 2×1 cells, calendar and departures 3×2. A one-row
+  tile shows a compact line without heading. New widgets start at a size with room for their full view.
+- Compact tiles line up: the small clock shows the time with weekday over date from the left, the small waste tile a
+  bin icon with the pickup and day centred; dates read «Fredag 25. des.» instead of capitalising every word.
+- Weather days: weekday, symbol, lowest and highest temperature each stand in their own column, the numbers
+  right-aligned, so the forecast reads straight down.
+- Departures: all line badges are the same width and the destinations and times line up in columns.
+- Drop-down lists draw their own chevron in the theme's colours, with room from the edge, instead of the browser's
+  arrow.
 
 - The portal is now a working tool rather than a set of pages:
   - A side menu holds the family's sections (Boards, Screens, Sources, Members), a family switcher, Admin for the site

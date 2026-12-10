@@ -2,6 +2,33 @@
 
 Nyeste først. Hver beslutning har dato, hva som ble bestemt og hvorfor.
 
+## 2026-12-10 – Mindre widgets og ekte data i Studio
+
+**Bestemt:**
+- **Minstestørrelser:** klokke, vær, strømpris og tømming kan være 2×1 ruter, kalender og avganger 3×2. Serveren (`WidgetCatalog`) og klienten (`MIN_SIZE`) har de samme reglene.
+- **Kompakt visning:** en flis som er én rad høy, har ingen overskrift og viser det viktigste på én linje: tid og dato, temperatur og vær, pris og nivå, eller neste tømming. Kildelinjen beholdes i kort form («MET Norge», «hvakosterstrommen.no»), fordi MET krever kreditering. Gløden i widgetens farge viser fortsatt hva slags widget det er.
+- **Startstørrelse:** en ny widget legges inn i en størrelse der hele visningen får plass (`START_SIZE`). Er det ikke plass til det, brukes minstestørrelsen.
+- **Ekte data i Studio:** lerretet tegner widgetene med samme komponent som skjermen (`WidgetContent`) og med data fra `POST /api/families/{id}/dashboards/preview`. Oppsettet sendes slik det står, også før det er lagret. Alle medlemmer kan spørre, siden alle medlemmer ser familiens skjermer. Kildene sjekkes mot familien på samme måte som for en skjerm.
+- **Henting:** arbeideren henter også for tavler som er lagret det siste døgnet, så forhåndsvisningen fylles ut kort tid etter at du har lagret. Endringer som ikke er lagret, viser data som allerede finnes, ellers «Venter på data».
+
+**Hvorfor:** med 3×2 som minimum ble en tavle fort full. Og en tavle bygges lettere når du ser resultatet mens du jobber.
+
+## 2026-12-10 – Kalenderwidgeten kombinerer kalendere
+
+**Bestemt:** hver kalenderwidget velger selv hvilke av familiens kalendere den viser, opptil fem, i Studio. Én skjerm kan derfor vise tre kalendere sammen, og en annen skjerm to andre. Hendelsene slås sammen og sorteres etter tid på serveren (`CalendarMerge`).
+- **Farger:** kalender nr. 1–5 i widgeten får alltid `--ns-calendar`, `--ns-weather`, `--ns-waste`, `--ns-dark-accent` og `--ns-coral` (`CALENDAR_COLORS`), i den rekkefølgen de ble krysset av. Rekkefølgen er sjekket for fargeblindhet mot nattflisen, med minste ΔE 18,8. Farger gjenbrukes aldri, og derfor er grensen fem (`dashboard.too_many_calendars`).
+- **Aldri bare farge:** med mer enn én kalender viser widgeten en forklaring med navnene, og hver hendelse har en prikk. Teksten beholder tekstfargen.
+- **Lagring:** `sourceIds` i widgetens innstillinger. Tavler som er lagret før dette, har `sourceId` og leses fortsatt som én kalender. Søppeltømming har fortsatt én kilde.
+- **Feil:** en kalender som feiler, viser feilen sin, mens de andre kalenderne fortsatt vises.
+
+**Hvorfor:** familier har ofte flere kalendere (felles, skole, jobb), og skjermen på kjøkkenet trenger ikke vise det samme som skjermen i gangen.
+
+## 2026-12-10 – Datoer og tall følger språket
+
+**Bestemt:** datoer og tall skrives i formatet til språket som er valgt. Norsk bruker `nb-NO`, for eksempel `10.12.2026, 16:36`, ekte minustegn og mellomrom som tusenskille. Engelsk bruker `en-GB`. Portalen bruker `LocalDatePipe` og ikke Angulars `date`, siden `date` følger byggets ene lokale (en-US). Widgetene bruker `localeTag` og `wholeNumber`. Formater for maskiner (API, ICS, URL-er) er alltid invariante.
+
+**Hvorfor:** en norsk side med «12/10/26, 4:36 PM» ser feil ut og kan leses som 12. oktober.
+
 ## 2026-12-10 – Portalen er et verktøy
 
 **Bestemt:**
@@ -59,7 +86,7 @@ Nyeste først. Hver beslutning har dato, hva som ble bestemt og hvorfor.
 
 **Bestemt:**
 - **MET-kontakten settes av siteadministratoren** i Admin → Kilder. NestSlate slippes fritt, og den som drifter en installasjon står selv ansvarlig for trafikken mot MET. Været hentes ikke før kontakten er satt. User-Agent: `NestSlate/1.0 (kontakt)`.
-- **Bare det som vises, hentes.** Arbeideren henter data for tavler som en tilkoblet skjerm viser, én gang per nøkkel (`weather:59.42,10.48` eller `source:{id}`), og deler resultatet. Været følger MET sin `Expires`, kalendere hentes hvert kvarter og tømming hver sjette time. Feil beholder siste gode data.
+- **Bare det som vises, hentes.** Arbeideren henter data for tavler som en tilkoblet skjerm viser, og for tavler som er lagret i Studio det siste døgnet (se 2026-12-10, «Studio viser ekte data»), én gang per nøkkel (`weather:59.42,10.48` eller `source:{id}`), og deler resultatet. Været følger MET sin `Expires`, kalendere hentes hvert kvarter og tømming hver sjette time. Feil beholder siste gode data.
 - **ICS-lenker er hemmeligheter.** De lagres kryptert med Data Protection, sendes aldri tilbake til nettleser eller skjerm (bare vertsnavnet vises) og logges aldri. Bare familieadministratorer legger til og fjerner.
 - **Adressesperre ved henting:** etter DNS-oppslag og for hver omdirigering nektes denne maskinen, link-local (også 169.254.169.254), multicast og uspesifiserte adresser. Lokalnettet er tillatt, fordi selvhostede kalendere ofte bor der. Maks 2 MB og 20 sekunder.
 - **Stedsøk via Kartverket** (stedsnavn-API-et, åpent uten nøkkel), gjennom vårt API så nettleseren ikke kaller ut. Koordinater rundes til to desimaler, så nærliggende tavler deler én henting.

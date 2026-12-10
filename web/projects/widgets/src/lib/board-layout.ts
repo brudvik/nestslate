@@ -14,12 +14,25 @@ export type BoardKind = (typeof BOARD_KINDS)[number];
 
 /** Smallest size per kind in cells, the same rules the API enforces. */
 export const MIN_SIZE: Readonly<Record<BoardKind, { w: number; h: number }>> = {
+  clock: { w: 2, h: 1 },
+  weather: { w: 2, h: 1 },
+  calendar: { w: 3, h: 2 },
+  waste: { w: 2, h: 1 },
+  power: { w: 2, h: 1 },
+  transit: { w: 3, h: 2 },
+};
+
+/**
+ * The size a new widget starts at in Studio: room for its full view. It can then be made smaller, down to
+ * {@link MIN_SIZE}, where it shows a compact view.
+ */
+export const START_SIZE: Readonly<Record<BoardKind, { w: number; h: number }>> = {
   clock: { w: 2, h: 2 },
   weather: { w: 3, h: 2 },
-  calendar: { w: 3, h: 3 },
+  calendar: { w: 4, h: 3 },
   waste: { w: 2, h: 2 },
   power: { w: 3, h: 2 },
-  transit: { w: 3, h: 3 },
+  transit: { w: 4, h: 3 },
 };
 
 /** A widget placed on a board, as the API sends and receives it. */
@@ -68,17 +81,19 @@ export function fits(kind: BoardKind, cells: Cells, others: readonly Cells[]): b
 }
 
 /**
- * The first free place for a new widget at its minimum size, scanning row by row from the top left.
+ * The first free place for a new widget, scanning row by row from the top left: at its start size, or at its minimum
+ * size when the board has no room for that.
  * @param kind The widget kind.
  * @param others The widgets already on the board.
  * @returns Where it fits, or `null` when the board is full.
  */
 export function firstFreeSpot(kind: BoardKind, others: readonly Cells[]): Cells | null {
-  const { w, h } = MIN_SIZE[kind];
-  for (let y = 0; y + h <= BOARD_ROWS; y++) {
-    for (let x = 0; x + w <= BOARD_COLUMNS; x++) {
-      const cells = { x, y, width: w, height: h };
-      if (fits(kind, cells, others)) return cells;
+  for (const { w, h } of [START_SIZE[kind], MIN_SIZE[kind]]) {
+    for (let y = 0; y + h <= BOARD_ROWS; y++) {
+      for (let x = 0; x + w <= BOARD_COLUMNS; x++) {
+        const cells = { x, y, width: w, height: h };
+        if (fits(kind, cells, others)) return cells;
+      }
     }
   }
   return null;
