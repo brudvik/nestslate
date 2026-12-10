@@ -34,7 +34,12 @@ import { WasteData, daysBetween, dayLabel, todayIn } from './widget-data';
     li { display: flex; justify-content: space-between; gap: 0.5em; }
     .when { color: color-mix(in srgb, var(--ns-dark-text) 70%, transparent); text-transform: capitalize; }
     .empty { margin: 0; opacity: 0.7; }
+    :host(.compact) .next { display: flex; align-items: baseline; gap: 0.6em; margin: 0; height: 100%; }
+    :host(.compact) .next .title { font-size: min(10cqw, 55cqh); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    :host(.compact) .next .when { white-space: nowrap; }
+    :host(.compact) ul { display: none; }
   `,
+  host: { '[class.compact]': 'height() === 1' },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class WasteWidget {

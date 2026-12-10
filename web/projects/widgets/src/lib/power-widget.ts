@@ -36,6 +36,7 @@ interface Bar {
           <span class="unit">{{ 'widgets.powerInfo.unit' | transloco }}</span>
           <span class="level">{{ 'widgets.powerInfo.' + level() | transloco }}</span>
         </div>
+        @if (height() >= 2) {
         <ol class="bars" [attr.aria-label]="'widgets.powerInfo.coming' | transloco">
           @for (b of bars(); track b.start) {
             <li [class.current]="b.now" [title]="b.label + ': ' + b.ore">
@@ -44,10 +45,11 @@ interface Bar {
             </li>
           }
         </ol>
+        }
         @if (height() >= 3 && cheapest(); as low) {
           <p class="low">{{ 'widgets.powerInfo.cheapest' | transloco: { hour: low.label, price: number(low.ore) } }}</p>
         }
-        <small class="credit">{{ 'widgets.powerInfo.credit' | transloco }}</small>
+        <small class="credit">{{ (height() === 1 ? 'widgets.powerInfo.creditShort' : 'widgets.powerInfo.credit') | transloco }}</small>
       </div>
     } @else {
       <p class="empty">{{ 'widgets.powerInfo.none' | transloco }}</p>
@@ -71,7 +73,13 @@ interface Bar {
     .low { margin: 0; font-size: 0.8em; }
     .credit { margin-top: auto; padding-top: 0.5em; font-size: 0.55em; opacity: 0.45; }
     .empty { margin: 0; opacity: 0.7; }
+    :host(.compact) .power { flex-direction: row; align-items: center; gap: 0.6em; }
+    :host(.compact) .now { flex: 1; min-width: 0; flex-wrap: nowrap; align-items: center; }
+    :host(.compact) .price { font-size: min(15cqw, 72cqh); }
+    :host(.compact) .unit, :host(.compact) .level { white-space: nowrap; }
+    :host(.compact) .credit { margin: 0; padding: 0; align-self: flex-end; white-space: nowrap; }
   `,
+  host: { '[class.compact]': 'height() === 1' },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PowerWidget {

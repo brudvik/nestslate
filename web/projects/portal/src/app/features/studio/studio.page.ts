@@ -1,7 +1,8 @@
 import { ChangeDetectionStrategy, Component, OnInit, computed, inject, input, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
-import { TranslocoDirective } from '@jsverse/transloco';
+import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 import { BoardKind, BoardWidget, Cells, firstFreeSpot } from 'widgets';
 import { DashboardsApi } from '../../core/dashboards/dashboards-api';
 import { FamilySource, SourcesApi } from '../../core/sources/sources-api';
@@ -9,6 +10,7 @@ import { errorKey } from '../../core/http/api-error';
 import { Icon } from '../../shared/icon';
 import { StudioCanvas } from './studio-canvas';
 import { StudioPalette } from './studio-palette';
+import { studioPreview } from './studio-preview';
 import { WidgetInspector } from './widget-inspector';
 
 /**
@@ -68,6 +70,12 @@ export class StudioPage implements OnInit {
 
   /** The selected widget. */
   protected readonly selected = computed(() => this.widgets().find((w) => w.id === this.selectedId()) ?? null);
+
+  /** The data each widget would show on a screen, so the canvas looks like the result. */
+  protected readonly previewData = studioPreview(this.familyId, this.widgets);
+
+  /** The portal's language, for dates and numbers on the canvas. */
+  protected readonly lang = toSignal(inject(TranslocoService).langChanges$, { initialValue: 'nb' });
 
   /** The widgets other than the selected one. */
   protected readonly others = computed(() => this.widgets().filter((w) => w.id !== this.selectedId()));

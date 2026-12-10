@@ -89,6 +89,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   show its own set. Events are merged by time; each calendar has a fixed colour and a legend names them. Boards saved
   with one calendar keep working.
 
+- Studio draws the widgets with real data, exactly as a screen will, also before the board is saved. Boards saved
+  in the last day are fetched even before a screen shows them, so the preview fills in.
+
 ### Fixed
 
 - The workers start again: they lacked the Identity store options (passkey table) and a display notifier, so the
@@ -106,6 +109,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   headings without provider names (the credit line names Yr and Entur), a faint glow behind the board, day headings
   with a rule and an icon when the calendar is empty, row lines between departures and a clearer current hour for
   power. Credit lines now always sit inside their tile.
+- Widgets can be smaller: clock, weather, power and waste down to 2×1 cells, calendar and departures 3×2. A one-row
+  tile shows a compact line without heading. New widgets start at a size with room for their full view.
 - Drop-down lists draw their own chevron in the theme's colours, with room from the edge, instead of the browser's
   arrow.
 

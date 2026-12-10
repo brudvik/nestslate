@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
-import { BoardWidget } from 'widgets';
+import { BoardWidget, WidgetData } from 'widgets';
 
 /** A board in the family's list. */
 export interface DashboardSummary {
@@ -51,6 +51,10 @@ export class DashboardsApi {
   /** Saves name and the whole layout. */
   save = (familyId: string, id: string, name: string, widgets: BoardWidget[]): Promise<void> =>
     firstValueFrom(this.http.put<void>(`/api/families/${familyId}/dashboards/${id}`, { name, widgets }));
+
+  /** The data the widgets of a layout would show on a screen, by widget id; the layout need not be saved. */
+  preview = (familyId: string, widgets: BoardWidget[]): Promise<Record<string, WidgetData>> =>
+    firstValueFrom(this.http.post<Record<string, WidgetData>>(`/api/families/${familyId}/dashboards/preview`, { widgets }));
 
   /** Deletes a board; its displays show no board until given another. */
   delete = (familyId: string, id: string): Promise<void> =>

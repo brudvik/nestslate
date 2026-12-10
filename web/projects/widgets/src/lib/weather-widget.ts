@@ -22,7 +22,7 @@ import { weatherSymbol } from './weather-symbol';
           @if (placeName()) { <span class="place">· {{ placeName() }}</span> }
         </span>
       </div>
-      @if (width() >= 4) {
+      @if (width() >= 4 && height() >= 2) {
         <ol class="hours">
           @for (h of w.hours.slice(0, width() >= 6 ? 6 : 3); track h.time) {
             <li><span class="label">{{ hour(h.time) }}</span><span aria-hidden="true">{{ symbol(h.symbol).icon }}</span>
@@ -38,7 +38,7 @@ import { weatherSymbol } from './weather-symbol';
           }
         </ol>
       }
-      <small class="credit">{{ 'widgets.weatherCredit' | transloco }}</small>
+      <small class="credit">{{ (height() === 1 ? 'widgets.weatherCreditShort' : 'widgets.weatherCredit') | transloco }}</small>
     </div>
   `,
   styles: `
@@ -56,7 +56,13 @@ import { weatherSymbol } from './weather-symbol';
     .days li { display: grid; grid-template-columns: 1fr auto auto; gap: 0.6em; align-items: center; }
     .label { color: color-mix(in srgb, var(--ns-dark-text) 65%, transparent); text-transform: capitalize; }
     .credit { margin-top: auto; padding-top: 0.5em; font-size: 0.55em; opacity: 0.45; }
+    :host(.compact) .weather { flex-direction: row; align-items: center; gap: 0.6em; }
+    :host(.compact) .now { flex: 1; min-width: 0; flex-wrap: nowrap; }
+    :host(.compact) .icon, :host(.compact) .temp { font-size: min(16cqw, 72cqh); }
+    :host(.compact) .words { flex-basis: auto; min-width: 0; margin-left: 0.3em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.85em; }
+    :host(.compact) .credit { margin: 0; padding: 0; align-self: flex-end; white-space: nowrap; }
   `,
+  host: { '[class.compact]': 'height() === 1' },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class WeatherWidget {

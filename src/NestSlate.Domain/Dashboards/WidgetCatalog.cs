@@ -6,8 +6,9 @@ namespace NestSlate.Domain.Dashboards;
 public sealed record WidgetSize(int MinWidth, int MinHeight);
 
 /// <summary>
-/// The widget kinds a board can hold, and how small each may be. Small enough to stay readable from across a room:
-/// a clock needs 2×2 cells, a calendar 3×3. Kinds are the same names the Angular widget library uses.
+/// The widget kinds a board can hold, and how small each may be. A one-row tile shows a compact line (the clock, the
+/// temperature, the price, the next pickup), so a busy board still fits; lists need two rows. Kinds are the same
+/// names the Angular widget library uses.
 /// </summary>
 public static class WidgetCatalog
 {
@@ -25,12 +26,12 @@ public static class WidgetCatalog
 
     private static readonly Dictionary<string, WidgetSize> Sizes = new(StringComparer.Ordinal)
     {
-        ["clock"] = new(2, 2),
-        ["weather"] = new(3, 2),
-        ["calendar"] = new(3, 3),
-        ["waste"] = new(2, 2),
-        ["power"] = new(3, 2),
-        ["transit"] = new(3, 3),
+        ["clock"] = new(2, 1),
+        ["weather"] = new(2, 1),
+        ["calendar"] = new(3, 2),
+        ["waste"] = new(2, 1),
+        ["power"] = new(2, 1),
+        ["transit"] = new(3, 2),
     };
 
     /// <summary>The kinds, in the order Studio offers them.</summary>

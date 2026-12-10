@@ -10,8 +10,8 @@ import { WIDGET_ACCENT, WidgetKind } from './widget-kind';
 @Component({
   selector: 'nsw-widget-tile',
   template: `
-    <section class="tile" [style.--accent]="accent()">
-      @if (heading()) {
+    <section class="tile" [class.compact]="compact()" [style.--accent]="accent()">
+      @if (heading() && !compact()) {
         <h3>{{ heading() }}</h3>
       }
       <div class="body"><ng-content /></div>
@@ -31,8 +31,8 @@ import { WIDGET_ACCENT, WidgetKind } from './widget-kind';
       letter-spacing: 0.12em; text-transform: uppercase; color: color-mix(in srgb, var(--ns-dark-text) 62%, transparent); }
     h3::before { content: ''; flex: none; width: 0.8em; height: 0.8em; border-radius: 0.28em; background: var(--accent);
       box-shadow: 0 0 0.9em color-mix(in srgb, var(--accent) 55%, transparent); }
+    .compact { padding: 0.55em 0.9em; }
     .body { flex: 1; min-height: 0; display: flex; flex-direction: column; }
-    .body > :only-child { flex: 1; min-height: 0; }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -42,6 +42,12 @@ export class WidgetTile {
 
   /** Small heading, already translated, for example «Vær». */
   readonly heading = input<string>('');
+
+  /**
+   * Whether the tile is one row high: then it has no heading and less padding, and the widget shows one line. The
+   * line itself says what it is (a temperature, a price, a time), and the accent glow still tells the kind.
+   */
+  readonly compact = input(false);
 
   /** The accent colour for {@link kind}. */
   protected readonly accent = computed(() => WIDGET_ACCENT[this.kind()]);

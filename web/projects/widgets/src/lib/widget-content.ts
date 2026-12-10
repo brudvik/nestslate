@@ -1,0 +1,127 @@
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { TranslocoDirective } from '@jsverse/transloco';
+import { BoardWidget } from './board-layout';
+import { CalendarWidget } from './calendar-widget';
+import { ClockWidget } from './clock-widget';
+import { PowerWidget } from './power-widget';
+import { TransitWidget } from './transit-widget';
+import { WasteWidget } from './waste-widget';
+import { WeatherWidget } from './weather-widget';
+import { CalendarData, PowerData, TransitData, WasteData, WeatherData, WidgetData, statusKey } from './widget-data';
+
+/**
+ * What one widget shows inside its tile: the clock, or a source widget drawn from its data, or why there is no data
+ * yet (waiting, no source chosen, the site administrator has not set the source up, or the fetch error). The screen
+ * and Studio's canvas both use it, so Studio shows a board exactly as a screen will.
+ */
+@Component({
+  selector: 'nsw-widget-content',
+  imports: [TranslocoDirective, ClockWidget, WeatherWidget, CalendarWidget, WasteWidget, PowerWidget, TransitWidget],
+  template: `
+    <ng-container *transloco="let t">
+      @let d = data();
+    @if (w().kind === 'clock') {
+      <nsw-clock-widget [settings]="w().settings" [timeZone]="timeZone()" [locale]="locale()" />
+    } @else if (d?.data) {
+      @switch (w().kind) {
+        @case ('weather') {
+          <nsw-weather-widget [data]="asWeather(d)" [placeName]="placeName()" [width]="w().width" [height]="w().height"
+            [timeZone]="timeZone()" [locale]="locale()" />
+        }
+        @case ('calendar') {
+          <nsw-calendar-widget [data]="asCalendar(d)" [width]="w().width" [height]="w().height" [timeZone]="timeZone()" [locale]="locale()" />
+        }
+        @case ('waste') {
+          <nsw-waste-widget [data]="asWaste(d)" [height]="w().height" [timeZone]="timeZone()" [locale]="locale()" />
+        }
+        @case ('power') {
+          <nsw-power-widget [data]="asPower(d)" [includeVat]="w().settings['includeVat'] !== false" [width]="w().width" [height]="w().height"
+            [timeZone]="timeZone()" [locale]="locale()" />
+        }
+        @case ('transit') {
+          <nsw-transit-widget [data]="asTransit(d)" [width]="w().width" [height]="w().height" [timeZone]="timeZone()" [locale]="locale()" />
+        }
+      }
+    } @else {
+      <p class="waiting">{{ t(statusKey(d?.status ?? 'waiting')) }}</p>
+    }
+    </ng-container>
+  `,
+  styles: `
+    /* Fills the tile's body itself: the tile's styles cannot reach projected content. */
+    :host { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+    :host > * { flex: 1; min-height: 0; }
+    .waiting { flex: none; margin: auto; text-align: center; font-size: 0.85em; color: color-mix(in srgb, var(--ns-dark-text) 50%, transparent); }
+  `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class WidgetContent {
+  /** The widget. */
+  readonly w = input.required<BoardWidget>({ alias: 'widget' });
+
+  /** Its data, for widgets that use a source. */
+  readonly data = input<WidgetData | undefined>(undefined);
+
+  /** The family's time zone. */
+  readonly timeZone = input<string | null | undefined>(null);
+
+  /** The family's language. */
+  readonly locale = input<string | null | undefined>('nb');
+
+  /** The translation key of a status, for the template. */
+  protected readonly statusKey = statusKey;
+
+  /**
+   * The place name a weather widget was given in Studio.
+   * @returns The name, or nothing.
+   */
+  protected placeName(): string | null {
+    const name = this.w().settings['placeName'];
+    return typeof name === 'string' ? name : null;
+  }
+
+  /**
+   * Weather data, typed for the template.
+   * @param d The widget's data.
+   * @returns The forecast.
+   */
+  protected asWeather(d: WidgetData | undefined): WeatherData {
+    return d?.data as WeatherData;
+  }
+
+  /**
+   * Calendar data, typed for the template.
+   * @param d The widget's data.
+   * @returns The events.
+   */
+  protected asCalendar(d: WidgetData | undefined): CalendarData {
+    return d?.data as CalendarData;
+  }
+
+  /**
+   * Power data, typed for the template.
+   * @param d The widget's data.
+   * @returns The prices.
+   */
+  protected asPower(d: WidgetData | undefined): PowerData {
+    return d?.data as PowerData;
+  }
+
+  /**
+   * Transit data, typed for the template.
+   * @param d The widget's data.
+   * @returns The departures.
+   */
+  protected asTransit(d: WidgetData | undefined): TransitData {
+    return d?.data as TransitData;
+  }
+
+  /**
+   * Waste data, typed for the template.
+   * @param d The widget's data.
+   * @returns The pickups.
+   */
+  protected asWaste(d: WidgetData | undefined): WasteData {
+    return d?.data as WasteData;
+  }
+}

@@ -8,6 +8,7 @@ export * from './lib/qr-code';
 export * from './lib/board-layout';
 export * from './lib/clock-widget';
 export * from './lib/board-grid';
+export * from './lib/widget-content';
 export * from './lib/widget-data';
 export * from './lib/weather-symbol';
 export * from './lib/weather-widget';

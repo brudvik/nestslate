@@ -25,7 +25,7 @@
       }
 
       <div class="stage">
-        <ns-studio-canvas [widgets]="widgets()" [selected]="canEdit() ? selectedId() : null"
+        <ns-studio-canvas [widgets]="widgets()" [data]="previewData()" [locale]="lang()" [selected]="canEdit() ? selectedId() : null"
           (select)="canEdit() && selectedId.set($event)" (moved)="canEdit() && moved($event)" (dropped)="canEdit() && place($event)" />
       </div>
 

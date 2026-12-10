@@ -53,8 +53,8 @@ public sealed class MySqlSourceFlowTests(MySqlFixture mysql) : IClassFixture<MyS
         var agenda = Widget("calendar", 3, 0, 3, 3, $$"""{"sourceId":"{{calendar}}"}""");
         await InScopeAsync(p, d => d.Send(new SaveDashboard(family, board, "Kjøkken", [weather, agenda], admin)));
 
-        // Nothing is on a screen yet, so nothing is due.
-        Assert.DoesNotContain(await DueAsync(p), j => j.Key == $"source:{calendar}");
+        // Not on a screen yet, but just saved in Studio: fetched so Studio's preview fills in.
+        Assert.Contains(await DueAsync(p), j => j.Key == $"source:{calendar}");
 
         var (code, token, device) = (PairingCode.New(), SecretToken.New(), Guid.CreateVersion7());
         await InScopeAsync(p, d => d.Send(new StartPairing(Guid.CreateVersion7(), code, token, "test")));
@@ -183,6 +183,16 @@ public sealed class MySqlSourceFlowTests(MySqlFixture mysql) : IClassFixture<MyS
         Assert.Equal(["Calendar", "Calendar"], data.Data!.Value.GetProperty("calendars").EnumerateArray().Select(c => c.GetProperty("name").GetString()));
         var events = data.Data.Value.GetProperty("events").EnumerateArray().Select(e => (e.GetProperty("title").GetString(), e.GetProperty("calendar").GetInt32()));
         Assert.Equal([("Middag", 1), ("Foreldremøte", 0)], events);
+
+        // Studio's preview: the same data for a layout not yet saved; a stranger is refused, another family's source is none.
+        var draft = Widget("calendar", 4, 0, 4, 3, $$"""{"sourceIds":["{{home}}"]}""");
+        var foreignDraft = Widget("calendar", 8, 0, 4, 3, $$"""{"sourceIds":["{{Guid.NewGuid()}}"]}""");
+        var preview = await InScopeAsync(p, d => d.Query<PreviewWidgetData, IReadOnlyDictionary<Guid, WidgetData>>(
+            new PreviewWidgetData(family, [draft, foreignDraft], admin)));
+        Assert.Equal(("ok", "no_source"), (preview[draft.Id].Status, preview[foreignDraft.Id].Status));
+        var stranger = await AccountAsync(p, "Siri");
+        await Assert.ThrowsAsync<NotFoundException>(() => InScopeAsync(p, d => d.Query<PreviewWidgetData, IReadOnlyDictionary<Guid, WidgetData>>(
+            new PreviewWidgetData(family, [draft], stranger))));
 
         var six = string.Join(",", Enumerable.Range(0, 6).Select(_ => $"\"{Guid.NewGuid()}\""));
         var tooMany = await Assert.ThrowsAsync<DomainException>(() => InScopeAsync(p, d => d.Send(new SaveDashboard(family, board, "Kjøkken",

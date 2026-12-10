@@ -333,7 +333,8 @@
       "coming": "Pris de neste timene",
       "cheapest": "Billigst kl. {{ hour }}: {{ price }} øre",
       "credit": "Strømpriser fra hvakosterstrommen.no",
-      "none": "Ingen priser for nå."
+      "none": "Ingen priser for nå.",
+      "creditShort": "hvakosterstrommen.no"
     },
     "transitInfo": {
       "none": "Ingen avganger de neste timene.",
@@ -344,7 +345,8 @@
       "minutes": "{{ minutes }} min",
       "late": "forsinket",
       "credit": "Sanntid fra Entur"
-    }
+    },
+    "weatherCreditShort": "MET Norge"
   },
   "studio": {
     "name": "Navn på tavla",

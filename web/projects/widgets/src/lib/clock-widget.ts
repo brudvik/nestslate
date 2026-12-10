@@ -19,6 +19,12 @@ import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, input
     .clock { height: 100%; display: grid; place-content: center; justify-items: center; text-align: center; }
     .time { font-size: min(34cqw, 60cqh); font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
     .date { margin-top: 0.4em; font-size: min(8cqw, 14cqh); color: color-mix(in srgb, var(--ns-dark-text) 72%, transparent); }
+    /* A wide, low tile (one row): time and date side by side. */
+    @container (min-aspect-ratio: 5 / 2) {
+      .clock { grid-auto-flow: column; align-items: baseline; gap: 0.5em; }
+      .time { font-size: min(22cqw, 72cqh); }
+      .date { margin: 0; font-size: min(6cqw, 24cqh); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

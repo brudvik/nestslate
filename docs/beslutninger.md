@@ -2,6 +2,17 @@
 
 Nyeste først. Hver beslutning har dato, hva som ble bestemt og hvorfor.
 
+## 2026-12-10 – Mindre widgets og ekte data i Studio
+
+**Bestemt:**
+- **Minstestørrelser:** klokke, vær, strømpris og tømming kan være 2×1 ruter, kalender og avganger 3×2. Serveren (`WidgetCatalog`) og klienten (`MIN_SIZE`) har de samme reglene.
+- **Kompakt visning:** en flis som er én rad høy, har ingen overskrift og viser det viktigste på én linje: tid og dato, temperatur og vær, pris og nivå, eller neste tømming. Kildelinjen beholdes i kort form («MET Norge», «hvakosterstrommen.no»), fordi MET krever kreditering. Gløden i widgetens farge viser fortsatt hva slags widget det er.
+- **Startstørrelse:** en ny widget legges inn i en størrelse der hele visningen får plass (`START_SIZE`). Er det ikke plass til det, brukes minstestørrelsen.
+- **Ekte data i Studio:** lerretet tegner widgetene med samme komponent som skjermen (`WidgetContent`) og med data fra `POST /api/families/{id}/dashboards/preview`. Oppsettet sendes slik det står, også før det er lagret. Alle medlemmer kan spørre, siden alle medlemmer ser familiens skjermer. Kildene sjekkes mot familien på samme måte som for en skjerm.
+- **Henting:** arbeideren henter også for tavler som er lagret det siste døgnet, så forhåndsvisningen fylles ut kort tid etter at du har lagret. Endringer som ikke er lagret, viser data som allerede finnes, ellers «Venter på data».
+
+**Hvorfor:** med 3×2 som minimum ble en tavle fort full. Og en tavle bygges lettere når du ser resultatet mens du jobber.
+
 ## 2026-12-10 – Kalenderwidgeten kombinerer kalendere
 
 **Bestemt:** hver kalenderwidget velger selv hvilke av familiens kalendere den viser, opptil fem, i Studio. Én skjerm kan derfor vise tre kalendere sammen, og en annen skjerm to andre. Hendelsene slås sammen og sorteres etter tid på serveren (`CalendarMerge`).
@@ -75,7 +86,7 @@ Nyeste først. Hver beslutning har dato, hva som ble bestemt og hvorfor.
 
 **Bestemt:**
 - **MET-kontakten settes av siteadministratoren** i Admin → Kilder. NestSlate slippes fritt, og den som drifter en installasjon står selv ansvarlig for trafikken mot MET. Været hentes ikke før kontakten er satt. User-Agent: `NestSlate/1.0 (kontakt)`.
-- **Bare det som vises, hentes.** Arbeideren henter data for tavler som en tilkoblet skjerm viser, én gang per nøkkel (`weather:59.42,10.48` eller `source:{id}`), og deler resultatet. Været følger MET sin `Expires`, kalendere hentes hvert kvarter og tømming hver sjette time. Feil beholder siste gode data.
+- **Bare det som vises, hentes.** Arbeideren henter data for tavler som en tilkoblet skjerm viser, og for tavler som er lagret i Studio det siste døgnet (se 2026-12-10, «Studio viser ekte data»), én gang per nøkkel (`weather:59.42,10.48` eller `source:{id}`), og deler resultatet. Været følger MET sin `Expires`, kalendere hentes hvert kvarter og tømming hver sjette time. Feil beholder siste gode data.
 - **ICS-lenker er hemmeligheter.** De lagres kryptert med Data Protection, sendes aldri tilbake til nettleser eller skjerm (bare vertsnavnet vises) og logges aldri. Bare familieadministratorer legger til og fjerner.
 - **Adressesperre ved henting:** etter DNS-oppslag og for hver omdirigering nektes denne maskinen, link-local (også 169.254.169.254), multicast og uspesifiserte adresser. Lokalnettet er tillatt, fordi selvhostede kalendere ofte bor der. Maks 2 MB og 20 sekunder.
 - **Stedsøk via Kartverket** (stedsnavn-API-et, åpent uten nøkkel), gjennom vårt API så nettleseren ikke kaller ut. Koordinater rundes til to desimaler, så nærliggende tavler deler én henting.

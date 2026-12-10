@@ -4,7 +4,7 @@ import { draggedKind, dropCells } from './widget-drag';
 describe('widget drag', () => {
   it('centres the widget on the pointer and keeps it inside the board', () => {
     expect(dropCells('clock', 5, 4)).toEqual({ x: 4, y: 3, width: 2, height: 2 });
-    expect(dropCells('transit', 11.9, 7.9)).toEqual({ x: 9, y: 5, width: 3, height: 3 });
+    expect(dropCells('transit', 11.9, 7.9)).toEqual({ x: 8, y: 5, width: 4, height: 3 });
     expect(dropCells('weather', -3, -3)).toEqual({ x: 0, y: 0, width: 3, height: 2 });
   });
 

@@ -16,8 +16,9 @@ namespace NestSlate.Application.Sources;
 public sealed record SourceJob(string Key, WeatherPlace? Weather, string? Url, SourceKind? Kind, string? PowerArea = null, string? StopPlaceId = null);
 
 /// <summary>
-/// What is due: data used by a board that an active display shows, never fetched or past its next fetch time.
-/// Only what is on a screen is fetched. Weather is left out while the MET contact is missing, transit while the
+/// What is due: data used by a board that an active display shows, or that was saved in Studio during the last day
+/// (so Studio's preview fills in while a board is being built), never fetched or past its next fetch time. Nothing
+/// else is fetched. Weather is left out while the MET contact is missing, transit while the
 /// Entur client name is.
 /// </summary>
 /// <param name="Max">Most jobs to return.</param>
@@ -29,6 +30,9 @@ public sealed record ListDueSourceJobs(int Max) : IQuery<IReadOnlyList<SourceJob
 /// <param name="clock">The current time.</param>
 internal sealed class ListDueSourceJobsHandler(INestSlateDb db, ISecretProtector secrets, IClock clock) : IQueryHandler<ListDueSourceJobs, IReadOnlyList<SourceJob>>
 {
+    /// <summary>How long a board saved in Studio is fetched for without being on a screen.</summary>
+    private static readonly TimeSpan InStudio = TimeSpan.FromDays(1);
+
     /// <inheritdoc />
     public async Task<IReadOnlyList<SourceJob>> Handle(ListDueSourceJobs query, CancellationToken ct)
     {
@@ -36,6 +40,9 @@ internal sealed class ListDueSourceJobsHandler(INestSlateDb db, ISecretProtector
                            join d in db.Devices on b.Id equals d.DashboardId
                            where d.RevokedAtUtc == null
                            select b).Distinct().ToListAsync(ct);
+        var since = clock.UtcNow - InStudio;
+        var edited = await db.Dashboards.AsNoTracking().Where(b => b.UpdatedAtUtc > since).ToListAsync(ct);
+        shown = shown.Concat(edited).DistinctBy(b => b.Id).ToList();
         var settings = await db.SourceSettings.AsNoTracking().SingleOrDefaultAsync(ct);
         var widgets = shown.SelectMany(b => b.Widgets).ToList();
 
