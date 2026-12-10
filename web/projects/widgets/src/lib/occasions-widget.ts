@@ -50,17 +50,17 @@ import { localeTag, todayIn } from './widget-data';
     .days strong { font-size: 1.3em; font-weight: 800; font-variant-numeric: tabular-nums; }
     .days small { font-size: 0.65em; color: color-mix(in srgb, var(--ns-dark-text) 65%, transparent); white-space: nowrap; }
     /*
-     * The glow is its own layer just around the row, fully transparent at all four edges (two crossing fades), so it
-     * melts into the card and is never cut off by the tile.
+     * The glow is its own layer within the row, fading from its middle to fully transparent at all four edges (two
+     * crossing fades), so it melts into the card and is never cut off by the tile.
      */
-    li.party { isolation: isolate; }
-    li.party::before { content: ''; position: absolute; inset: -0.4em -0.6em; z-index: -1; pointer-events: none;
-      background: linear-gradient(100deg, transparent 5%, color-mix(in srgb, var(--ns-dark-accent) 30%, transparent) 50%, transparent 95%) 0 0 / 250% 100%;
-      -webkit-mask-image: linear-gradient(90deg, transparent, var(--ns-white) 30%, var(--ns-white) 70%, transparent),
-        linear-gradient(180deg, transparent, var(--ns-white) 35%, var(--ns-white) 65%, transparent);
+    li.party { isolation: isolate; padding-block: 0.45em; }
+    li.party::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+      background: linear-gradient(100deg, transparent 5%, color-mix(in srgb, var(--ns-dark-accent) 22%, transparent) 50%, transparent 95%) 0 0 / 250% 100%;
+      -webkit-mask-image: linear-gradient(90deg, transparent, var(--ns-white) 45%, var(--ns-white) 55%, transparent),
+        linear-gradient(180deg, transparent, var(--ns-white) 50%, transparent);
       -webkit-mask-composite: source-in;
-      mask-image: linear-gradient(90deg, transparent, var(--ns-white) 30%, var(--ns-white) 70%, transparent),
-        linear-gradient(180deg, transparent, var(--ns-white) 35%, var(--ns-white) 65%, transparent);
+      mask-image: linear-gradient(90deg, transparent, var(--ns-white) 45%, var(--ns-white) 55%, transparent),
+        linear-gradient(180deg, transparent, var(--ns-white) 50%, transparent);
       mask-composite: intersect;
       animation: glow 5s ease-in-out infinite; }
     li.party .icon { display: inline-block; animation: bob 1.6s ease-in-out infinite; }
