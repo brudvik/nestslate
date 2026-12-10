@@ -102,6 +102,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - Dates and numbers in the portal and on the screens follow the chosen language: Norwegian `10.12.2026, 16:36`, true
   minus signs and spaced thousands, instead of US formats.
+- Drop-down lists draw their own chevron in the theme's colours, with room from the edge, instead of the browser's
+  arrow.
 
 - The portal is now a working tool rather than a set of pages:
   - A side menu holds the family's sections (Boards, Screens, Sources, Members), a family switcher, Admin for the site
