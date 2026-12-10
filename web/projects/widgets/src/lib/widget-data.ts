@@ -24,6 +24,33 @@ export interface WeatherData {
   days: { date: string; min: number; max: number; symbol?: string | null }[];
   /** Today's sunrise and sunset (UTC), or that the sun stays down (`night`) or up (`day`) all day; missing if MET could not tell. */
   sun?: { rise?: string | null; set?: string | null; polar?: 'day' | 'night' } | null;
+  /** MET's weather warnings in force or coming, the most serious first; missing if MET could not be asked. */
+  alerts?: WeatherAlert[] | null;
+  /** Air quality now and the worst of the next twelve hours; missing outside MET's forecast area. */
+  air?: AirQuality | null;
+}
+
+/** A weather warning (farevarsel). */
+export interface WeatherAlert {
+  /** MET's kind of warning, such as `wind`, `snow` or `rainFlood`. */
+  event: string;
+  /** How serious. */
+  color: 'yellow' | 'orange' | 'red';
+  /** When it ends (UTC), if known. */
+  endsUtc?: string | null;
+}
+
+/** The classes used by luftkvalitet.info. */
+export type AirLevel = 'low' | 'moderate' | 'high' | 'veryHigh';
+
+/** Air quality for the widget's place. */
+export interface AirQuality {
+  /** Now. */
+  now: AirLevel;
+  /** The worst of the next twelve hours. */
+  peak: AirLevel;
+  /** When the worst hour starts (UTC). */
+  peakUtc: string;
 }
 
 /** One calendar event. Timed events have UTC times, all-day events dates (last day inclusive). */

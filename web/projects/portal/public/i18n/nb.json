@@ -417,7 +417,39 @@
     "allBought": "Alt er handlet.",
     "noTasks": "Ingen oppgaver.",
     "anyone": "Alle",
-    "allDone": "Ferdig ✓"
+    "allDone": "Ferdig ✓",
+    "alerts": {
+      "title": "Farevarsel",
+      "until": "til {{ time }}",
+      "events": {
+        "wind": "Vind",
+        "gale": "Kuling",
+        "snow": "Snø",
+        "blowingSnow": "Snøfokk",
+        "rain": "Regn",
+        "rainFlood": "Styrtregn",
+        "flood": "Flom",
+        "ice": "Is",
+        "icing": "Ising",
+        "lightning": "Torden",
+        "forestFire": "Skogbrannfare",
+        "stormSurge": "Stormflo",
+        "avalanches": "Snøskred",
+        "landslide": "Jordskred",
+        "polarLow": "Polart lavtrykk",
+        "other": "Farevarsel"
+      }
+    },
+    "air": {
+      "now": "Luft: {{ level }}",
+      "later": "Luft: {{ level }} {{ time }}",
+      "levels": {
+        "low": "lite forurenset",
+        "moderate": "moderat",
+        "high": "høy forurensning",
+        "veryHigh": "svært høy forurensning"
+      }
+    }
   },
   "studio": {
     "name": "Navn på tavla",

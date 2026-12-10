@@ -417,7 +417,39 @@
     "allBought": "Everything is bought.",
     "noTasks": "No tasks.",
     "anyone": "Anyone",
-    "allDone": "Done ✓"
+    "allDone": "Done ✓",
+    "alerts": {
+      "title": "Weather warning",
+      "until": "until {{ time }}",
+      "events": {
+        "wind": "Wind",
+        "gale": "Gale",
+        "snow": "Snow",
+        "blowingSnow": "Blowing snow",
+        "rain": "Rain",
+        "rainFlood": "Heavy rain",
+        "flood": "Flood",
+        "ice": "Ice",
+        "icing": "Icing",
+        "lightning": "Thunderstorm",
+        "forestFire": "Wildfire risk",
+        "stormSurge": "Storm surge",
+        "avalanches": "Avalanche",
+        "landslide": "Landslide",
+        "polarLow": "Polar low",
+        "other": "Weather warning"
+      }
+    },
+    "air": {
+      "now": "Air: {{ level }}",
+      "later": "Air: {{ level }} {{ time }}",
+      "levels": {
+        "low": "low pollution",
+        "moderate": "moderate",
+        "high": "high pollution",
+        "veryHigh": "very high pollution"
+      }
+    }
   },
   "studio": {
     "name": "Board name",

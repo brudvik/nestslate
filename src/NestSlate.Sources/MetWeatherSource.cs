@@ -51,11 +51,12 @@ public sealed class MetWeatherSource(HttpClient http)
             var body = await response.Content.ReadAsStringAsync(ct);
             var expires = response.Content.Headers.Expires?.UtcDateTime ?? nowUtc.AddMinutes(30);
             var next = expires < nowUtc.AddMinutes(10) ? nowUtc.AddMinutes(10) : expires;
-            var summary = MetForecast.Summarize(body, nowUtc, timeZone);
-            var sun = await SunAsync(latitude, longitude, contact, nowUtc, timeZone, ct);
-            if (sun is null) return (summary, next);
-            var node = JsonNode.Parse(summary)!.AsObject();
-            node["sun"] = sun.DeepClone();
+            var node = JsonNode.Parse(MetForecast.Summarize(body, nowUtc, timeZone))!.AsObject();
+            if (await SunAsync(latitude, longitude, contact, nowUtc, timeZone, ct) is { } sun) node["sun"] = sun.DeepClone();
+            // Warnings and air quality are extras: without them the weather is still worth showing.
+            if (await ExtraAsync(MetAlerts.Url(latitude, longitude), contact, ct) is { } alerts) node["alerts"] = MetAlerts.Read(alerts, nowUtc);
+            if (await ExtraAsync(MetAirQuality.Url(latitude, longitude), contact, ct) is { } air && MetAirQuality.Read(air, nowUtc) is { } quality)
+                node["air"] = quality;
             return (node.ToJsonString(), next);
         }
     }
@@ -80,6 +81,22 @@ public sealed class MetWeatherSource(HttpClient http)
             foreach (var old in sunByPlaceAndDay.Keys.Where(k => !k.Contains($"date={date:yyyy-MM-dd}", StringComparison.Ordinal))) sunByPlaceAndDay.TryRemove(old, out _);
             sunByPlaceAndDay[url] = sun;
             return sun;
+        }
+        catch (Exception e) when (e is HttpRequestException or TaskCanceledException && !ct.IsCancellationRequested)
+        {
+            return null;
+        }
+    }
+
+    // Fetches an extra; any failure gives null, so the weather is still shown.
+    private async Task<string?> ExtraAsync(string url, string contact, CancellationToken ct)
+    {
+        try
+        {
+            using var request = new HttpRequestMessage(HttpMethod.Get, url);
+            request.Headers.TryAddWithoutValidation("User-Agent", UserAgent(contact));
+            using var response = await http.SendAsync(request, ct);
+            return response.IsSuccessStatusCode ? await response.Content.ReadAsStringAsync(ct) : null;
         }
         catch (Exception e) when (e is HttpRequestException or TaskCanceledException && !ct.IsCancellationRequested)
         {
