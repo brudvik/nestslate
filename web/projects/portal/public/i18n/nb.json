@@ -200,7 +200,8 @@
     "list.item_not_found": "Tingen finnes ikke lenger på lista.",
     "list.full": "Lista er full. Fjern noe først.",
     "list.assignee_not_allowed": "Bare oppgaver kan gis til noen.",
-    "list.assignee_not_member": "Den personen er ikke med i familien."
+    "list.assignee_not_member": "Den personen er ikke med i familien.",
+    "dashboard.stack_too_big": "En stabel kan ha høyst 4 kort."
   },
   "families": {
     "title": "Familiene dine",
@@ -455,7 +456,24 @@
     "addShoppingList": "Familien har ingen handleliste ennå. Lag en under Lister.",
     "addTaskList": "Familien har ingen oppgaveliste ennå. Lag en under Lister.",
     "messagesHint": "Viser familiens beskjeder, nyeste først. Beskjeder skrives under Beskjeder.",
-    "occasionsHint": "Viser de neste bursdagene og nedtellingene. De legges inn under Merkedager."
+    "occasionsHint": "Viser de neste bursdagene og nedtellingene. De legges inn under Merkedager.",
+    "stacked": "{{ count }} kort stablet her",
+    "stack": {
+      "title": "Stabel",
+      "intro": "Legg flere kort på samme plass. Skjermen viser kortet som har noe å vise, for eksempel handlelista når det står noe på den, og ellers klokka.",
+      "rules": "Øverst har høyest prioritet. Kort som kan være tomme (lister, beskjeder, merkedager, renovasjon, kalender) vises når de har noe; har flere noe, veksler de hvert 15. sekund. Ellers vises kortene som alltid har noe (klokke, vær, strøm, avganger).",
+      "add": "Legg et kort på samme plass",
+      "choose": "Velg type",
+      "full": "En stabel kan ha høyst {{ max }} kort.",
+      "up": "Flytt opp",
+      "down": "Flytt ned",
+      "within": "Vis i stabelen når det er noe",
+      "days": {
+        "0": "Bare i dag",
+        "1": "I dag eller i morgen",
+        "n": "Innen {{ count }} dager"
+      }
+    }
   },
   "dashboards": {
     "none": "Ingen tavler ennå. En familieadministrator kan lage en.",

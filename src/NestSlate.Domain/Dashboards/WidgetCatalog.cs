@@ -18,6 +18,12 @@ public static class WidgetCatalog
     /// <summary>Rows in the board grid. Fixed, so a board fills a screen exactly and never scrolls.</summary>
     public const int Rows = 8;
 
+    /// <summary>
+    /// Most widgets stacked on one place. A stack shows whichever card has something to show (the screen decides), so
+    /// a few is plenty; more would only hide cards nobody sees.
+    /// </summary>
+    public const int MaxStack = 4;
+
     /// <summary>Most widgets on one board.</summary>
     public const int MaxWidgets = 24;
 

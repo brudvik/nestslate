@@ -1,25 +1,22 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { TranslocoDirective } from '@jsverse/transloco';
+import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { BOARD_COLUMNS, BOARD_ROWS, BoardWidget } from './board-layout';
-import { WidgetContent } from './widget-content';
+import { StackTile } from './stack-tile';
 import { WidgetData } from './widget-data';
-import { WidgetTile } from './widget-tile';
+import { stacksOf } from './widget-stack';
 
 /**
- * Draws a board: a 12×8 grid that fills its container, each widget in its tile. Used by NestSlate Display (full
- * screen). Each tile's content is a {@link WidgetContent}, drawn from {@link BoardGrid.data}. Headings and notes use
- * the host app's translation keys `widgets.*`.
+ * Draws a board: a 12×8 grid that fills its container, each place a {@link StackTile} (one widget, or a stack that
+ * shows whichever has something to show). Used by NestSlate Display (full screen), drawn from {@link BoardGrid.data}.
+ * Headings and notes use the host app's translation keys `widgets.*`.
  */
 @Component({
   selector: 'nsw-board-grid',
-  imports: [TranslocoDirective, WidgetContent, WidgetTile],
+  imports: [StackTile],
   template: `
-    <div class="grid" [style.--cols]="columns" [style.--rows]="rows" *transloco="let t">
-      @for (w of widgets(); track w.id) {
-        <nsw-widget-tile [kind]="w.kind" [heading]="w.kind === 'clock' ? '' : t('widgets.' + w.kind)" [compact]="w.height === 1"
-          [style.grid-column]="w.x + 1 + ' / span ' + w.width" [style.grid-row]="w.y + 1 + ' / span ' + w.height">
-          <nsw-widget-content [widget]="w" [data]="data()[w.id]" [timeZone]="timeZone()" [locale]="locale()" />
-        </nsw-widget-tile>
+    <div class="grid" [style.--cols]="columns" [style.--rows]="rows">
+      @for (s of stacks(); track s[0].id) {
+        <nsw-stack-tile [stack]="s" [data]="data()" [timeZone]="timeZone()" [locale]="locale()"
+          [style.grid-column]="s[0].x + 1 + ' / span ' + s[0].width" [style.grid-row]="s[0].y + 1 + ' / span ' + s[0].height" />
       }
     </div>
   `,
@@ -27,7 +24,7 @@ import { WidgetTile } from './widget-tile';
     :host { display: block; height: 100%; }
     .grid { height: 100%; display: grid; gap: 1.2vmin; grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
       grid-template-rows: repeat(var(--rows), minmax(0, 1fr)); }
-    nsw-widget-tile { min-height: 0; min-width: 0; }
+    nsw-stack-tile { min-height: 0; min-width: 0; }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -49,5 +46,8 @@ export class BoardGrid {
 
   /** Grid rows, for the template. */
   protected readonly rows = BOARD_ROWS;
+
+  /** The places on the board: widgets alone, or stacked on the same cells. */
+  protected readonly stacks = computed(() => stacksOf(this.widgets()));
 
 }

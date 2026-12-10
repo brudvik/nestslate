@@ -6,7 +6,8 @@ namespace NestSlate.Domain.Dashboards;
 /// <summary>
 /// A family board built in NestSlate Studio: a name and widgets placed in a 12×8 grid that fills the screen. Displays
 /// in the family show one board each. The whole layout is replaced at once when Studio saves, so every save is
-/// checked as a whole: inside the grid, no overlaps, known kinds, minimum sizes.
+/// checked as a whole: inside the grid, no overlaps (widgets on exactly the same cells are a stack, at most
+/// <see cref="WidgetCatalog.MaxStack"/>, in priority order), known kinds, minimum sizes.
 /// </summary>
 public sealed class Dashboard : AggregateRoot
 {
@@ -54,7 +55,7 @@ public sealed class Dashboard : AggregateRoot
     /// <exception cref="DomainException">
     /// <c>dashboard.name_required</c>, <c>dashboard.name_too_long</c>, <c>dashboard.too_many_widgets</c>,
     /// <c>dashboard.unknown_widget</c>, <c>dashboard.outside_grid</c>, <c>dashboard.too_small</c>,
-    /// <c>dashboard.overlap</c>, <c>dashboard.duplicate_widget</c> or <c>dashboard.invalid_settings</c>.
+    /// <c>dashboard.overlap</c>, <c>dashboard.stack_too_big</c>, <c>dashboard.duplicate_widget</c> or <c>dashboard.invalid_settings</c>.
     /// </exception>
     public void Save(string name, IReadOnlyList<WidgetPlacement> widgets, DateTime nowUtc)
     {
@@ -66,8 +67,9 @@ public sealed class Dashboard : AggregateRoot
             Check(widgets[i]);
             for (var j = 0; j < i; j++)
             {
-                if (widgets[i].Overlaps(widgets[j])) throw new DomainException("dashboard.overlap");
+                if (widgets[i].Overlaps(widgets[j]) && !widgets[i].SameCells(widgets[j])) throw new DomainException("dashboard.overlap");
             }
+            if (widgets.Count(w => w.SameCells(widgets[i])) > WidgetCatalog.MaxStack) throw new DomainException("dashboard.stack_too_big");
         }
         Name = validName;
         _widgets = [.. widgets];

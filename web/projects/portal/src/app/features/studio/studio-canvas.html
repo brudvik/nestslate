@@ -7,7 +7,8 @@
       [style.left.%]="(g.cells.x / columns) * 100" [style.top.%]="(g.cells.y / rows) * 100"
       [style.width.%]="(g.cells.width / columns) * 100" [style.height.%]="(g.cells.height / rows) * 100"></div>
   }
-  @for (w of widgets(); track w.id) {
+  @for (s of stacks(); track s[0].id) {
+    @let w = cardOf(s);
     @let c = cellsOf(w);
     <div class="widget" [class.selected]="w.id === selected()" tabindex="0" role="button"
       [attr.aria-label]="t('widgets.' + w.kind)" [attr.aria-pressed]="w.id === selected()"
@@ -17,6 +18,9 @@
       <nsw-widget-tile [kind]="w.kind" [heading]="w.kind === 'clock' ? '' : t('widgets.' + w.kind)" [compact]="w.height === 1">
         <nsw-widget-content [widget]="w" [data]="data()[w.id]" [timeZone]="timeZone()" [locale]="locale()" />
       </nsw-widget-tile>
+      @if (s.length > 1) {
+        <span class="stacked" [attr.title]="t('studio.stacked', { count: s.length })">⧉ {{ s.length }}</span>
+      }
       <span class="handle" (pointerdown)="start($event, w, 'resize')" [attr.aria-hidden]="true"></span>
     </div>
   }

@@ -44,6 +44,19 @@ public class DashboardTests
     }
 
     [Fact]
+    public void Widgets_on_the_same_cells_are_a_stack_of_at_most_four()
+    {
+        var board = NewBoard();
+        board.Save("Kjøkken", [W("shopping", 0, 0, 4, 3), W("tasks", 0, 0, 4, 3), W("clock", 0, 0, 4, 3)], Now);
+        Assert.Equal(["shopping", "tasks", "clock"], board.Widgets.Select(w => w.Kind));
+        var e = Assert.Throws<DomainException>(() => board.Save("Kjøkken",
+            [W("shopping", 0, 0, 4, 3), W("tasks", 0, 0, 4, 3), W("clock", 0, 0, 4, 3), W("messages", 0, 0, 4, 3), W("weather", 0, 0, 4, 3)], Now));
+        Assert.Equal("dashboard.stack_too_big", e.Code);
+        Assert.Equal("dashboard.overlap",
+            Assert.Throws<DomainException>(() => board.Save("Kjøkken", [W("clock", 0, 0, 4, 3), W("weather", 0, 0, 4, 2)], Now)).Code);
+    }
+
+    [Fact]
     public void Touching_widgets_are_fine()
     {
         var board = NewBoard();
