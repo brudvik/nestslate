@@ -216,7 +216,10 @@
     "update.did_not_start": "Den nye versjonen startet ikke, så forrige versjon ble lagt tilbake.",
     "sources.waste_off": "Min Renovasjon er ikke satt opp. Siteadministratoren må legge inn en nøkkel fra Norkart.",
     "sources.waste_key_invalid": "Nøkkelen kan bare inneholde bokstaver, tall og tegn, uten mellomrom.",
-    "source.address_invalid": "Den adressen kan ikke brukes. Velg en fra lista."
+    "source.address_invalid": "Den adressen kan ikke brukes. Velg en fra lista.",
+    "device.rotation_needs_board": "Velg en hovedtavle før du legger til flere.",
+    "device.rotation_too_long": "Høyst fire tavler kan veksle med hovedtavla.",
+    "device.rotation_interval_invalid": "Velg mellom 10 sekunder og en time."
   },
   "families": {
     "title": "Familiene dine",
@@ -326,7 +329,19 @@
     "nightTo": "Til",
     "nightHint": "Tidene gjelder i skjermens tidssone. Natten kan gå over midnatt, for eksempel 22:00–06:00.",
     "new": "Ny",
-    "newHint": "Koblet til av {{ name }} den siste uka. Kjenner du ikke skjermen, kan du koble den fra."
+    "newHint": "Koblet til av {{ name }} den siste uka. Kjenner du ikke skjermen, kan du koble den fra.",
+    "rotation": {
+      "title": "Veksle med andre tavler",
+      "hint": "Kryss av tavlene skjermen viser etter hovedtavla. De kommer i den rekkefølgen du krysser av.",
+      "needsBoard": "Velg en hovedtavle først.",
+      "noOthers": "Familien har ingen andre tavler ennå.",
+      "seconds": "Hver tavle vises i",
+      "secondsValue": "{{ n }} sekunder",
+      "minutesValue": "{{ n }} min",
+      "save": "Lagre veksling",
+      "more": "+ {{ count }} til",
+      "turn": "Nr. {{ n }}"
+    }
   },
   "widgets": {
     "clock": "Klokke",

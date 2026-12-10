@@ -20,6 +20,8 @@ internal sealed class DeviceConfiguration : IEntityTypeConfiguration<Device>
         b.Property(x => x.Locale).HasMaxLength(5);
         b.Property(x => x.TimeZone).HasMaxLength(64);
         b.Property(x => x.Night).HasConversion<int>();
+        b.Property(x => x.Rotation).HasColumnType("json").HasConversion(WidgetsJson.RotationConverter, WidgetsJson.RotationComparer).IsRequired();
+        b.Property(x => x.RotationSeconds).HasDefaultValue(Device.DefaultRotationSeconds);
         b.Property(x => x.TokenHash).HasColumnType("binary(32)").IsRequired();
         b.HasIndex(x => x.TokenHash).IsUnique();
         b.Property(x => x.PendingTokenHash).HasColumnType("binary(32)");

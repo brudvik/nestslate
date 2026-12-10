@@ -52,6 +52,22 @@ export interface DisplayBoard {
   layouts?: BoardLayoutView[];
   /** Data for the widgets that use a source (weather, calendar, waste), by widget id; refreshed with every poll. */
   data?: Record<string, WidgetData>;
+  /** Boards that take turns with this one, in order; their data is in {@link DisplayBoard.data}. */
+  rotation?: RotationBoard[];
+  /** How long each board in the rotation stays on screen. */
+  rotationSeconds?: number;
+}
+
+/** A board that takes turns with the display's main board. */
+export interface RotationBoard {
+  /** The board. */
+  id: string;
+  /** Its name. */
+  name: string;
+  /** Its widgets. */
+  widgets: BoardWidget[];
+  /** Its layouts for parts of the day. */
+  layouts?: BoardLayoutView[];
 }
 
 /**

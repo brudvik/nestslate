@@ -184,7 +184,7 @@ Fargene i husmerket har fast betydning overalt (app, skjerm, e-post):
 
 **Fase 3 – Smarthus**
 - Home Assistant og Homey: status og enkle brytere
-- Rotasjon mellom flere tavler
+- Rotasjon mellom flere tavler (ferdig: inntil fem tavler per skjerm, i takt etter klokka)
 - Bilder og bursdager
 - Widget-SDK for tredjeparter
 - Native innpakning for TV ved behov

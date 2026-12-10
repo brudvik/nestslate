@@ -232,6 +232,15 @@ namespace NestSlate.Infrastructure.Persistence.Migrations
                     b.Property<byte[]>("RevokedBy")
                         .HasColumnType("binary(16)");
 
+                    b.Property<string>("Rotation")
+                        .IsRequired()
+                        .HasColumnType("json");
+
+                    b.Property<int>("RotationSeconds")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasDefaultValue(60);
+
                     b.Property<string>("TimeZone")
                         .HasMaxLength(64)
                         .HasColumnType("varchar(64)");

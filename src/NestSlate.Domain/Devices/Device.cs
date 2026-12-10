@@ -123,9 +123,69 @@ public sealed class Device : AggregateRoot
         Raise(new DeviceRevoked(Id, FamilyId, nowUtc));
     }
 
-    /// <summary>Chooses the board the display shows; <c>null</c> shows none.</summary>
+    /// <summary>Chooses the board the display shows; <c>null</c> shows none and ends any rotation.</summary>
     /// <param name="dashboardId">A board in the same family (the caller checks), or <c>null</c>.</param>
-    public void Show(Guid? dashboardId) => DashboardId = dashboardId;
+    public void Show(Guid? dashboardId)
+    {
+        DashboardId = dashboardId;
+        Rotation = dashboardId is null ? [] : [.. Rotation.Where(id => id != dashboardId)];
+    }
+
+    /// <summary>At most this many boards take turns after the main one (five in all).</summary>
+    public const int MaxRotation = 4;
+
+    /// <summary>The shortest time a board stays on screen in a rotation.</summary>
+    public const int MinRotationSeconds = 10;
+
+    /// <summary>The longest time a board stays on screen in a rotation (an hour).</summary>
+    public const int MaxRotationSeconds = 3600;
+
+    /// <summary>The time each board stays on screen when none is chosen.</summary>
+    public const int DefaultRotationSeconds = 60;
+
+    /// <summary>
+    /// Boards that take turns with the main board (<see cref="DashboardId"/>), in order; empty shows the main board only.
+    /// Every screen in a rotation changes on the same clock, so screens side by side stay in step.
+    /// </summary>
+    public IReadOnlyList<Guid> Rotation { get; private set; } = [];
+
+    /// <summary>How long each board in the rotation stays on screen.</summary>
+    public int RotationSeconds { get; private set; } = DefaultRotationSeconds;
+
+    /// <summary>Sets the boards that take turns with the main board.</summary>
+    /// <param name="boards">Boards in the same family (the caller checks); the main board and repeats are left out.</param>
+    /// <param name="seconds">How long each board stays on screen.</param>
+    /// <exception cref="DomainException">
+    /// <c>device.rotation_needs_board</c> without a main board, <c>device.rotation_too_long</c> or
+    /// <c>device.rotation_interval_invalid</c>.
+    /// </exception>
+    public void SetRotation(IEnumerable<Guid> boards, int seconds)
+    {
+        var others = boards.Where(id => id != DashboardId).Distinct().ToList();
+        if (others.Count > 0 && DashboardId is null) throw new DomainException("device.rotation_needs_board");
+        if (others.Count > MaxRotation) throw new DomainException("device.rotation_too_long");
+        if (seconds is < MinRotationSeconds or > MaxRotationSeconds) throw new DomainException("device.rotation_interval_invalid");
+        Rotation = others;
+        RotationSeconds = seconds;
+    }
+
+    /// <summary>Whether the display shows a board, alone or in its rotation.</summary>
+    /// <param name="dashboardId">The board.</param>
+    /// <returns><c>true</c> when it is the main board or in the rotation.</returns>
+    public bool Shows(Guid dashboardId) => DashboardId == dashboardId || Rotation.Contains(dashboardId);
+
+    /// <summary>Forgets a deleted board: the next board in the rotation becomes the main one.</summary>
+    /// <param name="dashboardId">The deleted board.</param>
+    public void Forget(Guid dashboardId)
+    {
+        var left = Rotation.Where(id => id != dashboardId).ToList();
+        if (DashboardId == dashboardId)
+        {
+            DashboardId = left.Count > 0 ? left[0] : null;
+            left = [.. left.Skip(1)];
+        }
+        Rotation = left;
+    }
 
     /// <summary>Records that the display contacted the server.</summary>
     /// <param name="nowUtc">The current time in UTC.</param>

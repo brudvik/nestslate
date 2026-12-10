@@ -7,6 +7,7 @@ import { ConnectedDevice, DevicesApi } from '../../core/devices/devices-api';
 import { errorKey } from '../../core/http/api-error';
 import { Icon } from '../../shared/icon';
 import { PageHeader } from '../../shared/page-header';
+import { DeviceRotation, RotationSetting } from './device-rotation';
 import { DeviceSettings, DeviceSettingsForm } from './device-settings';
 import { FamilyContext } from './family-context';
 import { LocalDatePipe } from '../../shared/local-date.pipe';
@@ -21,7 +22,7 @@ const NEW_FOR_MS = 7 * 86_400_000;
  */
 @Component({
   selector: 'ns-family-devices',
-  imports: [LocalDatePipe, FormsModule, RouterLink, TranslocoDirective, DeviceSettingsForm, Icon, PageHeader],
+  imports: [LocalDatePipe, FormsModule, RouterLink, TranslocoDirective, DeviceRotation, DeviceSettingsForm, Icon, PageHeader],
   templateUrl: './family-devices.html',
   styles: `
     :host { display: contents; }
@@ -102,6 +103,24 @@ export class FamilyDevices implements OnInit {
     this.error.set(null);
     try {
       await this.dashboards.choose(this.context.id(), device.id, dashboardId || null);
+      await this.load();
+    } catch (e) {
+      this.error.set(errorKey(e));
+    } finally {
+      this.busy.set(false);
+    }
+  }
+
+  /**
+   * Saves which boards a display takes turns between; it switches at once.
+   * @param device The display.
+   * @param rotation The boards and the time each stays on screen.
+   */
+  protected async rotate(device: ConnectedDevice, rotation: RotationSetting): Promise<void> {
+    this.busy.set(true);
+    this.error.set(null);
+    try {
+      await this.api.setRotation(this.context.id(), device.id, rotation.boards, rotation.seconds);
       await this.load();
     } catch (e) {
       this.error.set(errorKey(e));
