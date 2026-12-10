@@ -18,7 +18,8 @@ interface Draft {
 /**
  * The family's connections to Homey and Home Assistant. Members see which systems are connected; administrators
  * connect them. The key is sent once and never shown again, like a password: changing only the address keeps it.
- * Which screens may switch things is chosen per screen under Screens.
+ * Which screens may switch things is chosen per screen under Screens. The key field is masked text rather than a
+ * password field, so the browser never fills in the member's own sign-in there.
  */
 @Component({
   selector: 'ns-family-smart-home',
@@ -27,7 +28,7 @@ interface Draft {
     <section class="ns-view" *transloco="let t">
       <ns-page-header [heading]="t('nav.smartHome')" [context]="context.name()" />
       <div class="ns-view-body">
-        <div class="ns-split">
+        <div class="systems">
           @for (p of providers; track p) {
             @let c = connection(p);
             <section class="ns-panel">
@@ -42,12 +43,12 @@ interface Draft {
                   <form class="ns-form" (ngSubmit)="save(p)">
                     <div>
                       <label [for]="p + '-url'">{{ t('smartHome.url') }}</label>
-                      <input [id]="p + '-url'" name="url" type="url" required autocomplete="off" maxlength="200"
+                      <input [id]="p + '-url'" name="url" type="url" required autocomplete="off" data-1p-ignore data-lpignore="true" maxlength="200"
                         [placeholder]="t('smartHome.' + p + '.urlPlaceholder')" [ngModel]="draft(p).url" (ngModelChange)="edit(p, { url: $event })" />
                     </div>
                     <div>
                       <label [for]="p + '-token'">{{ t('smartHome.' + p + '.token') }}</label>
-                      <input [id]="p + '-token'" name="token" type="password" autocomplete="off" [required]="!c"
+                      <input [id]="p + '-token'" name="token" type="text" class="secret" autocomplete="off" spellcheck="false" data-1p-ignore data-lpignore="true" [required]="!c"
                         [placeholder]="c ? t('smartHome.tokenKept') : ''" [ngModel]="draft(p).token" (ngModelChange)="edit(p, { token: $event })" />
                     </div>
                     <p class="ns-hint">{{ t('smartHome.' + p + '.hint') }}</p>
@@ -72,6 +73,9 @@ interface Draft {
   `,
   styles: `
     :host { display: contents; }
+    .systems { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1rem; align-items: start; }
+    /* Masked without being a password field, so browsers neither fill in the member's own password nor offer to save the key. */
+    .secret { -webkit-text-security: disc; }
     .ok { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
     .actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
     .footnote { margin-top: 1rem; }

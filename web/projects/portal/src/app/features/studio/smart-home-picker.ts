@@ -36,7 +36,9 @@ export const MAX_SMART_ENTITIES = 12;
           </label>
         }
       </div>
-      <small class="hint">{{ t(full() ? 'studio.smartHome.full' : 'studio.smartHome.hint', { max: max }) }}</small>
+      @if (choices().length) {
+        <small class="hint">{{ t(full() ? 'studio.smartHome.full' : 'studio.smartHome.hint', { max: max }) }}</small>
+      }
     </fieldset>
   `,
   styles: `
