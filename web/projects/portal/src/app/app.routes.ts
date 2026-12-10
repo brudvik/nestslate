@@ -40,6 +40,7 @@ export const routes: Routes = [
           { path: 'lists', loadComponent: () => import('./features/families/family-lists').then((m) => m.FamilyLists) },
           { path: 'occasions', loadComponent: () => import('./features/families/family-occasions').then((m) => m.FamilyOccasions) },
           { path: 'photos', loadComponent: () => import('./features/families/family-photos').then((m) => m.FamilyPhotos) },
+          { path: 'smarthome', loadComponent: () => import('./features/families/family-smart-home').then((m) => m.FamilySmartHome) },
           { path: 'sources', loadComponent: () => import('./features/families/family-sources').then((m) => m.FamilySources) },
           { path: 'members', loadComponent: () => import('./features/families/family-members').then((m) => m.FamilyMembers) },
         ],

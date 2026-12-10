@@ -8,6 +8,7 @@ import {
 import { FamilySource } from '../../core/sources/sources-api';
 import { FamilyListView } from '../../core/family/lists-api';
 import { CalendarPicker } from './calendar-picker';
+import { SmartHomePicker } from './smart-home-picker';
 import { StackEditor } from './stack-editor';
 import { ChosenStop, TransitStop } from './transit-stop';
 import { ChosenPlace, WeatherPlace } from './weather-place';
@@ -19,7 +20,7 @@ import { ChosenPlace, WeatherPlace } from './weather-place';
  */
 @Component({
   selector: 'ns-widget-inspector',
-  imports: [FormsModule, TranslocoDirective, WeatherPlace, TransitStop, CalendarPicker, StackEditor],
+  imports: [FormsModule, TranslocoDirective, WeatherPlace, TransitStop, CalendarPicker, StackEditor, SmartHomePicker],
   templateUrl: './widget-inspector.html',
   styleUrl: './widget-inspector.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -58,6 +59,15 @@ export class WidgetInspector {
   /** The day limit set on the widget, or its kind's default. */
   protected readonly withinDays = computed(() =>
     daysSetting(this.widget(), 'withinDays', this.widget().kind === 'waste' ? DEFAULT_WASTE_DAYS : DEFAULT_OCCASION_DAYS));
+
+  /** The family, for choices asked live (smart home). */
+  readonly familyId = input('');
+
+  /** What a smart-home widget shows, in order. */
+  protected readonly smartEntities = computed(() => {
+    const value = this.widget().settings['entities'];
+    return Array.isArray(value) ? value.filter((v): v is string => typeof v === 'string') : [];
+  });
 
   /** The family's sources, to choose from. */
   readonly sources = input<readonly FamilySource[]>([]);

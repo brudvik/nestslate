@@ -38,7 +38,7 @@
       @if (canEdit()) {
         <aside class="side right">
           @if (selected(); as w) {
-            <ns-widget-inspector [widget]="w" [others]="others()" [sources]="sources()" [lists]="lists()" [weatherEnabled]="weatherEnabled()" [transitEnabled]="transitEnabled()" [stack]="stack()" (changed)="update($event)" (removed)="remove($event)"
+            <ns-widget-inspector [widget]="w" [familyId]="familyId()" [others]="others()" [sources]="sources()" [lists]="lists()" [weatherEnabled]="weatherEnabled()" [transitEnabled]="transitEnabled()" [stack]="stack()" (changed)="update($event)" (removed)="remove($event)"
               (pick)="selectedId.set($event)" (reorder)="reorder($event)" (stackOn)="stackOn($event)" />
           } @else {
             <p class="hint">{{ t(widgets().length ? 'studio.selectHint' : 'studio.emptyHint') }}</p>

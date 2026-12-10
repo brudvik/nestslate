@@ -156,6 +156,15 @@ export class DisplayStateService {
     if (hub) await hub.stop().catch(() => undefined);
   }
 
+  /**
+   * Asks the server again shortly, instead of at the next poll: after a switch, so every widget shows what the smart
+   * home now says.
+   * @param ms How long to wait, in milliseconds.
+   */
+  refreshSoon(ms: number): void {
+    if (this.phase() === 'paired') this.schedule(ms);
+  }
+
   private schedule(ms: number): void {
     this.clearTimer();
     this.timer = setTimeout(() => void this.start(), ms);

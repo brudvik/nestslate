@@ -56,6 +56,8 @@ export interface DisplayBoard {
   rotation?: RotationBoard[];
   /** How long each board in the rotation stays on screen. */
   rotationSeconds?: number;
+  /** Whether people here may switch lights and plugs in the smart home. */
+  canControl?: boolean;
 }
 
 /** A board that takes turns with the display's main board. */
