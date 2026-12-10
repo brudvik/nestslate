@@ -13,7 +13,9 @@ namespace NestSlate.Application.Dashboards;
 /// <param name="Name">The name.</param>
 /// <param name="Widgets">The complete layout.</param>
 /// <param name="ActorId">Who saves.</param>
-public sealed record SaveDashboard(Guid FamilyId, Guid DashboardId, string Name, IReadOnlyList<WidgetView> Widgets, Guid ActorId) : ICommand;
+/// <param name="Layouts">Its other layouts for parts of the day; <c>null</c> keeps those it has.</param>
+public sealed record SaveDashboard(Guid FamilyId, Guid DashboardId, string Name, IReadOnlyList<WidgetView> Widgets, Guid ActorId,
+    IReadOnlyList<LayoutView>? Layouts = null) : ICommand;
 
 /// <summary>Handles <see cref="SaveDashboard"/>.</summary>
 /// <param name="db">The write model.</param>
@@ -27,8 +29,9 @@ internal sealed class SaveDashboardHandler(INestSlateDb db, IClock clock, IDispl
         await db.ForAdminAsync(command.FamilyId, command.ActorId, ct);
         var board = await db.DashboardInAsync(command.FamilyId, command.DashboardId, ct);
         var widgets = (command.Widgets ?? []).Select(w => w.ToPlacement()).ToList();
-        board.Save(command.Name, widgets, clock.UtcNow);
-        await CheckSourcesAsync(command.FamilyId, widgets, ct);
+        var layouts = command.Layouts?.Select(l => l.ToLayout()).ToList() ?? [.. board.Layouts];
+        board.Save(command.Name, widgets, layouts, clock.UtcNow);
+        await CheckSourcesAsync(command.FamilyId, [.. widgets, .. board.Layouts.SelectMany(l => l.Widgets)], ct);
         await db.SaveChangesAsync(ct);
         await displays.BoardChangedAsync(await db.DevicesShowingAsync(board.Id, ct), ct);
     }

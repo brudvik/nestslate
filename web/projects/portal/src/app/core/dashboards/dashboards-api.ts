@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
-import { BoardWidget, WidgetData } from 'widgets';
+import { BoardLayoutView, BoardWidget, WidgetData } from 'widgets';
 
 /** A board in the family's list. */
 export interface DashboardSummary {
@@ -29,6 +29,8 @@ export interface DashboardDetails {
   updatedAtUtc: string;
   /** Whether I may change it. */
   canEdit: boolean;
+  /** Its other layouts for parts of the day. */
+  layouts?: BoardLayoutView[];
 }
 
 /** Typed calls for NestSlate Studio's boards and for choosing a display's board. */
@@ -48,9 +50,9 @@ export class DashboardsApi {
   get = (familyId: string, id: string): Promise<DashboardDetails> =>
     firstValueFrom(this.http.get<DashboardDetails>(`/api/families/${familyId}/dashboards/${id}`));
 
-  /** Saves name and the whole layout. */
-  save = (familyId: string, id: string, name: string, widgets: BoardWidget[]): Promise<void> =>
-    firstValueFrom(this.http.put<void>(`/api/families/${familyId}/dashboards/${id}`, { name, widgets }));
+  /** Saves name, the board's own layout and its other layouts. */
+  save = (familyId: string, id: string, name: string, widgets: BoardWidget[], layouts: BoardLayoutView[] = []): Promise<void> =>
+    firstValueFrom(this.http.put<void>(`/api/families/${familyId}/dashboards/${id}`, { name, widgets, layouts }));
 
   /** The data the widgets of a layout would show on a screen, by widget id; the layout need not be saved. */
   preview = (familyId: string, widgets: BoardWidget[]): Promise<Record<string, WidgetData>> =>

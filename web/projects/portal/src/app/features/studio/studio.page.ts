@@ -5,12 +5,14 @@ import { RouterLink } from '@angular/router';
 import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 import { BoardKind, BoardWidget, Cells, firstFreeSpot, sameCells, stackOf } from 'widgets';
 import { DashboardsApi } from '../../core/dashboards/dashboards-api';
+import { LayoutBar } from './layout-bar';
 import { FamilySource, SourcesApi } from '../../core/sources/sources-api';
 import { FamilyListView, ListsApi } from '../../core/family/lists-api';
 import { errorKey } from '../../core/http/api-error';
 import { Icon } from '../../shared/icon';
 import { StudioCanvas } from './studio-canvas';
 import { StudioPalette } from './studio-palette';
+import { LayoutTimes, StudioLayouts } from './studio-layouts';
 import { studioPreview } from './studio-preview';
 import { WidgetInspector } from './widget-inspector';
 
@@ -21,7 +23,7 @@ import { WidgetInspector } from './widget-inspector';
  */
 @Component({
   selector: 'ns-studio-page',
-  imports: [FormsModule, RouterLink, TranslocoDirective, Icon, StudioCanvas, StudioPalette, WidgetInspector],
+  imports: [FormsModule, RouterLink, TranslocoDirective, Icon, LayoutBar, StudioCanvas, StudioPalette, WidgetInspector],
   templateUrl: './studio.page.html',
   styleUrl: './studio.page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -79,6 +81,9 @@ export class StudioPage implements OnInit {
   /** The data each widget would show on a screen, so the canvas looks like the result. */
   protected readonly previewData = studioPreview(this.familyId, this.widgets);
 
+  /** The board's layouts: its own and others for parts of the day. */
+  protected readonly layouts = new StudioLayouts();
+
   /** The portal's language, for dates and numbers on the canvas. */
   protected readonly lang = toSignal(inject(TranslocoService).langChanges$, { initialValue: 'nb' });
 
@@ -96,6 +101,7 @@ export class StudioPage implements OnInit {
       const board = await this.api.get(this.familyId(), this.dashboardId());
       this.name.set(board.name);
       this.widgets.set(board.widgets);
+      this.layouts.load(board.layouts);
       this.canEdit.set(board.canEdit);
       // The inspector's choices; a failure here should not stop the board from loading.
       const [sources, status, lists] = await Promise.all([
@@ -193,6 +199,39 @@ export class StudioPage implements OnInit {
   }
 
   /** Renames the board (saved with the layout). */
+  /**
+   * Edits another of the board's layouts.
+   * @param id The layout, or `null` for the board's own.
+   */
+  protected switchLayout(id: string | null): void {
+    this.selectedId.set(null);
+    this.widgets.set(this.layouts.switchTo(id, this.widgets()));
+  }
+
+  /**
+   * Adds a layout for part of the day, starting as a copy of the one on the canvas.
+   * @param times Its name and window.
+   */
+  protected addLayout(times: LayoutTimes): void {
+    this.selectedId.set(null);
+    this.change(this.layouts.add(times, this.widgets()));
+  }
+
+  /**
+   * Renames the layout being edited or changes when it applies.
+   * @param times The new name and window.
+   */
+  protected editLayout(times: LayoutTimes): void {
+    this.layouts.edit(times);
+    this.change(this.widgets());
+  }
+
+  /** Removes the layout being edited; the board's own comes back on the canvas. */
+  protected removeLayout(): void {
+    this.selectedId.set(null);
+    this.change(this.layouts.remove());
+  }
+
   protected rename(name: string): void {
     this.name.set(name);
     this.dirty.set(true);
@@ -202,7 +241,8 @@ export class StudioPage implements OnInit {
   /** Saves name and layout. */
   protected save(): Promise<void> {
     return this.run(async () => {
-      await this.api.save(this.familyId(), this.dashboardId(), this.name().trim(), this.widgets());
+      const all = this.layouts.all(this.widgets());
+      await this.api.save(this.familyId(), this.dashboardId(), this.name().trim(), all.widgets, all.layouts);
       this.dirty.set(false);
       this.saved.set(true);
     });

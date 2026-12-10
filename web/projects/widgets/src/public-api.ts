@@ -24,3 +24,4 @@ export * from './lib/tasks-widget';
 export * from './lib/widget-stack';
 export * from './lib/stack-tile';
 export * from './lib/power-plan';
+export * from './lib/board-layouts';

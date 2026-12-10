@@ -23,4 +23,15 @@ internal static class WidgetsJson
         (a, b) => a!.SequenceEqual(b!),
         v => v.Aggregate(0, (hash, w) => HashCode.Combine(hash, w.GetHashCode())),
         v => v.ToList());
+
+    /// <summary>A board's other layouts as JSON.</summary>
+    public static readonly ValueConverter<List<BoardLayout>, string> LayoutsConverter = new(
+        v => JsonSerializer.Serialize(v, Options),
+        v => JsonSerializer.Deserialize<List<BoardLayout>>(v, Options) ?? new List<BoardLayout>());
+
+    /// <summary>Compares layouts by their JSON: they hold lists, which records compare by reference.</summary>
+    public static readonly ValueComparer<List<BoardLayout>> LayoutsComparer = new(
+        (a, b) => JsonSerializer.Serialize(a, Options) == JsonSerializer.Serialize(b, Options),
+        v => JsonSerializer.Serialize(v, Options).GetHashCode(),
+        v => JsonSerializer.Deserialize<List<BoardLayout>>(JsonSerializer.Serialize(v, Options), Options)!);
 }

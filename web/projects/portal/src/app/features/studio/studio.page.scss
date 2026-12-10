@@ -99,7 +99,15 @@ h1 {
 }
 
 // The canvas takes the largest 16:9 box that fits the stage.
+.middle {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
 .stage {
+  flex: 1;
   container-type: size;
   display: grid;
   place-items: center;

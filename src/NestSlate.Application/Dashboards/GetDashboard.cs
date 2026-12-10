@@ -19,6 +19,6 @@ internal sealed class GetDashboardHandler(INestSlateDb db) : IQueryHandler<GetDa
         var family = await db.ForMemberAsync(query.FamilyId, query.ActorId, ct);
         var board = await db.DashboardInAsync(query.FamilyId, query.DashboardId, ct);
         return new DashboardDetails(board.Id, board.Name, board.Widgets.Select(WidgetView.From).ToList(), board.UpdatedAtUtc,
-            family.IsAdmin(query.ActorId));
+            family.IsAdmin(query.ActorId), board.Layouts.Select(LayoutView.From).ToList());
     }
 }

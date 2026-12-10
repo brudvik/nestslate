@@ -24,9 +24,15 @@
         <ns-studio-palette class="side left" (add)="add($event)" />
       }
 
-      <div class="stage">
-        <ns-studio-canvas [widgets]="widgets()" [data]="previewData()" [locale]="lang()" [selected]="canEdit() ? selectedId() : null"
-          (select)="canEdit() && selectedId.set($event)" (moved)="canEdit() && moved($event)" (dropped)="canEdit() && place($event)" />
+      <div class="middle">
+        @if (canEdit()) {
+          <ns-layout-bar [layouts]="layouts.layouts()" [current]="layouts.current()" [canAdd]="layouts.canAdd()"
+            (switchTo)="switchLayout($event)" (added)="addLayout($event)" (edited)="editLayout($event)" (removed)="removeLayout()" />
+        }
+        <div class="stage">
+          <ns-studio-canvas [widgets]="widgets()" [data]="previewData()" [locale]="lang()" [selected]="canEdit() ? selectedId() : null"
+            (select)="canEdit() && selectedId.set($event)" (moved)="canEdit() && moved($event)" (dropped)="canEdit() && place($event)" />
+        </div>
       </div>
 
       @if (canEdit()) {

@@ -13,7 +13,8 @@ public sealed record CreateDashboardRequest(string Name);
 /// <summary>Saves a board from Studio.</summary>
 /// <param name="Name">Its name.</param>
 /// <param name="Widgets">The complete layout.</param>
-public sealed record SaveDashboardRequest(string Name, IReadOnlyList<WidgetView> Widgets);
+/// <param name="Layouts">Other layouts for parts of the day; left out keeps those the board has.</param>
+public sealed record SaveDashboardRequest(string Name, IReadOnlyList<WidgetView> Widgets, IReadOnlyList<LayoutView>? Layouts = null);
 
 /// <summary>A layout to show data in, as it stands in Studio.</summary>
 /// <param name="Widgets">The layout.</param>
@@ -46,7 +47,7 @@ public static class DashboardEndpoints
         group.MapPut("/{dashboardId:guid}", async (Guid familyId, Guid dashboardId, SaveDashboardRequest r, ClaimsPrincipal user,
             IDispatcher d, CancellationToken ct) =>
         {
-            await d.Send(new SaveDashboard(familyId, dashboardId, r.Name ?? "", r.Widgets ?? [], user.UserId()), ct);
+            await d.Send(new SaveDashboard(familyId, dashboardId, r.Name ?? "", r.Widgets ?? [], user.UserId(), r.Layouts), ct);
             return Results.NoContent();
         });
         group.MapDelete("/{dashboardId:guid}", async (Guid familyId, Guid dashboardId, ClaimsPrincipal user, IDispatcher d, CancellationToken ct) =>

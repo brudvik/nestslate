@@ -77,6 +77,32 @@ public sealed class MySqlStudioFlowTests(MySqlFixture mysql) : IClassFixture<MyS
         Assert.Equal(DisplayState.Paired, (await InScopeAsync(p, d => d.Query<GetDisplayStatus, DisplayStatus>(new GetDisplayStatus(token)))).State);
     }
 
+    /// <summary>Other layouts are stored and reach the display with data for their widgets; leaving them out keeps them.</summary>
+    [Fact]
+    public async Task Layouts_for_parts_of_the_day_reach_the_display()
+    {
+        var p = await StartAsync(mysql);
+        var (family, admin, member) = await FamilyAsync(p);
+        var (device, token) = await DisplayAsync(p, family, member);
+        var board = Guid.CreateVersion7();
+        await InScopeAsync(p, d => d.Send(new CreateDashboard(board, family, "Kjøkken", admin)));
+        var power = new WidgetView(Guid.NewGuid(), "power", 0, 0, 4, 3, JsonDocument.Parse("""{"area":"NO1"}""").RootElement.Clone());
+        var evening = new LayoutView(Guid.NewGuid(), "Kveld", 17 * 60, 22 * 60, [power]);
+        await InScopeAsync(p, d => d.Send(new SaveDashboard(family, board, "Kjøkken", [Clock(0, 0)], admin, [evening])));
+        await InScopeAsync(p, d => d.Send(new ChooseDeviceDashboard(family, device, board, member)));
+
+        var shown = await InScopeAsync(p, d => d.Query<GetDisplayBoard, DisplayBoard?>(new GetDisplayBoard(token)));
+        var layout = Assert.Single(shown!.Layouts);
+        Assert.Equal(("Kveld", 17 * 60, 22 * 60), (layout.Name, layout.StartMinute, layout.EndMinute));
+        Assert.True(shown.Data.ContainsKey(power.Id));
+
+        await InScopeAsync(p, d => d.Send(new SaveDashboard(family, board, "Kjøkken", [Clock(0, 0)], admin)));
+        var details = await InScopeAsync(p, d => d.Query<GetDashboard, DashboardDetails>(new GetDashboard(family, board, member)));
+        Assert.Equal("power", Assert.Single(Assert.Single(details.Layouts).Widgets).Kind);
+        await InScopeAsync(p, d => d.Send(new SaveDashboard(family, board, "Kjøkken", [Clock(0, 0)], admin, [])));
+        Assert.Empty((await InScopeAsync(p, d => d.Query<GetDashboard, DashboardDetails>(new GetDashboard(family, board, member)))).Layouts);
+    }
+
     /// <summary>A display can have its own name, language and time zone; it is told, and others cannot change it.</summary>
     [Fact]
     public async Task Display_gets_its_own_language_and_time_zone()

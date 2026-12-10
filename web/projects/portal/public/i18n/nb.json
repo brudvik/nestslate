@@ -202,7 +202,11 @@
     "list.assignee_not_allowed": "Bare oppgaver kan gis til noen.",
     "list.assignee_not_member": "Den personen er ikke med i familien.",
     "sources.power_rates_invalid": "Satsene må være mellom 0 og 1000 øre, og andelen mellom 0 og 100 %.",
-    "dashboard.stack_too_big": "En stabel kan ha høyst 4 kort."
+    "dashboard.stack_too_big": "En stabel kan ha høyst 4 kort.",
+    "dashboard.too_many_layouts": "En tavle kan ha høyst 3 oppsett i tillegg til sitt eget.",
+    "dashboard.layout_name_required": "Gi oppsettet et navn.",
+    "dashboard.layout_name_too_long": "Navnet på oppsettet kan være høyst 40 tegn.",
+    "dashboard.invalid_layout_time": "Et oppsett må starte og slutte på ulike klokkeslett."
   },
   "families": {
     "title": "Familiene dine",
@@ -487,6 +491,17 @@
         "1": "I dag eller i morgen",
         "n": "Innen {{ count }} dager"
       }
+    },
+    "layouts": {
+      "title": "Oppsett",
+      "own": "Hele dagen",
+      "ownHint": "Vises når ingen av de andre oppsettene gjelder.",
+      "add": "Oppsett for en del av dagen",
+      "evening": "Kveld",
+      "name": "Navn på oppsettet",
+      "from": "Fra",
+      "to": "Til",
+      "remove": "Fjern oppsett"
     }
   },
   "dashboards": {
