@@ -76,6 +76,26 @@ public sealed partial class SourceSettings : AggregateRoot
         UpdatedAtUtc = nowUtc;
     }
 
+    /// <summary>The longest Min Renovasjon key accepted.</summary>
+    public const int MaxWasteKeyLength = 200;
+
+    /// <summary>
+    /// The Min Renovasjon key the site administrator got from Norkart, encrypted with <c>ISecretProtector</c>; <c>null</c>
+    /// when not set, and then Min Renovasjon addresses cannot be added or fetched. NestSlate never ships a key of its own.
+    /// </summary>
+    public string? WasteKeyProtected { get; private set; }
+
+    /// <summary>Sets or clears the Min Renovasjon key.</summary>
+    /// <param name="protectedKey">The key, already encrypted; <c>null</c> to clear it.</param>
+    /// <param name="updatedBy">The site administrator.</param>
+    /// <param name="nowUtc">The current time.</param>
+    public void SetWasteKey(string? protectedKey, Guid updatedBy, DateTime nowUtc)
+    {
+        WasteKeyProtected = protectedKey;
+        UpdatedBy = updatedBy;
+        UpdatedAtUtc = nowUtc;
+    }
+
     /// <summary>The site administrator who last changed the settings.</summary>
     public Guid UpdatedBy { get; private set; }
 

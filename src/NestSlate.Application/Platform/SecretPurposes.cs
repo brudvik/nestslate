@@ -11,4 +11,7 @@ public static class SecretPurposes
 
     /// <summary>A family's ICS link (private calendars are as good as passwords).</summary>
     public const string SourceUrl = "source.url";
+
+    /// <summary>The site administrator's Min Renovasjon key from Norkart.</summary>
+    public const string WasteKey = "source.waste.key";
 }

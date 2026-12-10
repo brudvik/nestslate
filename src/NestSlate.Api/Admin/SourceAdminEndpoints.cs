@@ -17,6 +17,10 @@ public sealed record SourceSettingsRequest(string? MetContact, string? EnturClie
 /// <param name="NorgesprisNok">Norgespris.</param>
 public sealed record PowerRatesRequest(decimal SupportThresholdNok, int SupportPercent, decimal NorgesprisNok);
 
+/// <summary>The Min Renovasjon key from Norkart; empty clears it.</summary>
+/// <param name="Key">The key.</param>
+public sealed record WasteKeyRequest(string? Key);
+
 /// <summary>
 /// Source settings in NestSlate Admin (site administrator only). Whoever runs an installation answers for its traffic
 /// to MET Norway and Entur, so the contact and client name are theirs to set; weather and transit stay off until they are.
@@ -32,6 +36,14 @@ public static class SourceAdminEndpoints
         group.MapPut("/", async (SourceSettingsRequest r, ClaimsPrincipal user, IDispatcher d, CancellationToken ct) =>
         {
             await d.Send(new ConfigureSources(r.MetContact, r.EnturClientName, user.UserId()), ct);
+            return Results.NoContent();
+        });
+        group.MapPut("/waste-key", async (WasteKeyRequest r, ClaimsPrincipal user, IDispatcher d, ILogger<WasteKeyRequest> log, CancellationToken ct) =>
+        {
+            await d.Send(new ConfigureWasteKey(r.Key, user.UserId()), ct);
+            // Who and whether, never the key.
+            log.LogInformation("Site administrator {UserId} {Change} the Min Renovasjon key.", user.UserId(),
+                string.IsNullOrWhiteSpace(r.Key) ? "cleared" : "set");
             return Results.NoContent();
         });
         group.MapPut("/power-rates", async (PowerRatesRequest r, ClaimsPrincipal user, IDispatcher d, CancellationToken ct) =>

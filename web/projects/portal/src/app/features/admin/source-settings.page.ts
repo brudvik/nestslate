@@ -17,7 +17,8 @@ function toOre(nok: number): number {
 /**
  * NestSlate Admin: sources. MET Norway's terms require every weather request to say who is behind it, and whoever runs
  * a NestSlate installation answers for its traffic, so the site administrator enters their own contact here. Weather
- * stays off until it is set. Entur asks the same for public transport, with a client name.
+ * stays off until it is set. Entur asks the same for public transport, with a client name. Min Renovasjon has no open
+ * API at all, so its key is one the site administrator gets from Norkart; it is stored encrypted and never shown again.
  */
 @Component({
   selector: 'ns-source-settings-page',
@@ -73,6 +74,27 @@ function toOre(nok: number): number {
           </section>
           <section class="ns-panel">
             <header class="ns-panel-head">
+              <h2>{{ t('sourceSettings.wasteTitle') }}</h2>
+              <span class="state" [class.on]="savedWasteKey()">{{ t(savedWasteKey() ? 'system.on' : 'system.off') }}</span>
+            </header>
+            <div class="ns-panel-body">
+              <p class="ns-muted">{{ t('sourceSettings.wasteLead') }}</p>
+              <div>
+                <label for="waste-key">{{ t('sourceSettings.wasteKey') }}</label>
+                <input id="waste-key" name="wasteKey" type="password" autocomplete="off" maxlength="200"
+                  [placeholder]="t(savedWasteKey() ? 'sourceSettings.wasteKeyKeep' : 'sourceSettings.wasteKeyPlaceholder')"
+                  [ngModel]="wasteKey()" (ngModelChange)="wasteKey.set($event)" />
+              </div>
+              <p class="ns-hint">{{ t('sourceSettings.wasteHint') }}</p>
+              @if (savedWasteKey()) {
+                <button class="ns-button ghost small" type="button" [disabled]="busy()" (click)="clearWasteKey()">{{ t('sourceSettings.wasteClear') }}</button>
+              } @else if (loaded()) {
+                <p class="status">{{ t('sourceSettings.wasteOff') }}</p>
+              }
+            </div>
+          </section>
+          <section class="ns-panel">
+            <header class="ns-panel-head">
               <h2>{{ t('sourceSettings.powerTitle') }}</h2>
               <span class="state on">{{ t('system.on') }}</span>
             </header>
@@ -96,7 +118,7 @@ function toOre(nok: number): number {
   `,
   styles: `
     :host { display: contents; }
-    .panels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: start; }
+    .panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
     .status { margin: 0; padding: 10px 12px; border-radius: var(--ns-radius-small); background: var(--ns-primary-soft); font-size: 14px; }
     .notice { color: var(--ns-success); font-weight: 600; }
     .state { padding: 2px 10px; border-radius: 999px; background: var(--ns-primary-soft); color: var(--ns-muted); font-size: 13px; font-weight: 700; }
@@ -119,6 +141,12 @@ export class SourceSettingsPage implements OnInit {
 
   /** Whether an Entur client name is saved on the server. */
   protected readonly savedClient = signal(false);
+
+  /** A new Min Renovasjon key being typed; the saved one is never shown. */
+  protected readonly wasteKey = signal('');
+
+  /** Whether a Min Renovasjon key is saved on the server. */
+  protected readonly savedWasteKey = signal(false);
 
   /** Strømstøtte threshold being edited, øre per kWh without VAT. */
   protected readonly threshold = signal(77);
@@ -144,7 +172,8 @@ export class SourceSettingsPage implements OnInit {
   /** Loads the saved contact. */
   ngOnInit(): Promise<void> {
     return this.run(async () => {
-      const { metContact, enturClientName, power } = await this.api.settings();
+      const { metContact, enturClientName, power, wasteKeySet } = await this.api.settings();
+      this.savedWasteKey.set(!!wasteKeySet);
       if (power) {
         this.threshold.set(toOre(power.supportThresholdNok));
         this.percent.set(power.supportPercent);
@@ -158,7 +187,7 @@ export class SourceSettingsPage implements OnInit {
     });
   }
 
-  /** Saves both; an empty field turns that source off. Fetching starts within a minute. */
+  /** Saves everything; an empty MET or Entur field turns that source off, an empty key field keeps the saved key. */
   protected save(): Promise<void> {
     return this.run(async () => {
       const metContact = this.contact().trim() || null;
@@ -166,8 +195,23 @@ export class SourceSettingsPage implements OnInit {
       await this.api.saveSettings({ metContact, enturClientName });
       await this.api.savePowerRates({ supportThresholdNok: Number(this.threshold()) / 100, supportPercent: Number(this.percent()),
         norgesprisNok: Number(this.norgespris()) / 100 });
+      if (this.wasteKey().trim()) {
+        await this.api.saveWasteKey(this.wasteKey().trim());
+        this.savedWasteKey.set(true);
+      }
+      this.wasteKey.set('');
       this.savedContact.set(metContact !== null);
       this.savedClient.set(enturClientName !== null);
+      this.notice.set('sourceSettings.saved');
+    });
+  }
+
+  /** Removes the Min Renovasjon key; families' Min Renovasjon addresses stop updating until a key is set again. */
+  protected clearWasteKey(): Promise<void> {
+    return this.run(async () => {
+      await this.api.saveWasteKey('');
+      this.wasteKey.set('');
+      this.savedWasteKey.set(false);
       this.notice.set('sourceSettings.saved');
     });
   }

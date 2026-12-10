@@ -213,7 +213,10 @@
     "update.no_release_key": "This updater has no release key and cannot check packages. Install the updater from a release.",
     "update.bad_signature": "The package was not signed with NestSlate's release key, so nothing was installed.",
     "update.prepare_failed": "The update could not be downloaded or backed up. Nothing was changed.",
-    "update.did_not_start": "The new version did not start, so the previous version was put back."
+    "update.did_not_start": "The new version did not start, so the previous version was put back.",
+    "sources.waste_off": "Min Renovasjon is not set up. The site administrator must enter a key from Norkart.",
+    "sources.waste_key_invalid": "The key can only contain letters, digits and symbols, without spaces.",
+    "source.address_invalid": "That address cannot be used. Choose one from the list."
   },
   "families": {
     "title": "Your families",
@@ -350,7 +353,9 @@
       "weather_refused": "MET refused the request. Check the contact in Admin.",
       "transit_off": "Transit is not set up. The site administrator must enter a client name for Entur.",
       "transit_refused": "Entur refused the request. Check the client name in Admin.",
-      "no_list": "Choose a list in Studio."
+      "no_list": "Choose a list in Studio.",
+      "waste_off": "Min Renovasjon is not set up. The site administrator must enter a key from Norkart.",
+      "waste_refused": "Min Renovasjon refused the key. The site administrator must check it in Admin."
     },
     "symbol": {
       "thunder": "Thunder",
@@ -545,7 +550,15 @@
     "supportThreshold": "Strømstøtte: threshold (øre/kWh without VAT)",
     "supportPercent": "Strømstøtte: share above the threshold (%)",
     "norgespris": "Norgespris (øre/kWh without VAT)",
-    "ratesHint": "The government sets these rates, usually changing them at the new year. Power widgets showing the price after strømstøtte or as Norgespris use them."
+    "ratesHint": "The government sets these rates, usually changing them at the new year. Power widgets showing the price after strømstøtte or as Norgespris use them.",
+    "wasteTitle": "Min Renovasjon",
+    "wasteLead": "Pickup dates for about 200 municipalities. Norkart has no open API, so a key from Norkart is needed; NestSlate does not include one.",
+    "wasteKey": "Key from Norkart",
+    "wasteKeyPlaceholder": "Paste the key",
+    "wasteKeyKeep": "A key is saved; type a new one to replace it",
+    "wasteHint": "Stored encrypted and never shown again. Families can then add their address as a waste source.",
+    "wasteClear": "Remove key",
+    "wasteOff": "Min Renovasjon is off. Families can still use a waste calendar link (ICS)."
   },
   "sources": {
     "title": "Calendars and waste collection ({{ count }})",
@@ -564,7 +577,13 @@
     "delete": "Remove",
     "fetched": "fetched {{ date }}",
     "notFetched": "Fetched once a screen shows it.",
-    "addTitle": "Add a source"
+    "addTitle": "Add a source",
+    "minRenovasjon": "Min Renovasjon (address)",
+    "address": "Address",
+    "addressSearch": "Street and number, for example Storgata 12 Horten",
+    "addressResults": "Addresses found",
+    "addressNone": "No address found.",
+    "minRenovasjonHint": "Pickup dates come from Min Renovasjon for the chosen address, where the municipality uses it."
   },
   "system": {
     "installation": "Installation",

@@ -56,9 +56,10 @@ public sealed class SourceRefreshWorker(IServiceScopeFactory scopes, SourceFetch
         var jobs = await dispatcher.Query<ListDueSourceJobs, IReadOnlyList<SourceJob>>(new ListDueSourceJobs(20), ct);
         if (jobs.Count == 0) return;
         var settings = await dispatcher.Query<GetSourceSettings, SourceSettingsView>(new GetSourceSettings(), ct);
+        var wasteKey = await dispatcher.Query<GetWasteKey, string?>(new GetWasteKey(), ct);
         foreach (var job in jobs)
         {
-            var result = await fetcher.FetchAsync(job, settings, ct);
+            var result = await fetcher.FetchAsync(job, settings, wasteKey, ct);
             await dispatcher.Send(result, ct);
         }
     }

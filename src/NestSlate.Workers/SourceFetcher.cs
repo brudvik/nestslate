@@ -13,9 +13,11 @@ namespace NestSlate.Workers;
 /// <param name="weather">Fetches MET forecasts.</param>
 /// <param name="power">Fetches power prices.</param>
 /// <param name="entur">Fetches departures.</param>
+/// <param name="wasteCalendar">Fetches Min Renovasjon pickups with the site administrator's key.</param>
 /// <param name="time">The current time.</param>
 /// <param name="logger">Logs keys and error codes only.</param>
-public sealed class SourceFetcher(IcsSource ics, MetWeatherSource weather, PowerPriceSource power, Entur entur, TimeProvider time,
+public sealed class SourceFetcher(IcsSource ics, MetWeatherSource weather, PowerPriceSource power, Entur entur, MinRenovasjon wasteCalendar,
+    TimeProvider time,
     ILogger<SourceFetcher> logger)
 {
     /// <summary>
@@ -27,9 +29,10 @@ public sealed class SourceFetcher(IcsSource ics, MetWeatherSource weather, Power
     /// <summary>Fetches one job.</summary>
     /// <param name="job">What to fetch.</param>
     /// <param name="settings">The MET contact and Entur client name.</param>
+    /// <param name="wasteKey">The site administrator's Min Renovasjon key, or <c>null</c>.</param>
     /// <param name="ct">Cancels the fetch.</param>
     /// <returns>The result to store.</returns>
-    public async Task<RecordSourceResult> FetchAsync(SourceJob job, SourceSettingsView settings, CancellationToken ct)
+    public async Task<RecordSourceResult> FetchAsync(SourceJob job, SourceSettingsView settings, string? wasteKey, CancellationToken ct)
     {
         var now = time.GetUtcNow().UtcDateTime;
         try
@@ -49,6 +52,14 @@ public sealed class SourceFetcher(IcsSource ics, MetWeatherSource weather, Power
             {
                 if (settings.EnturClientName is null) return new RecordSourceResult(job.Key, null, "transit_off", now.AddMinutes(15));
                 return new RecordSourceResult(job.Key, await entur.DeparturesAsync(stop, settings.EnturClientName, ct), null, now + Entur.Refresh);
+            }
+            if (job.Kind == SourceKind.Waste && WasteAddress.FromUrl(job.Url!) is { } address)
+            {
+                if (wasteKey is null) return new RecordSourceResult(job.Key, null, SourceErrors.WasteOff, now.AddMinutes(15));
+                var today = DateOnly.FromDateTime(TimeZoneInfo.ConvertTimeFromUtc(now, Zone));
+                var pickups = await wasteCalendar.FetchAsync(address.CalendarUrl, new Uri(WasteAddress.ApiBase + "fraksjoner/"),
+                    address.Municipality, wasteKey, today, ct);
+                return new RecordSourceResult(job.Key, pickups, null, now + MinRenovasjon.Refresh);
             }
             var waste = job.Kind == SourceKind.Waste;
             var body = await ics.FetchAsync(job.Url!, waste, now, Zone, ct);

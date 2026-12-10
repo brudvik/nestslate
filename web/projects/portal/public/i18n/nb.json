@@ -213,7 +213,10 @@
     "update.no_release_key": "Oppdateringstjenesten mangler utgivelsesnøkkel og kan ikke sjekke pakker. Installer den fra en utgivelse.",
     "update.bad_signature": "Pakken var ikke signert med NestSlates utgivelsesnøkkel, så ingenting ble installert.",
     "update.prepare_failed": "Oppdateringen kunne ikke lastes ned eller sikkerhetskopieres. Ingenting ble endret.",
-    "update.did_not_start": "Den nye versjonen startet ikke, så forrige versjon ble lagt tilbake."
+    "update.did_not_start": "Den nye versjonen startet ikke, så forrige versjon ble lagt tilbake.",
+    "sources.waste_off": "Min Renovasjon er ikke satt opp. Siteadministratoren må legge inn en nøkkel fra Norkart.",
+    "sources.waste_key_invalid": "Nøkkelen kan bare inneholde bokstaver, tall og tegn, uten mellomrom.",
+    "source.address_invalid": "Den adressen kan ikke brukes. Velg en fra lista."
   },
   "families": {
     "title": "Familiene dine",
@@ -350,7 +353,9 @@
       "weather_refused": "MET avviste forespørselen. Sjekk kontaktinfoen i Admin.",
       "transit_off": "Kollektivtrafikk er ikke satt opp. Siteadministratoren må legge inn klientnavn til Entur.",
       "transit_refused": "Entur avviste forespørselen. Sjekk klientnavnet i Admin.",
-      "no_list": "Velg en liste i Studio."
+      "no_list": "Velg en liste i Studio.",
+      "waste_off": "Min Renovasjon er ikke satt opp. Siteadministratoren må legge inn en nøkkel fra Norkart.",
+      "waste_refused": "Min Renovasjon avviste nøkkelen. Siteadministratoren må sjekke den i Admin."
     },
     "symbol": {
       "thunder": "Torden",
@@ -545,7 +550,15 @@
     "supportThreshold": "Strømstøtte: terskel (øre/kWh uten mva)",
     "supportPercent": "Strømstøtte: andel over terskelen (%)",
     "norgespris": "Norgespris (øre/kWh uten mva)",
-    "ratesHint": "Satsene bestemmes av regjeringen og endres som regel ved nyttår. Strømwidgeter som viser pris med strømstøtte eller Norgespris, bruker disse."
+    "ratesHint": "Satsene bestemmes av regjeringen og endres som regel ved nyttår. Strømwidgeter som viser pris med strømstøtte eller Norgespris, bruker disse.",
+    "wasteTitle": "Min Renovasjon",
+    "wasteLead": "Tømmedatoer for rundt 200 kommuner. Norkart har ikke noe åpent API, så det trengs en nøkkel fra Norkart; NestSlate har ingen med.",
+    "wasteKey": "Nøkkel fra Norkart",
+    "wasteKeyPlaceholder": "Lim inn nøkkelen",
+    "wasteKeyKeep": "En nøkkel er lagret; skriv inn en ny for å bytte",
+    "wasteHint": "Lagres kryptert og vises aldri igjen. Familiene kan da legge inn adressen sin som tømmekilde.",
+    "wasteClear": "Fjern nøkkel",
+    "wasteOff": "Min Renovasjon er av. Familiene kan fortsatt bruke en lenke til tømmekalender (ICS)."
   },
   "sources": {
     "title": "Kalendere og tømming ({{ count }})",
@@ -564,7 +577,13 @@
     "delete": "Fjern",
     "fetched": "hentet {{ date }}",
     "notFetched": "Hentes når en skjerm viser den.",
-    "addTitle": "Legg til kilde"
+    "addTitle": "Legg til kilde",
+    "minRenovasjon": "Min Renovasjon (adresse)",
+    "address": "Adresse",
+    "addressSearch": "Gate og nummer, for eksempel Storgata 12 Horten",
+    "addressResults": "Adresser funnet",
+    "addressNone": "Fant ingen adresse.",
+    "minRenovasjonHint": "Tømmedatoene hentes fra Min Renovasjon for adressen du velger, der kommunen bruker den."
   },
   "system": {
     "installation": "Installasjonen",
