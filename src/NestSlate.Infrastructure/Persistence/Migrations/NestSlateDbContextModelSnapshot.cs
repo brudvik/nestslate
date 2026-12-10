@@ -166,6 +166,11 @@ namespace NestSlate.Infrastructure.Persistence.Migrations
                     b.Property<DateTime>("UpdatedAtUtc")
                         .HasColumnType("datetime(6)");
 
+                    b.Property<string>("_layouts")
+                        .IsRequired()
+                        .HasColumnType("json")
+                        .HasColumnName("Layouts");
+
                     b.Property<string>("_widgets")
                         .IsRequired()
                         .HasColumnType("json")

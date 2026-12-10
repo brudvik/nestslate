@@ -2,6 +2,15 @@
 
 Nyeste først. Hver beslutning har dato, hva som ble bestemt og hvorfor.
 
+## 2026-12-10 – Flere oppsett per tavle
+
+**Bestemt:**
+- **Oppsett:** en tavle har sitt eget oppsett («Hele dagen») og høyst 3 til. Hvert har navn og et tidsrom i halvtimer, og tidsrommet kan gå over midnatt. Skjermen viser det første oppsettet der tidsrommet omfatter dens egen klokke, i skjermens tidssone, og ellers tavlas eget. Skjermen bytter selv og sjekker hvert halve minutt, også uten nett. Den får data for alle oppsett på en gang.
+- **Lagring:** widgets i et oppsett kontrolleres som tavlas egne, og widget-ID-er er unike på tvers av hele tavla. Oppsettene lagres som JSON i `Dashboards.Layouts`.
+- **Studio:** du velger oppsett i en egen linje over tavla. Et nytt oppsett starter som en kopi av det du ser, med nye ID-er, og heter «Kveld», 17–22. Navn og tid endres der, og «Fjern oppsett» tar deg tilbake til tavlas eget.
+
+**Hvorfor:** familien vil ha en annen tavle om kvelden, for eksempel middag og morgendagen i stedet for avganger, uten å bytte tavle på skjermen. Nattmodusen per skjerm dekker natta, så her trengs bare deler av døgnet.
+
 ## 2026-12-10 – Strømstøtte og Norgespris
 
 **Bestemt:** hver strømwidget velger i Studio hva familien betaler, og viser den prisen, med eller uten mva:

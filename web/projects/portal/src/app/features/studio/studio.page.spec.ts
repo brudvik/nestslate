@@ -38,6 +38,6 @@ describe('StudioPage', () => {
     const saveButton = [...fixture.nativeElement.querySelectorAll('button')].find((b: HTMLButtonElement) => b.textContent?.includes('studio.save')) as HTMLButtonElement;
     saveButton.click();
     await fixture.whenStable();
-    expect(save).toHaveBeenCalledWith('f', 'd', 'Kjøkken', [expect.objectContaining({ kind: 'clock', x: 0, y: 0, width: 2, height: 2 })]);
+    expect(save).toHaveBeenCalledWith('f', 'd', 'Kjøkken', [expect.objectContaining({ kind: 'clock', x: 0, y: 0, width: 2, height: 2 })], []);
   });
 });

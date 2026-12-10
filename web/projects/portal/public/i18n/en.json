@@ -202,7 +202,11 @@
     "list.assignee_not_allowed": "Only tasks can be given to someone.",
     "list.assignee_not_member": "That person is not in the family.",
     "sources.power_rates_invalid": "Rates must be between 0 and 1000 øre, and the share between 0 and 100%.",
-    "dashboard.stack_too_big": "A stack holds at most 4 cards."
+    "dashboard.stack_too_big": "A stack holds at most 4 cards.",
+    "dashboard.too_many_layouts": "A board can have at most 3 layouts besides its own.",
+    "dashboard.layout_name_required": "Give the layout a name.",
+    "dashboard.layout_name_too_long": "A layout name can be at most 40 characters.",
+    "dashboard.invalid_layout_time": "A layout must start and end at different times."
   },
   "families": {
     "title": "Your families",
@@ -487,6 +491,17 @@
         "1": "Today or tomorrow",
         "n": "Within {{ count }} days"
       }
+    },
+    "layouts": {
+      "title": "Layouts",
+      "own": "All day",
+      "ownHint": "Shown when none of the other layouts applies.",
+      "add": "Layout for part of the day",
+      "evening": "Evening",
+      "name": "Layout name",
+      "from": "From",
+      "to": "To",
+      "remove": "Remove layout"
     }
   },
   "dashboards": {

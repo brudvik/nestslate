@@ -48,18 +48,58 @@ public sealed class Dashboard : AggregateRoot
     /// <summary>The widgets, in drawing order.</summary>
     public IReadOnlyList<WidgetPlacement> Widgets => _widgets;
 
-    /// <summary>Replaces name and layout in one go, after checking the whole layout.</summary>
+    /// <summary>The board's other layouts for parts of the day, at most <see cref="BoardLayout.MaxLayouts"/>.</summary>
+    public IReadOnlyList<BoardLayout> Layouts => _layouts;
+
+    private List<BoardLayout> _layouts = [];
+
+    /// <summary>Replaces name and layouts in one go, after checking every layout.</summary>
     /// <param name="name">The new name.</param>
-    /// <param name="widgets">The new layout.</param>
+    /// <param name="widgets">The board's own layout.</param>
+    /// <param name="layouts">Other layouts for parts of the day; widget ids are unique across the whole board.</param>
     /// <param name="nowUtc">The current time in UTC.</param>
     /// <exception cref="DomainException">
     /// <c>dashboard.name_required</c>, <c>dashboard.name_too_long</c>, <c>dashboard.too_many_widgets</c>,
     /// <c>dashboard.unknown_widget</c>, <c>dashboard.outside_grid</c>, <c>dashboard.too_small</c>,
-    /// <c>dashboard.overlap</c>, <c>dashboard.stack_too_big</c>, <c>dashboard.duplicate_widget</c> or <c>dashboard.invalid_settings</c>.
+    /// <c>dashboard.overlap</c>, <c>dashboard.stack_too_big</c>, <c>dashboard.duplicate_widget</c>, <c>dashboard.invalid_settings</c>,
+    /// <c>dashboard.too_many_layouts</c>, <c>dashboard.layout_name_required</c>, <c>dashboard.layout_name_too_long</c> or
+    /// <c>dashboard.invalid_layout_time</c>.
     /// </exception>
-    public void Save(string name, IReadOnlyList<WidgetPlacement> widgets, DateTime nowUtc)
+    public void Save(string name, IReadOnlyList<WidgetPlacement> widgets, IReadOnlyList<BoardLayout> layouts, DateTime nowUtc)
     {
         var validName = ValidName(name);
+        if (layouts.Count > BoardLayout.MaxLayouts) throw new DomainException("dashboard.too_many_layouts");
+        CheckLayout(widgets);
+        var valid = layouts.Select(ValidLayout).ToList();
+        var ids = widgets.Select(w => w.Id).Concat(valid.SelectMany(l => l.Widgets).Select(w => w.Id)).ToList();
+        if (ids.Distinct().Count() != ids.Count || valid.Select(l => l.Id).Distinct().Count() != valid.Count)
+            throw new DomainException("dashboard.duplicate_widget");
+        Name = validName;
+        _widgets = [.. widgets];
+        _layouts = valid;
+        UpdatedAtUtc = nowUtc;
+    }
+
+    /// <summary>Replaces name and the board's own layout, keeping the other layouts.</summary>
+    /// <param name="name">The new name.</param>
+    /// <param name="widgets">The board's own layout.</param>
+    /// <param name="nowUtc">The current time in UTC.</param>
+    public void Save(string name, IReadOnlyList<WidgetPlacement> widgets, DateTime nowUtc) => Save(name, widgets, _layouts, nowUtc);
+
+    private static BoardLayout ValidLayout(BoardLayout layout)
+    {
+        var name = (layout.Name ?? "").Trim();
+        if (name.Length == 0) throw new DomainException("dashboard.layout_name_required");
+        if (name.Length > BoardLayout.MaxNameLength) throw new DomainException("dashboard.layout_name_too_long");
+        const int day = 24 * 60;
+        if (layout.StartMinute is < 0 or >= day || layout.EndMinute is < 0 or >= day || layout.StartMinute == layout.EndMinute)
+            throw new DomainException("dashboard.invalid_layout_time");
+        CheckLayout(layout.Widgets ?? []);
+        return layout with { Name = name, Widgets = [.. layout.Widgets ?? []] };
+    }
+
+    private static void CheckLayout(IReadOnlyList<WidgetPlacement> widgets)
+    {
         if (widgets.Count > WidgetCatalog.MaxWidgets) throw new DomainException("dashboard.too_many_widgets");
         if (widgets.Select(w => w.Id).Distinct().Count() != widgets.Count) throw new DomainException("dashboard.duplicate_widget");
         for (var i = 0; i < widgets.Count; i++)
@@ -71,9 +111,6 @@ public sealed class Dashboard : AggregateRoot
             }
             if (widgets.Count(w => w.SameCells(widgets[i])) > WidgetCatalog.MaxStack) throw new DomainException("dashboard.stack_too_big");
         }
-        Name = validName;
-        _widgets = [.. widgets];
-        UpdatedAtUtc = nowUtc;
     }
 
     private static void Check(WidgetPlacement w)

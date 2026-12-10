@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { BoardWidget, WidgetData } from 'widgets';
+import { BoardLayoutView, BoardWidget, WidgetData } from 'widgets';
 
 /** What the API answers when a display asks to be connected. */
 export interface PairingStarted {
@@ -48,6 +48,8 @@ export interface DisplayBoard {
   updatedAtUtc: string;
   /** Its widgets. */
   widgets: BoardWidget[];
+  /** Other layouts for parts of the day; the display picks by its own clock. */
+  layouts?: BoardLayoutView[];
   /** Data for the widgets that use a source (weather, calendar, waste), by widget id; refreshed with every poll. */
   data?: Record<string, WidgetData>;
 }

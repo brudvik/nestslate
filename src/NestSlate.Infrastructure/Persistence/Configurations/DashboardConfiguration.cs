@@ -18,6 +18,9 @@ internal sealed class DashboardConfiguration : IEntityTypeConfiguration<Dashboar
         b.Ignore(x => x.Widgets);
         b.Property<List<WidgetPlacement>>("_widgets").HasColumnName("Widgets").HasColumnType("json")
             .HasConversion(WidgetsJson.Converter, WidgetsJson.Comparer).IsRequired();
+        b.Ignore(x => x.Layouts);
+        b.Property<List<BoardLayout>>("_layouts").HasColumnName("Layouts").HasColumnType("json")
+            .HasConversion(WidgetsJson.LayoutsConverter, WidgetsJson.LayoutsComparer).IsRequired();
         b.HasIndex(x => x.FamilyId);
         b.HasOne<Family>().WithMany().HasForeignKey(x => x.FamilyId).OnDelete(DeleteBehavior.Cascade);
         b.Ignore(x => x.DomainEvents);
