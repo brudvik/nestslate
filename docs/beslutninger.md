@@ -2,6 +2,16 @@
 
 Nyeste først. Hver beslutning har dato, hva som ble bestemt og hvorfor.
 
+## 2026-12-10 – Token-rotasjon og varsel om ny skjerm
+
+**Bestemt:**
+- **Rotasjon:** en skjerm får nytt token hver 30. dag. Statusen sier `tokenDue`, og skjermen henter et nytt med `POST /api/display/token` (rate-begrenset) og lagrer det. Serveren lagrer bare hashen som `PendingTokenHash`. Det gamle tokenet virker til skjermen kaller med det nye; da blir det nye gjeldende, og det gamle avvises for godt. Mister skjermen svaret, har den fortsatt et token som virker og prøver igjen ved neste kall. Et nytt token som ikke er tatt i bruk, erstattes av det neste. Tilbaketrekking fjerner også et ventende token. Eksisterende skjermer regnes som utstedt da de ble koblet til.
+- **Varsel:** når noen kobler til en skjerm, får familiens andre administratorer en e-post med navnet på skjermen, hvem som koblet den til og en lenke til skjermlista. Det skjer bare når e-post er satt opp; en feil i utsendingen stopper aldri tilkoblingen og logges uten mottakere. I portalen er skjermer som er koblet til den siste uka merket «Ny», med hvem som gjorde det.
+
+**Fortsatt utsatt:** lås etter 24 t uten kontakt, og egne varsler i appen (utover «Ny»-merket).
+
+**Hvorfor:** et token som har ligget i `localStorage` i årevis bør ikke gjelde for alltid, og en ukjent skjerm (en QR-kode byttet ut i gangen) skal bli lagt merke til. Ordningen med to gyldige token til det nye er brukt, gjør at en skjerm aldri låses ute av et brudd på nettet.
+
 ## 2026-12-10 – Stablede widgets med prioritet
 
 **Bestemt:** widgets som ligger på nøyaktig samme ruter er en stabel, med høyst 4 kort. Ellers er overlapp fortsatt ikke lov. Rekkefølgen på tavla er prioriteten, og den stilles i Studio. Kort som kan være tomme er handleliste, oppgaver, beskjeder, merkedager, renovasjon og kalender. De vises når de har noe å vise, og har flere noe, veksler de hvert 15. sekund. Har ingen noe, vises kortene som alltid har noe (klokke, vær, strøm og avganger), og ellers det siste kortet. En plass er altså aldri tom. Skjermen avgjør dette selv ut fra dataene den allerede har, i familiens tidssone. Hva som teller som innhold:

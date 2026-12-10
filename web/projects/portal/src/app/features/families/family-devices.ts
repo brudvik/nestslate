@@ -11,6 +11,9 @@ import { DeviceSettings, DeviceSettingsForm } from './device-settings';
 import { FamilyContext } from './family-context';
 import { LocalDatePipe } from '../../shared/local-date.pipe';
 
+/** How long a screen is marked new, so a family notices one nobody expected and can disconnect it. */
+const NEW_FOR_MS = 7 * 86_400_000;
+
 /**
  * A family's displays (`/families/:id/screens`): the list on the left, and for the chosen one its board, settings
  * (name, language, time zone) and «Disconnect» where allowed (administrators: all; members: their own).
@@ -27,6 +30,8 @@ import { LocalDatePipe } from '../../shared/local-date.pipe';
     .row { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 64px; padding: 10px 18px; border: 0;
       background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
     .row ns-icon { color: var(--ns-muted); }
+    .new { margin-left: 6px; padding: 1px 7px; border-radius: 999px; background: var(--ns-orange); color: var(--ns-navy);
+      font-size: 11px; font-weight: 800; vertical-align: middle; }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -122,6 +127,15 @@ export class FamilyDevices implements OnInit {
     } finally {
       this.busy.set(false);
     }
+  }
+
+  /**
+   * Whether a screen was paired within the last week.
+   * @param device The screen.
+   * @returns Whether it is marked new.
+   */
+  protected isNew(device: ConnectedDevice): boolean {
+    return Date.now() - Date.parse(device.pairedAtUtc) < NEW_FOR_MS;
   }
 
   /**

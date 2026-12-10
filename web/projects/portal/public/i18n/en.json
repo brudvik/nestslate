@@ -309,7 +309,9 @@
     "nightClock": "Only a dim clock",
     "nightFrom": "From",
     "nightTo": "To",
-    "nightHint": "Times are in the screen's time zone. Night may run past midnight, for example 22:00–06:00."
+    "nightHint": "Times are in the screen's time zone. Night may run past midnight, for example 22:00–06:00.",
+    "new": "New",
+    "newHint": "Connected by {{ name }} in the last week. If you do not recognise the screen, disconnect it."
   },
   "widgets": {
     "clock": "Clock",

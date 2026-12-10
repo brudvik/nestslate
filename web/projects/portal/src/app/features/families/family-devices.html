@@ -16,7 +16,9 @@
                 <button type="button" class="row" [attr.aria-pressed]="d.id === selected()?.id" (click)="selectedId.set(d.id)">
                   <ns-icon name="screens" [size]="22" />
                   <span class="ns-row-text">
-                    <strong>{{ d.name }}</strong>
+                    <strong>{{ d.name }}
+                      @if (isNew(d)) { <span class="new" [attr.title]="t('devices.newHint', { name: d.pairedBy })">{{ t('devices.new') }}</span> }
+                    </strong>
                     <small>{{ boardName(d.dashboardId) ?? t('devices.noBoard') }} ·
                       {{ t('devices.lastSeen', { time: (d.lastSeenUtc | localDate: 'short') }) }}</small>
                   </span>

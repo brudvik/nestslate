@@ -74,6 +74,7 @@ export class DisplayStateService {
   }
 
   private async showBoard(stored: StoredDevice, status: DisplayStatus): Promise<void> {
+    if (status.tokenDue) stored = await this.renewToken(stored);
     const board = await this.api.board(stored.token);
     this.store.save({ token: stored.token, paired: status, board });
     this.board.set(board);
@@ -83,6 +84,24 @@ export class DisplayStateService {
     this.phase.set('paired');
     await this.connect(stored.token);
     this.schedule(POLL_MS);
+  }
+
+  /**
+   * Swaps in a new token: stored first, then used once so the server retires the old one. If anything fails on the
+   * way, the old token still works and the next poll tries again.
+   * @param stored What is remembered.
+   * @returns What is remembered now.
+   */
+  private async renewToken(stored: StoredDevice): Promise<StoredDevice> {
+    try {
+      const token = await this.api.renewToken(stored.token);
+      const renewed = { ...stored, token };
+      this.store.save(renewed);
+      await this.api.status(token);
+      return renewed;
+    } catch {
+      return stored;
+    }
   }
 
   private goOffline(stored: StoredDevice | null): void {

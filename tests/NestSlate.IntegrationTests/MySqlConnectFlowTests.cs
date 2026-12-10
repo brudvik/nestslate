@@ -76,6 +76,30 @@ public sealed class MySqlConnectFlowTests(MySqlFixture mysql) : IClassFixture<My
         Assert.Empty(await InScopeAsync(p, d => d.Query<ListFamilyDevices, IReadOnlyList<DeviceView>>(new ListFamilyDevices(family, admin))));
     }
 
+    /// <summary>A new token works at once; the old one works until the new one is used, then never again.</summary>
+    [Fact]
+    public async Task Token_renewal_retires_the_old_token_once_the_new_one_is_used()
+    {
+        var p = await StartAsync(mysql);
+        var (family, _, member) = await FamilyAsync(p);
+        var (code, token, _) = await StartPairingAsync(p);
+        var deviceId = Guid.CreateVersion7();
+        await InScopeAsync(p, d => d.Send(new ApprovePairing(code, deviceId, family, "Gang", member)));
+        Assert.False((await StatusAsync(p, token)).TokenDue);
+
+        var fresh = SecretToken.New();
+        await InScopeAsync(p, d => d.Send(new RenewDeviceToken(token, fresh)));
+        Assert.Equal(DisplayState.Paired, (await StatusAsync(p, token)).State);
+        Assert.Equal(DisplayState.Paired, (await StatusAsync(p, fresh)).State);
+
+        await InScopeAsync(p, d => d.Send(new TouchDevice(deviceId, fresh)));
+        // The old token now only matches its used pairing session: refused like a revoked screen.
+        Assert.Equal(DisplayState.Revoked, (await StatusAsync(p, token)).State);
+        await Assert.ThrowsAsync<AccessDeniedException>(() => InScopeAsync(p, d => d.Query<GetDisplayBoard, DisplayBoard?>(new GetDisplayBoard(token))));
+        Assert.Equal(DisplayState.Paired, (await StatusAsync(p, fresh)).State);
+        await Assert.ThrowsAsync<AccessDeniedException>(() => InScopeAsync(p, d => d.Send(new RenewDeviceToken(token, SecretToken.New()))));
+    }
+
     /// <summary>Members revoke only their own displays; outsiders cannot connect to or see a family's displays.</summary>
     [Fact]
     public async Task Access_rules_hold()
