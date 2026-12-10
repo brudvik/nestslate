@@ -197,6 +197,16 @@ public sealed class Device : AggregateRoot
     /// <summary>The display's own IANA time zone, or <c>null</c> to follow the family (a screen at the cabin abroad).</summary>
     public string? TimeZone { get; private set; }
 
+    /// <summary>
+    /// Whether the display stands where guests see it (a hallway, a living room): widgets marked private in Studio are
+    /// then left out, data included.
+    /// </summary>
+    public bool SharedSpace { get; private set; }
+
+    /// <summary>Marks the display as standing in a shared space, or not.</summary>
+    /// <param name="shared">Whether guests can see it.</param>
+    public void PlaceInSharedSpace(bool shared) => SharedSpace = shared;
+
     /// <summary>What the display does at night.</summary>
     public NightMode Night { get; private set; }
 

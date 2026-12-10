@@ -5,7 +5,7 @@ import { DeviceRotation, RotationSetting } from './device-rotation';
 
 const device: ConnectedDevice = {
   id: 'd', name: 'Gang', pairedBy: 'Kari', pairedAtUtc: '', lastSeenUtc: '', canRevoke: true, dashboardId: 'main', locale: null, timeZone: null,
-  night: { mode: 'Off', startMinute: 0, endMinute: 0 }, rotation: [], rotationSeconds: 60,
+  night: { mode: 'Off', startMinute: 0, endMinute: 0 }, rotation: [], rotationSeconds: 60, sharedSpace: false,
 };
 const board = (id: string, name: string) => ({ id, name, widgetCount: 1, deviceCount: 0, updatedAtUtc: '' });
 

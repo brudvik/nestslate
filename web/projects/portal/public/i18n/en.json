@@ -341,6 +341,11 @@
       "save": "Save rotation",
       "more": "+ {{ count }} more",
       "turn": "Turn {{ n }}"
+    },
+    "shared": {
+      "label": "Stands in a shared space",
+      "hint": "Widgets marked private in Studio are not shown on this screen, for example in the hallway when guests come.",
+      "badge": "Shared"
     }
   },
   "widgets": {
@@ -529,7 +534,9 @@
       "from": "From",
       "to": "To",
       "remove": "Remove layout"
-    }
+    },
+    "private": "Private",
+    "privateHint": "Not shown on screens that stand in a shared space. Applies to this layout; mark it in other layouts where it appears too."
   },
   "dashboards": {
     "none": "No boards yet. A family administrator can make one.",

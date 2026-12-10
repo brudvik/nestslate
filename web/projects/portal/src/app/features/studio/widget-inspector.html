@@ -93,6 +93,11 @@
     </select>
   }
 
+  <label class="check private">
+    <input type="checkbox" [ngModel]="widget().settings['private'] === true" (ngModelChange)="setting('private', $event)" />
+    <span>{{ t('studio.private') }}<small class="hint">{{ t('studio.privateHint') }}</small></span>
+  </label>
+
   <ns-stack-editor [stack]="stack()" [selected]="widget().id" (pick)="pick.emit($event)" (reorder)="reorder.emit($event)"
     (added)="stackOn.emit($event)" />
 

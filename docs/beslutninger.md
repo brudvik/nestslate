@@ -2,6 +2,18 @@
 
 Nyeste først. Hver beslutning har dato, hva som ble bestemt og hvorfor.
 
+## 2026-12-10 – Personvern på skjermer i fellesrom
+
+**Bestemt:**
+- **To valg som virker sammen:** en widget kan merkes **privat** i Studio (`"private": true` i innstillingene), og en skjerm kan merkes som **står i et fellesrom** (`Devices.SharedSpace`). En skjerm i fellesrom viser aldri private widgeter, på noen tavle, i noe oppsett eller i rotasjonen.
+- **Filtreres på serveren:** `GetDisplayBoard` tar bort private widgeter og leser ikke dataene deres, så ingenting privat når skjermen, heller ikke i nettverkstrafikken. Uleselige innstillinger regnes som private.
+- **Av som standard:** ingen widget er privat og ingen skjerm står i fellesrom før noen velger det, så ingenting forsvinner uventet.
+- **Hvem:** som for valg av tavle. Familieadministratorer og den som koblet til skjermen kan endre fellesrom; alle som kan redigere tavla kan merke widgeter private. Vernet er mot gjester foran skjermen, ikke mot familiemedlemmer, som ser det samme i portalen.
+- **Per oppsett:** hvert tidsoppsett har sine egne widgeter, så «privat» merkes i hvert oppsett der widgeten finnes. Hjelpeteksten i Studio sier det.
+- **Hull i stedet for flytting:** en skjult widget etterlater en tom plass i rutenettet. Tavla flyttes ikke rundt.
+
+**Hvorfor:** beskjeder, gjøremål og kalender hører hjemme på kjøkkenet, men ikke nødvendigvis i gangen når det kommer gjester. Planen nevnte dette som en risiko.
+
 ## 2026-12-10 – Rotasjon mellom tavler per skjerm
 
 **Bestemt:**
