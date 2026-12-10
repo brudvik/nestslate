@@ -218,6 +218,9 @@ namespace NestSlate.Infrastructure.Persistence.Migrations
                         .IsRequired()
                         .HasColumnType("binary(16)");
 
+                    b.Property<byte[]>("PendingTokenHash")
+                        .HasColumnType("binary(32)");
+
                     b.Property<DateTime?>("RevokedAtUtc")
                         .HasColumnType("datetime(6)");
 
@@ -232,9 +235,15 @@ namespace NestSlate.Infrastructure.Persistence.Migrations
                         .IsRequired()
                         .HasColumnType("binary(32)");
 
+                    b.Property<DateTime>("TokenIssuedAtUtc")
+                        .HasColumnType("datetime(6)");
+
                     b.HasKey("Id");
 
                     b.HasIndex("DashboardId");
+
+                    b.HasIndex("PendingTokenHash")
+                        .IsUnique();
 
                     b.HasIndex("TokenHash")
                         .IsUnique();
@@ -610,23 +619,6 @@ namespace NestSlate.Infrastructure.Persistence.Migrations
                     b.Property<string>("MetContact")
                         .HasMaxLength(200)
                         .HasColumnType("varchar(200)");
-
-                    b.Property<decimal>("NorgesprisNok")
-                        .ValueGeneratedOnAdd()
-                        .HasPrecision(8, 4)
-                        .HasColumnType("decimal(8,4)")
-                        .HasDefaultValue(0.40m);
-
-                    b.Property<int>("SupportPercent")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int")
-                        .HasDefaultValue(90);
-
-                    b.Property<decimal>("SupportThresholdNok")
-                        .ValueGeneratedOnAdd()
-                        .HasPrecision(8, 4)
-                        .HasColumnType("decimal(8,4)")
-                        .HasDefaultValue(0.77m);
 
                     b.Property<DateTime>("UpdatedAtUtc")
                         .HasColumnType("datetime(6)");
