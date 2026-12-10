@@ -22,6 +22,8 @@ internal sealed class DeviceConfiguration : IEntityTypeConfiguration<Device>
         b.Property(x => x.Night).HasConversion<int>();
         b.Property(x => x.TokenHash).HasColumnType("binary(32)").IsRequired();
         b.HasIndex(x => x.TokenHash).IsUnique();
+        b.Property(x => x.PendingTokenHash).HasColumnType("binary(32)");
+        b.HasIndex(x => x.PendingTokenHash).IsUnique();
         b.HasIndex(x => new { x.FamilyId, x.RevokedAtUtc });
         b.HasOne<Family>().WithMany().HasForeignKey(x => x.FamilyId).OnDelete(DeleteBehavior.Cascade);
         // Deleting a board leaves its displays connected, showing no board.

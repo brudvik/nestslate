@@ -34,6 +34,8 @@ export interface DisplayStatus {
   timeZone?: string | null;
   /** What the display does at night, and when (minutes after midnight in its time zone), once paired. */
   night?: { mode: 'Off' | 'Dim' | 'Clock'; startMinute: number; endMinute: number } | null;
+  /** Whether the display should fetch a new token ({@link DisplayApi.renewToken}); every 30 days. */
+  tokenDue?: boolean;
 }
 
 /** The board a paired display draws. */
@@ -81,6 +83,17 @@ export class DisplayApi {
     if (response.status === 204) return null;
     if (!response.ok) throw new Error(`board ${response.status}`);
     return response.json();
+  }
+
+  /**
+   * Fetches a new device token. The old one keeps working until the display calls with the new one.
+   * @param token The current device token.
+   * @returns The new token.
+   */
+  async renewToken(token: string): Promise<string> {
+    const response = await fetch('/api/display/token', { method: 'POST', headers: { Authorization: `Bearer ${token}` } });
+    if (!response.ok) throw new Error(`token ${response.status}`);
+    return ((await response.json()) as { token: string }).token;
   }
 
   /**

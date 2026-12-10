@@ -2,6 +2,16 @@
 
 Nyeste først. Hver beslutning har dato, hva som ble bestemt og hvorfor.
 
+## 2026-12-10 – Token-rotasjon og varsel om ny skjerm
+
+**Bestemt:**
+- **Rotasjon:** en skjerm får nytt token hver 30. dag. Statusen sier `tokenDue`, og skjermen henter et nytt med `POST /api/display/token` (rate-begrenset) og lagrer det. Serveren lagrer bare hashen som `PendingTokenHash`. Det gamle tokenet virker til skjermen kaller med det nye; da blir det nye gjeldende, og det gamle avvises for godt. Mister skjermen svaret, har den fortsatt et token som virker og prøver igjen ved neste kall. Et nytt token som ikke er tatt i bruk, erstattes av det neste. Tilbaketrekking fjerner også et ventende token. Eksisterende skjermer regnes som utstedt da de ble koblet til.
+- **Varsel:** når noen kobler til en skjerm, får familiens andre administratorer en e-post med navnet på skjermen, hvem som koblet den til og en lenke til skjermlista. Det skjer bare når e-post er satt opp; en feil i utsendingen stopper aldri tilkoblingen og logges uten mottakere. I portalen er skjermer som er koblet til den siste uka merket «Ny», med hvem som gjorde det.
+
+**Fortsatt utsatt:** lås etter 24 t uten kontakt, og egne varsler i appen (utover «Ny»-merket).
+
+**Hvorfor:** et token som har ligget i `localStorage` i årevis bør ikke gjelde for alltid, og en ukjent skjerm (en QR-kode byttet ut i gangen) skal bli lagt merke til. Ordningen med to gyldige token til det nye er brukt, gjør at en skjerm aldri låses ute av et brudd på nettet.
+
 ## 2026-12-10 – Handlelister og oppgavelister
 
 **Bestemt:** familieadministratorer lager og sletter lister, enten handleliste eller oppgaveliste. Alle medlemmer legger til, krysser av og fjerner ting, og avkryssing skjer bare i portalen. På skjermen er listene bare til å se på, så ingen kan endre dem ved å trykke på en skjerm i gangen. Oppgaver kan gis til ett familiemedlem; de uten noen, og de som tilhører noen som har gått ut av familien, står under «Alle». Handle-widgeten viser det som er igjen. Oppgave-widgeten viser hver person som «Navn 3/5 › neste oppgave», og grønt «Ferdig» når alt er gjort. «Fjern avkryssede» rydder lista etter handling eller ved ny uke. Høyst 200 ting per liste. En widget peker på én liste (`listId`); en liste fra en annen familie, eller av feil type, gir «Velg en liste i Studio».

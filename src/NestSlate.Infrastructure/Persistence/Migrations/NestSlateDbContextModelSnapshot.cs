@@ -218,6 +218,9 @@ namespace NestSlate.Infrastructure.Persistence.Migrations
                         .IsRequired()
                         .HasColumnType("binary(16)");
 
+                    b.Property<byte[]>("PendingTokenHash")
+                        .HasColumnType("binary(32)");
+
                     b.Property<DateTime?>("RevokedAtUtc")
                         .HasColumnType("datetime(6)");
 
@@ -232,9 +235,15 @@ namespace NestSlate.Infrastructure.Persistence.Migrations
                         .IsRequired()
                         .HasColumnType("binary(32)");
 
+                    b.Property<DateTime>("TokenIssuedAtUtc")
+                        .HasColumnType("datetime(6)");
+
                     b.HasKey("Id");
 
                     b.HasIndex("DashboardId");
+
+                    b.HasIndex("PendingTokenHash")
+                        .IsUnique();
 
                     b.HasIndex("TokenHash")
                         .IsUnique();

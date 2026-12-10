@@ -308,7 +308,9 @@
     "nightClock": "Bare en dempet klokke",
     "nightFrom": "Fra",
     "nightTo": "Til",
-    "nightHint": "Tidene gjelder i skjermens tidssone. Natten kan gå over midnatt, for eksempel 22:00–06:00."
+    "nightHint": "Tidene gjelder i skjermens tidssone. Natten kan gå over midnatt, for eksempel 22:00–06:00.",
+    "new": "Ny",
+    "newHint": "Koblet til av {{ name }} den siste uka. Kjenner du ikke skjermen, kan du koble den fra."
   },
   "widgets": {
     "clock": "Klokke",

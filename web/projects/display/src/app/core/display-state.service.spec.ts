@@ -32,7 +32,8 @@ describe('DisplayStateService', () => {
     saved = null;
     TestBed.configureTestingModule({
       providers: [
-        { provide: DisplayApi, useValue: { startPairing: vi.fn(async () => pairing), status: vi.fn(() => status()), board: vi.fn(async () => null) } },
+        { provide: DisplayApi, useValue: { startPairing: vi.fn(async () => pairing), status: vi.fn(() => status()), board: vi.fn(async () => null),
+          renewToken: vi.fn(async () => 'renewed') } },
         { provide: DeviceStore, useValue: { load: () => saved, save: (d: StoredDevice) => (saved = d), clear: () => (saved = null) } },
       ],
     });
@@ -57,6 +58,15 @@ describe('DisplayStateService', () => {
     expect(state.phase()).toBe('paired');
     expect(state.device()?.familyName).toBe('Familien Berg');
     expect(saved?.paired?.deviceName).toBe('Kjøkken');
+  });
+
+  it('swaps in a new token when its token is due', async () => {
+    saved = { token: 't' };
+    status = async () => ({ state: 'Paired', tokenDue: saved?.token === 't' });
+    const state = TestBed.inject(DisplayStateService);
+    await state.start();
+    expect(state.phase()).toBe('paired');
+    expect(saved?.token).toBe('renewed');
   });
 
   it('starts over with a new code when revoked', async () => {

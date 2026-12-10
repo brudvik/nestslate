@@ -28,6 +28,7 @@ builder.Services.AddNestSlateRateLimits();
 builder.Services.AddNestSlateReverseProxy(builder.Configuration);
 builder.Services.AddSingleton<SetupCodeFile>();
 builder.Services.AddSingleton<NestSlate.Api.Invitations.InvitationLinks>();
+builder.Services.AddScoped<NestSlate.Api.Connect.NewScreenAlert>();
 builder.Services.AddScoped<SessionIssuer>();
 builder.Services.AddSingleton(TimeProvider.System);
 // Enums travel as names ("Admin", "Paired"), which the Angular apps compare against and send back.

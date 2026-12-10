@@ -32,8 +32,9 @@ public enum DisplayState
 /// <param name="Locale">The display's language (its own, else the family's), once paired.</param>
 /// <param name="TimeZone">The display's time zone (its own, else the family's), once paired.</param>
 /// <param name="Night">What the display does at night, and when, once paired.</param>
+/// <param name="TokenDue">Whether the display should fetch a new token (<c>POST /api/display/token</c>); it is due every 30 days.</param>
 public sealed record DisplayStatus(DisplayState State, Guid? SessionId = null, DateTime? ExpiresAtUtc = null, Guid? DeviceId = null,
-    string? DeviceName = null, string? FamilyName = null, string? Locale = null, string? TimeZone = null, Devices.NightView? Night = null);
+    string? DeviceName = null, string? FamilyName = null, string? Locale = null, string? TimeZone = null, Devices.NightView? Night = null, bool TokenDue = false);
 
 /// <summary>A display asks where it stands, with its device token.</summary>
 /// <param name="Token">The device token, or <c>null</c> when the display has none.</param>
@@ -52,15 +53,16 @@ internal sealed class GetDisplayStatusHandler(INestSlateDb db, IClock clock) : I
 
         var device = await (from d in db.Devices.AsNoTracking()
                             join f in db.Families on d.FamilyId equals f.Id
-                            where d.TokenHash == hash
+                            where d.TokenHash == hash || d.PendingTokenHash == hash
                             select new { d.Id, d.Name, d.RevokedAtUtc, Family = f.Name, Locale = d.Locale ?? f.Locale, TimeZone = d.TimeZone ?? f.TimeZone,
-                                d.Night, d.NightStartMinute, d.NightEndMinute }).SingleOrDefaultAsync(ct);
+                                d.Night, d.NightStartMinute, d.NightEndMinute, d.TokenIssuedAtUtc }).SingleOrDefaultAsync(ct);
         if (device is not null)
         {
             return device.RevokedAtUtc is null
                 ? new DisplayStatus(DisplayState.Paired, DeviceId: device.Id, DeviceName: device.Name, FamilyName: device.Family,
                     Locale: device.Locale, TimeZone: device.TimeZone,
-                    Night: new Devices.NightView(device.Night, device.NightStartMinute, device.NightEndMinute))
+                    Night: new Devices.NightView(device.Night, device.NightStartMinute, device.NightEndMinute),
+                    TokenDue: clock.UtcNow - device.TokenIssuedAtUtc >= Domain.Devices.Device.TokenLifetime)
                 : new DisplayStatus(DisplayState.Revoked);
         }
 

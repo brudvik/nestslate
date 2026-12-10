@@ -6,5 +6,7 @@
   "invitation.member.subject": "{inviter} invited you to {family} on NestSlate",
   "invitation.member.body": "Hi,\n\n{inviter} has invited you to {family} on NestSlate, the family board.\n\nOpen this link to join:\n\n    {link}\n\nThe link works once and expires in {days} days. If you did not expect this, you can ignore this e-mail.\n\nNestSlate",
   "invitation.admin.subject": "You are invited to be a family administrator on NestSlate",
-  "invitation.admin.body": "Hi,\n\n{inviter} has invited you to be a family administrator on NestSlate. As one, you can create families and invite their members.\n\nOpen this link to accept:\n\n    {link}\n\nThe link works once and expires in {days} days. If you did not expect this, you can ignore this e-mail.\n\nNestSlate"
+  "invitation.admin.body": "Hi,\n\n{inviter} has invited you to be a family administrator on NestSlate. As one, you can create families and invite their members.\n\nOpen this link to accept:\n\n    {link}\n\nThe link works once and expires in {days} days. If you did not expect this, you can ignore this e-mail.\n\nNestSlate",
+  "newScreen.subject": "New screen in {family}: {screen}",
+  "newScreen.body": "Hi {name},\n\n{member} has connected the screen «{screen}» to {family} in NestSlate.\n\nIf you do not recognise this screen, you can disconnect it here:\n\n    {link}\n\nNestSlate"
 }

@@ -23,6 +23,27 @@ public class DeviceTests
     }
 
     [Fact]
+    public void A_token_is_due_after_thirty_days_and_a_new_one_takes_over_when_used()
+    {
+        var device = NewDevice();
+        Assert.False(device.TokenDue(Now.AddDays(29)));
+        Assert.True(device.TokenDue(Now.AddDays(30)));
+
+        var fresh = Enumerable.Repeat((byte)7, 32).ToArray();
+        device.OfferToken(fresh);
+        Assert.False(device.UseToken(new byte[32], Now.AddDays(30)));
+        Assert.True(device.UseToken(fresh, Now.AddDays(30)));
+        Assert.Equal(fresh, device.TokenHash);
+        Assert.Null(device.PendingTokenHash);
+        Assert.False(device.TokenDue(Now.AddDays(31)));
+
+        device.OfferToken(new byte[32]);
+        device.Revoke(Guid.NewGuid(), Now.AddDays(32));
+        Assert.Null(device.PendingTokenHash);
+        Assert.False(device.TokenDue(Now.AddDays(90)));
+    }
+
+    [Fact]
     public void Revoke_twice_is_a_no_op()
     {
         var device = NewDevice();
