@@ -2,6 +2,37 @@
 
 Nyeste først. Hver beslutning har dato, hva som ble bestemt og hvorfor.
 
+## 2026-12-11 – Smarthjem: Homey og Home Assistant, styring per skjerm
+
+**Bestemt:**
+- En familie kobler til Homey Pro (lokal Web API, API-nøkkel som `Authorization: Bearer`) og/eller Home Assistant
+  (REST, langtids-token). Én tilkobling per system og familie (`SmartHomeConnections`).
+- Bare familieadministratorer kobler til. Nøkkelen prøves mot systemet før den lagres, krypteres med
+  `ISecretProtector` (formål `smarthome`) og sendes aldri tilbake til nettleseren.
+- Serveren spør systemet direkte og live (ingen worker-jobb), med 15 s hurtigbuffer per tilkobling, slik at mange
+  skjermer gir én forespørsel. Adressen må være http/https uten brukernavn, passord, spørring eller fragment.
+- Klienten tillater privat nett og localhost (Home Assistant kjører ofte på samme maskin), men ikke link-local
+  (169.254.x, sky-metadata), multicast eller «any», følger ikke omdirigeringer, og gir opp etter 8 s.
+- Homey uten lokale API-nøkler (Homey Pro Early 2019) kobles via Athom-konto, slik Athoms egen `homey-api` gjør det:
+  OAuth2-kode → tokens (`POST api.athom.com/oauth2/token`, klienten i Basic-header) → Homeyen på kontoen som har
+  adressen (`GET /user/me`, eller den eneste) → delegeringstoken (`POST /delegation/token?audience=homey`) → sesjon på
+  Homey (`POST /api/manager/users/login`). Klient-ID, klienthemmelighet, fornyingstoken, Homey-ID og sesjon lagres
+  kryptert i samme felt som en API-nøkkel (JSON). Når Homey avviser sesjonen, lages en ny fra fornyingstokenet og
+  lagres, én om gangen per tilkobling. Det som tastes inn før innloggingen, ligger i en kryptert HttpOnly-cookie i
+  ti minutter (aldri i en adresse); retur krever samme state og samme innloggede administrator. Callback er
+  portalens egen side `/smarthome/homey/callback`.
+- Widgeten `smartHome` lagrer valgte referanser (`homey:{enhet}:{capability}` eller `ha:{entity_id}`), maks 12.
+- Skjermen styrer bare når en familieadministrator har krysset av «Kan styre smarthjemmet» (`Device.AllowControl`,
+  av som standard). Serveren sjekker da også at referansen står i en synlig smarthjem-widget på skjermens tavler
+  (privatfilter og rotasjon tatt med), og spør systemet selv om den er en vanlig av/på-bryter. Bare lys, stikkontakter,
+  vifter og brytere kan slås av og på; låser, alarmer, termostater og alt annet vises bare. Begrenset til 30 kall per
+  minutt per adresse.
+
+**Hvorfor:** Eieren har Homey og vil se og styre lys fra tavla, men en skjerm i gangen kan brukes av hvem som helst
+som står foran den. Derfor er styring et bevisst valg per skjerm, tatt av en administrator, og begrenset til ting som
+er ufarlige å slå av og på. At familieadministratorer kan få serveren til å kontakte en adresse i lokalnettet er en
+kjent avveining (SSRF-flate): det kreves administratorrolle, svaret vises aldri rått, og link-local er sperret.
+
 ## 2026-12-10 – Familiebilder og bilde-widget
 
 **Bestemt:**

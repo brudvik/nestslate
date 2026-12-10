@@ -52,6 +52,8 @@ export interface ConnectedDevice {
   rotationSeconds: number;
   /** Whether it stands where guests see it, so widgets marked private are hidden on it. */
   sharedSpace: boolean;
+  /** Whether people at it may switch lights and plugs in the family's smart home. */
+  allowControl: boolean;
 }
 
 /** What a display does at night: nothing, a dimmed board, or only a dim clock. */
@@ -107,6 +109,16 @@ export class DevicesApi {
   /** Renames a display and sets its own language and time zone (`null` for the family's). */
   configure = (familyId: string, deviceId: string, settings: { name: string; locale: string | null; timeZone: string | null }): Promise<void> =>
     firstValueFrom(this.http.put<void>(`/api/families/${familyId}/devices/${deviceId}`, settings));
+
+  /**
+   * Lets a display switch things in the smart home, or not. Family administrators only.
+   * @param familyId The family.
+   * @param deviceId The display.
+   * @param allow Whether it may.
+   * @returns When saved.
+   */
+  setControl = (familyId: string, deviceId: string, allow: boolean): Promise<void> =>
+    firstValueFrom(this.http.put<void>(`/api/families/${familyId}/devices/${deviceId}/control`, { allow }));
 
   /** Marks a display as standing where guests see it; widgets marked private disappear from it at once. */
   setSharedSpace = (familyId: string, deviceId: string, shared: boolean): Promise<void> =>

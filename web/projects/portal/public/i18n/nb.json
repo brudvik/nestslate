@@ -224,7 +224,18 @@
     "photo.too_large": "Bildet er for stort.",
     "photo.full": "Familien har nådd grensen på 200 bilder. Fjern noen først.",
     "photo.not_found": "Fant ikke bildet.",
-    "photo.unreadable": "Nettleseren kunne ikke lese bildet. Prøv JPEG eller PNG."
+    "photo.unreadable": "Nettleseren kunne ikke lese bildet. Prøv JPEG eller PNG.",
+    "smarthome.invalid_url": "Adressen må begynne med http:// eller https://, uten brukernavn, passord eller ?-del.",
+    "smarthome.token_required": "Skriv inn nøkkelen.",
+    "smarthome.unreachable": "Fikk ikke kontakt på den adressen. Sjekk adressen og at NestSlate-serveren når den.",
+    "smarthome.refused": "Nøkkelen ble ikke godtatt. Sjekk at den er riktig og har tilgang til enheter.",
+    "smarthome.invalid_answer": "Adressen svarte, men ikke som Homey eller Home Assistant.",
+    "smarthome.not_found": "Fant ikke det du ville styre.",
+    "smarthome.invalid_provider": "Ukjent smarthjem-system.",
+    "smarthome.no_homey": "Fant ingen Homey på kontoen med den adressen.",
+    "smarthome.invalid_client": "Fyll inn klient-ID og klienthemmelighet fra API-klienten.",
+    "smarthome.login_expired": "Innloggingen gikk ut eller ble startet i en annen nettleser. Prøv igjen fra Smarthjem.",
+    "smarthome.login_cancelled": "Innloggingen hos Athom ble avbrutt."
   },
   "families": {
     "title": "Familiene dine",
@@ -351,6 +362,11 @@
       "label": "Står i et fellesrom",
       "hint": "Widgeter merket som private i Studio vises ikke på denne skjermen, for eksempel i gangen når det er gjester.",
       "badge": "Fellesrom"
+    },
+    "control": {
+      "label": "Kan styre smarthjemmet",
+      "hint": "Lys, stikkontakter og brytere i smarthjem-widgeter blir knapper på denne skjermen. Låser og alarmer kan aldri styres herfra.",
+      "badge": "Styrer"
     }
   },
   "widgets": {
@@ -380,7 +396,11 @@
       "transit_refused": "Entur avviste forespørselen. Sjekk klientnavnet i Admin.",
       "no_list": "Velg en liste i Studio.",
       "waste_off": "Min Renovasjon er ikke satt opp. Siteadministratoren må legge inn en nøkkel fra Norkart.",
-      "waste_refused": "Min Renovasjon avviste nøkkelen. Siteadministratoren må sjekke den i Admin."
+      "waste_refused": "Min Renovasjon avviste nøkkelen. Siteadministratoren må sjekke den i Admin.",
+      "smarthome_off": "Smarthjem er ikke koblet til. En familieadministrator kobler til Homey eller Home Assistant under Smarthjem.",
+      "smarthome_unreachable": "Fikk ikke kontakt med smarthjemmet.",
+      "smarthome_refused": "Smarthjemmet godtok ikke nøkkelen.",
+      "smarthome_invalid_answer": "Smarthjemmet svarte ikke som ventet."
     },
     "symbol": {
       "thunder": "Torden",
@@ -477,7 +497,17 @@
     },
     "photos": "Bilder",
     "noPhotos": "Ingen bilder ennå.",
-    "stars": "{{ count }} stjerner denne uka"
+    "stars": "{{ count }} stjerner denne uka",
+    "smartHome": "Smarthjem",
+    "smart": {
+      "on": "På",
+      "off": "Av",
+      "locked": "Låst",
+      "unlocked": "Ulåst",
+      "detected": "Utløst",
+      "clear": "Rolig",
+      "unknown": "–"
+    }
   },
   "studio": {
     "name": "Navn på tavla",
@@ -585,7 +615,16 @@
       "hint": "Viser familiens bilder ett om gangen. Legg til bilder under Bilder."
     },
     "showStars": "Vis ukas stjerner",
-    "starsHint": "Én stjerne for hvert ferdig gjøremål som er gitt til noen. Telles fra mandag."
+    "starsHint": "Én stjerne for hvert ferdig gjøremål som er gitt til noen. Telles fra mandag.",
+    "smartHome": {
+      "title": "Vis",
+      "none": "Ingen enheter å velge. Koble til Homey eller Home Assistant under Smarthjem.",
+      "filter": "Søk etter navn eller rom",
+      "switchable": "kan styres",
+      "hint": "Kryss av for opptil {{ max }}. Rekkefølgen du krysser av i, er rekkefølgen på skjermen.",
+      "full": "Du har valgt {{ max }}, som er maks.",
+      "widgetHint": "Viser tilstanden nå. På skjermer som har fått lov, kan lys og stikkontakter slås av og på."
+    }
   },
   "dashboards": {
     "none": "Ingen tavler ennå. En familieadministrator kan lage en.",
@@ -712,7 +751,8 @@
     "messages": "Beskjeder",
     "occasions": "Merkedager",
     "lists": "Lister",
-    "photos": "Bilder"
+    "photos": "Bilder",
+    "smartHome": "Smarthjem"
   },
   "account": {
     "profile": "Profil",
@@ -824,5 +864,39 @@
     "none": "Ingen bilder ennå. Legg til noen, og sett en bilde-widget på en tavle i Studio.",
     "uploading": "Laster opp {{ done }} av {{ total }} …",
     "delete": "Fjern"
+  },
+  "smartHome": {
+    "connected": "Tilkoblet {{ url }} (endret {{ date }})",
+    "notConnected": "Ikke tilkoblet.",
+    "url": "Adresse",
+    "tokenKept": "Lagret – la stå tomt for å beholde",
+    "connect": "Koble til",
+    "update": "Lagre endringer",
+    "remove": "Koble fra",
+    "screensHint": "NestSlate-serveren spør systemet direkte, så den må nå adressen. Hvilke skjermer som får lov å slå ting av og på, velger du for hver skjerm under Skjermer.",
+    "Homey": {
+      "name": "Homey Pro",
+      "urlPlaceholder": "http://192.168.1.20",
+      "token": "API-nøkkel",
+      "hint": "Lag en API-nøkkel i Homey-appen under Innstillinger → API-nøkler med homey.device.readonly og homey.zone.readonly, og homey.device.control hvis skjermer skal kunne slå av og på. Adressen er http:// og Homeys IP-adresse på hjemmenettet."
+    },
+    "HomeAssistant": {
+      "name": "Home Assistant",
+      "urlPlaceholder": "http://homeassistant.local:8123",
+      "token": "Langtids-tilgangstoken",
+      "hint": "Lag et langtids-tilgangstoken i Home Assistant under profilen din → Sikkerhet. Lag gjerne en egen bruker for NestSlate."
+    },
+    "account": {
+      "mode": "Tilkobling",
+      "modeKey": "API-nøkkel (Homey Pro 2023)",
+      "modeAccount": "Athom-konto (alle Homey, også Early 2019)",
+      "steps": "Lag en API-klient på tools.developer.homey.app under API Clients. Bruk adressen under som callback-URL. Lim inn klient-ID og klienthemmelighet her, og logg inn hos Athom.",
+      "callback": "Callback-URL (lim inn i API-klienten)",
+      "clientId": "Klient-ID",
+      "clientSecret": "Klienthemmelighet",
+      "signIn": "Logg inn med Homey",
+      "finishing": "Kobler til Homey …",
+      "back": "Til forsiden"
+    }
   }
 }

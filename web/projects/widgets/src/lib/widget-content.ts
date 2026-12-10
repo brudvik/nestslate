@@ -13,6 +13,7 @@ import { OccasionsWidget } from './occasions-widget';
 import { ShoppingWidget } from './shopping-widget';
 import { TasksWidget } from './tasks-widget';
 import { PhotosData, PhotosWidget } from './photos-widget';
+import { SmartHomeData, SmartHomeWidget } from './smart-home-widget';
 import { MessagesData, OccasionsData, ShoppingData, TasksData } from './family-data';
 import { CalendarData, PowerData, TransitData, WasteData, WeatherData, WidgetData, statusKey } from './widget-data';
 
@@ -23,7 +24,7 @@ import { CalendarData, PowerData, TransitData, WasteData, WeatherData, WidgetDat
  */
 @Component({
   selector: 'nsw-widget-content',
-  imports: [TranslocoDirective, ClockWidget, WeatherWidget, CalendarWidget, WasteWidget, PowerWidget, TransitWidget, MessagesWidget, OccasionsWidget, ShoppingWidget, TasksWidget, PhotosWidget],
+  imports: [TranslocoDirective, ClockWidget, WeatherWidget, CalendarWidget, WasteWidget, PowerWidget, TransitWidget, MessagesWidget, OccasionsWidget, ShoppingWidget, TasksWidget, PhotosWidget, SmartHomeWidget],
   template: `
     <ng-container *transloco="let t">
       @let d = data();
@@ -59,6 +60,9 @@ import { CalendarData, PowerData, TransitData, WasteData, WeatherData, WidgetDat
         }
         @case ('photos') {
           <nsw-photos-widget [data]="asPhotos(d)" [seconds]="seconds(w().settings['seconds'])" [fit]="w().settings['fit'] === 'contain' ? 'contain' : 'cover'" />
+        }
+        @case ('smartHome') {
+          <nsw-smart-home-widget [data]="asSmartHome(d)" [height]="w().height" />
         }
         @case ('transit') {
           <nsw-transit-widget [data]="asTransit(d)" [width]="w().width" [height]="w().height" [timeZone]="timeZone()" [locale]="locale()" />
@@ -208,5 +212,14 @@ export class WidgetContent {
    */
   protected asWaste(d: WidgetData | undefined): WasteData {
     return d?.data as WasteData;
+  }
+
+  /**
+   * Smart-home data, typed for the template.
+   * @param d The widget's data.
+   * @returns The entities.
+   */
+  protected asSmartHome(d: WidgetData | undefined): SmartHomeData {
+    return d?.data as SmartHomeData;
   }
 }

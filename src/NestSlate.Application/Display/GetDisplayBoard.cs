@@ -13,8 +13,9 @@ namespace NestSlate.Application.Display;
 /// <param name="Layouts">Other layouts for parts of the day; the display picks by its own clock.</param>
 /// <param name="Rotation">Boards that take turns with this one, in order; their widgets' data is in <paramref name="Data"/>.</param>
 /// <param name="RotationSeconds">How long each board stays on screen.</param>
+/// <param name="CanControl">Whether people at the display may switch things in the smart home from it.</param>
 public sealed record DisplayBoard(Guid Id, string Name, DateTime UpdatedAtUtc, IReadOnlyList<WidgetView> Widgets,
-    IReadOnlyDictionary<Guid, WidgetData> Data, IReadOnlyList<LayoutView> Layouts, IReadOnlyList<RotationBoard> Rotation, int RotationSeconds);
+    IReadOnlyDictionary<Guid, WidgetData> Data, IReadOnlyList<LayoutView> Layouts, IReadOnlyList<RotationBoard> Rotation, int RotationSeconds, bool CanControl);
 
 /// <summary>A board that takes turns with the display's main board.</summary>
 /// <param name="Id">The board.</param>
@@ -30,8 +31,9 @@ public sealed record GetDisplayBoard(string? Token) : IQuery<DisplayBoard?>;
 /// <summary>Handles <see cref="GetDisplayBoard"/>.</summary>
 /// <param name="db">The write model.</param>
 /// <param name="people">Members' names, for the family's own widgets.</param>
+/// <param name="smartHome">Reads smart-home widgets.</param>
 /// <param name="clock">The current time.</param>
-internal sealed class GetDisplayBoardHandler(INestSlateDb db, IPeopleDirectory people, IClock clock) : IQueryHandler<GetDisplayBoard, DisplayBoard?>
+internal sealed class GetDisplayBoardHandler(INestSlateDb db, IPeopleDirectory people, SmartHome.SmartHomeServices smartHome, IClock clock) : IQueryHandler<GetDisplayBoard, DisplayBoard?>
 {
     /// <inheritdoc />
     /// <exception cref="AccessDeniedException">The token is not an active device.</exception>
@@ -55,7 +57,7 @@ internal sealed class GetDisplayBoardHandler(INestSlateDb db, IPeopleDirectory p
         var others = rotation.Select(b => (Board: b, Shown: WidgetPrivacy.Visible(b, device.SharedSpace))).ToList();
         // Data for every layout of every board, so the display switches on time without asking.
         var all = new[] { main }.Concat(others.Select(o => o.Shown)).SelectMany(s => s.Widgets.Concat(s.Layouts.SelectMany(l => l.Widgets))).ToList();
-        var data = await WidgetDataReader.ReadAsync(db, people, device.FamilyId, all, clock.UtcNow, ct);
+        var data = await WidgetDataReader.ReadAsync(db, people, smartHome, device.FamilyId, all, clock.UtcNow, ct);
         var views = WidgetPrivacy.Views(main);
         return new DisplayBoard(board.Id, board.Name, board.UpdatedAtUtc, views.Widgets, data, views.Layouts,
             others.Select(o =>
@@ -63,6 +65,6 @@ internal sealed class GetDisplayBoardHandler(INestSlateDb db, IPeopleDirectory p
                 var v = WidgetPrivacy.Views(o.Shown);
                 return new RotationBoard(o.Board.Id, o.Board.Name, v.Widgets, v.Layouts);
             }).ToList(),
-            device.RotationSeconds);
+            device.RotationSeconds, device.AllowControl);
     }
 }

@@ -135,6 +135,24 @@ export class FamilyDevices implements OnInit {
   }
 
   /**
+   * Lets a display switch lights and plugs in the smart home, or not; it takes effect at once.
+   * @param device The display.
+   * @param allow Whether it may.
+   */
+  protected async control(device: ConnectedDevice, allow: boolean): Promise<void> {
+    this.busy.set(true);
+    this.error.set(null);
+    try {
+      await this.api.setControl(this.context.id(), device.id, allow);
+      await this.load();
+    } catch (e) {
+      this.error.set(errorKey(e));
+    } finally {
+      this.busy.set(false);
+    }
+  }
+
+  /**
    * Saves which boards a display takes turns between; it switches at once.
    * @param device The display.
    * @param rotation The boards and the time each stays on screen.

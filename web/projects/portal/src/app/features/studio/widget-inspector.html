@@ -85,6 +85,11 @@
       {{ t('studio.photos.contain') }}
     </label>
     <p class="hint">{{ t('studio.photos.hint') }}</p>
+  } @else if (widget().kind === 'smartHome') {
+    @if (familyId()) {
+      <ns-smart-home-picker [familyId]="familyId()" [chosen]="smartEntities()" (changed)="setting('entities', $event)" />
+    }
+    <p class="hint">{{ t('studio.smartHome.widgetHint') }}</p>
   } @else if (widget().kind === 'occasions') {
     <p class="hint">{{ t('studio.occasionsHint') }}</p>
   } @else {

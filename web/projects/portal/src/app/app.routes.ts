@@ -23,6 +23,7 @@ export const routes: Routes = [
       { path: '', pathMatch: 'full', loadComponent: () => import('./features/home/home.page').then((m) => m.HomePage) },
       { path: 'account', loadComponent: () => import('./features/home/account.page').then((m) => m.AccountPage) },
       { path: 'connect', loadComponent: () => import('./features/connect/connect.page').then((m) => m.ConnectPage) },
+      { path: 'smarthome/homey/callback', loadComponent: () => import('./features/families/homey-callback.page').then((m) => m.HomeyCallbackPage) },
       { path: 'connect/:code', loadComponent: () => import('./features/connect/connect.page').then((m) => m.ConnectPage) },
       {
         path: 'families/new',
@@ -40,6 +41,7 @@ export const routes: Routes = [
           { path: 'lists', loadComponent: () => import('./features/families/family-lists').then((m) => m.FamilyLists) },
           { path: 'occasions', loadComponent: () => import('./features/families/family-occasions').then((m) => m.FamilyOccasions) },
           { path: 'photos', loadComponent: () => import('./features/families/family-photos').then((m) => m.FamilyPhotos) },
+          { path: 'smarthome', loadComponent: () => import('./features/families/family-smart-home').then((m) => m.FamilySmartHome) },
           { path: 'sources', loadComponent: () => import('./features/families/family-sources').then((m) => m.FamilySources) },
           { path: 'members', loadComponent: () => import('./features/families/family-members').then((m) => m.FamilyMembers) },
         ],

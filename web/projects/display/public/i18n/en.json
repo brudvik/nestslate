@@ -45,7 +45,11 @@
       "transit_refused": "Entur refused the request. Check the client name in Admin.",
       "no_list": "Choose a list in Studio.",
       "waste_off": "Min Renovasjon is not set up. The site administrator must enter a key from Norkart.",
-      "waste_refused": "Min Renovasjon refused the key. The site administrator must check it in Admin."
+      "waste_refused": "Min Renovasjon refused the key. The site administrator must check it in Admin.",
+      "smarthome_off": "No smart home is connected. A family administrator connects Homey or Home Assistant under Smart home.",
+      "smarthome_unreachable": "Could not reach the smart home.",
+      "smarthome_refused": "The smart home did not accept the key.",
+      "smarthome_invalid_answer": "The smart home did not answer as expected."
     },
     "symbol": {
       "thunder": "Thunder",
@@ -142,6 +146,16 @@
     },
     "photos": "Photos",
     "noPhotos": "No photos yet.",
-    "stars": "{{ count }} stars this week"
+    "stars": "{{ count }} stars this week",
+    "smartHome": "Smart home",
+    "smart": {
+      "on": "On",
+      "off": "Off",
+      "locked": "Locked",
+      "unlocked": "Unlocked",
+      "detected": "Triggered",
+      "clear": "Clear",
+      "unknown": "–"
+    }
   }
 }

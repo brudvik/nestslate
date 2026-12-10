@@ -224,7 +224,18 @@
     "photo.too_large": "The picture is too large.",
     "photo.full": "The family has reached the limit of 200 photos. Remove some first.",
     "photo.not_found": "The photo was not found.",
-    "photo.unreadable": "The browser could not read the picture. Try JPEG or PNG."
+    "photo.unreadable": "The browser could not read the picture. Try JPEG or PNG.",
+    "smarthome.invalid_url": "The address must start with http:// or https://, without user name, password or ? part.",
+    "smarthome.token_required": "Enter the key.",
+    "smarthome.unreachable": "Nothing answered at that address. Check it, and that the NestSlate server can reach it.",
+    "smarthome.refused": "The key was not accepted. Check that it is right and may read devices.",
+    "smarthome.invalid_answer": "The address answered, but not like Homey or Home Assistant.",
+    "smarthome.not_found": "Could not find what you wanted to switch.",
+    "smarthome.invalid_provider": "Unknown smart-home system.",
+    "smarthome.no_homey": "No Homey with that address was found on the account.",
+    "smarthome.invalid_client": "Enter the client ID and client secret from the API client.",
+    "smarthome.login_expired": "The sign-in expired or was started in another browser. Try again from Smart home.",
+    "smarthome.login_cancelled": "The sign-in at Athom was cancelled."
   },
   "families": {
     "title": "Your families",
@@ -351,6 +362,11 @@
       "label": "Stands in a shared space",
       "hint": "Widgets marked private in Studio are not shown on this screen, for example in the hallway when guests come.",
       "badge": "Shared"
+    },
+    "control": {
+      "label": "May control the smart home",
+      "hint": "Lights, plugs and switches in smart-home widgets become buttons on this screen. Locks and alarms can never be changed from here.",
+      "badge": "Controls"
     }
   },
   "widgets": {
@@ -380,7 +396,11 @@
       "transit_refused": "Entur refused the request. Check the client name in Admin.",
       "no_list": "Choose a list in Studio.",
       "waste_off": "Min Renovasjon is not set up. The site administrator must enter a key from Norkart.",
-      "waste_refused": "Min Renovasjon refused the key. The site administrator must check it in Admin."
+      "waste_refused": "Min Renovasjon refused the key. The site administrator must check it in Admin.",
+      "smarthome_off": "No smart home is connected. A family administrator connects Homey or Home Assistant under Smart home.",
+      "smarthome_unreachable": "Could not reach the smart home.",
+      "smarthome_refused": "The smart home did not accept the key.",
+      "smarthome_invalid_answer": "The smart home did not answer as expected."
     },
     "symbol": {
       "thunder": "Thunder",
@@ -477,7 +497,17 @@
     },
     "photos": "Photos",
     "noPhotos": "No photos yet.",
-    "stars": "{{ count }} stars this week"
+    "stars": "{{ count }} stars this week",
+    "smartHome": "Smart home",
+    "smart": {
+      "on": "On",
+      "off": "Off",
+      "locked": "Locked",
+      "unlocked": "Unlocked",
+      "detected": "Triggered",
+      "clear": "Clear",
+      "unknown": "–"
+    }
   },
   "studio": {
     "name": "Board name",
@@ -585,7 +615,16 @@
       "hint": "Shows the family's photos one at a time. Add photos under Photos."
     },
     "showStars": "Show this week's stars",
-    "starsHint": "One star for each finished task given to someone. Counted from Monday."
+    "starsHint": "One star for each finished task given to someone. Counted from Monday.",
+    "smartHome": {
+      "title": "Show",
+      "none": "Nothing to choose. Connect Homey or Home Assistant under Smart home.",
+      "filter": "Search by name or room",
+      "switchable": "switchable",
+      "hint": "Tick up to {{ max }}. The order you tick them in is the order on the screen.",
+      "full": "You have chosen {{ max }}, the most allowed.",
+      "widgetHint": "Shows the state now. On screens that are allowed to, lights and plugs can be switched on and off."
+    }
   },
   "dashboards": {
     "none": "No boards yet. A family administrator can make one.",
@@ -712,7 +751,8 @@
     "messages": "Messages",
     "occasions": "Occasions",
     "lists": "Lists",
-    "photos": "Photos"
+    "photos": "Photos",
+    "smartHome": "Smart home"
   },
   "account": {
     "profile": "Profile",
@@ -824,5 +864,39 @@
     "none": "No photos yet. Add some, and put a photo widget on a board in Studio.",
     "uploading": "Uploading {{ done }} of {{ total }} …",
     "delete": "Remove"
+  },
+  "smartHome": {
+    "connected": "Connected to {{ url }} (changed {{ date }})",
+    "notConnected": "Not connected.",
+    "url": "Address",
+    "tokenKept": "Saved – leave empty to keep it",
+    "connect": "Connect",
+    "update": "Save changes",
+    "remove": "Disconnect",
+    "screensHint": "The NestSlate server asks the system directly, so it must be able to reach the address. Which screens may switch things on and off is chosen per screen under Screens.",
+    "Homey": {
+      "name": "Homey Pro",
+      "urlPlaceholder": "http://192.168.1.20",
+      "token": "API key",
+      "hint": "Create an API key in the Homey app under Settings → API Keys with homey.device.readonly and homey.zone.readonly, and homey.device.control if screens should switch things. The address is http:// and Homey's IP address on your home network."
+    },
+    "HomeAssistant": {
+      "name": "Home Assistant",
+      "urlPlaceholder": "http://homeassistant.local:8123",
+      "token": "Long-lived access token",
+      "hint": "Create a long-lived access token in Home Assistant under your profile → Security. A separate user for NestSlate is a good idea."
+    },
+    "account": {
+      "mode": "Connection",
+      "modeKey": "API key (Homey Pro 2023)",
+      "modeAccount": "Athom account (any Homey, also Early 2019)",
+      "steps": "Create an API client at tools.developer.homey.app under API Clients. Use the address below as its callback URL. Paste the client ID and client secret here, and sign in at Athom.",
+      "callback": "Callback URL (paste into the API client)",
+      "clientId": "Client ID",
+      "clientSecret": "Client secret",
+      "signIn": "Sign in with Homey",
+      "finishing": "Connecting Homey …",
+      "back": "To the start page"
+    }
   }
 }

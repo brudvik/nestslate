@@ -2,6 +2,7 @@ using System.Text.Json;
 using System.Text.Json.Nodes;
 using Microsoft.EntityFrameworkCore;
 using NestSlate.Application.Abstractions;
+using NestSlate.Application.SmartHome;
 using NestSlate.Application.Sources;
 using NestSlate.Domain.Dashboards;
 
@@ -22,13 +23,14 @@ internal static class WidgetDataReader
     /// <summary>The data per widget id, for widgets that use a source.</summary>
     /// <param name="db">The write model.</param>
     /// <param name="people">Members' names, for the family's own widgets.</param>
+    /// <param name="smartHome">Reads smart-home widgets.</param>
     /// <param name="familyId">The display's family.</param>
     /// <param name="widgets">The board's widgets.</param>
     /// <param name="nowUtc">The current time.</param>
     /// <param name="ct">Cancels the read.</param>
     /// <returns>The data by widget id.</returns>
-    public static async Task<Dictionary<Guid, WidgetData>> ReadAsync(INestSlateDb db, IPeopleDirectory people, Guid familyId, IReadOnlyList<WidgetPlacement> widgets,
-        DateTime nowUtc, CancellationToken ct)
+    public static async Task<Dictionary<Guid, WidgetData>> ReadAsync(INestSlateDb db, IPeopleDirectory people, SmartHomeServices smartHome, Guid familyId,
+        IReadOnlyList<WidgetPlacement> widgets, DateTime nowUtc, CancellationToken ct)
     {
         var settings = await db.SourceSettings.AsNoTracking().SingleOrDefaultAsync(ct);
         var weatherOn = settings?.MetContact is not null;
@@ -81,6 +83,7 @@ internal static class WidgetDataReader
         }
         foreach (var (widgetId, chosen) in calendars) result[widgetId] = CalendarMerge.Combine(chosen, snapshots);
         await FamilyWidgetData.AddAsync(db, people, familyId, widgets, result, nowUtc, ct);
+        await SmartHome.SmartHomeWidgetData.AddAsync(db, smartHome.Gateway, smartHome.Protector, familyId, widgets, result, ct);
         return result;
     }
 

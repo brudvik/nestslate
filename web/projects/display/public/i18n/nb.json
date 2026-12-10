@@ -45,7 +45,11 @@
       "transit_refused": "Entur avviste forespørselen. Sjekk klientnavnet i Admin.",
       "no_list": "Velg en liste i Studio.",
       "waste_off": "Min Renovasjon er ikke satt opp. Siteadministratoren må legge inn en nøkkel fra Norkart.",
-      "waste_refused": "Min Renovasjon avviste nøkkelen. Siteadministratoren må sjekke den i Admin."
+      "waste_refused": "Min Renovasjon avviste nøkkelen. Siteadministratoren må sjekke den i Admin.",
+      "smarthome_off": "Smarthjem er ikke koblet til. En familieadministrator kobler til Homey eller Home Assistant under Smarthjem.",
+      "smarthome_unreachable": "Fikk ikke kontakt med smarthjemmet.",
+      "smarthome_refused": "Smarthjemmet godtok ikke nøkkelen.",
+      "smarthome_invalid_answer": "Smarthjemmet svarte ikke som ventet."
     },
     "symbol": {
       "thunder": "Torden",
@@ -142,6 +146,16 @@
     },
     "photos": "Bilder",
     "noPhotos": "Ingen bilder ennå.",
-    "stars": "{{ count }} stjerner denne uka"
+    "stars": "{{ count }} stjerner denne uka",
+    "smartHome": "Smarthjem",
+    "smart": {
+      "on": "På",
+      "off": "Av",
+      "locked": "Låst",
+      "unlocked": "Ulåst",
+      "detected": "Utløst",
+      "clear": "Rolig",
+      "unknown": "–"
+    }
   }
 }
