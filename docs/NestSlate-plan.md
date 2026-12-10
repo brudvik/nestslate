@@ -170,7 +170,7 @@ Fargene i husmerket har fast betydning overalt (app, skjerm, e-post):
 - Admin: valgfri e-postserver med kryptert passord (ferdig)
 - Roller, familier og invitasjoner med lenke eller QR (ferdig)
 - NestSlate Connect med tilbaketrekking (ferdig; token-rotasjon og varsel om ny skjerm gjenstår)
-- Studio med rutenett og fire widgets: klokke, vær, kalender (ICS), tømming (ferdig; CalDAV, Sunrise og egne kommune-API-er gjenstår)
+- Studio med rutenett og fire widgets: klokke, vær, kalender (ICS), tømming (ferdig, også soloppgang og solnedgang; CalDAV og egne kommune-API-er gjenstår)
 - Display som PWA, norsk og engelsk, med eget språk og egen tidssone per skjerm (ferdig)
 - Admin for SuperAdmin (ferdig: oversikt, databaseoppdatering, e-post, kilder og familieadministratorer)
 

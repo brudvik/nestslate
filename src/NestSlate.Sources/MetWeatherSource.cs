@@ -1,18 +1,24 @@
+using System.Collections.Concurrent;
 using System.Globalization;
 using System.Net;
+using System.Text.Json.Nodes;
 
 namespace NestSlate.Sources;
 
 /// <summary>
 /// Fetches the weather for a place from MET Norway (api.met.no, Locationforecast 2.0). MET's terms require a
 /// User-Agent naming the application and a contact; the contact is the one the site administrator set. The next fetch
-/// follows MET's <c>Expires</c> header (at least 10 minutes, about 30 normally).
+/// follows MET's <c>Expires</c> header (at least 10 minutes, about 30 normally). Today's sunrise and sunset come from
+/// MET's Sunrise 3.0 and are kept per place and day, so they cost one call a day; if that call fails the weather is
+/// still stored, without the sun.
 /// </summary>
 /// <param name="http">An HTTP client.</param>
 public sealed class MetWeatherSource(HttpClient http)
 {
     /// <summary>MET's forecast endpoint.</summary>
     public const string Endpoint = "https://api.met.no/weatherapi/locationforecast/2.0/compact";
+
+    private readonly ConcurrentDictionary<string, JsonObject> sunByPlaceAndDay = new();
 
     /// <summary>Fetches and summarises the forecast.</summary>
     /// <param name="latitude">Latitude.</param>
@@ -45,7 +51,39 @@ public sealed class MetWeatherSource(HttpClient http)
             var body = await response.Content.ReadAsStringAsync(ct);
             var expires = response.Content.Headers.Expires?.UtcDateTime ?? nowUtc.AddMinutes(30);
             var next = expires < nowUtc.AddMinutes(10) ? nowUtc.AddMinutes(10) : expires;
-            return (MetForecast.Summarize(body, nowUtc, timeZone), next);
+            var summary = MetForecast.Summarize(body, nowUtc, timeZone);
+            var sun = await SunAsync(latitude, longitude, contact, nowUtc, timeZone, ct);
+            if (sun is null) return (summary, next);
+            var node = JsonNode.Parse(summary)!.AsObject();
+            node["sun"] = sun.DeepClone();
+            return (node.ToJsonString(), next);
+        }
+    }
+
+    /// <summary>Today's sun at the place, from memory or from MET; <c>null</c> when MET cannot tell.</summary>
+    private async Task<JsonObject?> SunAsync(double latitude, double longitude, string contact, DateTime nowUtc, TimeZoneInfo timeZone,
+        CancellationToken ct)
+    {
+        var local = TimeZoneInfo.ConvertTimeFromUtc(nowUtc, timeZone);
+        var date = DateOnly.FromDateTime(local);
+        var url = MetSun.Url(latitude, longitude, date, timeZone.GetUtcOffset(nowUtc));
+        if (sunByPlaceAndDay.TryGetValue(url, out var known)) return known;
+        try
+        {
+            using var request = new HttpRequestMessage(HttpMethod.Get, url);
+            request.Headers.TryAddWithoutValidation("User-Agent", UserAgent(contact));
+            using var response = await http.SendAsync(request, ct);
+            if (!response.IsSuccessStatusCode) return null;
+            var sun = MetSun.Read(await response.Content.ReadAsStringAsync(ct));
+            if (sun is null) return null;
+            // Only today's entries are useful; dropping the rest keeps the memory small.
+            foreach (var old in sunByPlaceAndDay.Keys.Where(k => !k.Contains($"date={date:yyyy-MM-dd}", StringComparison.Ordinal))) sunByPlaceAndDay.TryRemove(old, out _);
+            sunByPlaceAndDay[url] = sun;
+            return sun;
+        }
+        catch (Exception e) when (e is HttpRequestException or TaskCanceledException && !ct.IsCancellationRequested)
+        {
+            return null;
         }
     }
 

@@ -6,7 +6,7 @@ import { WeatherWidget } from './weather-widget';
 import { weatherSymbol } from './weather-symbol';
 import { dayLabel, daysBetween, statusKey, todayIn, wholeNumber } from './widget-data';
 
-const langs = { nb: { widgets: { today: 'I dag', tomorrow: 'I morgen', allDay: 'Hele dagen', symbol: { cloudy: 'Skyet' } } } };
+const langs = { nb: { widgets: { polarNight: 'Mørketid', sunrise: 'Sol opp', sunset: 'Sol ned', today: 'I dag', tomorrow: 'I morgen', allDay: 'Hele dagen', symbol: { cloudy: 'Skyet' } } } };
 
 /** Days a given number from today, in the browser's zone. */
 function day(offset: number): string {
@@ -54,6 +54,21 @@ describe('source widgets', () => {
     expect(el.textContent).toContain('Skyet');
     expect(el.textContent).toContain('Horten');
     expect(el.querySelector('.hours')).toBeNull();
+  });
+
+  it('shows sunrise and sunset in a wide tile, and polar night instead', () => {
+    const fixture = TestBed.createComponent(WeatherWidget);
+    const base = { now: { temperature: -2, symbol: 'cloudy', windSpeed: 1 }, hours: [], days: [] };
+    fixture.componentRef.setInput('data', { ...base, sun: { rise: '2026-12-10T08:05:00Z', set: '2026-12-10T14:21:00Z' } });
+    fixture.componentRef.setInput('width', 4);
+    fixture.componentRef.setInput('timeZone', 'Europe/Oslo');
+    fixture.detectChanges();
+    const el = fixture.nativeElement as HTMLElement;
+    expect(el.querySelector('.sun')!.textContent!.replace(/\s+/g, ' ').trim()).toBe('09:05 15:21');
+
+    fixture.componentRef.setInput('data', { ...base, sun: { polar: 'night' } });
+    fixture.detectChanges();
+    expect(el.querySelector('.sun')!.textContent).toContain('Mørketid');
   });
 
   it('lists upcoming events by day and drops finished ones', () => {

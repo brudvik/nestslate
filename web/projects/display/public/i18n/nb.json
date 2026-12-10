@@ -81,6 +81,10 @@
       "late": "forsinket",
       "credit": "Sanntid fra Entur"
     },
-    "weatherCreditShort": "MET Norge"
+    "weatherCreditShort": "MET Norge",
+    "sunrise": "Sol opp",
+    "sunset": "Sol ned",
+    "polarNight": "Mørketid",
+    "midnightSun": "Midnattssol"
   }
 }

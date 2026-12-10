@@ -95,6 +95,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Night mode per screen: between two times in the screen's time zone it can dim the board or show only a dim clock,
   set under Screens in the portal.
 
+- The weather widget shows today's sunrise and sunset (MET Sunrise 3.0), or polar night and midnight sun. The times
+  are fetched once a day per place; without them the weather shows as before.
+
 ### Fixed
 
 - The workers start again: they lacked the Identity store options (passkey table) and a display notifier, so the

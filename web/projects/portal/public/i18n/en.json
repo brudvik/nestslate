@@ -354,7 +354,11 @@
       "late": "late",
       "credit": "Real time from Entur"
     },
-    "weatherCreditShort": "MET Norway"
+    "weatherCreditShort": "MET Norway",
+    "sunrise": "Sunrise",
+    "sunset": "Sunset",
+    "polarNight": "Polar night",
+    "midnightSun": "Midnight sun"
   },
   "studio": {
     "name": "Board name",
