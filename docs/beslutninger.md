@@ -13,6 +13,8 @@ Nyeste først. Hver beslutning har dato, hva som ble bestemt og hvorfor.
 
 Det er mer oppsett enn de fleste som driver NestSlate hjemme vil bruke tid på.
 
+**Også utsatt:** CalDAV i kalenderen. De fleste kalendertjenester, også iCloud og Nextcloud, gir en ICS-lenke, og den virker allerede.
+
 **Hvis det tas opp igjen:** leverandørene settes opp i Admin, med hemmeligheten kryptert. En ekstern konto kobles bare til en eksisterende bruker fra kontosiden, aldri automatisk via e-postadressen. Siteadministratoren bruker fortsatt bare passnøkkel.
 
 ## 2026-12-10 – Flere oppsett per tavle
