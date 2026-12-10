@@ -67,4 +67,32 @@ public sealed class MySqlSmartHomeTests(MySqlFixture mysql) : IClassFixture<MySq
         shown = (await InScopeAsync(p, d => d.Query<GetDisplayBoard, DisplayBoard?>(new GetDisplayBoard(token))))!;
         Assert.Equal("smarthome_off", shown.Data[widget.Id].Status);
     }
+
+    [Fact]
+    public async Task Only_administrators_sign_in_to_athom_and_a_bad_code_saves_nothing()
+    {
+        var home = new FakeSmartHome();
+        var p = await StartAsync(mysql, s => s.AddSingleton<ISmartHomeGateway>(home));
+        var (family, admin, member, _) = await MySqlFamilyContentTests.FamilyAsync(p);
+        const string callback = "http://localhost:4200/smarthome/homey/callback";
+
+        await Assert.ThrowsAsync<AccessDeniedException>(() => InScopeAsync(p, d =>
+            d.Query<PrepareHomeyLogin, string>(new PrepareHomeyLogin(family, "http://192.168.86.118", "cid", callback, "s", member))));
+        var url = await InScopeAsync(p, d => d.Query<PrepareHomeyLogin, string>(new PrepareHomeyLogin(family, "http://192.168.86.118", "cid", callback, "s", admin)));
+        Assert.Contains("state=s", url);
+        var badUrl = await Assert.ThrowsAsync<DomainException>(() => InScopeAsync(p, d =>
+            d.Query<PrepareHomeyLogin, string>(new PrepareHomeyLogin(family, "http://192.168.86.118", "cid", "javascript:x", "s", admin))));
+        Assert.Equal("smarthome.invalid_url", badUrl.Code);
+
+        await Assert.ThrowsAsync<AccessDeniedException>(() => InScopeAsync(p, d =>
+            d.Send(new ConnectHomeyAccount(family, "http://192.168.86.118", "cid", "sec", "good", callback, member))));
+        var bad = await Assert.ThrowsAsync<DomainException>(() => InScopeAsync(p, d =>
+            d.Send(new ConnectHomeyAccount(family, "http://192.168.86.118", "cid", "sec", "bad", callback, admin))));
+        Assert.Equal("smarthome.refused", bad.Code);
+        Assert.Empty(await InScopeAsync(p, d => d.Query<ListSmartHome, IReadOnlyList<SmartHomeConnectionView>>(new ListSmartHome(family, admin))));
+
+        await InScopeAsync(p, d => d.Send(new ConnectHomeyAccount(family, "http://192.168.86.118/", "cid", "sec", "good", callback, admin)));
+        var saved = Assert.Single(await InScopeAsync(p, d => d.Query<ListSmartHome, IReadOnlyList<SmartHomeConnectionView>>(new ListSmartHome(family, admin))));
+        Assert.Equal((SmartHomeProvider.Homey, "http://192.168.86.118"), (saved.Provider, saved.BaseUrl));
+    }
 }

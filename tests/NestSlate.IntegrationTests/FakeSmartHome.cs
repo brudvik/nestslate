@@ -24,6 +24,13 @@ public sealed class FakeSmartHome : ISmartHomeGateway
         target.Token == Key ? Task.FromResult<IReadOnlyList<SmartHomeEntity>>(Entities) : throw new SmartHomeException("smarthome.refused");
 
     /// <inheritdoc />
+    public string HomeyLoginUrl(string clientId, string redirectUri, string state) => $"https://login.test/?client={clientId}&state={state}";
+
+    /// <inheritdoc />
+    public Task<string> HomeySignInAsync(string clientId, string clientSecret, string code, string redirectUri, string baseUrl, CancellationToken ct) =>
+        code == "good" ? Task.FromResult(Key) : throw new SmartHomeException("smarthome.refused");
+
+    /// <inheritdoc />
     public Task SwitchAsync(SmartHomeTarget target, string entityId, bool on, CancellationToken ct)
     {
         Switched.Add($"{entityId}={on}");

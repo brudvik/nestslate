@@ -23,7 +23,7 @@ public sealed record SmartHomeTarget(Guid ConnectionId, SmartHomeProvider Provid
 public sealed record SmartHomeEntity(string Id, string Name, string? Zone, string Kind, string? State, string? Unit, bool Switchable);
 
 /// <summary>A smart-home system did not answer as it should; <see cref="Code"/> is an error key.</summary>
-/// <param name="code"><c>smarthome.unreachable</c>, <c>smarthome.refused</c> or <c>smarthome.invalid_answer</c>.</param>
+/// <param name="code"><c>smarthome.unreachable</c>, <c>smarthome.refused</c>, <c>smarthome.invalid_answer</c> or <c>smarthome.no_homey</c>.</param>
 public sealed class SmartHomeException(string code) : Exception(code)
 {
     /// <summary>The error key.</summary>
@@ -40,6 +40,24 @@ public interface ISmartHomeGateway
     /// <returns>The entities.</returns>
     /// <exception cref="SmartHomeException">The system did not answer as it should.</exception>
     Task<IReadOnlyList<SmartHomeEntity>> EntitiesAsync(SmartHomeTarget target, bool fresh, CancellationToken ct);
+
+    /// <summary>Where to send a family administrator to sign in to Athom, for a Homey without local API keys.</summary>
+    /// <param name="clientId">The API client made in Homey Developer Tools.</param>
+    /// <param name="redirectUri">The callback registered on that client.</param>
+    /// <param name="state">The value that must come back with the code.</param>
+    /// <returns>The address.</returns>
+    string HomeyLoginUrl(string clientId, string redirectUri, string state);
+
+    /// <summary>Finishes an Athom sign-in and opens a first session on the Homey at the address given.</summary>
+    /// <param name="clientId">The API client.</param>
+    /// <param name="clientSecret">Its secret.</param>
+    /// <param name="code">The code Athom sent back.</param>
+    /// <param name="redirectUri">The callback used.</param>
+    /// <param name="baseUrl">The Homey's address on the home network.</param>
+    /// <param name="ct">Cancellation.</param>
+    /// <returns>The key to store, encrypted, as the connection's key.</returns>
+    /// <exception cref="SmartHomeException">Athom or the Homey refused or did not answer.</exception>
+    Task<string> HomeySignInAsync(string clientId, string clientSecret, string code, string redirectUri, string baseUrl, CancellationToken ct);
 
     /// <summary>Switches an on/off entity.</summary>
     /// <param name="target">The system.</param>

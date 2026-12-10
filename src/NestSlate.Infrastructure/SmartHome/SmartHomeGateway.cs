@@ -18,7 +18,8 @@ namespace NestSlate.Infrastructure.SmartHome;
 /// </summary>
 /// <param name="http">The client from <see cref="SmartHomeHttp.Create"/>.</param>
 /// <param name="time">The clock.</param>
-internal sealed partial class SmartHomeGateway(HttpClient http, TimeProvider time) : ISmartHomeGateway
+/// <param name="cloud">Athom sign-in, for Homeys without local API keys.</param>
+internal sealed partial class SmartHomeGateway(HttpClient http, TimeProvider time, HomeyCloud cloud) : ISmartHomeGateway
 {
     /// <summary>How long an answer is kept.</summary>
     public static readonly TimeSpan CacheFor = TimeSpan.FromSeconds(15);
@@ -34,7 +35,8 @@ internal sealed partial class SmartHomeGateway(HttpClient http, TimeProvider tim
         try
         {
             things = target.Provider == SmartHomeProvider.Homey
-                ? HomeyDevices.Read(await GetAsync(target, "/api/manager/devices/device", ct), await GetOptionalAsync(target, "/api/manager/zones/zone", ct))
+                ? HomeyDevices.Read(await HomeyAsync(target, HttpMethod.Get, "/api/manager/devices/device", null, ct),
+                    await HomeyZonesAsync(target, ct))
                 : HomeAssistantStates.Read(await GetAsync(target, "/api/states", ct));
         }
         catch (JsonException)
@@ -47,19 +49,59 @@ internal sealed partial class SmartHomeGateway(HttpClient http, TimeProvider tim
     }
 
     /// <inheritdoc />
+    public string HomeyLoginUrl(string clientId, string redirectUri, string state) => HomeyCloud.LoginUrl(clientId, redirectUri, state);
+
+    /// <inheritdoc />
+    public Task<string> HomeySignInAsync(string clientId, string clientSecret, string code, string redirectUri, string baseUrl, CancellationToken ct) =>
+        cloud.SignInAsync(clientId, clientSecret, code, redirectUri, baseUrl, ct);
+
+    /// <inheritdoc />
     public async Task SwitchAsync(SmartHomeTarget target, string entityId, bool on, CancellationToken ct)
     {
-        using var request = target.Provider == SmartHomeProvider.Homey ? HomeySwitch(target, entityId, on) : HomeAssistantSwitch(target, entityId, on);
-        await SendAsync(request, ct);
+        if (target.Provider == SmartHomeProvider.Homey)
+        {
+            await HomeyAsync(target, HttpMethod.Put, HomeySwitchPath(entityId), new { value = on }, ct);
+        }
+        else
+        {
+            using var request = HomeAssistantSwitch(target, entityId, on);
+            await SendAsync(request, ct);
+        }
         // The next read asks again, so every screen sees the change on its next poll.
         cache.TryRemove(target.ConnectionId, out _);
     }
 
-    private static HttpRequestMessage HomeySwitch(SmartHomeTarget target, string entityId, bool on)
+    /// <summary>The Homey path that switches a device, after checking the id.</summary>
+    private static string HomeySwitchPath(string entityId)
     {
         var parts = entityId.Split(':');
         if (parts.Length != 2 || parts[1] != "onoff" || !HomeyId().IsMatch(parts[0])) throw new SmartHomeException("smarthome.not_found");
-        return Request(HttpMethod.Put, target, $"/api/manager/devices/device/{parts[0]}/capability/onoff", new { value = on });
+        return $"/api/manager/devices/device/{parts[0]}/capability/onoff";
+    }
+
+    /// <summary>
+    /// A request to a Homey. With a local API key the key is the bearer; with an Athom sign-in the Homey session is,
+    /// and a refused session is renewed once before giving up.
+    /// </summary>
+    private async Task<string> HomeyAsync(SmartHomeTarget target, HttpMethod method, string path, object? body, CancellationToken ct)
+    {
+        if (!HomeyCloud.IsCredential(target.Token))
+        {
+            using var plain = Request(method, target.BaseUrl, target.Token, path, body);
+            return await SendAsync(plain, ct);
+        }
+        var session = HomeyCloud.Read(target.Token).Session ?? await cloud.RenewAsync(target, null, ct);
+        try
+        {
+            using var first = Request(method, target.BaseUrl, session, path, body);
+            return await SendAsync(first, ct);
+        }
+        catch (SmartHomeException e) when (e.Code == "smarthome.refused")
+        {
+            var renewed = await cloud.RenewAsync(target, session, ct);
+            using var again = Request(method, target.BaseUrl, renewed, path, body);
+            return await SendAsync(again, ct);
+        }
     }
 
     private static HttpRequestMessage HomeAssistantSwitch(SmartHomeTarget target, string entityId, bool on)
@@ -67,21 +109,21 @@ internal sealed partial class SmartHomeGateway(HttpClient http, TimeProvider tim
         if (!EntityId().IsMatch(entityId)) throw new SmartHomeException("smarthome.not_found");
         var domain = entityId[..entityId.IndexOf('.')];
         if (!HomeAssistantStates.SwitchableDomains.Contains(domain)) throw new SmartHomeException("smarthome.not_found");
-        return Request(HttpMethod.Post, target, $"/api/services/{domain}/{(on ? "turn_on" : "turn_off")}", new { entity_id = entityId });
+        return Request(HttpMethod.Post, target.BaseUrl, target.Token, $"/api/services/{domain}/{(on ? "turn_on" : "turn_off")}", new { entity_id = entityId });
     }
 
     private async Task<string> GetAsync(SmartHomeTarget target, string path, CancellationToken ct)
     {
-        using var request = Request(HttpMethod.Get, target, path, null);
+        using var request = Request(HttpMethod.Get, target.BaseUrl, target.Token, path, null);
         return await SendAsync(request, ct);
     }
 
     // Zones need their own scope on a Homey API key; without it the devices are shown without rooms.
-    private async Task<string?> GetOptionalAsync(SmartHomeTarget target, string path, CancellationToken ct)
+    private async Task<string?> HomeyZonesAsync(SmartHomeTarget target, CancellationToken ct)
     {
         try
         {
-            return await GetAsync(target, path, ct);
+            return await HomeyAsync(target, HttpMethod.Get, "/api/manager/zones/zone", null, ct);
         }
         catch (SmartHomeException e) when (e.Code == "smarthome.refused")
         {
@@ -115,10 +157,10 @@ internal sealed partial class SmartHomeGateway(HttpClient http, TimeProvider tim
         }
     }
 
-    private static HttpRequestMessage Request(HttpMethod method, SmartHomeTarget target, string path, object? body)
+    private static HttpRequestMessage Request(HttpMethod method, string baseUrl, string bearer, string path, object? body)
     {
-        var request = new HttpRequestMessage(method, target.BaseUrl + path);
-        request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", target.Token);
+        var request = new HttpRequestMessage(method, baseUrl + path);
+        request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", bearer);
         request.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
         if (body is not null) request.Content = JsonContent.Create(body);
         return request;
