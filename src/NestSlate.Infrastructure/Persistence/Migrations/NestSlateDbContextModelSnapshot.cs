@@ -202,6 +202,15 @@ namespace NestSlate.Infrastructure.Persistence.Migrations
                         .HasMaxLength(80)
                         .HasColumnType("varchar(80)");
 
+                    b.Property<int>("Night")
+                        .HasColumnType("int");
+
+                    b.Property<int>("NightEndMinute")
+                        .HasColumnType("int");
+
+                    b.Property<int>("NightStartMinute")
+                        .HasColumnType("int");
+
                     b.Property<DateTime>("PairedAtUtc")
                         .HasColumnType("datetime(6)");
 

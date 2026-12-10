@@ -180,7 +180,8 @@
     "sources.client_name_invalid": "Klientnavnet må ha formen «firma-applikasjon», uten mellomrom.",
     "sources.transit_off": "Kollektivtrafikk er ikke satt opp. Siteadministratoren må legge inn klientnavn til Entur.",
     "transit.refused": "Entur avviste søket. Sjekk klientnavnet i Admin.",
-    "dashboard.too_many_calendars": "En kalenderwidget kan vise høyst fem kalendere."
+    "dashboard.too_many_calendars": "En kalenderwidget kan vise høyst fem kalendere.",
+    "device.invalid_night": "Velg to forskjellige tider for natten."
   },
   "families": {
     "title": "Familiene dine",
@@ -281,7 +282,14 @@
     "boardLabel": "Viser tavle",
     "revokeHint": "Skjermen låses med en gang og viser en ny kode.",
     "selectHint": "Velg en skjerm i lista.",
-    "connectHint": "Ingen skjermer ennå. Åpne NestSlate på nettbrettet eller TV-en og koble den til."
+    "connectHint": "Ingen skjermer ennå. Åpne NestSlate på nettbrettet eller TV-en og koble den til.",
+    "night": "Om natten",
+    "nightOff": "Som om dagen",
+    "nightDim": "Demp tavla",
+    "nightClock": "Bare en dempet klokke",
+    "nightFrom": "Fra",
+    "nightTo": "Til",
+    "nightHint": "Tidene gjelder i skjermens tidssone. Natten kan gå over midnatt, for eksempel 22:00–06:00."
   },
   "widgets": {
     "clock": "Klokke",

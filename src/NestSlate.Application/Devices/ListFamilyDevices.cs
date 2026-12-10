@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using NestSlate.Application.Abstractions;
 using NestSlate.Application.Families;
+using NestSlate.Domain.Devices;
 
 namespace NestSlate.Application.Devices;
 
@@ -14,8 +15,15 @@ namespace NestSlate.Application.Devices;
 /// <param name="DashboardId">The board it shows, or <c>null</c>.</param>
 /// <param name="Locale">Its own language, or <c>null</c> for the family's.</param>
 /// <param name="TimeZone">Its own time zone, or <c>null</c> for the family's.</param>
+/// <param name="Night">What it does at night, and when.</param>
 public sealed record DeviceView(Guid Id, string Name, string PairedBy, DateTime PairedAtUtc, DateTime LastSeenUtc, bool CanRevoke,
-    Guid? DashboardId, string? Locale, string? TimeZone);
+    Guid? DashboardId, string? Locale, string? TimeZone, NightView Night);
+
+/// <summary>A display's night setting.</summary>
+/// <param name="Mode">Off, dim or clock.</param>
+/// <param name="StartMinute">Night starts, minutes after midnight.</param>
+/// <param name="EndMinute">Night ends, minutes after midnight.</param>
+public sealed record NightView(NightMode Mode, int StartMinute, int EndMinute);
 
 /// <summary>The family's connected displays, for one of its members.</summary>
 /// <param name="FamilyId">The family.</param>
@@ -37,6 +45,7 @@ internal sealed class ListFamilyDevicesHandler(INestSlateDb db, IPeopleDirectory
             .OrderBy(d => d.PairedAtUtc).ToListAsync(ct);
         var names = (await people.FamilyMembersAsync(query.FamilyId, ct)).ToDictionary(m => m.UserId, m => m.DisplayName);
         return devices.Select(d => new DeviceView(d.Id, d.Name, names.GetValueOrDefault(d.PairedBy, "—"), d.PairedAtUtc, d.LastSeenUtc,
-            isAdmin || d.PairedBy == query.ActorId, d.DashboardId, d.Locale, d.TimeZone)).ToList();
+            isAdmin || d.PairedBy == query.ActorId, d.DashboardId, d.Locale, d.TimeZone,
+            new NightView(d.Night, d.NightStartMinute, d.NightEndMinute))).ToList();
     }
 }

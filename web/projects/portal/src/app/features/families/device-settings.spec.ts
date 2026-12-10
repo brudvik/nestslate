@@ -9,13 +9,16 @@ describe('DeviceSettingsForm', () => {
     const fixture = TestBed.createComponent(DeviceSettingsForm);
     fixture.componentRef.setInput('device', {
       id: 'd', name: 'Hytta', pairedBy: 'Kari', pairedAtUtc: '', lastSeenUtc: '', canRevoke: true, dashboardId: null, locale: 'en', timeZone: null,
+      night: { mode: 'Dim', startMinute: 23 * 60, endMinute: 6 * 60 + 30 },
     });
     const saved = vi.fn();
     fixture.componentInstance.saved.subscribe(saved);
     fixture.detectChanges();
 
     (fixture.nativeElement.querySelector('form') as HTMLFormElement).dispatchEvent(new Event('submit'));
-    expect(saved).toHaveBeenCalledWith({ name: 'Hytta', locale: 'en', timeZone: null });
+    expect(saved).toHaveBeenCalledWith({
+      name: 'Hytta', locale: 'en', timeZone: null, night: { mode: 'Dim', startMinute: 23 * 60, endMinute: 6 * 60 + 30 },
+    });
     const zones = [...(fixture.nativeElement.querySelector('#device-zone-d') as HTMLSelectElement).options].map((o) => o.value);
     expect(zones).toContain('Europe/Oslo');
   });

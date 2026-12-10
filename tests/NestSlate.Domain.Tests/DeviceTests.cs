@@ -68,4 +68,20 @@ public class DeviceTests
         var e = Assert.Throws<NestSlate.Domain.Common.DomainException>(() => NewDevice().Configure(name, locale, zone));
         Assert.Equal(code, e.Code);
     }
+
+    [Fact]
+    public void Night_runs_between_two_times_and_is_off_by_default()
+    {
+        var device = NewDevice();
+        Assert.Equal((NightMode.Off, 22 * 60, 6 * 60), (device.Night, device.NightStartMinute, device.NightEndMinute));
+
+        device.SetNight(NightMode.Clock, 23 * 60, 7 * 60);
+        Assert.Equal((NightMode.Clock, 23 * 60, 7 * 60), (device.Night, device.NightStartMinute, device.NightEndMinute));
+
+        foreach (var (mode, start, end) in new[] { (NightMode.Dim, 60, 60), (NightMode.Dim, -1, 60), (NightMode.Dim, 0, 24 * 60), ((NightMode)9, 0, 60) })
+        {
+            var e = Assert.Throws<NestSlate.Domain.Common.DomainException>(() => device.SetNight(mode, start, end));
+            Assert.Equal("device.invalid_night", e.Code);
+        }
+    }
 }

@@ -2,6 +2,7 @@ using System.Security.Claims;
 using NestSlate.Api.Auth;
 using NestSlate.Application.Abstractions;
 using NestSlate.Application.Devices;
+using NestSlate.Domain.Devices;
 
 namespace NestSlate.Api.Devices;
 
@@ -14,6 +15,12 @@ public sealed record ChooseDashboardRequest(Guid? DashboardId);
 /// <param name="Locale"><c>nb</c>, <c>en</c>, or <c>null</c> for the family's.</param>
 /// <param name="TimeZone">An IANA time zone, or <c>null</c> for the family's.</param>
 public sealed record ConfigureDeviceRequest(string Name, string? Locale, string? TimeZone);
+
+/// <summary>Sets what a display does at night.</summary>
+/// <param name="Mode">Off, dim or clock.</param>
+/// <param name="StartMinute">Night starts, minutes after midnight.</param>
+/// <param name="EndMinute">Night ends, minutes after midnight.</param>
+public sealed record SetNightRequest(NightMode Mode, int StartMinute, int EndMinute);
 
 /// <summary>A family's connected displays: list, rename, set language and time zone, choose board and revoke. Who may revoke what is decided in the handler.</summary>
 public static class DeviceEndpoints
@@ -35,6 +42,12 @@ public static class DeviceEndpoints
             IDispatcher d, CancellationToken ct) =>
         {
             await d.Send(new ConfigureDevice(familyId, deviceId, r.Name, r.Locale, r.TimeZone, user.UserId()), ct);
+            return Results.NoContent();
+        });
+        group.MapPut("/{deviceId:guid}/night", async (Guid familyId, Guid deviceId, SetNightRequest r, ClaimsPrincipal user,
+            IDispatcher d, CancellationToken ct) =>
+        {
+            await d.Send(new SetDeviceNight(familyId, deviceId, r.Mode, r.StartMinute, r.EndMinute, user.UserId()), ct);
             return Results.NoContent();
         });
         group.MapDelete("/{deviceId:guid}", async (Guid familyId, Guid deviceId, ClaimsPrincipal user, IDispatcher d, CancellationToken ct) =>

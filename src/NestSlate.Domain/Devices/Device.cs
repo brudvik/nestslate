@@ -93,6 +93,31 @@ public sealed class Device : AggregateRoot
     /// <summary>The display's own IANA time zone, or <c>null</c> to follow the family (a screen at the cabin abroad).</summary>
     public string? TimeZone { get; private set; }
 
+    /// <summary>What the display does at night.</summary>
+    public NightMode Night { get; private set; }
+
+    /// <summary>When night starts, in minutes after midnight in the display's time zone.</summary>
+    public int NightStartMinute { get; private set; } = 22 * 60;
+
+    /// <summary>When night ends, in minutes after midnight; earlier than the start when night runs past midnight.</summary>
+    public int NightEndMinute { get; private set; } = 6 * 60;
+
+    /// <summary>Sets what the display does at night and when night is.</summary>
+    /// <param name="mode">Off, dim or clock only.</param>
+    /// <param name="startMinute">Start, minutes after midnight (0–1439).</param>
+    /// <param name="endMinute">End, minutes after midnight (0–1439).</param>
+    /// <exception cref="DomainException"><c>device.invalid_night</c>.</exception>
+    public void SetNight(NightMode mode, int startMinute, int endMinute)
+    {
+        const int day = 24 * 60;
+        if (!Enum.IsDefined(mode) || startMinute is < 0 or >= day || endMinute is < 0 or >= day
+            || (mode != NightMode.Off && startMinute == endMinute))
+            throw new DomainException("device.invalid_night");
+        Night = mode;
+        NightStartMinute = startMinute;
+        NightEndMinute = endMinute;
+    }
+
     /// <summary>Renames the display and sets its own language and time zone.</summary>
     /// <param name="name">The new name.</param>
     /// <param name="locale"><c>nb</c>, <c>en</c>, or <c>null</c> for the family's.</param>

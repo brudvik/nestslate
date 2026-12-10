@@ -2,6 +2,12 @@
 
 Nyeste først. Hver beslutning har dato, hva som ble bestemt og hvorfor.
 
+## 2026-12-10 – Nattmodus per skjerm
+
+**Bestemt:** hver skjerm har en nattinnstilling: *som om dagen*, *demp tavla* eller *bare en dempet klokke*, mellom to tider i skjermens egen tidssone. Natten kan gå over midnatt. Tidene velges i halvtimessteg og skrives alltid med 24 timer. Standard er av (22:00–06:00 er foreslått). Det er skjermen selv som avgjør om det er natt, så den bytter i tide også uten nett. Den dempede klokka flyttes litt nå og da mot innbrenning, akkurat som tavla.
+
+**Hvorfor:** en skjerm som står på døgnet rundt i en gang eller på et soverom, lyser opp rommet og brenner inn.
+
 ## 2026-12-10 – Mindre widgets og ekte data i Studio
 
 **Bestemt:**

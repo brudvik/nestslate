@@ -92,6 +92,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Studio draws the widgets with real data, exactly as a screen will, also before the board is saved. Boards saved
   in the last day are fetched even before a screen shows them, so the preview fills in.
 
+- Night mode per screen: between two times in the screen's time zone it can dim the board or show only a dim clock,
+  set under Screens in the portal.
+
 ### Fixed
 
 - The workers start again: they lacked the Identity store options (passkey table) and a display notifier, so the
