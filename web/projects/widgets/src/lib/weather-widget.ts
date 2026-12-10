@@ -54,7 +54,8 @@ import { weatherSymbol } from './weather-symbol';
     .hours li { flex: 1; display: grid; justify-items: center; gap: 0.1em; font-variant-numeric: tabular-nums; }
     .days { flex-direction: column; gap: 0.25em; }
     .days li { display: grid; grid-template-columns: 1fr auto auto; gap: 0.6em; align-items: center; }
-    .label { color: color-mix(in srgb, var(--ns-dark-text) 65%, transparent); text-transform: capitalize; }
+    .label { color: color-mix(in srgb, var(--ns-dark-text) 65%, transparent); }
+    .label::first-letter { text-transform: uppercase; }
     .credit { margin-top: auto; padding-top: 0.5em; font-size: 0.55em; opacity: 0.45; }
     :host(.compact) .weather { flex-direction: row; align-items: center; gap: 0.6em; }
     :host(.compact) .now { flex: 1; min-width: 0; flex-wrap: nowrap; }

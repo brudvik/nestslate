@@ -11,6 +11,7 @@ import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, input
       <span class="time">{{ time() }}</span>
       @if (settings()['showDate'] !== false) {
         <span class="date">{{ date() }}</span>
+        <span class="stacked" aria-hidden="true"><span class="weekday">{{ weekday() }}</span><span>{{ dayMonth() }}</span></span>
       }
     </div>
   `,
@@ -19,11 +20,16 @@ import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, input
     .clock { height: 100%; display: grid; place-content: center; justify-items: center; text-align: center; }
     .time { font-size: min(34cqw, 60cqh); font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
     .date { margin-top: 0.4em; font-size: min(8cqw, 14cqh); color: color-mix(in srgb, var(--ns-dark-text) 72%, transparent); }
-    /* A wide, low tile (one row): time and date side by side. */
+    .stacked { display: none; }
+    /* A wide, low tile (one row): the time, then weekday over date, from the left like the other compact tiles. */
     @container (min-aspect-ratio: 5 / 2) {
-      .clock { grid-auto-flow: column; align-items: baseline; gap: 0.5em; }
+      .clock { grid-auto-flow: column; place-content: center start; align-items: center; justify-items: start; gap: 0.6em; text-align: left; }
       .time { font-size: min(22cqw, 72cqh); }
-      .date { margin: 0; font-size: min(6cqw, 24cqh); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .date { display: none; }
+      .stacked { display: grid; font-size: min(6cqw, 22cqh); line-height: 1.2; white-space: nowrap;
+        color: color-mix(in srgb, var(--ns-dark-text) 72%, transparent); }
+      .weekday { font-weight: 700; color: var(--ns-dark-text); }
+      .weekday::first-letter { text-transform: uppercase; }
     }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -46,6 +52,16 @@ export class ClockWidget {
   protected readonly time = computed(() => new Intl.DateTimeFormat(this.tag(), {
     hour: '2-digit', minute: '2-digit', second: this.settings()['showSeconds'] === true ? '2-digit' : undefined,
     timeZone: this.timeZone() ?? undefined,
+  }).format(this.now()));
+
+  /** The weekday alone, for the compact view. */
+  protected readonly weekday = computed(() => new Intl.DateTimeFormat(this.tag(), {
+    weekday: 'long', timeZone: this.timeZone() ?? undefined,
+  }).format(this.now()));
+
+  /** Day and month alone, for the compact view. */
+  protected readonly dayMonth = computed(() => new Intl.DateTimeFormat(this.tag(), {
+    day: 'numeric', month: 'long', timeZone: this.timeZone() ?? undefined,
   }).format(this.now()));
 
   /** Weekday and date. */

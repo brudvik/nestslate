@@ -51,11 +51,13 @@ interface Row {
   styles: `
     :host { display: flex; flex-direction: column; height: 100%; overflow: hidden; }
     h4 { margin: 0 0 0.35em; font-size: 0.85em; font-weight: 700; }
-    ul { flex: 1; min-height: 0; overflow: hidden; list-style: none; margin: 0; padding: 0; display: grid; align-content: start; }
+    /* One grid for all rows (subgrid), so every line badge is as wide as the widest and the times line up. */
+    ul { flex: 1; min-height: 0; overflow: hidden; list-style: none; margin: 0; padding: 0; display: grid; align-content: start;
+      grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 0.5em; }
     li { padding: 0.28em 0; }
     li + li { border-top: 1px solid color-mix(in srgb, var(--ns-dark-text) 7%, transparent); }
-    li { display: grid; grid-template-columns: auto 1fr auto; gap: 0.5em; align-items: center; }
-    .line { min-width: 2.4em; padding: 0.12em 0.4em; border-radius: 0.35em; text-align: center; font-weight: 800;
+    li { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: center; }
+    .line { justify-self: stretch; min-width: 2.4em; padding: 0.12em 0.4em; border-radius: 0.35em; font-variant-numeric: tabular-nums; text-align: center; font-weight: 800;
       background: var(--ns-indigo); color: var(--ns-white); }
     .to { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .when { font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }

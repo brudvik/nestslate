@@ -111,6 +111,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   power. Credit lines now always sit inside their tile.
 - Widgets can be smaller: clock, weather, power and waste down to 2×1 cells, calendar and departures 3×2. A one-row
   tile shows a compact line without heading. New widgets start at a size with room for their full view.
+- Compact tiles line up: the small clock shows the time with weekday over date from the left, the small waste tile a
+  bin icon with the pickup and day centred; dates read «Fredag 25. des.» instead of capitalising every word.
+- Departures: all line badges are the same width and the destinations and times line up in columns.
 - Drop-down lists draw their own chevron in the theme's colours, with room from the edge, instead of the browser's
   arrow.
 
