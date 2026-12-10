@@ -2,8 +2,9 @@ import { TestBed } from '@angular/core/testing';
 import { TranslocoTestingModule } from '@jsverse/transloco';
 import { MessagesWidget } from './messages-widget';
 import { upcomingOccasions } from './family-data';
+import { TasksWidget } from './tasks-widget';
 
-const langs = { nb: { widgets: { noMessages: 'Ingen beskjeder nå.', messagePassed: 'Utløpt' } } };
+const langs = { nb: { widgets: { noMessages: 'Ingen beskjeder nå.', messagePassed: 'Utløpt', anyone: 'Alle', allDone: 'Ferdig' } } };
 
 /** Tests the widgets that show what the family writes in the portal. */
 describe('family widgets', () => {
@@ -67,5 +68,17 @@ describe('family widgets', () => {
       ['Skuddår', '2027-02-28', 80, 7],
     ]);
     expect(upcomingOccasions(occasions, '2026-12-13')[0].days).toBe(0);
+  });
+
+  it('shows each member’s progress and next task', () => {
+    const fixture = TestBed.createComponent(TasksWidget);
+    fixture.componentRef.setInput('data', { name: 'Uke', people: [
+      { name: 'Emma', done: 3, total: 5, next: 'Støvsuge' },
+      { name: 'Ola', done: 2, total: 2, next: null },
+      { name: null, done: 0, total: 1, next: 'Handle' },
+    ] });
+    fixture.detectChanges();
+    const rows = [...(fixture.nativeElement as HTMLElement).querySelectorAll('li')].map((li) => [...li.children].map((c) => c.textContent!.replace(/\s+/g, ' ').trim()).filter(Boolean).join(' '));
+    expect(rows).toEqual(['Emma 3/5 › Støvsuge', 'Ola 2/2 Ferdig', 'Alle 0/1 › Handle']);
   });
 });

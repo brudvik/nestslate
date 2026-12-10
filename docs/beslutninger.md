@@ -2,6 +2,12 @@
 
 Nyeste først. Hver beslutning har dato, hva som ble bestemt og hvorfor.
 
+## 2026-12-10 – Handlelister og oppgavelister
+
+**Bestemt:** familieadministratorer lager og sletter lister, enten handleliste eller oppgaveliste. Alle medlemmer legger til, krysser av og fjerner ting, og avkryssing skjer bare i portalen. På skjermen er listene bare til å se på, så ingen kan endre dem ved å trykke på en skjerm i gangen. Oppgaver kan gis til ett familiemedlem; de uten noen, og de som tilhører noen som har gått ut av familien, står under «Alle». Handle-widgeten viser det som er igjen. Oppgave-widgeten viser hver person som «Navn 3/5 › neste oppgave», og grønt «Ferdig» når alt er gjort. «Fjern avkryssede» rydder lista etter handling eller ved ny uke. Høyst 200 ting per liste. En widget peker på én liste (`listId`); en liste fra en annen familie, eller av feil type, gir «Velg en liste i Studio».
+
+**Hvorfor:** eieren ønsket at avkryssing skal skje i portalen og at skjermen skal vise fremdrift per familiemedlem.
+
 ## 2026-12-10 – Merkedager: bursdager og nedtellinger
 
 **Bestemt:** familieadministratorer legger inn bursdager (dag og måned, fødselsår valgfritt) og nedtellinger (én dato, fra i fjor til ti år fram). Alle medlemmer ser dem. Skjermen regner selv ut neste gang i familiens tidssone, så lista snur ved midnatt uten ny henting. 29. februar vises 28. februar i år som ikke er skuddår. En nedtelling forsvinner når dagen er passert; den slettes ikke. Dag og måned velges fra lister, ikke fra nettleserens datovelger, så skjemaet ser likt ut på alle språk.

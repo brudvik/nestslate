@@ -9,6 +9,7 @@ using NestSlate.Api.Families;
 using NestSlate.Api.Hubs;
 using NestSlate.Api.Invitations;
 using NestSlate.Api.Messages;
+using NestSlate.Api.Lists;
 using NestSlate.Api.Occasions;
 using NestSlate.Api.Setup;
 using NestSlate.Api.Sources;
@@ -79,6 +80,7 @@ app.MapSystemAdminEndpoints();
 app.MapSourceEndpoints();
 app.MapMessageEndpoints();
 app.MapOccasionEndpoints();
+app.MapListEndpoints();
 app.MapHub<DisplayHub>("/hubs/display");
 
 await app.RunAsync();

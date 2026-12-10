@@ -42,7 +42,8 @@
       "source_invalid_ics": "The link is not a calendar NestSlate can read.",
       "weather_refused": "MET refused the request. Check the contact in Admin.",
       "transit_off": "Transit is not set up. The site administrator must enter a client name for Entur.",
-      "transit_refused": "Entur refused the request. Check the client name in Admin."
+      "transit_refused": "Entur refused the request. Check the client name in Admin.",
+      "no_list": "Choose a list in Studio."
     },
     "symbol": {
       "thunder": "Thunder",
@@ -93,6 +94,13 @@
     "turns": "{{ name }} turns {{ age }}",
     "dayLeft": "day left",
     "daysLeft": "days left",
-    "messagePassed": "Passed"
+    "messagePassed": "Passed",
+    "shopping": "Shopping list",
+    "tasks": "Tasks",
+    "itemsLeft": "{{ count }} left",
+    "allBought": "Everything is bought.",
+    "noTasks": "No tasks.",
+    "anyone": "Anyone",
+    "allDone": "Done ✓"
   }
 }

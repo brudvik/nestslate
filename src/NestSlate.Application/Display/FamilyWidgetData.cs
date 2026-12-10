@@ -7,7 +7,7 @@ using NestSlate.Domain.Dashboards;
 namespace NestSlate.Application.Display;
 
 /// <summary>
-/// The data for widgets that show what the family itself writes in the portal (messages, occasions), read straight from the
+/// The data for widgets that show what the family itself writes in the portal (messages, occasions, lists), read straight from the
 /// database rather than from fetched snapshots, with members' names from the people directory.
 /// </summary>
 internal static class FamilyWidgetData
@@ -29,10 +29,14 @@ internal static class FamilyWidgetData
     public static async Task AddAsync(INestSlateDb db, IPeopleDirectory people, Guid familyId, IReadOnlyList<WidgetPlacement> widgets,
         Dictionary<Guid, WidgetData> result, DateTime nowUtc, CancellationToken ct)
     {
+        Dictionary<Guid, string>? known = null;
+        async Task<Dictionary<Guid, string>> Names() =>
+            known ??= (await people.FamilyMembersAsync(familyId, ct)).ToDictionary(m => m.UserId, m => m.DisplayName);
         await AddOccasionsAsync(db, familyId, widgets, result, ct);
+        await ListWidgetData.AddAsync(db, Names, familyId, widgets, result, ct);
         var messageWidgets = widgets.Where(w => w.Kind == "messages").ToList();
         if (messageWidgets.Count == 0) return;
-        var names = (await people.FamilyMembersAsync(familyId, ct)).ToDictionary(m => m.UserId, m => m.DisplayName);
+        var names = await Names();
         var cutoff = Domain.Messages.FamilyMessage.KeepCutoff(nowUtc);
         var messages = await db.FamilyMessages.AsNoTracking().Where(m => m.FamilyId == familyId && (m.ExpiresAtUtc == null || m.ExpiresAtUtc >= cutoff))
             .OrderByDescending(m => m.PostedAtUtc).Take(MaxMessages).ToListAsync(ct);

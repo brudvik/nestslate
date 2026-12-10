@@ -190,7 +190,17 @@
     "occasion.invalid_kind": "Velg bursdag eller nedtelling.",
     "occasion.invalid_date": "Datoen finnes ikke, eller året er utenfor det som er tillatt.",
     "occasion.not_found": "Merkedagen finnes ikke lenger.",
-    "message.invalid_expiry": "Velg et tidspunkt fram i tid, høyst ett år fram."
+    "message.invalid_expiry": "Velg et tidspunkt fram i tid, høyst ett år fram.",
+    "list.name_required": "Skriv et navn på lista.",
+    "list.name_too_long": "Navnet er for langt.",
+    "list.invalid_kind": "Velg handleliste eller oppgaveliste.",
+    "list.not_found": "Lista finnes ikke lenger.",
+    "list.item_required": "Skriv hva som skal på lista.",
+    "list.item_too_long": "Teksten er for lang (høyst 120 tegn).",
+    "list.item_not_found": "Tingen finnes ikke lenger på lista.",
+    "list.full": "Lista er full. Fjern noe først.",
+    "list.assignee_not_allowed": "Bare oppgaver kan gis til noen.",
+    "list.assignee_not_member": "Den personen er ikke med i familien."
   },
   "families": {
     "title": "Familiene dine",
@@ -324,7 +334,8 @@
       "source_invalid_ics": "Lenken er ikke en kalender NestSlate kan lese.",
       "weather_refused": "MET avviste forespørselen. Sjekk kontaktinfoen i Admin.",
       "transit_off": "Kollektivtrafikk er ikke satt opp. Siteadministratoren må legge inn klientnavn til Entur.",
-      "transit_refused": "Entur avviste forespørselen. Sjekk klientnavnet i Admin."
+      "transit_refused": "Entur avviste forespørselen. Sjekk klientnavnet i Admin.",
+      "no_list": "Velg en liste i Studio."
     },
     "symbol": {
       "thunder": "Torden",
@@ -375,7 +386,14 @@
     "turns": "{{ name }} fyller {{ age }}",
     "dayLeft": "dag igjen",
     "daysLeft": "dager igjen",
-    "messagePassed": "Utløpt"
+    "messagePassed": "Utløpt",
+    "shopping": "Handleliste",
+    "tasks": "Oppgaver",
+    "itemsLeft": "{{ count }} igjen",
+    "allBought": "Alt er handlet.",
+    "noTasks": "Ingen oppgaver.",
+    "anyone": "Alle",
+    "allDone": "Ferdig ✓"
   },
   "studio": {
     "name": "Navn på tavla",
@@ -431,7 +449,13 @@
     "paletteHint": "Dra en widget inn på tavla, eller klikk for å legge den på første ledige plass.",
     "calendars": "Kalendere",
     "calendarsHint": "Kryss av for kalenderne som skal vises sammen i denne widgeten, opptil {{ max }}. Hver får sin farge på skjermen, i den rekkefølgen du velger.",
-    "calendarsFull": "{{ max }} kalendere er det meste én widget kan vise. Fjern én for å velge en annen."
+    "calendarsFull": "{{ max }} kalendere er det meste én widget kan vise. Fjern én for å velge en annen.",
+    "list": "Liste",
+    "noList": "Velg en liste",
+    "addShoppingList": "Familien har ingen handleliste ennå. Lag en under Lister.",
+    "addTaskList": "Familien har ingen oppgaveliste ennå. Lag en under Lister.",
+    "messagesHint": "Viser familiens beskjeder, nyeste først. Beskjeder skrives under Beskjeder.",
+    "occasionsHint": "Viser de neste bursdagene og nedtellingene. De legges inn under Merkedager."
   },
   "dashboards": {
     "none": "Ingen tavler ennå. En familieadministrator kan lage en.",
@@ -538,7 +562,8 @@
     "newFamily": "Ny familie",
     "account": "Konto og passnøkler",
     "messages": "Beskjeder",
-    "occasions": "Merkedager"
+    "occasions": "Merkedager",
+    "lists": "Lister"
   },
   "account": {
     "profile": "Profil",
@@ -590,5 +615,31 @@
     "birthdayHint": "Kommer igjen hvert år. Fødselsår er valgfritt; med det viser skjermen alderen dagen gjelder.",
     "countdownHint": "Skjermen teller dagene ned og fjerner den når dagen er passert.",
     "add": "Legg til"
+  },
+  "lists": {
+    "title": "Lister ({{ count }})",
+    "none": "Ingen lister ennå. En administrator kan lage dem.",
+    "noneAdmin": "Ingen lister ennå. Lag en handleliste eller en oppgaveliste.",
+    "item": "Ny ting på lista",
+    "who": "Hvem",
+    "anyone": "Alle",
+    "add": "Legg til",
+    "shoppingPlaceholder": "Melk",
+    "taskPlaceholder": "Støvsuge stua",
+    "noItems": "Lista er tom.",
+    "remove": "Fjern",
+    "removeItem": "Fjern {{ item }}",
+    "clearDone": "Fjern avkryssede ({{ count }})",
+    "delete": "Slett lista",
+    "createTitle": "Ny liste",
+    "kind": "Type",
+    "shopping": "Handleliste",
+    "tasks": "Oppgaveliste",
+    "name": "Navn",
+    "shoppingNamePlaceholder": "Handleliste",
+    "tasksNamePlaceholder": "Ukas oppgaver",
+    "shoppingHint": "Skjermen viser det som er igjen å handle. Alle i familien legger til og krysser av her i portalen.",
+    "tasksHint": "Oppgaver kan gis til ett familiemedlem. Skjermen viser hvor langt hver har kommet og neste oppgave, for eksempel «Emma 3/5 › Støvsuge». Det krysses av her i portalen.",
+    "create": "Lag lista"
   }
 }

@@ -6,6 +6,7 @@ const PATHS = {
   screens: 'M3 5h18v11H3zM8 20h8M12 16v4',
   sources: 'M4 6h16v14H4zM4 10h16M8 3v5M16 3v5',
   messages: 'M4 5h16v11H9l-5 4zM8 9h8M8 12h5',
+  lists: 'M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2',
   occasions: 'M4 11h16v9H4zM3 8h18v3H3zM12 8v12M12 8c-1.5-3-5-3-5-1s3 1 5 1c2 0 5 1 5-1s-3.5-2-5 1',
   members: 'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20c.8-3.4 3.4-5.5 6.5-5.5s5.7 2.1 6.5 5.5M16 4.3a3.5 3.5 0 0 1 0 6.4M18.5 14.8c1.5.9 2.6 2.7 3 5.2',
   plus: 'M12 5v14M5 12h14',

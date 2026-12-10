@@ -85,3 +85,35 @@ export function upcomingOccasions(occasions: readonly FamilyOccasion[], today: s
   }
   return result.sort((a, b) => a.days - b.days || a.name.localeCompare(b.name));
 }
+
+/** The shopping widget's data: what is left on the list. */
+export interface ShoppingData {
+  /** The list's name. */
+  name: string;
+  /** Items left to buy. */
+  remaining: number;
+  /** Items on the list, bought ones included. */
+  total: number;
+  /** What is left, in the order added (the first ones, when there are many). */
+  items: string[];
+}
+
+/** One person's part of a task list, or the tasks for anyone (no name). */
+export interface TaskProgress {
+  /** The member's name, or nothing for tasks anyone can do. */
+  name?: string | null;
+  /** Tasks done. */
+  done: number;
+  /** Tasks in all. */
+  total: number;
+  /** The next task not done, or nothing when all are done. */
+  next?: string | null;
+}
+
+/** The task widget's data: each member's progress. */
+export interface TasksData {
+  /** The list's name. */
+  name: string;
+  /** Members by name, then the tasks for anyone. */
+  people: TaskProgress[];
+}

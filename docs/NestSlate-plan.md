@@ -32,7 +32,7 @@ Tilgang følger familien, ikke plattformen. SuperAdmin forvalter kontoer, men se
 | Koble til skjerm (skanne QR) | Nei | Ja | Ja | Nei |
 | Trekke tilbake skjerm | Nei | Ja | Egne | Nei |
 | Se tavler | Nei | Ja | Ja | Én |
-| Krysse av handleliste og gjøremål | Nei | Ja | Ja | Valgfritt |
+| Krysse av handleliste og gjøremål | Nei | Ja | Ja | Nei (bare i portalen) |
 | Se familiens innhold | Med samtykke | Ja | Ja | Én tavle |
 
 «Valgfritt» betyr at familieadministratoren gir rettigheten per medlem. En administrator kan ha flere familier, og en bruker kan være medlem i flere.
@@ -94,7 +94,7 @@ Alt hentes av bakgrunnsjobber på serveren, caches og skyves til skjermene. Nøk
 | Strømpriser | Strømpris | hvakosterstrommen.no, ENTSO-E | Time for time | Prisområde NO1–NO5 |
 | Kollektivtrafikk | Avganger | Entur Journey Planner (GraphQL) | 30 s når skjermen er aktiv | Krever `ET-Client-Name` |
 | Smarthus | Smarthus | Home Assistant, Homey, MQTT | Sanntid via relé | Langtidstoken, lokal agent ved behov |
-| Handleliste og gjøremål | Lister | Internt | Sanntid | Kan krysses av på skjermen |
+| Handleliste og gjøremål | Lister | Internt | Sanntid | Krysses av i portalen; skjermen viser fremdrift per person |
 | Nyheter og bilder | Nyheter, Bilder | RSS, opplastede album | 15 min | Bilder skaleres for skjermen |
 
 Kildene ligger i `src/NestSlate.Sources` (`MetWeatherSource`, `IcsSource`, `PlaceSearch`); arbeideren (`SourceRefreshWorker`) henter det som er forfalt og lagrer `SourceSnapshot`. Se beslutningen «Kilder: Yr, kalender og tømming».
@@ -176,7 +176,7 @@ Fargene i husmerket har fast betydning overalt (app, skjerm, e-post):
 
 **Fase 2 – Hverdagen**
 - Strømpris og kollektivtrafikk (ferdig; strømstøtte og Norgespris gjenstår)
-- Handleliste og gjøremål med avkryssing på skjerm
+- Handleliste og gjøremål, avkryssing i portalen (ferdig), beskjeder med utløpstid (ferdig), merkedager (ferdig) og nattmodus per skjerm (ferdig)
 - Google- og Microsoft 365-kalender
 - Flere oppsett per tavle, dag/natt-modus
 - Varsel ved ny enhet, Vipps Login, Google/Apple/Microsoft-innlogging

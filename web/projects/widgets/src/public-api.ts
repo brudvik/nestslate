@@ -19,3 +19,5 @@ export * from './lib/transit-widget';
 export * from './lib/family-data';
 export * from './lib/messages-widget';
 export * from './lib/occasions-widget';
+export * from './lib/shopping-widget';
+export * from './lib/tasks-widget';

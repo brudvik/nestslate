@@ -51,6 +51,21 @@
     } @else {
       <p class="hint">{{ t('studio.addCalendarSource') }}</p>
     }
+  } @else if (widget().kind === 'shopping' || widget().kind === 'tasks') {
+    <label for="widget-list">{{ t('studio.list') }}</label>
+    <select id="widget-list" [ngModel]="widget().settings['listId'] ?? ''" (ngModelChange)="setting('listId', $event || null)">
+      <option value="">{{ t('studio.noList') }}</option>
+      @for (l of listChoices(); track l.id) {
+        <option [value]="l.id">{{ l.name }}</option>
+      }
+    </select>
+    @if (!listChoices().length) {
+      <p class="hint">{{ t(widget().kind === 'shopping' ? 'studio.addShoppingList' : 'studio.addTaskList') }}</p>
+    }
+  } @else if (widget().kind === 'messages') {
+    <p class="hint">{{ t('studio.messagesHint') }}</p>
+  } @else if (widget().kind === 'occasions') {
+    <p class="hint">{{ t('studio.occasionsHint') }}</p>
   } @else {
     <label for="widget-source">{{ t('studio.source') }}</label>
     <select id="widget-source" [ngModel]="widget().settings['sourceId'] ?? ''" (ngModelChange)="setting('sourceId', $event || null)">

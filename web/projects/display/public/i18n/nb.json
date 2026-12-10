@@ -42,7 +42,8 @@
       "source_invalid_ics": "Lenken er ikke en kalender NestSlate kan lese.",
       "weather_refused": "MET avviste forespørselen. Sjekk kontaktinfoen i Admin.",
       "transit_off": "Kollektivtrafikk er ikke satt opp. Siteadministratoren må legge inn klientnavn til Entur.",
-      "transit_refused": "Entur avviste forespørselen. Sjekk klientnavnet i Admin."
+      "transit_refused": "Entur avviste forespørselen. Sjekk klientnavnet i Admin.",
+      "no_list": "Velg en liste i Studio."
     },
     "symbol": {
       "thunder": "Torden",
@@ -93,6 +94,13 @@
     "turns": "{{ name }} fyller {{ age }}",
     "dayLeft": "dag igjen",
     "daysLeft": "dager igjen",
-    "messagePassed": "Utløpt"
+    "messagePassed": "Utløpt",
+    "shopping": "Handleliste",
+    "tasks": "Oppgaver",
+    "itemsLeft": "{{ count }} igjen",
+    "allBought": "Alt er handlet.",
+    "noTasks": "Ingen oppgaver.",
+    "anyone": "Alle",
+    "allDone": "Ferdig ✓"
   }
 }

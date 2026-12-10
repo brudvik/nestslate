@@ -6,6 +6,7 @@ import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 import { BoardKind, BoardWidget, Cells, firstFreeSpot } from 'widgets';
 import { DashboardsApi } from '../../core/dashboards/dashboards-api';
 import { FamilySource, SourcesApi } from '../../core/sources/sources-api';
+import { FamilyListView, ListsApi } from '../../core/family/lists-api';
 import { errorKey } from '../../core/http/api-error';
 import { Icon } from '../../shared/icon';
 import { StudioCanvas } from './studio-canvas';
@@ -28,6 +29,7 @@ import { WidgetInspector } from './widget-inspector';
 export class StudioPage implements OnInit {
   private readonly api = inject(DashboardsApi);
   private readonly sourcesApi = inject(SourcesApi);
+  private readonly listsApi = inject(ListsApi);
 
   /** The family, from the route. */
   readonly familyId = input.required<string>();
@@ -58,6 +60,9 @@ export class StudioPage implements OnInit {
 
   /** The family's sources, for calendar and waste widgets. */
   protected readonly sources = signal<FamilySource[]>([]);
+
+  /** The family's lists, for shopping and task widgets. */
+  protected readonly lists = signal<FamilyListView[]>([]);
 
   /** Whether weather is turned on for this installation. */
   protected readonly weatherEnabled = signal(true);
@@ -90,11 +95,13 @@ export class StudioPage implements OnInit {
       this.widgets.set(board.widgets);
       this.canEdit.set(board.canEdit);
       // The inspector's choices; a failure here should not stop the board from loading.
-      const [sources, status] = await Promise.all([
+      const [sources, status, lists] = await Promise.all([
         this.sourcesApi.list(this.familyId()).catch(() => []),
         this.sourcesApi.status().catch(() => ({ weatherEnabled: true, transitEnabled: true })),
+        this.listsApi.list(this.familyId()).catch(() => []),
       ]);
       this.sources.set(sources);
+      this.lists.set(lists);
       this.weatherEnabled.set(status.weatherEnabled);
       this.transitEnabled.set(status.transitEnabled);
     });
