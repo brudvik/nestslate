@@ -200,7 +200,8 @@
     "list.item_not_found": "That item is no longer on the list.",
     "list.full": "The list is full. Remove something first.",
     "list.assignee_not_allowed": "Only tasks can be given to someone.",
-    "list.assignee_not_member": "That person is not in the family."
+    "list.assignee_not_member": "That person is not in the family.",
+    "dashboard.stack_too_big": "A stack holds at most 4 cards."
   },
   "families": {
     "title": "Your families",
@@ -457,7 +458,24 @@
     "addShoppingList": "The family has no shopping list yet. Create one under Lists.",
     "addTaskList": "The family has no task list yet. Create one under Lists.",
     "messagesHint": "Shows the family’s messages, newest first. Messages are written under Messages.",
-    "occasionsHint": "Shows the next birthdays and countdowns. They are added under Occasions."
+    "occasionsHint": "Shows the next birthdays and countdowns. They are added under Occasions.",
+    "stacked": "{{ count }} cards stacked here",
+    "stack": {
+      "title": "Stack",
+      "intro": "Put several cards on the same place. The screen shows the card that has something to show, for example the shopping list when something is on it, and otherwise the clock.",
+      "rules": "The top has the highest priority. Cards that can be empty (lists, messages, occasions, waste, calendar) show when they have something; when several have, they take turns every 15 seconds. Otherwise the cards that always have something (clock, weather, power, departures) show.",
+      "add": "Put a card on the same place",
+      "choose": "Choose a kind",
+      "full": "A stack holds at most {{ max }} cards.",
+      "up": "Move up",
+      "down": "Move down",
+      "within": "Show in the stack when there is something",
+      "days": {
+        "0": "Today only",
+        "1": "Today or tomorrow",
+        "n": "Within {{ count }} days"
+      }
+    }
   },
   "dashboards": {
     "none": "No boards yet. A family administrator can make one.",

@@ -12,6 +12,20 @@ Nyeste først. Hver beslutning har dato, hva som ble bestemt og hvorfor.
 
 **Hvorfor:** et token som har ligget i `localStorage` i årevis bør ikke gjelde for alltid, og en ukjent skjerm (en QR-kode byttet ut i gangen) skal bli lagt merke til. Ordningen med to gyldige token til det nye er brukt, gjør at en skjerm aldri låses ute av et brudd på nettet.
 
+## 2026-12-10 – Stablede widgets med prioritet
+
+**Bestemt:** widgets som ligger på nøyaktig samme ruter er en stabel, med høyst 4 kort. Ellers er overlapp fortsatt ikke lov. Rekkefølgen på tavla er prioriteten, og den stilles i Studio. Kort som kan være tomme er handleliste, oppgaver, beskjeder, merkedager, renovasjon og kalender. De vises når de har noe å vise, og har flere noe, veksler de hvert 15. sekund. Har ingen noe, vises kortene som alltid har noe (klokke, vær, strøm og avganger), og ellers det siste kortet. En plass er altså aldri tom. Skjermen avgjør dette selv ut fra dataene den allerede har, i familiens tidssone. Hva som teller som innhold:
+- **Handleliste:** noe igjen å kjøpe.
+- **Oppgaver:** noe ugjort.
+- **Beskjeder:** en som ikke har gått ut.
+- **Kalender:** en hendelse i dag.
+- **Merkedager:** én innen `withinDays`, som er 7 hvis ikke annet er valgt.
+- **Renovasjon:** en tømming innen `withinDays`, som er 1 (i dag eller i morgen) hvis ikke annet er valgt.
+
+Grensene kan justeres per widget i stabelen. En stabel flyttes og endrer størrelse samlet.
+
+**Hvorfor:** eieren ønsket at en tom handleliste skal vike for en annen widget og ta plassen tilbake når noe legges på den, og at kort som har innhold samtidig skal veksle. Stabelen trenger ingen ny lagringsmodell, bare en regel for samme ruter, så eksisterende tavler virker uendret.
+
 ## 2026-12-10 – Handlelister og oppgavelister
 
 **Bestemt:** familieadministratorer lager og sletter lister, enten handleliste eller oppgaveliste. Alle medlemmer legger til, krysser av og fjerner ting, og avkryssing skjer bare i portalen. På skjermen er listene bare til å se på, så ingen kan endre dem ved å trykke på en skjerm i gangen. Oppgaver kan gis til ett familiemedlem; de uten noen, og de som tilhører noen som har gått ut av familien, står under «Alle». Handle-widgeten viser det som er igjen. Oppgave-widgeten viser hver person som «Navn 3/5 › neste oppgave», og grønt «Ferdig» når alt er gjort. «Fjern avkryssede» rydder lista etter handling eller ved ny uke. Høyst 200 ting per liste. En widget peker på én liste (`listId`); en liste fra en annen familie, eller av feil type, gir «Velg en liste i Studio».

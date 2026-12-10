@@ -18,4 +18,9 @@ public sealed record WidgetPlacement(Guid Id, string Kind, int X, int Y, int Wid
     /// <returns><c>true</c> when they overlap.</returns>
     public bool Overlaps(WidgetPlacement other) =>
         X < other.X + other.Width && other.X < X + Width && Y < other.Y + other.Height && other.Y < Y + Height;
+
+    /// <summary>Whether two widgets cover exactly the same cells: then they are a stack, not an overlap.</summary>
+    /// <param name="other">The other widget.</param>
+    /// <returns><c>true</c> when they are stacked.</returns>
+    public bool SameCells(WidgetPlacement other) => X == other.X && Y == other.Y && Width == other.Width && Height == other.Height;
 }

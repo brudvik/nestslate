@@ -1,10 +1,13 @@
 import { ChangeDetectionStrategy, Component, computed, input, output, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslocoDirective } from '@jsverse/transloco';
-import { BOARD_COLUMNS, BOARD_ROWS, BoardWidget, Cells, MIN_SIZE, fits } from 'widgets';
+import {
+  BOARD_COLUMNS, BOARD_ROWS, BoardKind, BoardWidget, Cells, DEFAULT_OCCASION_DAYS, DEFAULT_WASTE_DAYS, MIN_SIZE, daysSetting, stackFits,
+} from 'widgets';
 import { FamilySource } from '../../core/sources/sources-api';
 import { FamilyListView } from '../../core/family/lists-api';
 import { CalendarPicker } from './calendar-picker';
+import { StackEditor } from './stack-editor';
 import { ChosenStop, TransitStop } from './transit-stop';
 import { ChosenPlace, WeatherPlace } from './weather-place';
 
@@ -15,7 +18,7 @@ import { ChosenPlace, WeatherPlace } from './weather-place';
  */
 @Component({
   selector: 'ns-widget-inspector',
-  imports: [FormsModule, TranslocoDirective, WeatherPlace, TransitStop, CalendarPicker],
+  imports: [FormsModule, TranslocoDirective, WeatherPlace, TransitStop, CalendarPicker, StackEditor],
   templateUrl: './widget-inspector.html',
   styleUrl: './widget-inspector.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -26,6 +29,28 @@ export class WidgetInspector {
 
   /** The other widgets, to check for overlap. */
   readonly others = input.required<readonly BoardWidget[]>();
+
+  /** The stack the widget is in, highest priority first (just the widget when it stands alone). */
+  readonly stack = input<readonly BoardWidget[]>([]);
+
+  /** Emitted to select another card of the stack. */
+  readonly pick = output<string>();
+
+  /** Emitted with the stack's card ids in a new order. */
+  readonly reorder = output<string[]>();
+
+  /** Emitted with a kind of card to put on the stack. */
+  readonly stackOn = output<BoardKind>();
+
+  /** Day limits offered for occasions in a stack. */
+  protected readonly occasionDays = [0, 1, 3, 7, 14, 30];
+
+  /** Day limits offered for waste collection in a stack. */
+  protected readonly wasteDays = [0, 1, 2, 3, 7];
+
+  /** The day limit set on the widget, or its kind's default. */
+  protected readonly withinDays = computed(() =>
+    daysSetting(this.widget(), 'withinDays', this.widget().kind === 'waste' ? DEFAULT_WASTE_DAYS : DEFAULT_OCCASION_DAYS));
 
   /** The family's sources, to choose from. */
   readonly sources = input<readonly FamilySource[]>([]);
@@ -91,8 +116,11 @@ export class WidgetInspector {
 
   /** @returns The minimum size of the selected widget's kind. */
   protected min() {
-    return MIN_SIZE[this.widget().kind];
+    // A stack is as small as its largest card allows.
+    const kinds = (this.stack().length ? this.stack() : [this.widget()]).map((w) => MIN_SIZE[w.kind]);
+    return { w: Math.max(...kinds.map((k) => k.w)), h: Math.max(...kinds.map((k) => k.h)) };
   }
+
 
   /**
    * Applies one typed position or size value. Columns and rows are shown from 1, stored from 0.
@@ -104,7 +132,7 @@ export class WidgetInspector {
     if (!Number.isInteger(n)) return;
     const w = this.widget();
     const cells: Cells = { x: w.x, y: w.y, width: w.width, height: w.height, [field]: field === 'x' || field === 'y' ? n - 1 : n };
-    const ok = fits(w.kind, cells, this.others());
+    const ok = stackFits(this.stack().length ? this.stack() : [w], cells, this.others());
     this.refused.set(!ok);
     if (ok) this.changed.emit({ ...w, ...cells });
   }
