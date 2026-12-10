@@ -35,11 +35,11 @@ const HALF_HOURS = Array.from({ length: 48 }, (_, i) => i * 30);
           <select [attr.aria-label]="t('studio.layouts.from')" [ngModel]="l.startMinute" (ngModelChange)="edited.emit({ name: l.name, startMinute: +$event, endMinute: l.endMinute })">
             @for (m of halfHours; track m) { <option [ngValue]="m">{{ time(m) }}</option> }
           </select>
-          <span aria-hidden="true">–</span>
+          <span class="dash" aria-hidden="true">–</span>
           <select [attr.aria-label]="t('studio.layouts.to')" [ngModel]="l.endMinute" (ngModelChange)="edited.emit({ name: l.name, startMinute: l.startMinute, endMinute: +$event })">
             @for (m of halfHours; track m) { <option [ngValue]="m">{{ time(m) }}</option> }
           </select>
-          <button type="button" class="ns-button ghost small" (click)="removed.emit()">{{ t('studio.layouts.remove') }}</button>
+          <button type="button" class="ns-button ghost" (click)="removed.emit()">{{ t('studio.layouts.remove') }}</button>
         </span>
       } @else if (layouts().length) {
         <span class="hint">{{ t('studio.layouts.ownHint') }}</span>
@@ -53,7 +53,11 @@ const HALF_HOURS = Array.from({ length: 48 }, (_, i) => i * 30);
     .tab.on { border-color: var(--ns-primary); box-shadow: inset 0 0 0 1px var(--ns-primary); font-weight: 700; }
     .tab small { color: var(--ns-muted); font-weight: 400; }
     .tab.add { border-style: dashed; color: var(--ns-muted); }
-    .edit { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+    /* Fields and button stretch to one height, so the row lines up. */
+    .edit { display: flex; align-items: stretch; gap: 6px; margin-left: auto; }
+    .edit > * { margin: 0; box-sizing: border-box; }
+    .edit .ns-button { min-height: 0; padding-block: 0; }
+    .dash { display: flex; align-items: center; }
     .edit input { width: 120px; }
     .edit select { width: auto; }
     .hint { margin-left: auto; font-size: 13px; color: var(--ns-muted); }
