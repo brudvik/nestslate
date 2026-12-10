@@ -50,8 +50,9 @@ h2 {
   color: var(--ns-muted);
 }
 
-// The privacy choice has a hint under it, so the box sits at the first line.
-.check.private {
+// Choices with a hint under them: the box sits at the first line.
+.check.private,
+.check.hinted {
   align-items: flex-start;
 
   input {

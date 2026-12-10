@@ -60,6 +60,9 @@ public interface INestSlateDb
     /// <summary>The items on those lists; new items are added here so they are inserted, not updated.</summary>
     DbSet<ListItem> ListItems { get; }
 
+    /// <summary>Stars members earned for finished tasks.</summary>
+    DbSet<StarAward> StarAwards { get; }
+
     /// <summary>Saves the unit of work, including outbox messages for raised domain events.</summary>
     /// <param name="ct">Cancels the save.</param>
     /// <returns>The number of rows written.</returns>

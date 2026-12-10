@@ -469,7 +469,8 @@
         "high": "høy forurensning",
         "veryHigh": "svært høy forurensning"
       }
-    }
+    },
+    "stars": "{{ count }} stjerner denne uka"
   },
   "studio": {
     "name": "Navn på tavla",
@@ -568,7 +569,9 @@
       "remove": "Fjern oppsett"
     },
     "private": "Privat",
-    "privateHint": "Vises ikke på skjermer som står i et fellesrom. Gjelder dette oppsettet; merk den også i andre oppsett der den finnes."
+    "privateHint": "Vises ikke på skjermer som står i et fellesrom. Gjelder dette oppsettet; merk den også i andre oppsett der den finnes.",
+    "showStars": "Vis ukas stjerner",
+    "starsHint": "Én stjerne for hvert ferdig gjøremål som er gitt til noen. Telles fra mandag."
   },
   "dashboards": {
     "none": "Ingen tavler ennå. En familieadministrator kan lage en.",

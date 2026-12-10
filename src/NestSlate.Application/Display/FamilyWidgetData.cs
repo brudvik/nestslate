@@ -33,7 +33,7 @@ internal static class FamilyWidgetData
         async Task<Dictionary<Guid, string>> Names() =>
             known ??= (await people.FamilyMembersAsync(familyId, ct)).ToDictionary(m => m.UserId, m => m.DisplayName);
         await AddOccasionsAsync(db, familyId, widgets, result, ct);
-        await ListWidgetData.AddAsync(db, Names, familyId, widgets, result, ct);
+        await ListWidgetData.AddAsync(db, Names, familyId, widgets, result, nowUtc, ct);
         var messageWidgets = widgets.Where(w => w.Kind == "messages").ToList();
         if (messageWidgets.Count == 0) return;
         var names = await Names();

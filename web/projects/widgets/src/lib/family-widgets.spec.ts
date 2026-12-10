@@ -73,12 +73,16 @@ describe('family widgets', () => {
   it('shows each member’s progress and next task', () => {
     const fixture = TestBed.createComponent(TasksWidget);
     fixture.componentRef.setInput('data', { name: 'Uke', people: [
-      { name: 'Emma', done: 3, total: 5, next: 'Støvsuge' },
-      { name: 'Ola', done: 2, total: 2, next: null },
+      { name: 'Emma', done: 3, total: 5, next: 'Støvsuge', stars: 4 },
+      { name: 'Ola', done: 2, total: 2, next: null, stars: 0 },
       { name: null, done: 0, total: 1, next: 'Handle' },
     ] });
     fixture.detectChanges();
     const rows = [...(fixture.nativeElement as HTMLElement).querySelectorAll('li')].map((li) => [...li.children].map((c) => c.textContent!.replace(/\s+/g, ' ').trim()).filter(Boolean).join(' '));
-    expect(rows).toEqual(['Emma 3/5 › Støvsuge', 'Ola 2/2 Ferdig', 'Alle 0/1 › Handle']);
+    expect(rows).toEqual(['Emma 3/5 › Støvsuge ★ 4', 'Ola 2/2 Ferdig', 'Alle 0/1 › Handle']);
+
+    fixture.componentRef.setInput('showStars', false);
+    fixture.detectChanges();
+    expect((fixture.nativeElement as HTMLElement).textContent).not.toContain('★');
   });
 });
