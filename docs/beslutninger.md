@@ -13,6 +13,14 @@ Nyeste først. Hver beslutning har dato, hva som ble bestemt og hvorfor.
   skjermer gir én forespørsel. Adressen må være http/https uten brukernavn, passord, spørring eller fragment.
 - Klienten tillater privat nett og localhost (Home Assistant kjører ofte på samme maskin), men ikke link-local
   (169.254.x, sky-metadata), multicast eller «any», følger ikke omdirigeringer, og gir opp etter 8 s.
+- Homey uten lokale API-nøkler (Homey Pro Early 2019) kobles via Athom-konto, slik Athoms egen `homey-api` gjør det:
+  OAuth2-kode → tokens (`POST api.athom.com/oauth2/token`, klienten i Basic-header) → Homeyen på kontoen som har
+  adressen (`GET /user/me`, eller den eneste) → delegeringstoken (`POST /delegation/token?audience=homey`) → sesjon på
+  Homey (`POST /api/manager/users/login`). Klient-ID, klienthemmelighet, fornyingstoken, Homey-ID og sesjon lagres
+  kryptert i samme felt som en API-nøkkel (JSON). Når Homey avviser sesjonen, lages en ny fra fornyingstokenet og
+  lagres, én om gangen per tilkobling. Det som tastes inn før innloggingen, ligger i en kryptert HttpOnly-cookie i
+  ti minutter (aldri i en adresse); retur krever samme state og samme innloggede administrator. Callback er
+  portalens egen side `/smarthome/homey/callback`.
 - Widgeten `smartHome` lagrer valgte referanser (`homey:{enhet}:{capability}` eller `ha:{entity_id}`), maks 12.
 - Skjermen styrer bare når en familieadministrator har krysset av «Kan styre smarthjemmet» (`Device.AllowControl`,
   av som standard). Serveren sjekker da også at referansen står i en synlig smarthjem-widget på skjermens tavler

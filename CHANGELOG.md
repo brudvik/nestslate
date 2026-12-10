@@ -11,6 +11,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Smart home: a family administrator connects Homey Pro (local API key) or Home Assistant (long-lived token) under
   Smart home; the key is checked once, stored encrypted and never shown again. A new smart-home widget shows the
   chosen lights, plugs, sensors and locks with their state now, chosen in Studio from what the system offers.
+- Homeys without local API keys (Homey Pro Early 2019) connect through an Athom account: the administrator makes an
+  API client in Homey Developer Tools and signs in once; NestSlate then talks to the Homey on the home network and
+  renews its session by itself.
 - Screens may control the smart home: a family administrator ticks «May control the smart home» per screen, and only
   then do lights, plugs and switches in its smart-home widgets become buttons. Locks and alarms are never switched
   from a screen, and the server checks that the thing is on that screen's widgets.
