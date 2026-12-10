@@ -202,6 +202,15 @@ namespace NestSlate.Infrastructure.Persistence.Migrations
                         .HasMaxLength(80)
                         .HasColumnType("varchar(80)");
 
+                    b.Property<int>("Night")
+                        .HasColumnType("int");
+
+                    b.Property<int>("NightEndMinute")
+                        .HasColumnType("int");
+
+                    b.Property<int>("NightStartMinute")
+                        .HasColumnType("int");
+
                     b.Property<DateTime>("PairedAtUtc")
                         .HasColumnType("datetime(6)");
 
@@ -352,6 +361,145 @@ namespace NestSlate.Infrastructure.Persistence.Migrations
                     b.HasIndex("Purpose", "CreatedAtUtc");
 
                     b.ToTable("Invitations", (string)null);
+                });
+
+            modelBuilder.Entity("NestSlate.Domain.Lists.FamilyList", b =>
+                {
+                    b.Property<byte[]>("Id")
+                        .HasColumnType("binary(16)");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<byte[]>("CreatedBy")
+                        .IsRequired()
+                        .HasColumnType("binary(16)");
+
+                    b.Property<byte[]>("FamilyId")
+                        .IsRequired()
+                        .HasColumnType("binary(16)");
+
+                    b.Property<int>("Kind")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(80)
+                        .HasColumnType("varchar(80)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("FamilyId");
+
+                    b.ToTable("FamilyLists", (string)null);
+                });
+
+            modelBuilder.Entity("NestSlate.Domain.Lists.ListItem", b =>
+                {
+                    b.Property<byte[]>("Id")
+                        .HasColumnType("binary(16)");
+
+                    b.Property<byte[]>("AssigneeId")
+                        .HasColumnType("binary(16)");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<byte[]>("CreatedBy")
+                        .IsRequired()
+                        .HasColumnType("binary(16)");
+
+                    b.Property<bool>("Done")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<DateTime?>("DoneAtUtc")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<byte[]>("ListId")
+                        .IsRequired()
+                        .HasColumnType("binary(16)");
+
+                    b.Property<string>("Text")
+                        .IsRequired()
+                        .HasMaxLength(120)
+                        .HasColumnType("varchar(120)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ListId");
+
+                    b.ToTable("ListItems", (string)null);
+                });
+
+            modelBuilder.Entity("NestSlate.Domain.Messages.FamilyMessage", b =>
+                {
+                    b.Property<byte[]>("Id")
+                        .HasColumnType("binary(16)");
+
+                    b.Property<byte[]>("AuthorId")
+                        .IsRequired()
+                        .HasColumnType("binary(16)");
+
+                    b.Property<DateTime?>("ExpiresAtUtc")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<byte[]>("FamilyId")
+                        .IsRequired()
+                        .HasColumnType("binary(16)");
+
+                    b.Property<DateTime>("PostedAtUtc")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("Text")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("varchar(200)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("FamilyId", "PostedAtUtc");
+
+                    b.ToTable("FamilyMessages", (string)null);
+                });
+
+            modelBuilder.Entity("NestSlate.Domain.Occasions.Occasion", b =>
+                {
+                    b.Property<byte[]>("Id")
+                        .HasColumnType("binary(16)");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<byte[]>("CreatedBy")
+                        .IsRequired()
+                        .HasColumnType("binary(16)");
+
+                    b.Property<int>("Day")
+                        .HasColumnType("int");
+
+                    b.Property<byte[]>("FamilyId")
+                        .IsRequired()
+                        .HasColumnType("binary(16)");
+
+                    b.Property<int>("Kind")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Month")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(80)
+                        .HasColumnType("varchar(80)");
+
+                    b.Property<int?>("Year")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("FamilyId");
+
+                    b.ToTable("Occasions", (string)null);
                 });
 
             modelBuilder.Entity("NestSlate.Domain.Pairing.PairingSession", b =>
@@ -765,6 +913,42 @@ namespace NestSlate.Infrastructure.Persistence.Migrations
                         .OnDelete(DeleteBehavior.Cascade);
                 });
 
+            modelBuilder.Entity("NestSlate.Domain.Lists.FamilyList", b =>
+                {
+                    b.HasOne("NestSlate.Domain.Families.Family", null)
+                        .WithMany()
+                        .HasForeignKey("FamilyId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("NestSlate.Domain.Lists.ListItem", b =>
+                {
+                    b.HasOne("NestSlate.Domain.Lists.FamilyList", null)
+                        .WithMany("Items")
+                        .HasForeignKey("ListId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("NestSlate.Domain.Messages.FamilyMessage", b =>
+                {
+                    b.HasOne("NestSlate.Domain.Families.Family", null)
+                        .WithMany()
+                        .HasForeignKey("FamilyId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("NestSlate.Domain.Occasions.Occasion", b =>
+                {
+                    b.HasOne("NestSlate.Domain.Families.Family", null)
+                        .WithMany()
+                        .HasForeignKey("FamilyId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("NestSlate.Domain.Sources.FamilySource", b =>
                 {
                     b.HasOne("NestSlate.Domain.Families.Family", null)
@@ -777,6 +961,11 @@ namespace NestSlate.Infrastructure.Persistence.Migrations
             modelBuilder.Entity("NestSlate.Domain.Families.Family", b =>
                 {
                     b.Navigation("Members");
+                });
+
+            modelBuilder.Entity("NestSlate.Domain.Lists.FamilyList", b =>
+                {
+                    b.Navigation("Items");
                 });
 #pragma warning restore 612, 618
         }

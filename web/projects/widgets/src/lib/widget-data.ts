@@ -20,6 +20,8 @@ export interface WeatherData {
   hours: { time: string; temperature: number; symbol?: string | null; precipitation?: number | null }[];
   /** The next days. */
   days: { date: string; min: number; max: number; symbol?: string | null }[];
+  /** Today's sunrise and sunset (UTC), or that the sun stays down (`night`) or up (`day`) all day; missing if MET could not tell. */
+  sun?: { rise?: string | null; set?: string | null; polar?: 'day' | 'night' } | null;
 }
 
 /** One calendar event. Timed events have UTC times, all-day events dates (last day inclusive). */

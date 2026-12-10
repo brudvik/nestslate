@@ -3,6 +3,7 @@ import { provideRouter } from '@angular/router';
 import { TranslocoTestingModule } from '@jsverse/transloco';
 import { DashboardsApi } from '../../core/dashboards/dashboards-api';
 import { SourcesApi } from '../../core/sources/sources-api';
+import { ListsApi } from '../../core/family/lists-api';
 import { SessionService } from '../../core/auth/session.service';
 import { StudioPage } from './studio.page';
 
@@ -15,6 +16,7 @@ describe('StudioPage', () => {
       providers: [
         provideRouter([]),
         { provide: SessionService, useValue: { me: () => null, signedIn: () => false, isSiteAdmin: () => false, signOut: vi.fn() } },
+        { provide: ListsApi, useValue: { list: vi.fn(async () => []) } },
         { provide: SourcesApi, useValue: { list: vi.fn(async () => []), status: vi.fn(async () => ({ weatherEnabled: true, transitEnabled: true })) } },
         {
           provide: DashboardsApi,

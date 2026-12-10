@@ -92,6 +92,27 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Studio draws the widgets with real data, exactly as a screen will, also before the board is saved. Boards saved
   in the last day are fetched even before a screen shows them, so the preview fills in.
 
+- Night mode per screen: between two times in the screen's time zone it can dim the board or show only a dim clock,
+  set under Screens in the portal.
+
+- The weather widget shows today's sunrise and sunset (MET Sunrise 3.0), or polar night and midnight sun. The times
+  are fetched once a day per place; without them the weather shows as before.
+
+- Messages: every family member can post short notes in the portal, and a new messages widget shows them on the
+  screens, newest first, until the author or an administrator removes them. A message can be set to hold for a
+  few hours, the rest of the day or until a chosen day and time; after that it shows as passed and is removed a day
+  later.
+
+- Occasions: administrators add birthdays (with the age if a birth year is given) and countdowns under Occasions in
+  the portal, and a new occasions widget shows the next ones on the screens with the days left. A birthday
+  today is celebrated with a soft glow and confetti (still for those who prefer reduced motion).
+
+- Lists: administrators create shopping lists and task lists under Lists; every member adds items, gives tasks to a
+  member and ticks them off in the portal. A shopping widget shows what is left to buy, and a task widget shows each
+  member's progress and next task («Emma 3/5 › Vacuum»). Screens only show lists; they never change them.
+- Studio shows a list picker for shopping and task widgets, and a short note for messages and occasions, instead of
+  the waste source picker.
+
 ### Fixed
 
 - The workers start again: they lacked the Identity store options (passkey table) and a display notifier, so the

@@ -18,7 +18,9 @@ public sealed record PreviewWidgetData(Guid FamilyId, IReadOnlyList<WidgetView> 
 
 /// <summary>Handles <see cref="PreviewWidgetData"/>.</summary>
 /// <param name="db">The write model.</param>
-internal sealed class PreviewWidgetDataHandler(INestSlateDb db) : IQueryHandler<PreviewWidgetData, IReadOnlyDictionary<Guid, WidgetData>>
+/// <param name="people">Members' names, for the family's own widgets.</param>
+/// <param name="clock">The current time.</param>
+internal sealed class PreviewWidgetDataHandler(INestSlateDb db, IPeopleDirectory people, IClock clock) : IQueryHandler<PreviewWidgetData, IReadOnlyDictionary<Guid, WidgetData>>
 {
     /// <inheritdoc />
     public async Task<IReadOnlyDictionary<Guid, WidgetData>> Handle(PreviewWidgetData query, CancellationToken ct)
@@ -28,6 +30,6 @@ internal sealed class PreviewWidgetDataHandler(INestSlateDb db) : IQueryHandler<
         if (widgets.Count > WidgetCatalog.MaxWidgets) throw new DomainException("dashboard.too_many_widgets");
         var placements = widgets.Select(w => w.ToPlacement())
             .Where(w => w.Settings.Length <= WidgetCatalog.MaxSettingsLength).ToList();
-        return await WidgetDataReader.ReadAsync(db, query.FamilyId, placements, ct);
+        return await WidgetDataReader.ReadAsync(db, people, query.FamilyId, placements, clock.UtcNow, ct);
     }
 }

@@ -3,6 +3,9 @@ using NestSlate.Domain.Dashboards;
 using NestSlate.Domain.Devices;
 using NestSlate.Domain.Families;
 using NestSlate.Domain.Invitations;
+using NestSlate.Domain.Lists;
+using NestSlate.Domain.Messages;
+using NestSlate.Domain.Occasions;
 using NestSlate.Domain.Pairing;
 using NestSlate.Domain.Platform;
 using NestSlate.Domain.Sources;
@@ -44,6 +47,18 @@ public interface INestSlateDb
 
     /// <summary>Latest fetched data per key.</summary>
     DbSet<SourceSnapshot> SourceSnapshots { get; }
+
+    /// <summary>Messages to the families' screens.</summary>
+    DbSet<FamilyMessage> FamilyMessages { get; }
+
+    /// <summary>Families' birthdays and countdowns.</summary>
+    DbSet<Occasion> Occasions { get; }
+
+    /// <summary>Families' shopping and task lists.</summary>
+    DbSet<FamilyList> FamilyLists { get; }
+
+    /// <summary>The items on those lists; new items are added here so they are inserted, not updated.</summary>
+    DbSet<ListItem> ListItems { get; }
 
     /// <summary>Saves the unit of work, including outbox messages for raised domain events.</summary>
     /// <param name="ct">Cancels the save.</param>

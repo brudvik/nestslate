@@ -2,6 +2,32 @@
 
 Nyeste først. Hver beslutning har dato, hva som ble bestemt og hvorfor.
 
+## 2026-12-10 – Handlelister og oppgavelister
+
+**Bestemt:** familieadministratorer lager og sletter lister, enten handleliste eller oppgaveliste. Alle medlemmer legger til, krysser av og fjerner ting, og avkryssing skjer bare i portalen. På skjermen er listene bare til å se på, så ingen kan endre dem ved å trykke på en skjerm i gangen. Oppgaver kan gis til ett familiemedlem; de uten noen, og de som tilhører noen som har gått ut av familien, står under «Alle». Handle-widgeten viser det som er igjen. Oppgave-widgeten viser hver person som «Navn 3/5 › neste oppgave», og grønt «Ferdig» når alt er gjort. «Fjern avkryssede» rydder lista etter handling eller ved ny uke. Høyst 200 ting per liste. En widget peker på én liste (`listId`); en liste fra en annen familie, eller av feil type, gir «Velg en liste i Studio».
+
+**Hvorfor:** eieren ønsket at avkryssing skal skje i portalen og at skjermen skal vise fremdrift per familiemedlem.
+
+## 2026-12-10 – Merkedager: bursdager og nedtellinger
+
+**Bestemt:** familieadministratorer legger inn bursdager (dag og måned, fødselsår valgfritt) og nedtellinger (én dato, fra i fjor til ti år fram). Alle medlemmer ser dem. Skjermen regner selv ut neste gang i familiens tidssone, så lista snur ved midnatt uten ny henting. 29. februar vises 28. februar i år som ikke er skuddår. En nedtelling forsvinner når dagen er passert; den slettes ikke. Dag og måned velges fra lister, ikke fra nettleserens datovelger, så skjemaet ser likt ut på alle språk.
+
+**Hvorfor:** fødselsår er personopplysninger om barn, så bare administratorer kan legge dem inn, og det er valgfritt.
+
+## 2026-12-10 – Beskjeder til skjermene
+
+**Bestemt:** alle medlemmer kan legge ut korte beskjeder (høyst 200 tegn) i portalen, under «Beskjeder». En beskjed står til forfatteren eller en familieadministrator fjerner den; den går ikke ut av seg selv. Beskjed-widgeten viser de nyeste (høyst 8), den nyeste størst, med navn og tidspunkt. En flis på én rad viser bare den nyeste. Når en beskjed legges ut eller fjernes, henter alle familiens aktive skjermer tavla på nytt.
+
+**Utløpstid (bestemt samme dag, etter ønske fra eieren):** en beskjed kan gjelde til den fjernes, i 1, 2 eller 4 timer, resten av dagen eller til en valgt dag (de neste 14) og halvtime, høyst ett år fram. Tidene velges i nettleserens egen tid. Når en beskjed ikke gjelder lenger, viser skjermen den dempet og overstreket med «Utløpt» under de andre. Et døgn etter slutt vises den ikke noe sted, og den slettes neste gang noen i familien legger ut en beskjed. Skjermen regner selv ut når en beskjed har gått ut, så det skjer i tide uten ny henting.
+
+**Hvorfor:** beskjeder er familiens lapp på kjøleskapet. Alle skal kunne skrive, men ingen skal kunne fjerne andres beskjeder uten å være administrator.
+
+## 2026-12-10 – Nattmodus per skjerm
+
+**Bestemt:** hver skjerm har en nattinnstilling: *som om dagen*, *demp tavla* eller *bare en dempet klokke*, mellom to tider i skjermens egen tidssone. Natten kan gå over midnatt. Tidene velges i halvtimessteg og skrives alltid med 24 timer. Standard er av (22:00–06:00 er foreslått). Det er skjermen selv som avgjør om det er natt, så den bytter i tide også uten nett. Den dempede klokka flyttes litt nå og da mot innbrenning, akkurat som tavla.
+
+**Hvorfor:** en skjerm som står på døgnet rundt i en gang eller på et soverom, lyser opp rommet og brenner inn.
+
 ## 2026-12-10 – Mindre widgets og ekte data i Studio
 
 **Bestemt:**

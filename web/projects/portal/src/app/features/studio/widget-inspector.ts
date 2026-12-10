@@ -3,6 +3,7 @@ import { FormsModule } from '@angular/forms';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { BOARD_COLUMNS, BOARD_ROWS, BoardWidget, Cells, MIN_SIZE, fits } from 'widgets';
 import { FamilySource } from '../../core/sources/sources-api';
+import { FamilyListView } from '../../core/family/lists-api';
 import { CalendarPicker } from './calendar-picker';
 import { ChosenStop, TransitStop } from './transit-stop';
 import { ChosenPlace, WeatherPlace } from './weather-place';
@@ -28,6 +29,15 @@ export class WidgetInspector {
 
   /** The family's sources, to choose from. */
   readonly sources = input<readonly FamilySource[]>([]);
+
+  /** The family's lists, for shopping and task widgets. */
+  readonly lists = input<readonly FamilyListView[]>([]);
+
+  /** The lists a shopping or task widget can show: those of its kind. */
+  protected readonly listChoices = computed(() => {
+    const kind = this.widget().kind === 'shopping' ? 'Shopping' : 'Tasks';
+    return this.lists().filter((l) => l.kind === kind);
+  });
 
   /** Whether weather is turned on for this installation. */
   readonly weatherEnabled = input(true);

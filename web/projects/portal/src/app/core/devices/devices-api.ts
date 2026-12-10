@@ -44,6 +44,41 @@ export interface ConnectedDevice {
   locale: string | null;
   /** Its own time zone, or `null` for the family's. */
   timeZone: string | null;
+  /** What it does at night, and when. */
+  night: NightSetting;
+}
+
+/** What a display does at night: nothing, a dimmed board, or only a dim clock. */
+export type NightMode = 'Off' | 'Dim' | 'Clock';
+
+/** A display's night setting; times are minutes after midnight in the display's time zone. */
+export interface NightSetting {
+  /** What it does. */
+  mode: NightMode;
+  /** Night starts. */
+  startMinute: number;
+  /** Night ends; earlier than the start when night runs past midnight. */
+  endMinute: number;
+}
+
+/**
+ * A time of day as `HH:mm`, for time inputs.
+ * @param minutes Minutes after midnight.
+ * @returns The time.
+ */
+export function clockTime(minutes: number): string {
+  return `${String(Math.floor(minutes / 60)).padStart(2, '0')}:${String(minutes % 60).padStart(2, '0')}`;
+}
+
+/**
+ * Minutes after midnight from a time input's `HH:mm`.
+ * @param time The time.
+ * @returns The minutes, or `null` when not a time.
+ */
+export function minutesOf(time: string): number | null {
+  const m = /^(\d{1,2}):(\d{2})$/.exec(time);
+  if (!m || Number(m[1]) > 23 || Number(m[2]) > 59) return null;
+  return Number(m[1]) * 60 + Number(m[2]);
 }
 
 /** Typed calls for NestSlate Connect: approving displays and a family's display list. */
@@ -66,6 +101,10 @@ export class DevicesApi {
   /** Renames a display and sets its own language and time zone (`null` for the family's). */
   configure = (familyId: string, deviceId: string, settings: { name: string; locale: string | null; timeZone: string | null }): Promise<void> =>
     firstValueFrom(this.http.put<void>(`/api/families/${familyId}/devices/${deviceId}`, settings));
+
+  /** Sets what a display does at night, and when. */
+  setNight = (familyId: string, deviceId: string, night: NightSetting): Promise<void> =>
+    firstValueFrom(this.http.put<void>(`/api/families/${familyId}/devices/${deviceId}/night`, night));
 
   /** Disconnects a display at once. */
   revoke = (familyId: string, deviceId: string): Promise<void> =>

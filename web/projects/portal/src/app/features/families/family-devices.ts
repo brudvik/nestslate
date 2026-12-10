@@ -114,7 +114,8 @@ export class FamilyDevices implements OnInit {
     this.busy.set(true);
     this.error.set(null);
     try {
-      await this.api.configure(this.context.id(), device.id, settings);
+      await this.api.configure(this.context.id(), device.id, { name: settings.name, locale: settings.locale, timeZone: settings.timeZone });
+      await this.api.setNight(this.context.id(), device.id, settings.night);
       await this.load();
     } catch (e) {
       this.error.set(errorKey(e));

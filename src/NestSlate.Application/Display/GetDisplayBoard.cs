@@ -19,7 +19,9 @@ public sealed record GetDisplayBoard(string? Token) : IQuery<DisplayBoard?>;
 
 /// <summary>Handles <see cref="GetDisplayBoard"/>.</summary>
 /// <param name="db">The write model.</param>
-internal sealed class GetDisplayBoardHandler(INestSlateDb db) : IQueryHandler<GetDisplayBoard, DisplayBoard?>
+/// <param name="people">Members' names, for the family's own widgets.</param>
+/// <param name="clock">The current time.</param>
+internal sealed class GetDisplayBoardHandler(INestSlateDb db, IPeopleDirectory people, IClock clock) : IQueryHandler<GetDisplayBoard, DisplayBoard?>
 {
     /// <inheritdoc />
     /// <exception cref="AccessDeniedException">The token is not an active device.</exception>
@@ -32,7 +34,7 @@ internal sealed class GetDisplayBoardHandler(INestSlateDb db) : IQueryHandler<Ge
         if (device.DashboardId is not { } dashboardId) return null;
         var board = await db.Dashboards.AsNoTracking().SingleOrDefaultAsync(b => b.Id == dashboardId && b.FamilyId == device.FamilyId, ct);
         if (board is null) return null;
-        var data = await WidgetDataReader.ReadAsync(db, device.FamilyId, board.Widgets, ct);
+        var data = await WidgetDataReader.ReadAsync(db, people, device.FamilyId, board.Widgets, clock.UtcNow, ct);
         return new DisplayBoard(board.Id, board.Name, board.UpdatedAtUtc, board.Widgets.Select(WidgetView.From).ToList(), data);
     }
 }

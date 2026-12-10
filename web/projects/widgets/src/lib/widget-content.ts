@@ -7,6 +7,11 @@ import { PowerWidget } from './power-widget';
 import { TransitWidget } from './transit-widget';
 import { WasteWidget } from './waste-widget';
 import { WeatherWidget } from './weather-widget';
+import { MessagesWidget } from './messages-widget';
+import { OccasionsWidget } from './occasions-widget';
+import { ShoppingWidget } from './shopping-widget';
+import { TasksWidget } from './tasks-widget';
+import { MessagesData, OccasionsData, ShoppingData, TasksData } from './family-data';
 import { CalendarData, PowerData, TransitData, WasteData, WeatherData, WidgetData, statusKey } from './widget-data';
 
 /**
@@ -16,7 +21,7 @@ import { CalendarData, PowerData, TransitData, WasteData, WeatherData, WidgetDat
  */
 @Component({
   selector: 'nsw-widget-content',
-  imports: [TranslocoDirective, ClockWidget, WeatherWidget, CalendarWidget, WasteWidget, PowerWidget, TransitWidget],
+  imports: [TranslocoDirective, ClockWidget, WeatherWidget, CalendarWidget, WasteWidget, PowerWidget, TransitWidget, MessagesWidget, OccasionsWidget, ShoppingWidget, TasksWidget],
   template: `
     <ng-container *transloco="let t">
       @let d = data();
@@ -37,6 +42,18 @@ import { CalendarData, PowerData, TransitData, WasteData, WeatherData, WidgetDat
         @case ('power') {
           <nsw-power-widget [data]="asPower(d)" [includeVat]="w().settings['includeVat'] !== false" [width]="w().width" [height]="w().height"
             [timeZone]="timeZone()" [locale]="locale()" />
+        }
+        @case ('messages') {
+          <nsw-messages-widget [data]="asMessages(d)" [height]="w().height" [timeZone]="timeZone()" [locale]="locale()" />
+        }
+        @case ('occasions') {
+          <nsw-occasions-widget [data]="asOccasions(d)" [height]="w().height" [timeZone]="timeZone()" [locale]="locale()" />
+        }
+        @case ('shopping') {
+          <nsw-shopping-widget [data]="asShopping(d)" [width]="w().width" [height]="w().height" />
+        }
+        @case ('tasks') {
+          <nsw-tasks-widget [data]="asTasks(d)" [height]="w().height" />
         }
         @case ('transit') {
           <nsw-transit-widget [data]="asTransit(d)" [width]="w().width" [height]="w().height" [timeZone]="timeZone()" [locale]="locale()" />
@@ -114,6 +131,42 @@ export class WidgetContent {
    */
   protected asTransit(d: WidgetData | undefined): TransitData {
     return d?.data as TransitData;
+  }
+
+  /**
+   * Messages, typed for the template.
+   * @param d The widget's data.
+   * @returns The messages.
+   */
+  protected asMessages(d: WidgetData | undefined): MessagesData {
+    return d?.data as MessagesData;
+  }
+
+  /**
+   * Occasions, typed for the template.
+   * @param d The widget's data.
+   * @returns The birthdays and countdowns.
+   */
+  protected asOccasions(d: WidgetData | undefined): OccasionsData {
+    return d?.data as OccasionsData;
+  }
+
+  /**
+   * A shopping list, typed for the template.
+   * @param d The widget's data.
+   * @returns What is left.
+   */
+  protected asShopping(d: WidgetData | undefined): ShoppingData {
+    return d?.data as ShoppingData;
+  }
+
+  /**
+   * A task list, typed for the template.
+   * @param d The widget's data.
+   * @returns Each member's progress.
+   */
+  protected asTasks(d: WidgetData | undefined): TasksData {
+    return d?.data as TasksData;
   }
 
   /**

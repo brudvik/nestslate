@@ -32,6 +32,8 @@ export interface DisplayStatus {
   locale?: string | null;
   /** The family's time zone, once paired. */
   timeZone?: string | null;
+  /** What the display does at night, and when (minutes after midnight in its time zone), once paired. */
+  night?: { mode: 'Off' | 'Dim' | 'Clock'; startMinute: number; endMinute: number } | null;
 }
 
 /** The board a paired display draws. */

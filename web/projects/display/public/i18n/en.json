@@ -42,7 +42,8 @@
       "source_invalid_ics": "The link is not a calendar NestSlate can read.",
       "weather_refused": "MET refused the request. Check the contact in Admin.",
       "transit_off": "Transit is not set up. The site administrator must enter a client name for Entur.",
-      "transit_refused": "Entur refused the request. Check the client name in Admin."
+      "transit_refused": "Entur refused the request. Check the client name in Admin.",
+      "no_list": "Choose a list in Studio."
     },
     "symbol": {
       "thunder": "Thunder",
@@ -81,6 +82,25 @@
       "late": "late",
       "credit": "Real time from Entur"
     },
-    "weatherCreditShort": "MET Norway"
+    "weatherCreditShort": "MET Norway",
+    "sunrise": "Sunrise",
+    "sunset": "Sunset",
+    "polarNight": "Polar night",
+    "midnightSun": "Midnight sun",
+    "messages": "Messages",
+    "noMessages": "No messages right now.",
+    "occasions": "Occasions",
+    "noOccasions": "No occasions added.",
+    "turns": "{{ name }} turns {{ age }}",
+    "dayLeft": "day left",
+    "daysLeft": "days left",
+    "messagePassed": "Passed",
+    "shopping": "Shopping list",
+    "tasks": "Tasks",
+    "itemsLeft": "{{ count }} left",
+    "allBought": "Everything is bought.",
+    "noTasks": "No tasks.",
+    "anyone": "Anyone",
+    "allDone": "Done ✓"
   }
 }

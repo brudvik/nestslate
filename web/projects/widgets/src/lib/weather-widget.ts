@@ -17,6 +17,24 @@ import { weatherSymbol } from './weather-symbol';
       <div class="now">
         <span class="icon" aria-hidden="true">{{ symbol(w.now.symbol).icon }}</span>
         <span class="temp" [class.cold]="w.now.temperature < 0">{{ round(w.now.temperature) }}°</span>
+        @if (w.sun && width() >= 4 && height() >= 2) {
+          <span class="sun">
+            @if (w.sun.polar) {
+              {{ (w.sun.polar === 'night' ? 'widgets.polarNight' : 'widgets.midnightSun') | transloco }}
+            } @else {
+              @if (w.sun.rise) {
+                <span class="sunpart" [attr.aria-label]="('widgets.sunrise' | transloco) + ' ' + clock(w.sun.rise)">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19h18M6.5 19a5.5 5.5 0 0 1 11 0M12 3v7M9 6l3-3 3 3" /></svg>{{ clock(w.sun.rise) }}
+                </span>
+              }
+              @if (w.sun.set) {
+                <span class="sunpart" [attr.aria-label]="('widgets.sunset' | transloco) + ' ' + clock(w.sun.set)">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19h18M6.5 19a5.5 5.5 0 0 1 11 0M12 3v7M9 7l3 3 3-3" /></svg>{{ clock(w.sun.set) }}
+                </span>
+              }
+            }
+          </span>
+        }
         <span class="words">
           {{ symbol(w.now.symbol).key | transloco }}
           @if (placeName()) { <span class="place">· {{ placeName() }}</span> }
@@ -48,6 +66,10 @@ import { weatherSymbol } from './weather-symbol';
     .icon { font-size: min(22cqw, 40cqh); line-height: 1; }
     .temp { font-size: min(22cqw, 40cqh); font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
     .cold { color: var(--ns-calendar); }
+    .sun { margin-left: auto; align-self: flex-start; display: flex; gap: 0.8em; font-size: 0.8em; font-variant-numeric: tabular-nums;
+      color: color-mix(in srgb, var(--ns-dark-text) 75%, transparent); }
+    .sunpart { display: inline-flex; align-items: center; gap: 0.3em; }
+    .sun svg { width: 1.3em; height: 1.3em; fill: none; stroke: var(--ns-weather); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
     .words { flex-basis: 100%; color: color-mix(in srgb, var(--ns-dark-text) 78%, transparent); }
     .place { opacity: 0.8; }
     ol { list-style: none; margin: 0; padding: 0; display: flex; gap: 0.5em; }
@@ -95,6 +117,9 @@ export class WeatherWidget {
   private readonly hourFormat = computed(() =>
     new Intl.DateTimeFormat(localeTag(this.locale()), { hour: '2-digit', timeZone: this.timeZone() ?? undefined }));
 
+  private readonly clockFormat = computed(() =>
+    new Intl.DateTimeFormat(localeTag(this.locale()), { hour: '2-digit', minute: '2-digit', timeZone: this.timeZone() ?? undefined }));
+
   private readonly dayFormat = computed(() =>
     new Intl.DateTimeFormat(localeTag(this.locale()), { weekday: 'short', timeZone: 'UTC' }));
 
@@ -117,6 +142,15 @@ export class WeatherWidget {
    */
   protected hour(time: string): string {
     return this.hourFormat().format(new Date(time));
+  }
+
+  /**
+   * A time of day, such as sunrise.
+   * @param time UTC time.
+   * @returns For example «09:05».
+   */
+  protected clock(time: string): string {
+    return this.clockFormat().format(new Date(time));
   }
 
   /**
