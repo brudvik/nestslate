@@ -59,7 +59,7 @@ import { WidgetTile } from './widget-tile';
     .grid { height: 100%; display: grid; gap: 1.2vmin; grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
       grid-template-rows: repeat(var(--rows), minmax(0, 1fr)); }
     nsw-widget-tile { min-height: 0; min-width: 0; }
-    .waiting { margin: 0; color: color-mix(in srgb, var(--ns-dark-text) 60%, transparent); }
+    .waiting { margin: auto; text-align: center; font-size: 0.85em; color: color-mix(in srgb, var(--ns-dark-text) 50%, transparent); }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

@@ -285,7 +285,7 @@
   },
   "widgets": {
     "clock": "Klokke",
-    "weather": "Vær · Yr",
+    "weather": "Vær",
     "calendar": "Kalender",
     "waste": "Tømming",
     "waiting": "Venter på data …",
@@ -324,7 +324,7 @@
       "unknown": "Ukjent vær"
     },
     "power": "Strømpris",
-    "transit": "Avganger · Entur",
+    "transit": "Avganger",
     "powerInfo": {
       "unit": "øre/kWh",
       "cheap": "Billig akkurat nå",

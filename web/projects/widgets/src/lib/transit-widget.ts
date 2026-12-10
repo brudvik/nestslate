@@ -50,10 +50,12 @@ interface Row {
   `,
   styles: `
     :host { display: flex; flex-direction: column; height: 100%; overflow: hidden; }
-    h4 { margin: 0 0 0.4em; font-size: 0.8em; color: color-mix(in srgb, var(--ns-dark-text) 70%, transparent); }
-    ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.3em; }
+    h4 { margin: 0 0 0.35em; font-size: 0.85em; font-weight: 700; }
+    ul { flex: 1; min-height: 0; overflow: hidden; list-style: none; margin: 0; padding: 0; display: grid; align-content: start; }
+    li { padding: 0.28em 0; }
+    li + li { border-top: 1px solid color-mix(in srgb, var(--ns-dark-text) 7%, transparent); }
     li { display: grid; grid-template-columns: auto 1fr auto; gap: 0.5em; align-items: center; }
-    .line { min-width: 2.2em; padding: 0.1em 0.35em; border-radius: 4px; text-align: center; font-weight: 800;
+    .line { min-width: 2.4em; padding: 0.12em 0.4em; border-radius: 0.35em; text-align: center; font-weight: 800;
       background: var(--ns-indigo); color: var(--ns-white); }
     .to { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .when { font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
@@ -61,7 +63,7 @@ interface Row {
     .late { color: var(--ns-orange); opacity: 1; }
     .cancelled .to, .cancelled .line { text-decoration: line-through; opacity: 0.6; }
     .empty { margin: 0; opacity: 0.7; }
-    .credit { margin-top: auto; font-size: 0.6em; opacity: 0.6; }
+    .credit { margin-top: auto; padding-top: 0.5em; font-size: 0.55em; opacity: 0.45; }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -91,7 +93,7 @@ export class TransitWidget {
     const now = this.now().getTime();
     return this.data().departures
       .filter((d) => Date.parse(d.expected) > now - 30_000)
-      .slice(0, Math.max(3, this.height() * 2 - 1))
+      .slice(0, Math.max(3, this.height() * 2 - 2))
       .map((d) => {
         const minutes = Math.max(0, Math.floor((Date.parse(d.expected) - now) / 60_000));
         return {

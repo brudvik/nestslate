@@ -20,7 +20,7 @@
   },
   "widgets": {
     "clock": "Clock",
-    "weather": "Weather · Yr",
+    "weather": "Weather",
     "calendar": "Calendar",
     "waste": "Waste collection",
     "waiting": "Waiting for data …",
@@ -59,7 +59,7 @@
       "unknown": "Unknown weather"
     },
     "power": "Power price",
-    "transit": "Departures · Entur",
+    "transit": "Departures",
     "powerInfo": {
       "unit": "øre/kWh",
       "cheap": "Cheap right now",

@@ -55,7 +55,7 @@ import { weatherSymbol } from './weather-symbol';
     .days { flex-direction: column; gap: 0.25em; }
     .days li { display: grid; grid-template-columns: 1fr auto auto; gap: 0.6em; align-items: center; }
     .label { color: color-mix(in srgb, var(--ns-dark-text) 65%, transparent); text-transform: capitalize; }
-    .credit { margin-top: auto; font-size: 0.65em; opacity: 0.6; }
+    .credit { margin-top: auto; padding-top: 0.5em; font-size: 0.55em; opacity: 0.45; }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

@@ -30,7 +30,10 @@ interface Day {
       </ul>
     }
     @if (days().length === 0) {
-      <p class="empty">{{ 'widgets.noEvents' | transloco }}</p>
+      <div class="empty">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3" /><path d="M3.5 10h17M8 3v4M16 3v4" /></svg>
+        <p>{{ 'widgets.noEvents' | transloco }}</p>
+      </div>
     }
     @for (day of days(); track day.date) {
       <section>
@@ -51,16 +54,21 @@ interface Day {
     }
   `,
   styles: `
-    :host { display: block; height: 100%; overflow: hidden; }
-    section + section { margin-top: 0.5em; }
-    h4 { margin: 0 0 0.2em; font-size: 0.8em; text-transform: capitalize; color: var(--ns-calendar); }
+    :host { display: flex; flex-direction: column; height: 100%; overflow: hidden; }
+    section + section { margin-top: 0.6em; }
+    h4 { display: flex; align-items: center; gap: 0.6em; margin: 0 0 0.3em; font-size: 0.66em; font-weight: 800;
+      letter-spacing: 0.08em; text-transform: uppercase; color: var(--ns-calendar); }
+    h4::after { content: ''; flex: 1; height: 1px; background: color-mix(in srgb, var(--ns-dark-text) 9%, transparent); }
     ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.2em; }
     li { display: grid; grid-template-columns: 4.2em 1fr; column-gap: 0.5em; }
     :host(.combined) li { grid-template-columns: 5em 1fr; }
     .time { font-variant-numeric: tabular-nums; color: color-mix(in srgb, var(--ns-dark-text) 70%, transparent); }
-    .title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
     .where { grid-column: 2; font-size: 0.75em; opacity: 0.7; }
-    .empty { margin: 0; opacity: 0.7; }
+    .empty { flex: 1; display: grid; place-content: center; justify-items: center; gap: 0.5em; text-align: center;
+      color: color-mix(in srgb, var(--ns-dark-text) 55%, transparent); }
+    .empty p { margin: 0; max-width: 16em; font-size: 0.85em; }
+    .empty svg { width: 2.2em; height: 2.2em; fill: none; stroke: var(--ns-calendar); stroke-width: 1.5; stroke-linecap: round; opacity: 0.75; }
     .legend { display: flex; flex-wrap: wrap; gap: 0.2em 0.9em; margin-bottom: 0.45em; font-size: 0.72em;
       color: color-mix(in srgb, var(--ns-dark-text) 80%, transparent); }
     .legend li { display: flex; align-items: center; gap: 0.35em; }

@@ -57,17 +57,19 @@ interface Bar {
     :host { display: block; height: 100%; container-type: size; }
     .power { height: 100%; display: flex; flex-direction: column; gap: 0.4em; }
     .now { display: flex; align-items: baseline; gap: 0.3em; flex-wrap: wrap; }
-    .price { font-size: min(20cqw, 34cqh); font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+    .price { font-size: min(18cqw, 30cqh); font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
     .unit { color: color-mix(in srgb, var(--ns-dark-text) 70%, transparent); }
-    .level { flex-basis: 100%; color: color-mix(in srgb, var(--ns-dark-text) 80%, transparent); }
-    .bars { flex: 1; min-height: 2.5em; list-style: none; margin: 0; padding: 0 0 1.1em; display: flex; align-items: flex-end; gap: 2px; }
+    .level { margin-left: 0.4em; padding: 0.1em 0.55em; border-radius: 999px; font-size: 0.7em;
+      background: color-mix(in srgb, var(--ns-coral) 16%, transparent); color: color-mix(in srgb, var(--ns-dark-text) 72%, transparent); }
+    .bars { flex: 1; min-height: 2.2em; list-style: none; margin: 0; padding: 0 0 1.1em; display: flex; align-items: flex-end; gap: 2px; }
     .bars li { position: relative; flex: 1; height: 100%; display: flex; align-items: flex-end; }
-    .bar { width: 100%; min-height: 2px; border-radius: 4px 4px 0 0; background: color-mix(in srgb, var(--ns-coral) 45%, transparent); }
-    .current .bar { background: var(--ns-coral); }
+    .bar { width: 100%; min-height: 2px; border-radius: 0.2em 0.2em 0.06em 0.06em; background: color-mix(in srgb, var(--ns-coral) 30%, transparent); }
+    .current .bar { background: var(--ns-coral); box-shadow: 0 0 0.8em color-mix(in srgb, var(--ns-coral) 50%, transparent); }
+    .current .hour { color: var(--ns-dark-text); font-weight: 700; }
     .hour { position: absolute; top: 100%; left: 0; font-size: 0.6em; color: color-mix(in srgb, var(--ns-dark-text) 60%, transparent);
       font-variant-numeric: tabular-nums; }
     .low { margin: 0; font-size: 0.8em; }
-    .credit { font-size: 0.6em; opacity: 0.6; }
+    .credit { margin-top: auto; padding-top: 0.5em; font-size: 0.55em; opacity: 0.45; }
     .empty { margin: 0; opacity: 0.7; }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -102,6 +102,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - Dates and numbers in the portal and on the screens follow the chosen language: Norwegian `10.12.2026, 16:36`, true
   minus signs and spaced thousands, instead of US formats.
+- The screen looks more finished: softly lit tiles with a glow and marker in each widget's colour, small uppercase
+  headings without provider names (the credit line names Yr and Entur), a faint glow behind the board, day headings
+  with a rule and an icon when the calendar is empty, row lines between departures and a clearer current hour for
+  power. Credit lines now always sit inside their tile.
 - Drop-down lists draw their own chevron in the theme's colours, with room from the edge, instead of the browser's
   arrow.
 
