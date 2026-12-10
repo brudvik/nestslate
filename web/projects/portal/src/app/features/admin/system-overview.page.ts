@@ -4,8 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { SystemApi, SystemOverview } from '../../core/admin/system-api';
 import { errorKey } from '../../core/http/api-error';
-import { TopBar } from '../../shared/top-bar';
-import { AdminTabs } from './admin-tabs';
+import { PageHeader } from '../../shared/page-header';
 
 /**
  * NestSlate Admin › Overview: version, database and usage in numbers. When a new version needs new tables, the site
@@ -13,7 +12,7 @@ import { AdminTabs } from './admin-tabs';
  */
 @Component({
   selector: 'ns-system-overview-page',
-  imports: [DatePipe, FormsModule, TranslocoDirective, TopBar, AdminTabs],
+  imports: [DatePipe, FormsModule, TranslocoDirective, PageHeader],
   templateUrl: './system-overview.page.html',
   styleUrl: './system-overview.page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

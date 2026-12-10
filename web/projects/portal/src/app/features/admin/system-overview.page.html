@@ -1,7 +1,6 @@
-<ns-top-bar />
-<main class="page" *transloco="let t">
-  <h1>{{ t('admin.title') }}</h1>
-  <ns-admin-tabs />
+<section class="ns-view" *transloco="let t">
+  <ns-page-header [heading]="t('admin.overview')" [context]="t('admin.title')" />
+  <div class="ns-view-body body">
 
   @if (overview(); as o) {
     @if (o.database.pending.length) {
@@ -29,18 +28,27 @@
       </section>
     }
 
+    @if (o.counts; as c) {
+      <ul class="stats" [attr.aria-label]="t('system.usage')">
+        <li><span class="value">{{ o.users }}</span><span class="name">{{ t('system.users') }}</span></li>
+        <li><span class="value">{{ c.families }}</span><span class="name">{{ t('system.families') }}</span></li>
+        <li><span class="value">{{ c.displaysOnline }}<small> / {{ c.displays }}</small></span><span class="name">{{ t('system.displaysOnline') }}</span></li>
+        <li><span class="value">{{ c.boards }}</span><span class="name">{{ t('system.boards') }}</span></li>
+      </ul>
+    }
+
     <div class="grid">
-      <section class="card">
-        <h2>{{ t('system.installation') }}</h2>
-        <dl>
+      <section class="ns-panel">
+        <header class="ns-panel-head"><h2>{{ t('system.installation') }}</h2></header>
+        <dl class="ns-panel-body">
           <dt>{{ t('system.version') }}</dt><dd>{{ o.version }}</dd>
           <dt>{{ t('system.runtime') }}</dt><dd>{{ o.runtime }}</dd>
           <dt>{{ t('system.started') }}</dt><dd>{{ o.startedAtUtc | date: 'short' }}</dd>
         </dl>
       </section>
-      <section class="card">
-        <h2>{{ t('system.database') }}</h2>
-        <dl>
+      <section class="ns-panel">
+        <header class="ns-panel-head"><h2>{{ t('system.database') }}</h2></header>
+        <dl class="ns-panel-body">
           <dt>{{ t('system.server') }}</dt><dd>MySQL {{ o.database.version }}</dd>
           <dt>{{ t('system.target') }}</dt><dd><code>{{ o.database.target }}</code></dd>
           <dt>{{ t('system.settings') }}</dt><dd>{{ t(o.database.fromConfiguration ? 'system.fromConfiguration' : 'system.fromSetup') }}</dd>
@@ -49,18 +57,9 @@
         </dl>
       </section>
       @if (o.counts; as c) {
-        <section class="card">
-          <h2>{{ t('system.usage') }}</h2>
-          <dl>
-            <dt>{{ t('system.users') }}</dt><dd>{{ o.users }}</dd>
-            <dt>{{ t('system.families') }}</dt><dd>{{ c.families }}</dd>
-            <dt>{{ t('system.displays') }}</dt><dd>{{ t('system.displaysValue', { total: c.displays, online: c.displaysOnline }) }}</dd>
-            <dt>{{ t('system.boards') }}</dt><dd>{{ c.boards }}</dd>
-          </dl>
-        </section>
-        <section class="card">
-          <h2>{{ t('system.services') }}</h2>
-          <dl>
+        <section class="ns-panel">
+          <header class="ns-panel-head"><h2>{{ t('system.services') }}</h2></header>
+          <dl class="ns-panel-body">
             <dt>{{ t('system.email') }}</dt>
             <dd [class.ok]="c.emailConfigured">{{ t(c.emailConfigured ? 'system.on' : 'system.emailOff') }}</dd>
             <dt>{{ t('system.weather') }}</dt>
@@ -83,4 +82,5 @@
   @if (error(); as key) {
     <p class="ns-error" role="alert">{{ t(key) }}</p>
   }
-</main>
+  </div>
+</section>

@@ -5,7 +5,7 @@ import { Router, RouterLink } from '@angular/router';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { DevicesApi, PairingRequest } from '../../core/devices/devices-api';
 import { errorKey } from '../../core/http/api-error';
-import { TopBar } from '../../shared/top-bar';
+import { PageHeader } from '../../shared/page-header';
 
 /**
  * Connects a display (`/connect` and `/connect/:code`): the QR code opens this page with the code; it can also be
@@ -14,7 +14,7 @@ import { TopBar } from '../../shared/top-bar';
  */
 @Component({
   selector: 'ns-connect-page',
-  imports: [DatePipe, FormsModule, RouterLink, TranslocoDirective, TopBar],
+  imports: [DatePipe, FormsModule, RouterLink, TranslocoDirective, PageHeader],
   templateUrl: './connect.page.html',
   styleUrl: './connect.page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

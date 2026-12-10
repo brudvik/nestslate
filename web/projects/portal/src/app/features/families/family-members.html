@@ -1,0 +1,57 @@
+<section class="ns-view" *transloco="let t">
+  @if (context.family(); as f) {
+    <ns-page-header [heading]="t('nav.members')" [context]="f.name" />
+    <div class="ns-view-body">
+      <div [class.ns-split]="context.isAdmin()" class="fill">
+        <section class="ns-panel">
+          <header class="ns-panel-head"><h2>{{ t('family.members', { count: f.members.length }) }}</h2></header>
+          <div class="list">
+            <ul class="ns-rows">
+              @for (m of f.members; track m.userId) {
+                <li>
+                  <span class="ns-row-text">
+                    <strong>{{ m.displayName }}@if (m.userId === myId()) { <small class="you"> · {{ t('family.you') }}</small> }</strong>
+                    <small>{{ m.email }} · {{ t(m.role === 'Admin' ? 'family.roleAdmin' : 'family.roleMember') }}</small>
+                  </span>
+                  <span class="ns-row-actions">
+                    @if (context.isAdmin() && m.userId !== myId()) {
+                      <button class="ns-button secondary small" type="button" [disabled]="busy()"
+                        (click)="changeRole(m, m.role === 'Admin' ? 'Member' : 'Admin')">
+                        {{ t(m.role === 'Admin' ? 'family.makeMember' : 'family.makeAdmin') }}
+                      </button>
+                      <button class="ns-button danger small" type="button" [disabled]="busy()" (click)="remove(m)">{{ t('family.remove') }}</button>
+                    }
+                    @if (m.userId === myId()) {
+                      <button class="ns-button ghost small" type="button" [disabled]="busy()" (click)="remove(m)">{{ t('family.leave') }}</button>
+                    }
+                  </span>
+                </li>
+              }
+            </ul>
+            @if (context.isAdmin() && f.invitations.length) {
+              <h3 class="sub">{{ t('family.openInvitations') }}</h3>
+              <ul class="ns-rows">
+                @for (i of f.invitations; track i.id) {
+                  <li>
+                    <span class="ns-row-text">
+                      <strong>{{ i.email || t('family.linkInvitation') }}</strong>
+                      <small>{{ t(i.role === 'Admin' ? 'family.roleAdmin' : 'family.roleMember') }} ·
+                        {{ t('family.expires', { date: (i.expiresAtUtc | date: 'mediumDate') }) }}</small>
+                    </span>
+                    <button class="ns-button ghost small" type="button" [disabled]="busy()" (click)="revoke(i.id)">{{ t('family.revoke') }}</button>
+                  </li>
+                }
+              </ul>
+            }
+          </div>
+          @if (error(); as key) {
+            <p class="ns-error inline" role="alert">{{ t(key) }}</p>
+          }
+        </section>
+        @if (context.isAdmin()) {
+          <ns-invite-member [familyId]="f.id" (invited)="context.reload()" />
+        }
+      </div>
+    </div>
+  }
+</section>

@@ -1,14 +1,10 @@
-<ns-top-bar />
-<main class="page" *transloco="let t">
-  <h1>{{ t('admin.title') }}</h1>
-  <ns-admin-tabs />
-  <h2>{{ t('email.title') }}</h2>
-  <p class="lead">{{ t('email.lead') }}</p>
-  @if (!configured()) {
-    <p class="status">{{ t('email.notConfigured') }}</p>
-  }
-
-  <form class="card" (ngSubmit)="save()">
+<section class="ns-view" *transloco="let t">
+  <ns-page-header [heading]="t('admin.email')" [context]="t('admin.title')" />
+  <div class="ns-view-body">
+  <div class="ns-split">
+  <form class="ns-panel" (ngSubmit)="save()">
+    <header class="ns-panel-head"><h2>{{ t('email.title') }}</h2></header>
+    <div class="ns-panel-body ns-form">
     <div class="row">
       <div class="grow">
         <label for="email-host">{{ t('email.host') }}</label>
@@ -20,7 +16,7 @@
           [ngModel]="model().port" (ngModelChange)="set('port', +$event)" />
       </div>
     </div>
-    <div>
+      <div>
       <label for="email-security">{{ t('email.security') }}</label>
       <select id="email-security" name="security" [ngModel]="model().security" (ngModelChange)="set('security', $event)">
         <option value="StartTls">{{ t('email.securityStartTls') }}</option>
@@ -28,7 +24,7 @@
         <option value="None">{{ t('email.securityNone') }}</option>
       </select>
     </div>
-    <div class="row">
+      <div class="row">
       <div class="grow">
         <label for="email-user">{{ t('email.userName') }}</label>
         <input id="email-user" name="userName" autocomplete="off" [ngModel]="model().userName" (ngModelChange)="set('userName', $event)" />
@@ -43,7 +39,7 @@
         }
       </div>
     </div>
-    <div class="row">
+      <div class="row">
       <div class="grow">
         <label for="email-from">{{ t('email.fromAddress') }}</label>
         <input id="email-from" name="fromAddress" type="email" required [ngModel]="model().fromAddress" (ngModelChange)="set('fromAddress', $event)" />
@@ -54,18 +50,25 @@
       </div>
     </div>
 
-    @if (error(); as key) {
-      <p class="ns-error" role="alert">{{ t(key) }}</p>
-    }
-    @if (notice(); as key) {
-      <p class="notice" role="status">{{ t(key) }}</p>
-    }
-
-    <div class="buttons">
-      <button class="ns-button" type="submit" [disabled]="busy()">{{ t('email.save') }}</button>
-      <button class="ns-button secondary" type="button" [disabled]="busy() || !configured()" (click)="test()">
-        {{ t('email.test') }}
-      </button>
     </div>
+    <footer class="ns-panel-foot">
+      <button class="ns-button" type="submit" [disabled]="busy()">{{ t('email.save') }}</button>
+      <button class="ns-button secondary" type="button" [disabled]="busy() || !configured()" (click)="test()">{{ t('email.test') }}</button>
+      @if (error(); as key) {
+        <p class="ns-error" role="alert">{{ t(key) }}</p>
+      }
+      @if (notice(); as key) {
+        <p class="notice" role="status">{{ t(key) }}</p>
+      }
+    </footer>
   </form>
-</main>
+  <section class="ns-panel">
+    <header class="ns-panel-head"><h2>{{ t('email.aboutTitle') }}</h2></header>
+    <div class="ns-panel-body">
+      <p class="status" [class.on]="configured()">{{ t(configured() ? 'email.configured' : 'email.notConfigured') }}</p>
+      <p class="ns-muted">{{ t('email.lead') }}</p>
+    </div>
+  </section>
+  </div>
+  </div>
+</section>

@@ -57,9 +57,6 @@
   },
   "home": {
     "welcome": "Velkommen, {{name}}",
-    "lead": "Familiene dine står under. NestSlate Studio, der dere bygger familietavla og kobler til skjermer, kommer snart.",
-    "siteAdminLead": "Du er siteadministrator. Inviter familieadministratorer og sett opp plattformen i NestSlate Admin.",
-    "admin": "NestSlate Admin",
     "signOut": "Logg ut"
   },
   "passkeys": {
@@ -73,7 +70,6 @@
   },
   "admin": {
     "title": "NestSlate Admin",
-    "back": "Tilbake",
     "familyAdmins": "Familieadministratorer",
     "email": "E-post",
     "sources": "Kilder",
@@ -98,7 +94,9 @@
     "saved": "Lagret.",
     "test": "Send test-e-post til meg",
     "testSent": "Test-e-post er sendt. Sjekk innboksen.",
-    "notConfigured": "Ingen e-postserver er satt opp. NestSlate sender ikke e-post."
+    "notConfigured": "Ingen e-postserver er satt opp. NestSlate sender ikke e-post.",
+    "aboutTitle": "Om e-post",
+    "configured": "E-postserveren er satt opp."
   },
   "errors": {
     "generic": "Noe gikk galt. Prøv igjen.",
@@ -185,12 +183,12 @@
   },
   "families": {
     "title": "Familiene dine",
-    "summary": "{{ count }} medlemmer",
     "none": "Du er ikke med i noen familie ennå. Be en familieadministrator om en invitasjon.",
-    "noneAdmin": "Du har ingen familier ennå. Opprett den første under.",
     "newName": "Ny familie",
     "newPlaceholder": "For eksempel «Familien Berg»",
-    "create": "Opprett familie"
+    "create": "Opprett familie",
+    "newTitle": "Opprett en familie",
+    "newLead": "En familie samler tavler, skjermer og kilder. Du blir administrator og kan invitere resten etterpå."
   },
   "family": {
     "members": "Medlemmer ({{ count }})",
@@ -270,18 +268,19 @@
     "lastSeen": "sist sett {{ time }}",
     "revoke": "Koble fra",
     "connect": "Koble til en skjerm",
-    "board": "Tavle for {{ name }}",
     "noBoard": "Ingen tavle",
-    "settings": "Innstillinger",
     "name": "Navn",
     "language": "Språk",
     "timeZone": "Tidssone",
     "familyChoice": "Som familien",
     "save": "Lagre",
-    "cancel": "Avbryt",
     "own": "Eget språk: {{ language }} · egen tidssone: {{ zone }}",
     "languageNb": "Norsk (bokmål)",
-    "languageEn": "English"
+    "languageEn": "English",
+    "boardLabel": "Viser tavle",
+    "revokeHint": "Skjermen låses med en gang og viser en ny kode.",
+    "selectHint": "Velg en skjerm i lista.",
+    "connectHint": "Ingen skjermer ennå. Åpne NestSlate på nettbrettet eller TV-en og koble den til."
   },
   "widgets": {
     "clock": "Klokke",
@@ -352,7 +351,6 @@
     "saved": "Lagret. Skjermer som viser tavla oppdateres nå.",
     "unsaved": "Ulagrede endringer",
     "add": "Legg til widget",
-    "dragHint": "Dra en widget for å flytte den, og hjørnet for å endre størrelsen.",
     "selectHint": "Velg en widget for å justere den.",
     "emptyHint": "Legg til en widget fra lista for å begynne.",
     "position": "Plassering og størrelse",
@@ -394,10 +392,13 @@
       "search": "Søk etter holdeplass, for eksempel «Horten stasjon»",
       "results": "Holdeplasser",
       "none": "Fant ingen holdeplasser med det navnet."
-    }
+    },
+    "back": "Tilbake til tavlene",
+    "title": "Studio",
+    "minSize": "Minst {{ w }} × {{ h }} ruter",
+    "paletteHint": "Dra en widget inn på tavla, eller klikk for å legge den på første ledige plass."
   },
   "dashboards": {
-    "title": "Tavler ({{ count }})",
     "none": "Ingen tavler ennå. En familieadministrator kan lage en.",
     "noneAdmin": "Ingen tavler ennå. Lag en og bygg den i Studio.",
     "summary": "{{ widgets }} widgets · {{ screens }} skjermer",
@@ -405,7 +406,11 @@
     "delete": "Slett",
     "newName": "Ny tavle",
     "newPlaceholder": "For eksempel «Kjøkken»",
-    "create": "Lag og åpne Studio"
+    "create": "Lag og åpne Studio",
+    "open": "Åpne {{ name }} i Studio",
+    "edit": "Rediger",
+    "view": "Vis",
+    "deleteNamed": "Slett {{ name }}"
   },
   "sourceSettings": {
     "title": "Vær fra MET (Yr)",
@@ -421,7 +426,9 @@
     "enturOff": "Kollektivtrafikk er av til et klientnavn er lagt inn.",
     "enturClient": "Klientnavn",
     "enturPlaceholder": "familienberg-nestslate",
-    "enturHint": "Sendes til Entur som ET-Client-Name med hver forespørsel. La feltet stå tomt for å slå av kollektivtrafikk."
+    "enturHint": "Sendes til Entur som ET-Client-Name med hver forespørsel. La feltet stå tomt for å slå av kollektivtrafikk.",
+    "powerTitle": "Strømpris",
+    "powerLead": "Spotpriser per prisområde kommer fra hvakosterstrommen.no. Det krever ikke oppsett."
   },
   "sources": {
     "title": "Kalendere og tømming ({{ count }})",
@@ -439,7 +446,8 @@
     "add": "Legg til",
     "delete": "Fjern",
     "fetched": "hentet {{ date }}",
-    "notFetched": "Hentes når en skjerm viser den."
+    "notFetched": "Hentes når en skjerm viser den.",
+    "addTitle": "Legg til kilde"
   },
   "system": {
     "installation": "Installasjonen",
@@ -480,6 +488,24 @@
     "never": "Aldri. Kjører NestSlate.Workers?",
     "privacy": "Oversikten viser bare tall. Hva som ligger i familiene, er familienes sak.",
     "transit": "Kollektiv (Entur)",
-    "transitOff": "Av, klientnavn mangler under Kilder"
+    "transitOff": "Av, klientnavn mangler under Kilder",
+    "displaysOnline": "Skjermer på nett",
+    "off": "Av"
+  },
+  "nav": {
+    "label": "Hovedmeny",
+    "family": "Familie",
+    "boards": "Tavler",
+    "screens": "Skjermer",
+    "sources": "Kilder",
+    "members": "Medlemmer",
+    "more": "Mer",
+    "newFamily": "Ny familie",
+    "account": "Konto og passnøkler"
+  },
+  "account": {
+    "profile": "Profil",
+    "name": "Navn",
+    "email": "E-post"
   }
 }

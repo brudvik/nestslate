@@ -1,0 +1,68 @@
+<div class="shell" *transloco="let t">
+  <nav class="side" [attr.aria-label]="t('nav.label')">
+    <a routerLink="/" class="logo" [attr.aria-label]="t('app.name')">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="brand/nestslate-logo-horizontal-dark.svg" />
+        <img src="brand/nestslate-logo-horizontal-light.svg" [alt]="t('app.name')" />
+      </picture>
+    </a>
+
+    <div class="groups">
+      @if (directory.families().length) {
+        <section class="group">
+          @if (directory.families().length > 1) {
+            <label class="label" for="family-switch">{{ t('nav.family') }}</label>
+            <select id="family-switch" [ngModel]="current()?.id" (ngModelChange)="switchTo($event)">
+              @for (f of directory.families(); track f.id) { <option [value]="f.id">{{ f.name }}</option> }
+            </select>
+          } @else {
+            <span class="label">{{ current()?.name }}</span>
+          }
+          @if (current(); as f) {
+            @for (item of familyItems; track item.path) {
+              <a [routerLink]="['/families', f.id, item.path]" routerLinkActive="active" ariaCurrentWhenActive="page">
+                <ns-icon [name]="item.icon" />{{ t(item.label) }}
+              </a>
+            }
+          }
+        </section>
+      }
+
+      @if (!session.isSiteAdmin()) {
+        <section class="group">
+          <span class="label">{{ t('nav.more') }}</span>
+          <a routerLink="/connect" routerLinkActive="active" ariaCurrentWhenActive="page"><ns-icon name="connect" />{{ t('devices.connect') }}</a>
+          @if (session.isFamilyAdmin()) {
+            <a routerLink="/families/new" routerLinkActive="active" ariaCurrentWhenActive="page"><ns-icon name="plus" />{{ t('nav.newFamily') }}</a>
+          }
+        </section>
+      }
+
+      @if (session.isSiteAdmin()) {
+        <section class="group">
+          <span class="label">{{ t('admin.title') }}</span>
+          @for (item of adminItems; track item.path) {
+            <a [routerLink]="item.path" routerLinkActive="active" ariaCurrentWhenActive="page"><ns-icon [name]="item.icon" />{{ t(item.label) }}</a>
+          }
+        </section>
+      }
+    </div>
+
+    <div class="me">
+      <a routerLink="/account" routerLinkActive="active" ariaCurrentWhenActive="page" class="who">
+        <ns-icon name="account" />
+        <span><strong>{{ session.me()?.displayName }}</strong><small>{{ t('nav.account') }}</small></span>
+      </a>
+      <div class="row">
+        <ns-language-picker />
+        <button type="button" class="out" (click)="signOut()" [attr.aria-label]="t('home.signOut')" [title]="t('home.signOut')">
+          <ns-icon name="signOut" />
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="work">
+    <router-outlet />
+  </main>
+</div>

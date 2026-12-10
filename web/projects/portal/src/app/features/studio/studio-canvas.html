@@ -1,6 +1,12 @@
 <div class="surface" #surface *transloco="let t" (pointerdown)="select.emit(null)" (pointermove)="move($event)"
-  (pointerup)="end()" (pointercancel)="end()">
+  (pointerup)="end()" (pointercancel)="end()"
+  (dragover)="dragOver($event)" (dragleave)="dragLeave($event)" (drop)="drop($event)">
   <div class="lines" [style.--cols]="columns" [style.--rows]="rows" aria-hidden="true"></div>
+  @if (ghost(); as g) {
+    <div class="ghost" [class.blocked]="!g.fits" [style.--accent]="accent[g.kind]" aria-hidden="true"
+      [style.left.%]="(g.cells.x / columns) * 100" [style.top.%]="(g.cells.y / rows) * 100"
+      [style.width.%]="(g.cells.width / columns) * 100" [style.height.%]="(g.cells.height / rows) * 100"></div>
+  }
   @for (w of widgets(); track w.id) {
     @let c = cellsOf(w);
     <div class="widget" [class.selected]="w.id === selected()" tabindex="0" role="button"

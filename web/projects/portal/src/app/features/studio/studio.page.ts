@@ -2,12 +2,13 @@ import { ChangeDetectionStrategy, Component, OnInit, computed, inject, input, si
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { TranslocoDirective } from '@jsverse/transloco';
-import { BOARD_KINDS, BoardKind, BoardWidget, Cells, WIDGET_ACCENT, firstFreeSpot } from 'widgets';
+import { BoardKind, BoardWidget, Cells, firstFreeSpot } from 'widgets';
 import { DashboardsApi } from '../../core/dashboards/dashboards-api';
 import { FamilySource, SourcesApi } from '../../core/sources/sources-api';
 import { errorKey } from '../../core/http/api-error';
-import { TopBar } from '../../shared/top-bar';
+import { Icon } from '../../shared/icon';
 import { StudioCanvas } from './studio-canvas';
+import { StudioPalette } from './studio-palette';
 import { WidgetInspector } from './widget-inspector';
 
 /**
@@ -17,7 +18,7 @@ import { WidgetInspector } from './widget-inspector';
  */
 @Component({
   selector: 'ns-studio-page',
-  imports: [FormsModule, RouterLink, TranslocoDirective, TopBar, StudioCanvas, WidgetInspector],
+  imports: [FormsModule, RouterLink, TranslocoDirective, Icon, StudioCanvas, StudioPalette, WidgetInspector],
   templateUrl: './studio.page.html',
   styleUrl: './studio.page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -71,11 +72,7 @@ export class StudioPage implements OnInit {
   /** The widgets other than the selected one. */
   protected readonly others = computed(() => this.widgets().filter((w) => w.id !== this.selectedId()));
 
-  /** The kinds in the palette. */
-  protected readonly kinds = BOARD_KINDS;
 
-  /** Accent colours for the palette. */
-  protected readonly accent = WIDGET_ACCENT;
 
   /** Loads the board. */
   ngOnInit(): Promise<void> {
@@ -96,7 +93,7 @@ export class StudioPage implements OnInit {
   }
 
   /**
-   * Adds a widget at the first free place.
+   * Adds a widget in the first free place (a click in the palette).
    * @param kind The widget kind.
    */
   protected add(kind: BoardKind): void {
@@ -105,10 +102,19 @@ export class StudioPage implements OnInit {
       this.error.set('studio.full');
       return;
     }
-    const widget: BoardWidget = { id: crypto.randomUUID(), kind, ...cells, settings: {} };
+    this.place({ kind, cells });
+  }
+
+  /**
+   * Puts a new widget at a place (a drop from the palette, or the first free place).
+   * @param drop The kind and where.
+   */
+  protected place(drop: { kind: BoardKind; cells: Cells }): void {
+    const widget: BoardWidget = { id: crypto.randomUUID(), kind: drop.kind, ...drop.cells, settings: {} };
     this.change([...this.widgets(), widget]);
     this.selectedId.set(widget.id);
   }
+
 
   /**
    * Moves or resizes a widget after a drag.

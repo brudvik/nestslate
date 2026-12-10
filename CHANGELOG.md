@@ -96,5 +96,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- The portal is now a working tool rather than a set of pages:
+  - A side menu holds the family's sections (Boards, Screens, Sources, Members), a family switcher, Admin for the site
+    administrator, and the account, language and sign-out at the bottom.
+  - Every view fills the window with a header and panels, and the window never scrolls; long lists scroll inside their
+    own panel.
+  - Boards appear as cards with a miniature of each layout.
+  - Screens, sources, members and family administrators are each a list with details or a form beside it.
+  - Admin › Overview leads with the key numbers.
+  - The portal opens the family last worked in.
+- Studio fills the whole window: a toolbar, the widget palette, the canvas scaled to fit (16:9, no scrolling) and the
+  inspector. Widgets can be dragged from the palette onto the board, with a marker showing where they will land and
+  whether they fit; clicking a palette tile still places it in the first free spot.
 - Data Protection keys default to `{DataPath}/keys`, protected with machine-wide DPAPI on Windows, so the API and the
   workers can share them.

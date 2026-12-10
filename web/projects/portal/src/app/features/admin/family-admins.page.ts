@@ -5,8 +5,7 @@ import { TranslocoDirective } from '@jsverse/transloco';
 import { CreatedInvitation, FamiliesApi, FamilyAdministratorOverview, Person } from '../../core/families/families-api';
 import { errorKey } from '../../core/http/api-error';
 import { ShareInvitation } from '../../shared/share-invitation';
-import { TopBar } from '../../shared/top-bar';
-import { AdminTabs } from './admin-tabs';
+import { PageHeader } from '../../shared/page-header';
 
 /**
  * NestSlate Admin › Family administrators: invite them (link, QR code or e-mail), see who they are and open
@@ -14,7 +13,7 @@ import { AdminTabs } from './admin-tabs';
  */
 @Component({
   selector: 'ns-family-admins-page',
-  imports: [DatePipe, FormsModule, TranslocoDirective, TopBar, AdminTabs, ShareInvitation],
+  imports: [DatePipe, FormsModule, TranslocoDirective, PageHeader, ShareInvitation],
   templateUrl: './family-admins.page.html',
   styleUrl: './email-settings.page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

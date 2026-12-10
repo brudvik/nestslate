@@ -3,6 +3,7 @@
   position: relative;
   aspect-ratio: 16 / 9;
   width: 100%;
+  box-shadow: 0 0 0 1px var(--ns-line);
   border-radius: var(--ns-radius);
   background: var(--ns-night);
   color: var(--ns-night-ink);
@@ -60,4 +61,21 @@
 .widget.selected .handle,
 .widget:hover .handle {
   opacity: 1;
+}
+
+// Where a widget dragged from the palette would land: its colour when it fits, the danger colour when it does not.
+.ghost {
+  position: absolute;
+  z-index: 2;
+  box-sizing: border-box;
+  border: 2px dashed var(--accent);
+  border-radius: var(--ns-radius);
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+  pointer-events: none;
+  transition: left 60ms, top 60ms;
+
+  &.blocked {
+    border-color: var(--ns-danger);
+    background: color-mix(in srgb, var(--ns-danger) 18%, transparent);
+  }
 }

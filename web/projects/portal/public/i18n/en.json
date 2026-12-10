@@ -57,9 +57,6 @@
   },
   "home": {
     "welcome": "Welcome, {{name}}",
-    "lead": "Your families are below. NestSlate Studio, where you build the family board and connect screens, comes next.",
-    "siteAdminLead": "You are the site administrator. Invite family administrators and configure the platform in NestSlate Admin.",
-    "admin": "NestSlate Admin",
     "signOut": "Sign out"
   },
   "passkeys": {
@@ -73,7 +70,6 @@
   },
   "admin": {
     "title": "NestSlate Admin",
-    "back": "Back",
     "familyAdmins": "Family administrators",
     "email": "E-mail",
     "sources": "Sources",
@@ -98,7 +94,9 @@
     "saved": "Saved.",
     "test": "Send test e-mail to me",
     "testSent": "Test e-mail sent. Check your inbox.",
-    "notConfigured": "No e-mail server is configured. NestSlate sends no e-mail."
+    "notConfigured": "No e-mail server is configured. NestSlate sends no e-mail.",
+    "aboutTitle": "About e-mail",
+    "configured": "The e-mail server is set up."
   },
   "errors": {
     "generic": "Something went wrong. Try again.",
@@ -185,12 +183,12 @@
   },
   "families": {
     "title": "Your families",
-    "summary": "{{ count }} members",
     "none": "You are not in a family yet. Ask a family administrator for an invitation.",
-    "noneAdmin": "You have no families yet. Create the first one below.",
     "newName": "New family",
     "newPlaceholder": "For example «The Berg family»",
-    "create": "Create family"
+    "create": "Create family",
+    "newTitle": "Create a family",
+    "newLead": "A family holds boards, screens and sources. You become its administrator and can invite the others afterwards."
   },
   "family": {
     "members": "Members ({{ count }})",
@@ -270,18 +268,19 @@
     "lastSeen": "last seen {{ time }}",
     "revoke": "Disconnect",
     "connect": "Connect a screen",
-    "board": "Board for {{ name }}",
     "noBoard": "No board",
-    "settings": "Settings",
     "name": "Name",
     "language": "Language",
     "timeZone": "Time zone",
     "familyChoice": "Same as the family",
     "save": "Save",
-    "cancel": "Cancel",
     "own": "Own language: {{ language }} · own time zone: {{ zone }}",
     "languageNb": "Norsk (bokmål)",
-    "languageEn": "English"
+    "languageEn": "English",
+    "boardLabel": "Shows board",
+    "revokeHint": "The screen locks at once and shows a new code.",
+    "selectHint": "Choose a screen in the list.",
+    "connectHint": "No screens yet. Open NestSlate on the tablet or TV and connect it."
   },
   "widgets": {
     "clock": "Clock",
@@ -352,7 +351,6 @@
     "saved": "Saved. Screens showing this board update now.",
     "unsaved": "Unsaved changes",
     "add": "Add widget",
-    "dragHint": "Drag a widget to move it, and its corner to resize it.",
     "selectHint": "Select a widget to adjust it.",
     "emptyHint": "Add a widget from the list to start.",
     "position": "Position and size",
@@ -394,10 +392,13 @@
       "search": "Search for a stop, for example «Horten stasjon»",
       "results": "Stops",
       "none": "No stops by that name."
-    }
+    },
+    "back": "Back to the boards",
+    "title": "Studio",
+    "minSize": "At least {{ w }} × {{ h }} cells",
+    "paletteHint": "Drag a widget onto the board, or click to put it in the first free place."
   },
   "dashboards": {
-    "title": "Boards ({{ count }})",
     "none": "No boards yet. A family administrator can make one.",
     "noneAdmin": "No boards yet. Create one and build it in Studio.",
     "summary": "{{ widgets }} widgets · {{ screens }} screens",
@@ -405,7 +406,11 @@
     "delete": "Delete",
     "newName": "New board",
     "newPlaceholder": "For example «Kitchen»",
-    "create": "Create and open Studio"
+    "create": "Create and open Studio",
+    "open": "Open {{ name }} in Studio",
+    "edit": "Edit",
+    "view": "View",
+    "deleteNamed": "Delete {{ name }}"
   },
   "sourceSettings": {
     "title": "Weather from MET (Yr)",
@@ -421,7 +426,9 @@
     "enturOff": "Transit is off until a client name is entered.",
     "enturClient": "Client name",
     "enturPlaceholder": "smithfamily-nestslate",
-    "enturHint": "Sent to Entur as ET-Client-Name with every request. Leave it empty to turn transit off."
+    "enturHint": "Sent to Entur as ET-Client-Name with every request. Leave it empty to turn transit off.",
+    "powerTitle": "Power price",
+    "powerLead": "Spot prices per price area come from hvakosterstrommen.no. No setup needed."
   },
   "sources": {
     "title": "Calendars and waste collection ({{ count }})",
@@ -439,7 +446,8 @@
     "add": "Add",
     "delete": "Remove",
     "fetched": "fetched {{ date }}",
-    "notFetched": "Fetched once a screen shows it."
+    "notFetched": "Fetched once a screen shows it.",
+    "addTitle": "Add a source"
   },
   "system": {
     "installation": "Installation",
@@ -480,6 +488,24 @@
     "never": "Never. Is NestSlate.Workers running?",
     "privacy": "The overview shows numbers only. What is inside families is the families' business.",
     "transit": "Transit (Entur)",
-    "transitOff": "Off, client name missing under Sources"
+    "transitOff": "Off, client name missing under Sources",
+    "displaysOnline": "Screens online",
+    "off": "Off"
+  },
+  "nav": {
+    "label": "Main menu",
+    "family": "Family",
+    "boards": "Boards",
+    "screens": "Screens",
+    "sources": "Sources",
+    "members": "Members",
+    "more": "More",
+    "newFamily": "New family",
+    "account": "Account and passkeys"
+  },
+  "account": {
+    "profile": "Profile",
+    "name": "Name",
+    "email": "E-mail"
   }
 }
