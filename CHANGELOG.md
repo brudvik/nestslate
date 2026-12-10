@@ -8,6 +8,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ## [Unreleased]
 
 ### Added
+- Smart home: a family administrator connects Homey Pro (local API key) or Home Assistant (long-lived token) under
+  Smart home; the key is checked once, stored encrypted and never shown again. A new smart-home widget shows the
+  chosen lights, plugs, sensors and locks with their state now, chosen in Studio from what the system offers.
+- Screens may control the smart home: a family administrator ticks «May control the smart home» per screen, and only
+  then do lights, plugs and switches in its smart-home widgets become buttons. Locks and alarms are never switched
+  from a screen, and the server checks that the thing is on that screen's widgets.
 
 - Photos: family members add photos under Photos in the portal, and a new photo widget shows them one at a time on the screens (10 seconds to 15 minutes each, in step across screens, cropped or whole). Pictures are scaled down and stripped of location data in the browser before upload; up to 200 per family. Screens in a shared space do not get photos from a widget marked private.
 - Stars for tasks: finishing a task given to someone earns them a star, shown on the task widget as this week's count (from Monday). Stars stay when finished tasks are cleared, go away if the task is un-ticked, and can be hidden per widget in Studio.
