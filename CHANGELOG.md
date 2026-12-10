@@ -101,6 +101,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Messages: every family member can post short notes in the portal, and a new messages widget shows them on the
   screens, newest first, until the author or an administrator removes them.
 
+- Occasions: administrators add birthdays (with the age if a birth year is given) and countdowns under Occasions in
+  the portal, and a new occasions widget shows the next ones on the screens.
+
 ### Fixed
 
 - The workers start again: they lacked the Identity store options (passkey table) and a display notifier, so the

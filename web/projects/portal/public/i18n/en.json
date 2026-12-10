@@ -184,7 +184,12 @@
     "device.invalid_night": "Choose two different times for the night.",
     "message.text_required": "Write a message.",
     "message.text_too_long": "The message is too long (200 characters at most).",
-    "message.not_found": "The message no longer exists."
+    "message.not_found": "The message no longer exists.",
+    "occasion.name_required": "Enter a name.",
+    "occasion.name_too_long": "The name is too long.",
+    "occasion.invalid_kind": "Choose birthday or countdown.",
+    "occasion.invalid_date": "That date does not exist, or the year is out of range.",
+    "occasion.not_found": "The occasion no longer exists."
   },
   "families": {
     "title": "Your families",
@@ -363,7 +368,10 @@
     "polarNight": "Polar night",
     "midnightSun": "Midnight sun",
     "messages": "Messages",
-    "noMessages": "No messages right now."
+    "noMessages": "No messages right now.",
+    "occasions": "Occasions",
+    "noOccasions": "No occasions added.",
+    "turns": "{{ name }} turns {{ age }}"
   },
   "studio": {
     "name": "Board name",
@@ -525,7 +533,8 @@
     "more": "More",
     "newFamily": "New family",
     "account": "Account and passkeys",
-    "messages": "Messages"
+    "messages": "Messages",
+    "occasions": "Occasions"
   },
   "account": {
     "profile": "Profile",
@@ -542,5 +551,26 @@
     "placeholder": "Dinner at five!",
     "hint": "Shown on screens with the messages widget, newest first, until you or an administrator removes it. {{ left }} characters left.",
     "post": "Post"
+  },
+  "occasions": {
+    "title": "Occasions ({{ count }})",
+    "none": "No occasions yet.",
+    "noneAdmin": "No occasions yet. Add birthdays and things you count down to.",
+    "birthday": "Birthday",
+    "countdown": "Countdown",
+    "delete": "Remove",
+    "addTitle": "New occasion",
+    "kind": "Kind",
+    "whose": "Whose birthday",
+    "what": "What you count down to",
+    "whosePlaceholder": "Emma",
+    "whatPlaceholder": "Summer holiday",
+    "day": "Day",
+    "month": "Month",
+    "year": "Year",
+    "bornYear": "Birth year",
+    "birthdayHint": "Comes back every year. The birth year is optional; with it the screen shows the age turned.",
+    "countdownHint": "The screen counts down the days and drops it once the day has passed.",
+    "add": "Add"
   }
 }

@@ -184,7 +184,12 @@
     "device.invalid_night": "Velg to forskjellige tider for natten.",
     "message.text_required": "Skriv en beskjed.",
     "message.text_too_long": "Beskjeden er for lang (høyst 200 tegn).",
-    "message.not_found": "Beskjeden finnes ikke lenger."
+    "message.not_found": "Beskjeden finnes ikke lenger.",
+    "occasion.name_required": "Skriv et navn.",
+    "occasion.name_too_long": "Navnet er for langt.",
+    "occasion.invalid_kind": "Velg bursdag eller nedtelling.",
+    "occasion.invalid_date": "Datoen finnes ikke, eller året er utenfor det som er tillatt.",
+    "occasion.not_found": "Merkedagen finnes ikke lenger."
   },
   "families": {
     "title": "Familiene dine",
@@ -363,7 +368,10 @@
     "polarNight": "Mørketid",
     "midnightSun": "Midnattssol",
     "messages": "Beskjeder",
-    "noMessages": "Ingen beskjeder nå."
+    "noMessages": "Ingen beskjeder nå.",
+    "occasions": "Merkedager",
+    "noOccasions": "Ingen merkedager lagt inn.",
+    "turns": "{{ name }} fyller {{ age }}"
   },
   "studio": {
     "name": "Navn på tavla",
@@ -525,7 +533,8 @@
     "more": "Mer",
     "newFamily": "Ny familie",
     "account": "Konto og passnøkler",
-    "messages": "Beskjeder"
+    "messages": "Beskjeder",
+    "occasions": "Merkedager"
   },
   "account": {
     "profile": "Profil",
@@ -542,5 +551,26 @@
     "placeholder": "Middag klokka fem!",
     "hint": "Vises på skjermene med beskjed-widgeten, nyeste først, til du eller en administrator fjerner den. {{ left }} tegn igjen.",
     "post": "Legg ut"
+  },
+  "occasions": {
+    "title": "Merkedager ({{ count }})",
+    "none": "Ingen merkedager ennå.",
+    "noneAdmin": "Ingen merkedager ennå. Legg inn bursdager og ting dere teller ned til.",
+    "birthday": "Bursdag",
+    "countdown": "Nedtelling",
+    "delete": "Fjern",
+    "addTitle": "Ny merkedag",
+    "kind": "Type",
+    "whose": "Hvem har bursdag",
+    "what": "Hva teller dere ned til",
+    "whosePlaceholder": "Emma",
+    "whatPlaceholder": "Sommerferie",
+    "day": "Dag",
+    "month": "Måned",
+    "year": "År",
+    "bornYear": "Fødselsår",
+    "birthdayHint": "Kommer igjen hvert år. Fødselsår er valgfritt; med det viser skjermen alderen dagen gjelder.",
+    "countdownHint": "Skjermen teller dagene ned og fjerner den når dagen er passert.",
+    "add": "Legg til"
   }
 }

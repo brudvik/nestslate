@@ -87,6 +87,9 @@
     "polarNight": "Polar night",
     "midnightSun": "Midnight sun",
     "messages": "Messages",
-    "noMessages": "No messages right now."
+    "noMessages": "No messages right now.",
+    "occasions": "Occasions",
+    "noOccasions": "No occasions added.",
+    "turns": "{{ name }} turns {{ age }}"
   }
 }

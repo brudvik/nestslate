@@ -18,3 +18,4 @@ export * from './lib/power-widget';
 export * from './lib/transit-widget';
 export * from './lib/family-data';
 export * from './lib/messages-widget';
+export * from './lib/occasions-widget';

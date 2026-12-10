@@ -33,6 +33,7 @@ public static class WidgetCatalog
         ["power"] = new(2, 1),
         ["transit"] = new(3, 2),
         ["messages"] = new(2, 1),
+        ["occasions"] = new(2, 1),
     };
 
     /// <summary>The kinds, in the order Studio offers them.</summary>

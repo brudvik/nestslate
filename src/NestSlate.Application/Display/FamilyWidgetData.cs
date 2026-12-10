@@ -1,12 +1,13 @@
 using System.Text.Json;
 using Microsoft.EntityFrameworkCore;
 using NestSlate.Application.Abstractions;
+using NestSlate.Application.Occasions;
 using NestSlate.Domain.Dashboards;
 
 namespace NestSlate.Application.Display;
 
 /// <summary>
-/// The data for widgets that show what the family itself writes in the portal (messages), read straight from the
+/// The data for widgets that show what the family itself writes in the portal (messages, occasions), read straight from the
 /// database rather than from fetched snapshots, with members' names from the people directory.
 /// </summary>
 internal static class FamilyWidgetData
@@ -27,6 +28,7 @@ internal static class FamilyWidgetData
     public static async Task AddAsync(INestSlateDb db, IPeopleDirectory people, Guid familyId, IReadOnlyList<WidgetPlacement> widgets,
         Dictionary<Guid, WidgetData> result, CancellationToken ct)
     {
+        await AddOccasionsAsync(db, familyId, widgets, result, ct);
         var messageWidgets = widgets.Where(w => w.Kind == "messages").ToList();
         if (messageWidgets.Count == 0) return;
         var names = (await people.FamilyMembersAsync(familyId, ct)).ToDictionary(m => m.UserId, m => m.DisplayName);
@@ -37,5 +39,22 @@ internal static class FamilyWidgetData
             messages = messages.Select(m => new { text = m.Text, author = names.GetValueOrDefault(m.AuthorId), postedAtUtc = m.PostedAtUtc }),
         }, Json);
         foreach (var w in messageWidgets) result[w.Id] = new WidgetData("ok", data);
+    }
+
+    /// <summary>
+    /// Every birthday and countdown, as stored: the screen works out which come next in its own time zone, so the data
+    /// stays right across midnight without a fetch.
+    /// </summary>
+    private static async Task AddOccasionsAsync(INestSlateDb db, Guid familyId, IReadOnlyList<WidgetPlacement> widgets,
+        Dictionary<Guid, WidgetData> result, CancellationToken ct)
+    {
+        var occasionWidgets = widgets.Where(w => w.Kind == "occasions").ToList();
+        if (occasionWidgets.Count == 0) return;
+        var occasions = await ListOccasionsHandler.ListAsync(db, familyId, ct);
+        var data = JsonSerializer.SerializeToElement(new
+        {
+            occasions = occasions.Select(o => new { name = o.Name, kind = o.Kind == Domain.Occasions.OccasionKind.Birthday ? "birthday" : "countdown", month = o.Month, day = o.Day, year = o.Year }),
+        }, Json);
+        foreach (var w in occasionWidgets) result[w.Id] = new WidgetData("ok", data);
     }
 }

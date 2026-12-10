@@ -8,7 +8,8 @@ import { TransitWidget } from './transit-widget';
 import { WasteWidget } from './waste-widget';
 import { WeatherWidget } from './weather-widget';
 import { MessagesWidget } from './messages-widget';
-import { MessagesData } from './family-data';
+import { OccasionsWidget } from './occasions-widget';
+import { MessagesData, OccasionsData } from './family-data';
 import { CalendarData, PowerData, TransitData, WasteData, WeatherData, WidgetData, statusKey } from './widget-data';
 
 /**
@@ -18,7 +19,7 @@ import { CalendarData, PowerData, TransitData, WasteData, WeatherData, WidgetDat
  */
 @Component({
   selector: 'nsw-widget-content',
-  imports: [TranslocoDirective, ClockWidget, WeatherWidget, CalendarWidget, WasteWidget, PowerWidget, TransitWidget, MessagesWidget],
+  imports: [TranslocoDirective, ClockWidget, WeatherWidget, CalendarWidget, WasteWidget, PowerWidget, TransitWidget, MessagesWidget, OccasionsWidget],
   template: `
     <ng-container *transloco="let t">
       @let d = data();
@@ -42,6 +43,9 @@ import { CalendarData, PowerData, TransitData, WasteData, WeatherData, WidgetDat
         }
         @case ('messages') {
           <nsw-messages-widget [data]="asMessages(d)" [height]="w().height" [timeZone]="timeZone()" [locale]="locale()" />
+        }
+        @case ('occasions') {
+          <nsw-occasions-widget [data]="asOccasions(d)" [height]="w().height" [timeZone]="timeZone()" [locale]="locale()" />
         }
         @case ('transit') {
           <nsw-transit-widget [data]="asTransit(d)" [width]="w().width" [height]="w().height" [timeZone]="timeZone()" [locale]="locale()" />
@@ -128,6 +132,15 @@ export class WidgetContent {
    */
   protected asMessages(d: WidgetData | undefined): MessagesData {
     return d?.data as MessagesData;
+  }
+
+  /**
+   * Occasions, typed for the template.
+   * @param d The widget's data.
+   * @returns The birthdays and countdowns.
+   */
+  protected asOccasions(d: WidgetData | undefined): OccasionsData {
+    return d?.data as OccasionsData;
   }
 
   /**

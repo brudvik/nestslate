@@ -87,6 +87,9 @@
     "polarNight": "Mørketid",
     "midnightSun": "Midnattssol",
     "messages": "Beskjeder",
-    "noMessages": "Ingen beskjeder nå."
+    "noMessages": "Ingen beskjeder nå.",
+    "occasions": "Merkedager",
+    "noOccasions": "Ingen merkedager lagt inn.",
+    "turns": "{{ name }} fyller {{ age }}"
   }
 }

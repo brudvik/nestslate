@@ -1,6 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { TranslocoTestingModule } from '@jsverse/transloco';
 import { MessagesWidget } from './messages-widget';
+import { upcomingOccasions } from './family-data';
 
 const langs = { nb: { widgets: { noMessages: 'Ingen beskjeder nå.' } } };
 
@@ -32,5 +33,23 @@ describe('family widgets', () => {
     fixture.componentRef.setInput('data', { messages: [] });
     fixture.detectChanges();
     expect(el.textContent).toContain('Ingen beskjeder nå.');
+  });
+
+  it('finds the next birthdays and countdowns, with ages', () => {
+    const occasions = [
+      { name: 'Emma', kind: 'birthday' as const, month: 12, day: 13, year: 2016 },
+      { name: 'Ola', kind: 'birthday' as const, month: 1, day: 5, year: null },
+      { name: 'Skuddår', kind: 'birthday' as const, month: 2, day: 29, year: 2020 },
+      { name: 'Jul', kind: 'countdown' as const, month: 12, day: 24, year: 2026 },
+      { name: 'Ferie', kind: 'countdown' as const, month: 7, day: 1, year: 2026 },
+    ];
+    const next = upcomingOccasions(occasions, '2026-12-10');
+    expect(next.map((o) => [o.name, o.date, o.days, o.age])).toEqual([
+      ['Emma', '2026-12-13', 3, 10],
+      ['Jul', '2026-12-24', 14, null],
+      ['Ola', '2027-01-05', 26, null],
+      ['Skuddår', '2027-02-28', 80, 7],
+    ]);
+    expect(upcomingOccasions(occasions, '2026-12-13')[0].days).toBe(0);
   });
 });

@@ -391,6 +391,46 @@ namespace NestSlate.Infrastructure.Persistence.Migrations
                     b.ToTable("FamilyMessages", (string)null);
                 });
 
+            modelBuilder.Entity("NestSlate.Domain.Occasions.Occasion", b =>
+                {
+                    b.Property<byte[]>("Id")
+                        .HasColumnType("binary(16)");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<byte[]>("CreatedBy")
+                        .IsRequired()
+                        .HasColumnType("binary(16)");
+
+                    b.Property<int>("Day")
+                        .HasColumnType("int");
+
+                    b.Property<byte[]>("FamilyId")
+                        .IsRequired()
+                        .HasColumnType("binary(16)");
+
+                    b.Property<int>("Kind")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Month")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(80)
+                        .HasColumnType("varchar(80)");
+
+                    b.Property<int?>("Year")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("FamilyId");
+
+                    b.ToTable("Occasions", (string)null);
+                });
+
             modelBuilder.Entity("NestSlate.Domain.Pairing.PairingSession", b =>
                 {
                     b.Property<byte[]>("Id")
@@ -803,6 +843,15 @@ namespace NestSlate.Infrastructure.Persistence.Migrations
                 });
 
             modelBuilder.Entity("NestSlate.Domain.Messages.FamilyMessage", b =>
+                {
+                    b.HasOne("NestSlate.Domain.Families.Family", null)
+                        .WithMany()
+                        .HasForeignKey("FamilyId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("NestSlate.Domain.Occasions.Occasion", b =>
                 {
                     b.HasOne("NestSlate.Domain.Families.Family", null)
                         .WithMany()

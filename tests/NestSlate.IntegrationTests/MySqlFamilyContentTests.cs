@@ -5,16 +5,18 @@ using NestSlate.Application.Display;
 using NestSlate.Application.Families;
 using NestSlate.Application.Invitations;
 using NestSlate.Application.Messages;
+using NestSlate.Application.Occasions;
 using NestSlate.Domain.Common;
 using NestSlate.Domain.Families;
 using NestSlate.Domain.Invitations;
+using NestSlate.Domain.Occasions;
 using static NestSlate.IntegrationTests.ApplicationHost;
 
 namespace NestSlate.IntegrationTests;
 
-/// <summary>Messages through the real handlers on MySQL 8.4: who may post and remove, and what screens get.</summary>
+/// <summary>Messages and occasions through the real handlers on MySQL 8.4: who may write and remove, and what screens get.</summary>
 /// <param name="mysql">The shared container.</param>
-public sealed class MySqlMessageFlowTests(MySqlFixture mysql) : IClassFixture<MySqlFixture>
+public sealed class MySqlFamilyContentTests(MySqlFixture mysql) : IClassFixture<MySqlFixture>
 {
     /// <summary>A family with an administrator and a member, and someone outside it.</summary>
     internal static async Task<(Guid Family, Guid Admin, Guid Member, Guid Outsider)> FamilyAsync(IServiceProvider p)
@@ -57,5 +59,30 @@ public sealed class MySqlMessageFlowTests(MySqlFixture mysql) : IClassFixture<My
         await InScopeAsync(p, d => d.Send(new DeleteFamilyMessage(family, second, admin)));
         await InScopeAsync(p, d => d.Send(new DeleteFamilyMessage(family, first, member)));
         Assert.Empty(await InScopeAsync(p, d => d.Query<ListFamilyMessages, IReadOnlyList<FamilyMessageView>>(new ListFamilyMessages(family, admin))));
+    }
+
+    /// <summary>Administrators add and remove occasions; members only read them; the widget gets them all.</summary>
+    [Fact]
+    public async Task Administrators_keep_the_occasions()
+    {
+        var p = await StartAsync(mysql);
+        var (family, admin, member, _) = await FamilyAsync(p);
+        var emma = Guid.CreateVersion7();
+        await InScopeAsync(p, d => d.Send(new AddOccasion(emma, family, OccasionKind.Birthday, "Emma", 12, 13, 2016, admin)));
+        await InScopeAsync(p, d => d.Send(new AddOccasion(Guid.CreateVersion7(), family, OccasionKind.Countdown, "Sommerferie", 6, 20, 2027, admin)));
+        await Assert.ThrowsAsync<AccessDeniedException>(() =>
+            InScopeAsync(p, d => d.Send(new AddOccasion(Guid.CreateVersion7(), family, OccasionKind.Birthday, "Ola", 1, 5, null, member))));
+
+        var listed = await InScopeAsync(p, d => d.Query<ListOccasions, IReadOnlyList<OccasionView>>(new ListOccasions(family, member)));
+        Assert.Equal(["Sommerferie", "Emma"], listed.Select(o => o.Name));
+
+        var widget = new WidgetView(Guid.NewGuid(), "occasions", 0, 0, 3, 2, JsonDocument.Parse("{}").RootElement.Clone());
+        var data = await InScopeAsync(p, d => d.Query<PreviewWidgetData, IReadOnlyDictionary<Guid, WidgetData>>(new PreviewWidgetData(family, [widget], member)));
+        var first = data[widget.Id].Data!.Value.GetProperty("occasions")[1];
+        Assert.Equal(("birthday", 2016), (first.GetProperty("kind").GetString(), first.GetProperty("year").GetInt32()));
+
+        await Assert.ThrowsAsync<AccessDeniedException>(() => InScopeAsync(p, d => d.Send(new DeleteOccasion(family, emma, member))));
+        await InScopeAsync(p, d => d.Send(new DeleteOccasion(family, emma, admin)));
+        Assert.Single(await InScopeAsync(p, d => d.Query<ListOccasions, IReadOnlyList<OccasionView>>(new ListOccasions(family, admin))));
     }
 }

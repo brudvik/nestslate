@@ -2,6 +2,12 @@
 
 Nyeste først. Hver beslutning har dato, hva som ble bestemt og hvorfor.
 
+## 2026-12-10 – Merkedager: bursdager og nedtellinger
+
+**Bestemt:** familieadministratorer legger inn bursdager (dag og måned, fødselsår valgfritt) og nedtellinger (én dato, fra i fjor til ti år fram). Alle medlemmer ser dem. Skjermen regner selv ut neste gang i familiens tidssone, så lista snur ved midnatt uten ny henting. 29. februar vises 28. februar i år som ikke er skuddår. En nedtelling forsvinner når dagen er passert; den slettes ikke. Dag og måned velges fra lister, ikke fra nettleserens datovelger, så skjemaet ser likt ut på alle språk.
+
+**Hvorfor:** fødselsår er personopplysninger om barn, så bare administratorer kan legge dem inn, og det er valgfritt.
+
 ## 2026-12-10 – Beskjeder til skjermene
 
 **Bestemt:** alle medlemmer kan legge ut korte beskjeder (høyst 200 tegn) i portalen, under «Beskjeder». En beskjed står til forfatteren eller en familieadministrator fjerner den; den går ikke ut av seg selv. Beskjed-widgeten viser de nyeste (høyst 8), den nyeste størst, med navn og tidspunkt. En flis på én rad viser bare den nyeste. Når en beskjed legges ut eller fjernes, henter alle familiens aktive skjermer tavla på nytt.
