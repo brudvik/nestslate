@@ -79,3 +79,18 @@
     background: color-mix(in srgb, var(--ns-danger) 18%, transparent);
   }
 }
+
+// How many cards a stack holds; the selected card shows, the others are picked in the inspector.
+.stacked {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--ns-bg);
+  color: var(--ns-ink);
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: 0 0 0 1px var(--ns-line);
+  pointer-events: none;
+}

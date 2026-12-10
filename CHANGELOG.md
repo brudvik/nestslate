@@ -9,6 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
+- Widget stacks: put up to four widgets on the same place in Studio, in priority order. The screen shows the ones that have something to show now (a shopping list with items, today's events, a pickup within the chosen days), taking turns every 15 seconds when several have, and falls back to a clock, weather or other always-filled widget when none has. In a stack, occasions and waste have an adjustable day limit.
 - Solution structure: Domain, Application (CQRS with an in-house dispatcher), Infrastructure, Sources, Api and Workers,
   with an Angular workspace for the portal, the display and shared widgets.
 - MySQL 8.4 with EF Core 10 (`MySql.EntityFrameworkCore`): UUIDv7 keys as `BINARY(16)`, UTC `DATETIME(6)`, a start-up
