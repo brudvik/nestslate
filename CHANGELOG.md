@@ -9,6 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
+- The power widget can show what the family pays: the spot price, the price after strømstøtte, or Norgespris. The site administrator keeps the rates current in Admin → Sources; they start at the 2026 rates (77 øre threshold, 90 %, Norgespris 40 øre, all without VAT).
 - Screens get a new device token every 30 days. The old token keeps working until the screen uses the new one, so a lost reply never locks a screen out, and is refused from then on.
 - When someone pairs a screen, the family's other administrators get an e-mail (if e-mail is set up). Screens paired in the last week are marked «New» in the portal's screen list.
 - Widget stacks: put up to four widgets on the same place in Studio, in priority order. The screen shows the ones that have something to show now (a shopping list with items, today's events, a pickup within the chosen days), taking turns every 15 seconds when several have, and falls back to a clock, weather or other always-filled widget when none has. In a stack, occasions and waste have an adjustable day limit.

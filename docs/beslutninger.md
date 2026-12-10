@@ -2,6 +2,17 @@
 
 Nyeste først. Hver beslutning har dato, hva som ble bestemt og hvorfor.
 
+## 2026-12-10 – Strømstøtte og Norgespris
+
+**Bestemt:** hver strømwidget velger i Studio hva familien betaler, og viser den prisen, med eller uten mva:
+- **Spotpris:** som før, og standard.
+- **Spotpris med strømstøtte:** staten trekker fra sin andel av timeprisen over terskelen.
+- **Norgespris:** fast pris i stedet for spotpris. Søylene blir flate, og verken «billig nå» eller billigste time vises, siden timen ikke betyr noe for prisen.
+
+Satsene ligger hos siteadministratoren i Admin → Kilder, og angis i øre uten mva. Utgangspunktet er satsene for 2026: terskel 77 øre, 90 % og Norgespris 40 øre. Serveren sender satsene med strømprisene, så alle skjermer regner likt og en ny sats virker uten ny versjon. Nettleie og avgifter er ikke med.
+
+**Hvorfor:** familien vil se det de faktisk betaler. Satsene endres av regjeringen, som regel ved nyttår, og eieren ville kunne justere dem selv i stedet for å vente på en ny versjon.
+
 ## 2026-12-10 – Token-rotasjon og varsel om ny skjerm
 
 **Bestemt:**
