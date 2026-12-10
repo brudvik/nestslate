@@ -371,7 +371,9 @@
     "noMessages": "Ingen beskjeder nå.",
     "occasions": "Merkedager",
     "noOccasions": "Ingen merkedager lagt inn.",
-    "turns": "{{ name }} fyller {{ age }}"
+    "turns": "{{ name }} fyller {{ age }}",
+    "dayLeft": "dag igjen",
+    "daysLeft": "dager igjen"
   },
   "studio": {
     "name": "Navn på tavla",

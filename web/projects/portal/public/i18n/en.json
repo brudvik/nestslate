@@ -371,7 +371,9 @@
     "noMessages": "No messages right now.",
     "occasions": "Occasions",
     "noOccasions": "No occasions added.",
-    "turns": "{{ name }} turns {{ age }}"
+    "turns": "{{ name }} turns {{ age }}",
+    "dayLeft": "day left",
+    "daysLeft": "days left"
   },
   "studio": {
     "name": "Board name",
