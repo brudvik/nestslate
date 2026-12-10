@@ -31,6 +31,10 @@ public sealed record SetRotationRequest(IReadOnlyList<Guid>? Boards, int Seconds
 /// <param name="Shared">When true, widgets marked private are hidden on it.</param>
 public sealed record SetSharedSpaceRequest(bool Shared);
 
+/// <summary>Whether people at a display may switch things in the smart home.</summary>
+/// <param name="Allow">Whether they may.</param>
+public sealed record SetControlRequest(bool Allow);
+
 /// <summary>A family's connected displays: list, rename, set language and time zone, choose board and revoke. Who may revoke what is decided in the handler.</summary>
 public static class DeviceEndpoints
 {
@@ -69,6 +73,12 @@ public static class DeviceEndpoints
             IDispatcher d, CancellationToken ct) =>
         {
             await d.Send(new SetDeviceSharedSpace(familyId, deviceId, r.Shared, user.UserId()), ct);
+            return Results.NoContent();
+        });
+        group.MapPut("/{deviceId:guid}/control", async (Guid familyId, Guid deviceId, SetControlRequest r, ClaimsPrincipal user,
+            IDispatcher d, CancellationToken ct) =>
+        {
+            await d.Send(new SetDeviceSmartHomeControl(familyId, deviceId, r.Allow, user.UserId()), ct);
             return Results.NoContent();
         });
         group.MapDelete("/{deviceId:guid}", async (Guid familyId, Guid deviceId, ClaimsPrincipal user, IDispatcher d, CancellationToken ct) =>

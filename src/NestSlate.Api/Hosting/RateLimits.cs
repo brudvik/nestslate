@@ -17,6 +17,9 @@ public static class RateLimits
     /// <summary>Policy for the place search: 60 per minute per address, enough for typing, too little to scrape.</summary>
     public const string Search = "search";
 
+    /// <summary>Switching from a display and setting up smart-home connections: 30 a minute per address.</summary>
+    public const string SmartHome = "smarthome";
+
     /// <summary>Registers the policies.</summary>
     /// <param name="services">The service collection.</param>
     /// <returns>The same service collection.</returns>
@@ -33,5 +36,8 @@ public static class RateLimits
             o.AddPolicy(Search, http => RateLimitPartition.GetFixedWindowLimiter(
                 http.Connection.RemoteIpAddress?.ToString() ?? "unknown",
                 _ => new FixedWindowRateLimiterOptions { PermitLimit = 60, Window = TimeSpan.FromMinutes(1), QueueLimit = 0 }));
+            o.AddPolicy(SmartHome, http => RateLimitPartition.GetFixedWindowLimiter(
+                http.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+                _ => new FixedWindowRateLimiterOptions { PermitLimit = 30, Window = TimeSpan.FromMinutes(1), QueueLimit = 0 }));
         });
 }

@@ -1,6 +1,5 @@
 using Microsoft.EntityFrameworkCore;
 using NestSlate.Application.Abstractions;
-using NestSlate.Domain.Dashboards;
 
 namespace NestSlate.Application.Display;
 
@@ -17,20 +16,9 @@ internal sealed class GetDisplayPhotoHandler(INestSlateDb db, IPhotoStore store)
 {
     public async Task<Stream> Handle(GetDisplayPhoto query, CancellationToken ct)
     {
-        if (!SecretToken.IsWellFormed(query.Token)) throw new AccessDeniedException();
-        var hash = SecretToken.Hash(query.Token!);
-        var device = await db.Devices.AsNoTracking().SingleOrDefaultAsync(d => (d.TokenHash == hash || d.PendingTokenHash == hash) && d.RevokedAtUtc == null, ct)
-            ?? throw new AccessDeniedException();
-        var boardIds = device.Rotation.Prepend(device.DashboardId ?? Guid.Empty).ToList();
-        var boards = await db.Dashboards.AsNoTracking().Where(b => b.FamilyId == device.FamilyId && boardIds.Contains(b.Id)).ToListAsync(ct);
-        var shows = boards.Any(b => Shown(b, device.SharedSpace).Any(w => w.Kind == "photos"));
+        var device = await DisplayDevice.ByTokenAsync(db, query.Token, ct);
+        var shows = (await DisplayDevice.VisibleWidgetsAsync(db, device, ct)).Any(w => w.Kind == "photos");
         var known = shows && await db.FamilyPhotos.AnyAsync(p => p.Id == query.PhotoId && p.FamilyId == device.FamilyId, ct);
         return (known ? store.Open(device.FamilyId, query.PhotoId) : null) ?? throw new NotFoundException("photo.not_found");
-    }
-
-    private static IEnumerable<WidgetPlacement> Shown(Dashboard board, bool shared)
-    {
-        var (widgets, layouts) = WidgetPrivacy.Visible(board, shared);
-        return widgets.Concat(layouts.SelectMany(l => l.Widgets));
     }
 }

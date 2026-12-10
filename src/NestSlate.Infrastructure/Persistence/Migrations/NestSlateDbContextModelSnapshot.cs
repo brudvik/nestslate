@@ -188,6 +188,9 @@ namespace NestSlate.Infrastructure.Persistence.Migrations
                     b.Property<byte[]>("Id")
                         .HasColumnType("binary(16)");
 
+                    b.Property<bool>("AllowControl")
+                        .HasColumnType("tinyint(1)");
+
                     b.Property<byte[]>("DashboardId")
                         .HasColumnType("binary(16)");
 
@@ -730,6 +733,43 @@ namespace NestSlate.Infrastructure.Persistence.Migrations
                     b.ToTable("SourceSettings", (string)null);
                 });
 
+            modelBuilder.Entity("NestSlate.Domain.SmartHome.SmartHomeConnection", b =>
+                {
+                    b.Property<byte[]>("Id")
+                        .HasColumnType("binary(16)");
+
+                    b.Property<string>("BaseUrl")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("varchar(200)");
+
+                    b.Property<byte[]>("FamilyId")
+                        .IsRequired()
+                        .HasColumnType("binary(16)");
+
+                    b.Property<int>("Provider")
+                        .HasColumnType("int");
+
+                    b.Property<string>("TokenProtected")
+                        .IsRequired()
+                        .HasMaxLength(4000)
+                        .HasColumnType("varchar(4000)");
+
+                    b.Property<DateTime>("UpdatedAtUtc")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<byte[]>("UpdatedBy")
+                        .IsRequired()
+                        .HasColumnType("binary(16)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("FamilyId", "Provider")
+                        .IsUnique();
+
+                    b.ToTable("SmartHomeConnections", (string)null);
+                });
+
             modelBuilder.Entity("NestSlate.Domain.Sources.FamilySource", b =>
                 {
                     b.Property<byte[]>("Id")
@@ -1066,6 +1106,15 @@ namespace NestSlate.Infrastructure.Persistence.Migrations
                 });
 
             modelBuilder.Entity("NestSlate.Domain.Photos.FamilyPhoto", b =>
+                {
+                    b.HasOne("NestSlate.Domain.Families.Family", null)
+                        .WithMany()
+                        .HasForeignKey("FamilyId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("NestSlate.Domain.SmartHome.SmartHomeConnection", b =>
                 {
                     b.HasOne("NestSlate.Domain.Families.Family", null)
                         .WithMany()

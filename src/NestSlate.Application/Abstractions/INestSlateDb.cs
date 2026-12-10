@@ -8,6 +8,7 @@ using NestSlate.Domain.Messages;
 using NestSlate.Domain.Occasions;
 using NestSlate.Domain.Pairing;
 using NestSlate.Domain.Photos;
+using NestSlate.Domain.SmartHome;
 using NestSlate.Domain.Platform;
 using NestSlate.Domain.Sources;
 
@@ -66,6 +67,9 @@ public interface INestSlateDb
 
     /// <summary>Stars members earned for finished tasks.</summary>
     DbSet<StarAward> StarAwards { get; }
+
+    /// <summary>Families' connections to Homey and Home Assistant.</summary>
+    DbSet<SmartHomeConnection> SmartHomeConnections { get; }
 
     /// <summary>Saves the unit of work, including outbox messages for raised domain events.</summary>
     /// <param name="ct">Cancels the save.</param>

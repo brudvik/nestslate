@@ -207,6 +207,16 @@ public sealed class Device : AggregateRoot
     /// <param name="shared">Whether guests can see it.</param>
     public void PlaceInSharedSpace(bool shared) => SharedSpace = shared;
 
+    /// <summary>
+    /// Whether people at the display may switch things on and off in the family's smart home from it. Off unless a family
+    /// administrator turns it on; even then only on/off switches, never locks or alarms.
+    /// </summary>
+    public bool AllowControl { get; private set; }
+
+    /// <summary>Lets the display switch things in the smart home, or not.</summary>
+    /// <param name="allow">Whether it may.</param>
+    public void AllowSmartHomeControl(bool allow) => AllowControl = allow;
+
     /// <summary>What the display does at night.</summary>
     public NightMode Night { get; private set; }
 

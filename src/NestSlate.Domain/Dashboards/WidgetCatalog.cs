@@ -43,6 +43,7 @@ public static class WidgetCatalog
         ["shopping"] = new(2, 1),
         ["tasks"] = new(2, 1),
         ["photos"] = new(2, 2),
+        ["smartHome"] = new(2, 1),
     };
 
     /// <summary>The kinds, in the order Studio offers them.</summary>

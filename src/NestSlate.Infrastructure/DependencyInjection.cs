@@ -33,6 +33,7 @@ public static class DependencyInjection
         services.AddSingleton<IUpdateChannel, Updates.UpdateChannel>();
         services.AddSingleton<IPhotoStore>(new Photos.FilePhotoStore(Path.Combine(dataPath, "photos")));
         services.TryAddSingleton(TimeProvider.System);
+        services.AddSingleton<ISmartHomeGateway>(sp => new SmartHome.SmartHomeGateway(SmartHome.SmartHomeHttp.Create(), sp.GetRequiredService<TimeProvider>()));
         services.AddSingleton(sp => new DatabaseSettingsStore(Path.Combine(dataPath, "database.json"), sp.GetRequiredService<ISecretProtector>()));
         services.AddSingleton(sp => new DatabaseConnection(configuration.GetConnectionString("NestSlate"),
             sp.GetRequiredService<DatabaseSettingsStore>(), sp.GetRequiredService<ILogger<DatabaseConnection>>()));

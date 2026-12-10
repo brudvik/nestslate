@@ -39,8 +39,9 @@ public static class ApplicationHost
 {
     /// <summary>Builds the services and migrates the database.</summary>
     /// <param name="mysql">The shared container.</param>
+    /// <param name="replace">Registers stand-ins last, so they win over the real services.</param>
     /// <returns>The root service provider.</returns>
-    public static async Task<IServiceProvider> StartAsync(MySqlFixture mysql)
+    public static async Task<IServiceProvider> StartAsync(MySqlFixture mysql, Action<IServiceCollection>? replace = null)
     {
         var builder = Host.CreateEmptyApplicationBuilder(new HostApplicationBuilderSettings { EnvironmentName = "Production" });
         builder.Configuration.AddInMemoryCollection(new Dictionary<string, string?> { ["ConnectionStrings:NestSlate"] = mysql.ConnectionString });
@@ -50,6 +51,7 @@ public static class ApplicationHost
         builder.Services.AddNestSlateIdentity(builder.Configuration);
         builder.Services.AddSingleton<RecordingDisplayNotifier>();
         builder.Services.AddSingleton<IDisplayNotifier>(sp => sp.GetRequiredService<RecordingDisplayNotifier>());
+        replace?.Invoke(builder.Services);
         var provider = builder.Build().Services;
         await using var scope = provider.CreateAsyncScope();
         await scope.ServiceProvider.GetRequiredService<NestSlateDbContext>().Database.MigrateAsync();

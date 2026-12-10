@@ -11,6 +11,7 @@ public static class DependencyInjection
     {
         services.AddScoped<IDispatcher, Dispatcher>();
         services.AddSingleton<IClock, SystemClock>();
+        services.AddScoped<SmartHome.SmartHomeServices>();
 
         var handlerTypes = new[] { typeof(ICommandHandler<>), typeof(IQueryHandler<,>) };
         foreach (var type in typeof(DependencyInjection).Assembly.GetTypes().Where(t => t is { IsAbstract: false, IsInterface: false }))
