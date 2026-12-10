@@ -70,7 +70,11 @@
       "cheapest": "Cheapest at {{ hour }}: {{ price }} øre",
       "credit": "Power prices from hvakosterstrommen.no",
       "none": "No prices for now.",
-      "creditShort": "hvakosterstrommen.no"
+      "creditShort": "hvakosterstrommen.no",
+      "plan": {
+        "support": "after support",
+        "norgespris": "Norgespris"
+      }
     },
     "transitInfo": {
       "none": "No departures in the next few hours.",

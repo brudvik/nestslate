@@ -70,7 +70,11 @@
       "cheapest": "Billigst kl. {{ hour }}: {{ price }} øre",
       "credit": "Strømpriser fra hvakosterstrommen.no",
       "none": "Ingen priser for nå.",
-      "creditShort": "hvakosterstrommen.no"
+      "creditShort": "hvakosterstrommen.no",
+      "plan": {
+        "support": "med strømstøtte",
+        "norgespris": "Norgespris"
+      }
     },
     "transitInfo": {
       "none": "Ingen avganger de neste timene.",

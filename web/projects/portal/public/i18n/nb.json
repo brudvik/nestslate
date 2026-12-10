@@ -201,6 +201,7 @@
     "list.full": "Lista er full. Fjern noe først.",
     "list.assignee_not_allowed": "Bare oppgaver kan gis til noen.",
     "list.assignee_not_member": "Den personen er ikke med i familien.",
+    "sources.power_rates_invalid": "Satsene må være mellom 0 og 1000 øre, og andelen mellom 0 og 100 %.",
     "dashboard.stack_too_big": "En stabel kan ha høyst 4 kort."
   },
   "families": {
@@ -365,7 +366,11 @@
       "cheapest": "Billigst kl. {{ hour }}: {{ price }} øre",
       "credit": "Strømpriser fra hvakosterstrommen.no",
       "none": "Ingen priser for nå.",
-      "creditShort": "hvakosterstrommen.no"
+      "creditShort": "hvakosterstrommen.no",
+      "plan": {
+        "support": "med strømstøtte",
+        "norgespris": "Norgespris"
+      }
     },
     "transitInfo": {
       "none": "Ingen avganger de neste timene.",
@@ -437,7 +442,14 @@
       "NO3": "Midt-Norge",
       "NO4": "Nord-Norge",
       "NO5": "Vest-Norge",
-      "includeVat": "Vis pris med mva. (ikke i Nord-Norge)"
+      "includeVat": "Vis pris med mva. (ikke i Nord-Norge)",
+      "plan": "Hva betaler dere?",
+      "plans": {
+        "spot": "Spotpris",
+        "support": "Spotpris med strømstøtte",
+        "norgespris": "Norgespris"
+      },
+      "planHint": "Strømstøtte og Norgespris følger satsene siteadministratoren har lagt inn. Nettleie er ikke med."
     },
     "transit": {
       "stop": "Holdeplass",
@@ -507,7 +519,11 @@
     "enturPlaceholder": "familienberg-nestslate",
     "enturHint": "Sendes til Entur som ET-Client-Name med hver forespørsel. La feltet stå tomt for å slå av kollektivtrafikk.",
     "powerTitle": "Strømpris",
-    "powerLead": "Spotpriser per prisområde kommer fra hvakosterstrommen.no. Det krever ikke oppsett."
+    "powerLead": "Spotpriser per prisområde kommer fra hvakosterstrommen.no. Det krever ikke oppsett.",
+    "supportThreshold": "Strømstøtte: terskel (øre/kWh uten mva)",
+    "supportPercent": "Strømstøtte: andel over terskelen (%)",
+    "norgespris": "Norgespris (øre/kWh uten mva)",
+    "ratesHint": "Satsene bestemmes av regjeringen og endres som regel ved nyttår. Strømwidgeter som viser pris med strømstøtte eller Norgespris, bruker disse."
   },
   "sources": {
     "title": "Kalendere og tømming ({{ count }})",

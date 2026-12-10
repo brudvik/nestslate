@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, input, signal } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
+import { PowerPlan, pricePaid } from './power-plan';
 import { PowerData, PowerPrice, localeTag, wholeNumber } from './widget-data';
 
 /** VAT on electricity; Northern Norway (NO4) is exempt. */
@@ -20,8 +21,8 @@ interface Bar {
 }
 
 /**
- * The power price widget: the price now as a large number (øre per kWh, with VAT unless turned off), how it compares
- * with the rest of the day in words, and a bar for each coming hour. One series in the power colour; the current hour
+ * The power price widget: the price now as a large number (øre per kWh, with VAT unless turned off, after strømstøtte
+ * or as Norgespris when the family has chosen so), how it compares with the rest of the day in words, and a bar for each coming hour. One series in the power colour; the current hour
  * is full strength, the rest lighter. Prices from hvakosterstrommen.no, credited as their terms ask. A wall screen has
  * no pointer, so there is no hover layer: the hour labels and the large number carry the values.
  */
@@ -35,6 +36,7 @@ interface Bar {
           <span class="price">{{ number(c.ore) }}</span>
           <span class="unit">{{ 'widgets.powerInfo.unit' | transloco }}</span>
           <span class="level">{{ 'widgets.powerInfo.' + level() | transloco }}</span>
+          @if (plan() !== 'spot') { <span class="plan">{{ 'widgets.powerInfo.plan.' + plan() | transloco }}</span> }
         </div>
         @if (height() >= 2) {
         <ol class="bars" [attr.aria-label]="'widgets.powerInfo.coming' | transloco">
@@ -46,7 +48,7 @@ interface Bar {
           }
         </ol>
         }
-        @if (height() >= 3 && cheapest(); as low) {
+        @if (height() >= 3 && plan() !== 'norgespris' && cheapest(); as low) {
           <p class="low">{{ 'widgets.powerInfo.cheapest' | transloco: { hour: low.label, price: number(low.ore) } }}</p>
         }
         <small class="credit">{{ (height() === 1 ? 'widgets.powerInfo.creditShort' : 'widgets.powerInfo.credit') | transloco }}</small>
@@ -63,6 +65,7 @@ interface Bar {
     .unit { color: color-mix(in srgb, var(--ns-dark-text) 70%, transparent); }
     .level { margin-left: 0.4em; padding: 0.1em 0.55em; border-radius: 999px; font-size: 0.7em;
       background: color-mix(in srgb, var(--ns-coral) 16%, transparent); color: color-mix(in srgb, var(--ns-dark-text) 72%, transparent); }
+    .plan { margin-left: 0.4em; font-size: 0.7em; color: color-mix(in srgb, var(--ns-dark-text) 60%, transparent); }
     .bars { flex: 1; min-height: 2.2em; list-style: none; margin: 0; padding: 0 0 1.1em; display: flex; align-items: flex-end; gap: 2px; }
     .bars li { position: relative; flex: 1; height: 100%; display: flex; align-items: flex-end; }
     .bar { width: 100%; min-height: 2px; border-radius: 0.2em 0.2em 0.06em 0.06em; background: color-mix(in srgb, var(--ns-coral) 30%, transparent); }
@@ -88,6 +91,9 @@ export class PowerWidget {
 
   /** Whether to add VAT (default on; never in NO4). */
   readonly includeVat = input(true);
+
+  /** How the family pays: the spot price, after strømstøtte, or Norgespris. */
+  readonly plan = input<PowerPlan>('spot');
 
   /** Tile width in columns: more hours fit in wider tiles. */
   readonly width = input(3);
@@ -135,7 +141,8 @@ export class PowerWidget {
   protected readonly level = computed(() => {
     const c = this.current();
     const rest = this.coming();
-    if (!c || rest.length < 2) return 'normal';
+    // A fixed price is neither cheap nor dear for the hour.
+    if (!c || rest.length < 2 || this.plan() === 'norgespris') return 'normal';
     const avg = rest.reduce((sum, p) => sum + p.ore, 0) / rest.length;
     return c.ore < avg * 0.85 ? 'cheap' : c.ore > avg * 1.15 ? 'expensive' : 'normal';
   });
@@ -161,12 +168,12 @@ export class PowerWidget {
   }
 
   /**
-   * A price in whole øre per kWh, with VAT where chosen and due.
+   * A price in whole øre per kWh as the family pays it, with VAT where chosen and due.
    * @param p The price.
    * @returns Øre.
    */
   private ore(p: PowerPrice): number {
     const vat = this.includeVat() && this.data().area !== 'NO4' ? 1 + VAT : 1;
-    return Math.round(p.nok * vat * 100);
+    return Math.round(pricePaid(p.nok, this.plan(), this.data().rates) * vat * 100);
   }
 }

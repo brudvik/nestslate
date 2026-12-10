@@ -41,6 +41,11 @@
       <input type="checkbox" [ngModel]="widget().settings['includeVat'] !== false" (ngModelChange)="setting('includeVat', $event)" />
       {{ t('studio.power.includeVat') }}
     </label>
+    <label for="power-plan">{{ t('studio.power.plan') }}</label>
+    <select id="power-plan" [ngModel]="widget().settings['plan'] ?? 'spot'" (ngModelChange)="setting('plan', $event)">
+      @for (p of plans; track p) { <option [value]="p">{{ t('studio.power.plans.' + p) }}</option> }
+    </select>
+    <p class="hint">{{ t('studio.power.planHint') }}</p>
   } @else if (widget().kind === 'transit') {
     <ns-transit-stop [current]="text('stopName')" [enabled]="transitEnabled()" (chosen)="settings($event)" />
   } @else if (widget().kind === 'weather') {

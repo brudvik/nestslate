@@ -16,6 +16,18 @@ public sealed partial class SourceSettings : AggregateRoot
     /// <summary>Longest Entur client name.</summary>
     public const int MaxClientNameLength = 100;
 
+    /// <summary>Strømstøtte threshold for 2026, NOK per kWh without VAT, until the site administrator changes it.</summary>
+    public const decimal DefaultSupportThresholdNok = 0.77m;
+
+    /// <summary>Strømstøtte share above the threshold for 2026, in percent.</summary>
+    public const int DefaultSupportPercent = 90;
+
+    /// <summary>Norgespris for 2026, NOK per kWh without VAT.</summary>
+    public const decimal DefaultNorgesprisNok = 0.40m;
+
+    /// <summary>Highest price accepted for a threshold or Norgespris, NOK per kWh: anything above is a typo.</summary>
+    public const decimal MaxRateNok = 10m;
+
     /// <summary>For EF Core materialisation only.</summary>
     private SourceSettings() { }
 
@@ -32,6 +44,37 @@ public sealed partial class SourceSettings : AggregateRoot
 
     /// <summary>Sent to Entur as <c>ET-Client-Name</c>, or <c>null</c> while transit is off.</summary>
     public string? EnturClientName { get; private set; }
+
+    /// <summary>
+    /// Strømstøtte: the state pays <see cref="SupportPercent"/> of the hourly price above this, NOK per kWh without VAT.
+    /// The government sets it, usually yearly, so the site administrator keeps it current; screens use it for power
+    /// widgets set to «after strømstøtte».
+    /// </summary>
+    public decimal SupportThresholdNok { get; private set; } = DefaultSupportThresholdNok;
+
+    /// <summary>The share of the price above <see cref="SupportThresholdNok"/> the state pays, in percent.</summary>
+    public int SupportPercent { get; private set; } = DefaultSupportPercent;
+
+    /// <summary>Norgespris, the fixed price a household may choose instead, NOK per kWh without VAT.</summary>
+    public decimal NorgesprisNok { get; private set; } = DefaultNorgesprisNok;
+
+    /// <summary>Sets the rates for strømstøtte and Norgespris.</summary>
+    /// <param name="supportThresholdNok">Threshold, NOK per kWh without VAT.</param>
+    /// <param name="supportPercent">Share above the threshold, 0–100.</param>
+    /// <param name="norgesprisNok">Norgespris, NOK per kWh without VAT.</param>
+    /// <param name="updatedBy">The site administrator.</param>
+    /// <param name="nowUtc">The current time in UTC.</param>
+    /// <exception cref="DomainException"><c>sources.power_rates_invalid</c>.</exception>
+    public void SetPowerRates(decimal supportThresholdNok, int supportPercent, decimal norgesprisNok, Guid updatedBy, DateTime nowUtc)
+    {
+        if (supportThresholdNok is < 0 or > MaxRateNok || supportPercent is < 0 or > 100 || norgesprisNok is < 0 or > MaxRateNok)
+            throw new DomainException("sources.power_rates_invalid");
+        SupportThresholdNok = decimal.Round(supportThresholdNok, 4);
+        SupportPercent = supportPercent;
+        NorgesprisNok = decimal.Round(norgesprisNok, 4);
+        UpdatedBy = updatedBy;
+        UpdatedAtUtc = nowUtc;
+    }
 
     /// <summary>The site administrator who last changed the settings.</summary>
     public Guid UpdatedBy { get; private set; }

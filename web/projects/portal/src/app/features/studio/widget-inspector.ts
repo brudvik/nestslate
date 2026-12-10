@@ -2,7 +2,8 @@ import { ChangeDetectionStrategy, Component, computed, input, output, signal } f
 import { FormsModule } from '@angular/forms';
 import { TranslocoDirective } from '@jsverse/transloco';
 import {
-  BOARD_COLUMNS, BOARD_ROWS, BoardKind, BoardWidget, Cells, DEFAULT_OCCASION_DAYS, DEFAULT_WASTE_DAYS, MIN_SIZE, daysSetting, stackFits,
+  BOARD_COLUMNS, BOARD_ROWS, BoardKind, BoardWidget, Cells, DEFAULT_OCCASION_DAYS, DEFAULT_WASTE_DAYS, MIN_SIZE, POWER_PLANS, daysSetting,
+  stackFits,
 } from 'widgets';
 import { FamilySource } from '../../core/sources/sources-api';
 import { FamilyListView } from '../../core/family/lists-api';
@@ -29,6 +30,9 @@ export class WidgetInspector {
 
   /** The other widgets, to check for overlap. */
   readonly others = input.required<readonly BoardWidget[]>();
+
+  /** How a family can pay for power. */
+  protected readonly plans = POWER_PLANS;
 
   /** The stack the widget is in, highest priority first (just the widget when it stands alone). */
   readonly stack = input<readonly BoardWidget[]>([]);

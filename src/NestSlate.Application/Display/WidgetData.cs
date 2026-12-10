@@ -1,4 +1,5 @@
 using System.Text.Json;
+using System.Text.Json.Nodes;
 using Microsoft.EntityFrameworkCore;
 using NestSlate.Application.Abstractions;
 using NestSlate.Application.Sources;
@@ -36,6 +37,7 @@ internal static class WidgetDataReader
         var keys = new Dictionary<Guid, string?>();
         var calendars = new Dictionary<Guid, List<Domain.Sources.FamilySource>>();
         var result = new Dictionary<Guid, WidgetData>();
+        var power = new HashSet<Guid>();
         foreach (var w in widgets)
         {
             if (w.Kind == "weather")
@@ -47,6 +49,7 @@ internal static class WidgetDataReader
             }
             else if (w.Kind == "power")
             {
+                power.Add(w.Id);
                 if (WidgetSources.PowerAreaOf(w) is { } area) keys[w.Id] = WidgetSources.PowerKey(area);
                 else result[w.Id] = new WidgetData("no_source");
             }
@@ -74,11 +77,39 @@ internal static class WidgetDataReader
         {
             var snap = key is null ? null : snapshots.GetValueOrDefault(key);
             if (snap?.Data is null) { result[widgetId] = new WidgetData(snap?.Error ?? "waiting"); continue; }
-            using var doc = JsonDocument.Parse(snap.Data);
-            result[widgetId] = new WidgetData(snap.Error ?? "ok", doc.RootElement.Clone(), snap.FetchedAtUtc);
+            result[widgetId] = new WidgetData(snap.Error ?? "ok", power.Contains(widgetId) ? WithRates(snap.Data, settings) : Parse(snap.Data), snap.FetchedAtUtc);
         }
         foreach (var (widgetId, chosen) in calendars) result[widgetId] = CalendarMerge.Combine(chosen, snapshots);
         await FamilyWidgetData.AddAsync(db, people, familyId, widgets, result, nowUtc, ct);
         return result;
+    }
+
+    /// <summary>Stored JSON as an element that outlives its document.</summary>
+    /// <param name="json">The JSON.</param>
+    /// <returns>The element.</returns>
+    private static JsonElement Parse(string json)
+    {
+        using var doc = JsonDocument.Parse(json);
+        return doc.RootElement.Clone();
+    }
+
+    /// <summary>
+    /// Power prices with the site's rates for strømstøtte and Norgespris added, so every screen works out what the family
+    /// pays from the rates the site administrator keeps current.
+    /// </summary>
+    /// <param name="json">The stored prices.</param>
+    /// <param name="settings">The platform settings, or <c>null</c> for the defaults.</param>
+    /// <returns>The prices with <c>rates</c>.</returns>
+    private static JsonElement WithRates(string json, Domain.Platform.SourceSettings? settings)
+    {
+        var node = JsonNode.Parse(json)!.AsObject();
+        var rates = Platform.PowerRates.Of(settings);
+        node["rates"] = new JsonObject
+        {
+            ["supportThresholdNok"] = rates.SupportThresholdNok,
+            ["supportShare"] = rates.SupportPercent / 100m,
+            ["norgesprisNok"] = rates.NorgesprisNok,
+        };
+        return JsonSerializer.SerializeToElement(node);
     }
 }

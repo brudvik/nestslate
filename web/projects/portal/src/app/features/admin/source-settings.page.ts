@@ -6,6 +6,15 @@ import { SourcesApi } from '../../core/sources/sources-api';
 import { PageHeader } from '../../shared/page-header';
 
 /**
+ * NOK as øre, the way rates are quoted, without floating-point noise.
+ * @param nok NOK.
+ * @returns Øre, to two decimals.
+ */
+function toOre(nok: number): number {
+  return Math.round(nok * 10_000) / 100;
+}
+
+/**
  * NestSlate Admin: sources. MET Norway's terms require every weather request to say who is behind it, and whoever runs
  * a NestSlate installation answers for its traffic, so the site administrator enters their own contact here. Weather
  * stays off until it is set. Entur asks the same for public transport, with a client name.
@@ -69,6 +78,16 @@ import { PageHeader } from '../../shared/page-header';
             </header>
             <div class="ns-panel-body">
               <p class="ns-muted">{{ t('sourceSettings.powerLead') }}</p>
+              <label for="support-threshold">{{ t('sourceSettings.supportThreshold') }}</label>
+              <input id="support-threshold" type="number" min="0" max="1000" step="0.01" name="supportThreshold" [disabled]="!loaded()"
+                [ngModel]="threshold()" (ngModelChange)="threshold.set($event)" />
+              <label for="support-percent">{{ t('sourceSettings.supportPercent') }}</label>
+              <input id="support-percent" type="number" min="0" max="100" step="1" name="supportPercent" [disabled]="!loaded()"
+                [ngModel]="percent()" (ngModelChange)="percent.set($event)" />
+              <label for="norgespris">{{ t('sourceSettings.norgespris') }}</label>
+              <input id="norgespris" type="number" min="0" max="1000" step="0.01" name="norgespris" [disabled]="!loaded()"
+                [ngModel]="norgespris()" (ngModelChange)="norgespris.set($event)" />
+              <p class="ns-hint">{{ t('sourceSettings.ratesHint') }}</p>
             </div>
           </section>
         </form>
@@ -101,6 +120,15 @@ export class SourceSettingsPage implements OnInit {
   /** Whether an Entur client name is saved on the server. */
   protected readonly savedClient = signal(false);
 
+  /** Strømstøtte threshold being edited, øre per kWh without VAT. */
+  protected readonly threshold = signal(77);
+
+  /** Strømstøtte share being edited, percent. */
+  protected readonly percent = signal(90);
+
+  /** Norgespris being edited, øre per kWh without VAT. */
+  protected readonly norgespris = signal(40);
+
   /** Whether the settings have loaded. */
   protected readonly loaded = signal(false);
 
@@ -116,7 +144,12 @@ export class SourceSettingsPage implements OnInit {
   /** Loads the saved contact. */
   ngOnInit(): Promise<void> {
     return this.run(async () => {
-      const { metContact, enturClientName } = await this.api.settings();
+      const { metContact, enturClientName, power } = await this.api.settings();
+      if (power) {
+        this.threshold.set(toOre(power.supportThresholdNok));
+        this.percent.set(power.supportPercent);
+        this.norgespris.set(toOre(power.norgesprisNok));
+      }
       this.contact.set(metContact ?? '');
       this.client.set(enturClientName ?? '');
       this.savedContact.set(metContact !== null);
@@ -131,6 +164,8 @@ export class SourceSettingsPage implements OnInit {
       const metContact = this.contact().trim() || null;
       const enturClientName = this.client().trim() || null;
       await this.api.saveSettings({ metContact, enturClientName });
+      await this.api.savePowerRates({ supportThresholdNok: Number(this.threshold()) / 100, supportPercent: Number(this.percent()),
+        norgesprisNok: Number(this.norgespris()) / 100 });
       this.savedContact.set(metContact !== null);
       this.savedClient.set(enturClientName !== null);
       this.notice.set('sourceSettings.saved');

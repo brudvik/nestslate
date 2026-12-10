@@ -47,12 +47,24 @@ export interface Stop {
   modes: string[];
 }
 
+/** The rates for strømstøtte and Norgespris, NOK per kWh without VAT. */
+export interface PowerRatesSettings {
+  /** Strømstøtte threshold. */
+  supportThresholdNok: number;
+  /** Share above the threshold the state pays, 0–100. */
+  supportPercent: number;
+  /** Norgespris. */
+  norgesprisNok: number;
+}
+
 /** The platform-wide source settings. */
 export interface SourceSettings {
   /** The MET contact, or `null` while weather is off. */
   metContact: string | null;
   /** The Entur client name, or `null` while transit is off. */
   enturClientName: string | null;
+  /** The rates for strømstøtte and Norgespris; sent by the server, ignored when saving. */
+  power?: PowerRatesSettings;
 }
 
 /** Typed calls for sources: a family's ICS links, the place search, and the site administrator's MET contact. */
@@ -89,4 +101,7 @@ export class SourcesApi {
 
   /** Saves the MET contact and Entur client name; empty turns one off (site administrator only). */
   saveSettings = (settings: SourceSettings): Promise<void> => firstValueFrom(this.http.put<void>('/api/admin/sources', settings));
+
+  /** Saves the rates for strømstøtte and Norgespris (site administrator only). */
+  savePowerRates = (rates: PowerRatesSettings): Promise<void> => firstValueFrom(this.http.put<void>('/api/admin/sources/power-rates', rates));
 }
