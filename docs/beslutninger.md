@@ -26,6 +26,17 @@ Nyeste først. Hver beslutning har dato, hva som ble bestemt og hvorfor.
 - **Små prikker** nederst på skjermen viser hvor i rotasjonen den er.
 
 **Hvorfor:** en gangskjerm kan vise klokke og kalender, så strøm og buss, uten at én tavle må romme alt.
+## 2026-12-10 – Farevarsel og luftkvalitet i vær-widgeten
+
+**Bestemt:**
+- **En del av været, ikke egne kilder:** værkilden henter også MetAlerts (`metalerts/2.0/current.json`) og METs luftkvalitetsvarsel for samme punkt, og legger dem i værdataene (`alerts`, `air`). Ingen ny nøkkel, ingen ny innstilling.
+- **Beste forsøk:** feiler et av de to kallene, vises været uten dem.
+- **Bare farevarsler for land** (ikke kyst og hav), som gjelder nå eller kommer, de mest alvorlige først, høyst tre. Skjermen viser navnet på sitt eget språk fra METs `event`; ukjente typer heter bare «Farevarsel».
+- **Luftkvalitet i fire klasser** som luftkvalitet.info (AQI under 2, 3, 4 og over). Den vises bare når den nå eller i løpet av tolv timer er verre enn «lite».
+- **Farge aldri alene:** hvert varsel har et merke og et navn, og fargene kommer fra paletten (gult → `--ns-weather`, oransje → `--ns-orange`, rødt → `--ns-coral`).
+- **En vanlig dag viser ingenting**, så widgeten ser ut som før.
+
+**Hvorfor:** et farevarsel er det viktigste været kan si, og MET gir det fritt med samme vilkår som værvarselet.
 
 ## 2026-12-10 – Min Renovasjon med siteadministratorens egen nøkkel
 

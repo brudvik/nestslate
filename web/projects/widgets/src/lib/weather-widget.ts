@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
 import { TranslocoPipe } from '@jsverse/transloco';
 import { WeatherData, localeTag, wholeNumber } from './widget-data';
 import { weatherSymbol } from './weather-symbol';
+import { WeatherAlerts } from './weather-alerts';
 
 /**
  * The weather widget (data from MET Norway, shown as Yr): temperature and weather now, then the next hours when the
@@ -10,7 +11,7 @@ import { weatherSymbol } from './weather-symbol';
  */
 @Component({
   selector: 'nsw-weather-widget',
-  imports: [TranslocoPipe],
+  imports: [TranslocoPipe, WeatherAlerts],
   template: `
     @let w = data();
     <div class="weather">
@@ -35,11 +36,17 @@ import { weatherSymbol } from './weather-symbol';
             }
           </span>
         }
+        @if (height() === 1 && w.alerts?.length) {
+          <span class="mark" [class]="w.alerts![0].color" [attr.aria-label]="'widgets.alerts.title' | transloco">⚠</span>
+        }
         <span class="words">
           {{ symbol(w.now.symbol).key | transloco }}
           @if (placeName()) { <span class="place">· {{ placeName() }}</span> }
         </span>
       </div>
+      @if (height() >= 2) {
+        <nsw-weather-alerts [alerts]="w.alerts" [air]="w.air" [max]="width() >= 4 ? 2 : 1" [timeZone]="timeZone()" [localeTag]="tag()" />
+      }
       @if (width() >= 4 && height() >= 2) {
         <ol class="hours">
           @for (h of w.hours.slice(0, width() >= 6 ? 6 : 3); track h.time) {
@@ -72,6 +79,9 @@ import { weatherSymbol } from './weather-symbol';
     .sun svg { width: 1.3em; height: 1.3em; fill: none; stroke: var(--ns-weather); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
     .words { flex-basis: 100%; color: color-mix(in srgb, var(--ns-dark-text) 78%, transparent); }
     .place { opacity: 0.8; }
+    .mark { font-size: 0.9em; color: var(--ns-weather); }
+    .mark.orange { color: var(--ns-orange); }
+    .mark.red { color: var(--ns-coral); }
     ol { list-style: none; margin: 0; padding: 0; display: flex; gap: 0.5em; }
     .hours li { flex: 1; display: grid; justify-items: center; gap: 0.1em; font-variant-numeric: tabular-nums; }
     /* One grid for all days (subgrid): weekday, symbol, lowest and highest each in their own column, numbers right-aligned. */
@@ -113,6 +123,9 @@ export class WeatherWidget {
 
   /** The family's language. */
   readonly locale = input<string | null | undefined>('nb');
+
+  /** The language tag for dates. */
+  protected readonly tag = computed(() => localeTag(this.locale()));
 
   private readonly hourFormat = computed(() =>
     new Intl.DateTimeFormat(localeTag(this.locale()), { hour: '2-digit', timeZone: this.timeZone() ?? undefined }));
