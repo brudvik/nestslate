@@ -17,6 +17,21 @@ public static class IdentityRegistration
     /// <summary>Name of the session cookie. <c>__Host-</c> pins it to this host, HTTPS (or localhost) and path <c>/</c>.</summary>
     public const string SessionCookie = "__Host-nestslate";
 
+    /// <summary>
+    /// Sets the Identity store options the database model is built from. A process that uses the database without
+    /// Identity (the workers) must call this too, or its model lacks the passkey table and differs from the API's.
+    /// </summary>
+    /// <param name="services">The service collection.</param>
+    /// <returns>The same service collection.</returns>
+    public static IServiceCollection AddNestSlateIdentityStores(this IServiceCollection services) =>
+        services.Configure<IdentityOptions>(o => ConfigureStores(o.Stores));
+
+    private static void ConfigureStores(StoreOptions stores)
+    {
+        stores.SchemaVersion = IdentitySchemaVersions.Version3; // includes the passkey table
+        stores.MaxLengthForKeys = 128; // keeps composite string keys inside MySQL's index limit
+    }
+
     /// <summary>Registers Identity, authentication, authorization and Data Protection.</summary>
     /// <param name="services">The service collection.</param>
     /// <param name="configuration">Reads <c>Passkeys:*</c>, <c>Identity:*</c> and <c>Setup:*</c>.</param>
@@ -28,8 +43,7 @@ public static class IdentityRegistration
                 o.User.RequireUniqueEmail = true;
                 o.Lockout.MaxFailedAccessAttempts = 5;
                 o.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(15);
-                o.Stores.SchemaVersion = IdentitySchemaVersions.Version3; // includes the passkey table
-                o.Stores.MaxLengthForKeys = 128; // keeps composite string keys inside MySQL's index limit
+                ConfigureStores(o.Stores);
             })
             .AddEntityFrameworkStores<NestSlateDbContext>()
             .AddDefaultTokenProviders();
