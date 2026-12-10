@@ -24,5 +24,21 @@ internal static class DashboardAccess
     /// <param name="ct">Cancels the read.</param>
     /// <returns>Their ids.</returns>
     public static async Task<List<Guid>> DevicesShowingAsync(this INestSlateDb db, Guid dashboardId, CancellationToken ct) =>
-        await db.Devices.Where(d => d.DashboardId == dashboardId && d.RevokedAtUtc == null).Select(d => d.Id).ToListAsync(ct);
+        [.. (await db.FamilyDevicesShowingAsync(dashboardId, ct)).Select(d => d.Id)];
+
+    /// <summary>
+    /// The family's active displays that show a board, as main board or in their rotation. Rotations are JSON, so the
+    /// family's few displays are filtered in memory.
+    /// </summary>
+    /// <param name="db">The database.</param>
+    /// <param name="dashboardId">The board.</param>
+    /// <param name="ct">Cancellation.</param>
+    /// <returns>The displays, tracked so callers can change them.</returns>
+    public static async Task<List<Domain.Devices.Device>> FamilyDevicesShowingAsync(this INestSlateDb db, Guid dashboardId, CancellationToken ct)
+    {
+        var familyId = await db.Dashboards.Where(b => b.Id == dashboardId).Select(b => (Guid?)b.FamilyId).SingleOrDefaultAsync(ct);
+        if (familyId is null) return [];
+        var devices = await db.Devices.Where(d => d.FamilyId == familyId && d.RevokedAtUtc == null).ToListAsync(ct);
+        return [.. devices.Where(d => d.Shows(dashboardId))];
+    }
 }

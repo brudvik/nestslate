@@ -19,7 +19,7 @@
                     <strong>{{ d.name }}
                       @if (isNew(d)) { <span class="new" [attr.title]="t('devices.newHint', { name: d.pairedBy })">{{ t('devices.new') }}</span> }
                     </strong>
-                    <small>{{ boardName(d.dashboardId) ?? t('devices.noBoard') }} ·
+                    <small>{{ boardName(d.dashboardId) ?? t('devices.noBoard') }}@if (d.rotation.length) { {{ t('devices.rotation.more', { count: d.rotation.length }) }} } ·
                       {{ t('devices.lastSeen', { time: (d.lastSeenUtc | localDate: 'short') }) }}</small>
                   </span>
                 </button>
@@ -43,6 +43,7 @@
                 </select>
               </div>
               @for (current of [d]; track current.id) {
+                <ns-device-rotation [device]="current" [boards]="boards()" [busy]="busy()" (saved)="rotate(current, $event)" />
                 <ns-device-settings [device]="current" [busy]="busy()" (saved)="configure(current, $event)" />
               }
             } @else if (d.locale || d.timeZone) {

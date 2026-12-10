@@ -2,6 +2,19 @@
 
 Nyeste først. Hver beslutning har dato, hva som ble bestemt og hvorfor.
 
+## 2026-12-10 – Rotasjon mellom tavler per skjerm
+
+**Bestemt:**
+- **Rotasjonen hører til skjermen, ikke tavla:** en skjerm har fortsatt én hovedtavle, og kan i tillegg veksle med inntil fire andre av familiens tavler (fem i alt). Samme tavle kan rotere på én skjerm og stå fast på en annen.
+- **Én tid for hele rotasjonen**, 10 sekunder til en time; portalen tilbyr 15 s – 60 min. Hver tavle velger fortsatt sitt oppsett for tiden på døgnet.
+- **Turen regnes fra klokka**, ikke fra når skjermen startet: skjermer ved siden av hverandre bytter samtidig, og en skjerm som laster på nytt havner der de andre er.
+- **Alt i ett svar:** `GET /api/display/board` har med alle tavlene i rotasjonen og data for alle, så skjermen bytter uten å spørre serveren, også uten nett. Kilder for tavler i en rotasjon hentes som for hovedtavler.
+- **Lagres som JSON** på skjermen (`Devices.Rotation`), som oppsettene. Sletter man en tavle, tar neste tavle i rotasjonen over som hovedtavle.
+- **Hvem:** familieadministratorer og den som koblet til skjermen, som for valg av tavle.
+- **Små prikker** nederst på skjermen viser hvor i rotasjonen den er.
+
+**Hvorfor:** en gangskjerm kan vise klokke og kalender, så strøm og buss, uten at én tavle må romme alt.
+
 ## 2026-12-10 – Min Renovasjon med siteadministratorens egen nøkkel
 
 **Bestemt:** Min Renovasjon støttes, men bare med en nøkkel siteadministratoren selv får fra Norkart og legger inn i Admin → Kilder.

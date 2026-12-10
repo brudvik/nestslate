@@ -46,6 +46,10 @@ export interface ConnectedDevice {
   timeZone: string | null;
   /** What it does at night, and when. */
   night: NightSetting;
+  /** Boards that take turns with the main board, in order; empty shows the main board only. */
+  rotation: string[];
+  /** How long each board in the rotation stays on screen. */
+  rotationSeconds: number;
 }
 
 /** What a display does at night: nothing, a dimmed board, or only a dim clock. */
@@ -101,6 +105,10 @@ export class DevicesApi {
   /** Renames a display and sets its own language and time zone (`null` for the family's). */
   configure = (familyId: string, deviceId: string, settings: { name: string; locale: string | null; timeZone: string | null }): Promise<void> =>
     firstValueFrom(this.http.put<void>(`/api/families/${familyId}/devices/${deviceId}`, settings));
+
+  /** Lets a display take turns between its main board and up to four more. */
+  setRotation = (familyId: string, deviceId: string, boards: string[], seconds: number): Promise<void> =>
+    firstValueFrom(this.http.put<void>(`/api/families/${familyId}/devices/${deviceId}/rotation`, { boards, seconds }));
 
   /** Sets what a display does at night, and when. */
   setNight = (familyId: string, deviceId: string, night: NightSetting): Promise<void> =>

@@ -16,8 +16,10 @@ namespace NestSlate.Application.Devices;
 /// <param name="Locale">Its own language, or <c>null</c> for the family's.</param>
 /// <param name="TimeZone">Its own time zone, or <c>null</c> for the family's.</param>
 /// <param name="Night">What it does at night, and when.</param>
+/// <param name="Rotation">Boards that take turns with the main board, in order.</param>
+/// <param name="RotationSeconds">How long each board in the rotation stays on screen.</param>
 public sealed record DeviceView(Guid Id, string Name, string PairedBy, DateTime PairedAtUtc, DateTime LastSeenUtc, bool CanRevoke,
-    Guid? DashboardId, string? Locale, string? TimeZone, NightView Night);
+    Guid? DashboardId, string? Locale, string? TimeZone, NightView Night, IReadOnlyList<Guid> Rotation, int RotationSeconds);
 
 /// <summary>A display's night setting.</summary>
 /// <param name="Mode">Off, dim or clock.</param>
@@ -46,6 +48,6 @@ internal sealed class ListFamilyDevicesHandler(INestSlateDb db, IPeopleDirectory
         var names = (await people.FamilyMembersAsync(query.FamilyId, ct)).ToDictionary(m => m.UserId, m => m.DisplayName);
         return devices.Select(d => new DeviceView(d.Id, d.Name, names.GetValueOrDefault(d.PairedBy, "—"), d.PairedAtUtc, d.LastSeenUtc,
             isAdmin || d.PairedBy == query.ActorId, d.DashboardId, d.Locale, d.TimeZone,
-            new NightView(d.Night, d.NightStartMinute, d.NightEndMinute))).ToList();
+            new NightView(d.Night, d.NightStartMinute, d.NightEndMinute), d.Rotation, d.RotationSeconds)).ToList();
     }
 }
