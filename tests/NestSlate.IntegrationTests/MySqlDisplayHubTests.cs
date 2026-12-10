@@ -3,6 +3,7 @@ using System.Text.Json;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http.Connections;
 using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.AspNetCore.SignalR;
 using Microsoft.AspNetCore.SignalR.Client;
 using Microsoft.Extensions.Configuration;
 using NestSlate.Application.Abstractions;
@@ -40,6 +41,19 @@ public sealed class MySqlDisplayHubTests(MySqlFixture mysql) : IClassFixture<MyS
         })
         .Build();
 
+    /// <summary>
+    /// Starts the connection and waits until the server has finished <c>OnConnectedAsync</c> (joined the groups).
+    /// <c>StartAsync</c> returns after the handshake, before that; under load the test could otherwise send its
+    /// command first, and the message would go to a group the connection is not in yet. The server handles an
+    /// invocation only after <c>OnConnectedAsync</c>, so calling a method the hub does not have, and waiting for
+    /// its refusal, is the barrier.
+    /// </summary>
+    private static async Task ConnectAsync(HubConnection hub)
+    {
+        await hub.StartAsync();
+        await Assert.ThrowsAsync<HubException>(() => hub.InvokeAsync("ready"));
+    }
+
     /// <summary>Paired, then revoked: both arrive at once, and the revoked display's connection is closed.</summary>
     [Fact]
     public async Task Display_hears_paired_and_revoked()
@@ -52,7 +66,7 @@ public sealed class MySqlDisplayHubTests(MySqlFixture mysql) : IClassFixture<MyS
         await using var waiting = Hub(api, token);
         var paired = new TaskCompletionSource();
         waiting.On("paired", () => paired.TrySetResult());
-        await waiting.StartAsync();
+        await ConnectAsync(waiting);
 
         var admin = await AccountAsync(api.Services, "Kari");
         var family = Guid.CreateVersion7();
@@ -66,7 +80,7 @@ public sealed class MySqlDisplayHubTests(MySqlFixture mysql) : IClassFixture<MyS
         var closed = new TaskCompletionSource();
         board.On("revoked", () => revoked.TrySetResult());
         board.Closed += _ => { closed.TrySetResult(); return Task.CompletedTask; };
-        await board.StartAsync();
+        await ConnectAsync(board);
 
         await InScopeAsync(api.Services, d => d.Send(new RevokeDevice(family, device, admin)));
         await revoked.Task.WaitAsync(Wait);

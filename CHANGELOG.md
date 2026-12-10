@@ -87,6 +87,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Fixed
 
+- The workers start again: they lacked the Identity store options (passkey table) and a display notifier, so the
+  database model and the startup check failed.
 - Times from the database (expiry, last seen, saved) were shown an hour wrong in the browser: they are now marked as
   UTC.
 - The API now sends enums as names (`"Admin"`, `"Member"`). Before, roles arrived as numbers, so family pages never
