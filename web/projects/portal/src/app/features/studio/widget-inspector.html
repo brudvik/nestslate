@@ -75,6 +75,16 @@
     }
   } @else if (widget().kind === 'messages') {
     <p class="hint">{{ t('studio.messagesHint') }}</p>
+  } @else if (widget().kind === 'photos') {
+    <label for="photo-seconds">{{ t('studio.photos.seconds') }}</label>
+    <select id="photo-seconds" [ngModel]="widget().settings['seconds'] ?? 30" (ngModelChange)="setting('seconds', +$event)">
+      @for (s of photoSeconds; track s) { <option [ngValue]="s">{{ t(s < 60 ? 'studio.photos.secondsValue' : 'studio.photos.minutesValue', { n: s < 60 ? s : s / 60 }) }}</option> }
+    </select>
+    <label class="check">
+      <input type="checkbox" [ngModel]="widget().settings['fit'] === 'contain'" (ngModelChange)="setting('fit', $event ? 'contain' : 'cover')" />
+      {{ t('studio.photos.contain') }}
+    </label>
+    <p class="hint">{{ t('studio.photos.hint') }}</p>
   } @else if (widget().kind === 'occasions') {
     <p class="hint">{{ t('studio.occasionsHint') }}</p>
   } @else {

@@ -140,6 +140,8 @@
         "veryHigh": "very high pollution"
       }
     },
+    "photos": "Photos",
+    "noPhotos": "No photos yet.",
     "stars": "{{ count }} stars this week"
   }
 }

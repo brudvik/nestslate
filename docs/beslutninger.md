@@ -2,6 +2,19 @@
 
 Nyeste først. Hver beslutning har dato, hva som ble bestemt og hvorfor.
 
+## 2026-12-10 – Familiebilder og bilde-widget
+
+**Bestemt:**
+- **Filer på disk, ikke i databasen:** `{DataPath}/photos/{familie}/{bilde}.jpg`. Filnavnene lages bare av id-er, så ingenting fra brukeren blir en del av en sti. Tabellen `FamilyPhotos` holder hvem, når og størrelse. Sikkerhetskopi av datamappa tar med bildene.
+- **Nettleseren gjør bildet klart:** portalen skalerer ned til lengste side 1920 px og koder om til JPEG (kvalitet 0,85) før opplasting. Da forsvinner EXIF, også GPS-posisjon, og serveren trenger ikke noe bildebibliotek (ImageSharp har en lisens vi ikke vil binde oss til).
+- **Serveren stoler ikke på nettleseren:** den godtar bare ekte JPEG (sjekker markører og leser størrelsen fra rammehodet), høyst 2 MB, lengste side høyst 4096 px, og høyst 200 bilder per familie. Bilder sendes alltid som `image/jpeg` med `nosniff` og `Cache-Control: private`.
+- **Opplasting som rå `image/jpeg`:** det er ikke en type et skjema på en annen nettside kan sende uten å spørre først (CORS), så innloggingen kan ikke misbrukes på tvers av sider.
+- **Hvem:** alle medlemmer kan legge til. Den som la til og familieadministratorer kan fjerne.
+- **Skjermene** henter bildet med sin egen nøkkel (`/api/display/photos/{id}`) og bare når en av tavlene de viser har en bilde-widget de har lov til å vise. En skjerm i fellesrom får altså ingen bilder fra en privat bilde-widget. Bildene vises via `blob:`-adresser, og noen få holdes i minnet.
+- **I takt etter klokka**, som rotasjonen: skjermer side om side viser samme bilde. Tid per bilde er 10 s til 15 min (standard 30 s). Bildet fyller ruten, eller vises helt.
+- **HEIC** fra iPhone kan bare leses av Safari. Andre nettlesere gir en tydelig feilmelding.
+
+**Hvorfor:** familiebilder er det mange vil ha på en kjøkkenskjerm, og en løsning som er enkel å drifte (filer på disk, ingen avhengigheter) passer for egen drift.
 ## 2026-12-10 – Stjerner for gjøremål
 
 **Bestemt:**

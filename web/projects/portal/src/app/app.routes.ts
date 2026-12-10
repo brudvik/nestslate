@@ -39,6 +39,7 @@ export const routes: Routes = [
           { path: 'messages', loadComponent: () => import('./features/families/family-messages').then((m) => m.FamilyMessages) },
           { path: 'lists', loadComponent: () => import('./features/families/family-lists').then((m) => m.FamilyLists) },
           { path: 'occasions', loadComponent: () => import('./features/families/family-occasions').then((m) => m.FamilyOccasions) },
+          { path: 'photos', loadComponent: () => import('./features/families/family-photos').then((m) => m.FamilyPhotos) },
           { path: 'sources', loadComponent: () => import('./features/families/family-sources').then((m) => m.FamilySources) },
           { path: 'members', loadComponent: () => import('./features/families/family-members').then((m) => m.FamilyMembers) },
         ],

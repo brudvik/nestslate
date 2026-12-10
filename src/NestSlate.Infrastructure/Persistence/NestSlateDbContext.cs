@@ -10,6 +10,7 @@ using NestSlate.Domain.Lists;
 using NestSlate.Domain.Messages;
 using NestSlate.Domain.Occasions;
 using NestSlate.Domain.Pairing;
+using NestSlate.Domain.Photos;
 using NestSlate.Domain.Platform;
 using NestSlate.Domain.Sources;
 using NestSlate.Infrastructure.Identity;
@@ -65,6 +66,9 @@ public sealed class NestSlateDbContext(DbContextOptions<NestSlateDbContext> opti
 
     /// <inheritdoc />
     public DbSet<ListItem> ListItems => Set<ListItem>();
+
+    /// <inheritdoc />
+    public DbSet<FamilyPhoto> FamilyPhotos => Set<FamilyPhoto>();
 
     /// <inheritdoc />
     public DbSet<StarAward> StarAwards => Set<StarAward>();

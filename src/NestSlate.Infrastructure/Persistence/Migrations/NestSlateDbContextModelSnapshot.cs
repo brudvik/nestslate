@@ -603,6 +603,38 @@ namespace NestSlate.Infrastructure.Persistence.Migrations
                     b.ToTable("PairingSessions", (string)null);
                 });
 
+            modelBuilder.Entity("NestSlate.Domain.Photos.FamilyPhoto", b =>
+                {
+                    b.Property<byte[]>("Id")
+                        .HasColumnType("binary(16)");
+
+                    b.Property<int>("Bytes")
+                        .HasColumnType("int");
+
+                    b.Property<byte[]>("FamilyId")
+                        .IsRequired()
+                        .HasColumnType("binary(16)");
+
+                    b.Property<int>("Height")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("UploadedAtUtc")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<byte[]>("UploadedBy")
+                        .IsRequired()
+                        .HasColumnType("binary(16)");
+
+                    b.Property<int>("Width")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("FamilyId", "UploadedAtUtc");
+
+                    b.ToTable("FamilyPhotos", (string)null);
+                });
+
             modelBuilder.Entity("NestSlate.Domain.Platform.EmailSettings", b =>
                 {
                     b.Property<byte[]>("Id")
@@ -1025,6 +1057,15 @@ namespace NestSlate.Infrastructure.Persistence.Migrations
                 });
 
             modelBuilder.Entity("NestSlate.Domain.Occasions.Occasion", b =>
+                {
+                    b.HasOne("NestSlate.Domain.Families.Family", null)
+                        .WithMany()
+                        .HasForeignKey("FamilyId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("NestSlate.Domain.Photos.FamilyPhoto", b =>
                 {
                     b.HasOne("NestSlate.Domain.Families.Family", null)
                         .WithMany()

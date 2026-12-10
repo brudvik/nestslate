@@ -12,6 +12,7 @@ import { MessagesWidget } from './messages-widget';
 import { OccasionsWidget } from './occasions-widget';
 import { ShoppingWidget } from './shopping-widget';
 import { TasksWidget } from './tasks-widget';
+import { PhotosData, PhotosWidget } from './photos-widget';
 import { MessagesData, OccasionsData, ShoppingData, TasksData } from './family-data';
 import { CalendarData, PowerData, TransitData, WasteData, WeatherData, WidgetData, statusKey } from './widget-data';
 
@@ -22,7 +23,7 @@ import { CalendarData, PowerData, TransitData, WasteData, WeatherData, WidgetDat
  */
 @Component({
   selector: 'nsw-widget-content',
-  imports: [TranslocoDirective, ClockWidget, WeatherWidget, CalendarWidget, WasteWidget, PowerWidget, TransitWidget, MessagesWidget, OccasionsWidget, ShoppingWidget, TasksWidget],
+  imports: [TranslocoDirective, ClockWidget, WeatherWidget, CalendarWidget, WasteWidget, PowerWidget, TransitWidget, MessagesWidget, OccasionsWidget, ShoppingWidget, TasksWidget, PhotosWidget],
   template: `
     <ng-container *transloco="let t">
       @let d = data();
@@ -55,6 +56,9 @@ import { CalendarData, PowerData, TransitData, WasteData, WeatherData, WidgetDat
         }
         @case ('tasks') {
           <nsw-tasks-widget [data]="asTasks(d)" [height]="w().height" [showStars]="w().settings['stars'] !== false" />
+        }
+        @case ('photos') {
+          <nsw-photos-widget [data]="asPhotos(d)" [seconds]="seconds(w().settings['seconds'])" [fit]="w().settings['fit'] === 'contain' ? 'contain' : 'cover'" />
         }
         @case ('transit') {
           <nsw-transit-widget [data]="asTransit(d)" [width]="w().width" [height]="w().height" [timeZone]="timeZone()" [locale]="locale()" />
@@ -168,6 +172,24 @@ export class WidgetContent {
    */
   protected asShopping(d: WidgetData | undefined): ShoppingData {
     return d?.data as ShoppingData;
+  }
+
+  /**
+   * The family's photos, typed for the template.
+   * @param d The widget's data.
+   * @returns The photos.
+   */
+  protected asPhotos(d: WidgetData | undefined): PhotosData {
+    return d?.data as PhotosData;
+  }
+
+  /**
+   * The photo widget's time per photo: a number from the settings, or 30 seconds.
+   * @param value The stored setting.
+   * @returns Seconds.
+   */
+  protected seconds(value: unknown): number {
+    return typeof value === 'number' && value >= 5 ? value : 30;
   }
 
   /**

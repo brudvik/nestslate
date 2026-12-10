@@ -219,7 +219,12 @@
     "source.address_invalid": "Den adressen kan ikke brukes. Velg en fra lista.",
     "device.rotation_needs_board": "Velg en hovedtavle før du legger til flere.",
     "device.rotation_too_long": "Høyst fire tavler kan veksle med hovedtavla.",
-    "device.rotation_interval_invalid": "Velg mellom 10 sekunder og en time."
+    "device.rotation_interval_invalid": "Velg mellom 10 sekunder og en time.",
+    "photo.invalid": "Filen er ikke et bilde som kan brukes.",
+    "photo.too_large": "Bildet er for stort.",
+    "photo.full": "Familien har nådd grensen på 200 bilder. Fjern noen først.",
+    "photo.not_found": "Fant ikke bildet.",
+    "photo.unreadable": "Nettleseren kunne ikke lese bildet. Prøv JPEG eller PNG."
   },
   "families": {
     "title": "Familiene dine",
@@ -470,6 +475,8 @@
         "veryHigh": "svært høy forurensning"
       }
     },
+    "photos": "Bilder",
+    "noPhotos": "Ingen bilder ennå.",
     "stars": "{{ count }} stjerner denne uka"
   },
   "studio": {
@@ -570,6 +577,13 @@
     },
     "private": "Privat",
     "privateHint": "Vises ikke på skjermer som står i et fellesrom. Gjelder dette oppsettet; merk den også i andre oppsett der den finnes.",
+    "photos": {
+      "seconds": "Hvert bilde vises i",
+      "secondsValue": "{{ n }} sekunder",
+      "minutesValue": "{{ n }} min",
+      "contain": "Vis hele bildet (ikke beskjær)",
+      "hint": "Viser familiens bilder ett om gangen. Legg til bilder under Bilder."
+    },
     "showStars": "Vis ukas stjerner",
     "starsHint": "Én stjerne for hvert ferdig gjøremål som er gitt til noen. Telles fra mandag."
   },
@@ -697,7 +711,8 @@
     "account": "Konto og passnøkler",
     "messages": "Beskjeder",
     "occasions": "Merkedager",
-    "lists": "Lister"
+    "lists": "Lister",
+    "photos": "Bilder"
   },
   "account": {
     "profile": "Profil",
@@ -801,5 +816,13 @@
       "Failed": "Mislyktes",
       "RolledBack": "Lagt tilbake"
     }
+  },
+  "photos": {
+    "add": "Legg til bilder",
+    "title": "Bilder ({{ count }} av {{ max }})",
+    "hint": "Bildene vises i bilde-widgeten på skjermene. De gjøres mindre før de lastes opp, og informasjon om hvor de er tatt, fjernes.",
+    "none": "Ingen bilder ennå. Legg til noen, og sett en bilde-widget på en tavle i Studio.",
+    "uploading": "Laster opp {{ done }} av {{ total }} …",
+    "delete": "Fjern"
   }
 }

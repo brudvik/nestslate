@@ -25,3 +25,4 @@ export * from './lib/widget-stack';
 export * from './lib/stack-tile';
 export * from './lib/power-plan';
 export * from './lib/board-layouts';
+export * from './lib/photos-widget';

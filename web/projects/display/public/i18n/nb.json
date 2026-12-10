@@ -140,6 +140,8 @@
         "veryHigh": "svært høy forurensning"
       }
     },
+    "photos": "Bilder",
+    "noPhotos": "Ingen bilder ennå.",
     "stars": "{{ count }} stjerner denne uka"
   }
 }
