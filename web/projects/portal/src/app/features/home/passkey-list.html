@@ -7,7 +7,7 @@
         <li>
           <span class="ns-row-text">
             <strong>{{ passkey.name || t('passkeys.unnamed') }}</strong>
-            <small>{{ t('passkeys.added', { date: (passkey.createdAt | date: 'mediumDate') }) }}</small>
+            <small>{{ t('passkeys.added', { date: (passkey.createdAt | localDate: 'mediumDate') }) }}</small>
           </span>
           <button class="ns-button danger small" type="button" [disabled]="busy()" (click)="remove(passkey)">{{ t('passkeys.remove') }}</button>
         </li>

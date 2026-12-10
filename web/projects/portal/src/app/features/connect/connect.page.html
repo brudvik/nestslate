@@ -16,7 +16,7 @@
       <p class="hint">{{ t('connect.compare') }}</p>
       <p class="code">{{ r.code }}</p>
       <p class="hint">{{ t('connect.deviceInfo', { info: r.deviceInfo || '—' }) }} ·
-        {{ t('connect.expires', { time: (r.expiresAtUtc | date: 'shortTime') }) }}</p>
+        {{ t('connect.expires', { time: (r.expiresAtUtc | localDate: 'shortTime') }) }}</p>
 
       @if (!r.problem) {
         @if (r.families.length) {

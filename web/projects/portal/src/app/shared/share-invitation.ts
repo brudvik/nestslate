@@ -1,8 +1,8 @@
-import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, input, signal } from '@angular/core';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { CreatedInvitation } from '../core/families/families-api';
 import { QrCode } from 'widgets';
+import { LocalDatePipe } from './local-date.pipe';
 
 /**
  * Shows a new invitation so it can be shared: QR code to scan, the link to copy or send with the phone's share sheet,
@@ -10,7 +10,7 @@ import { QrCode } from 'widgets';
  */
 @Component({
   selector: 'ns-share-invitation',
-  imports: [DatePipe, TranslocoDirective, QrCode],
+  imports: [LocalDatePipe, TranslocoDirective, QrCode],
   template: `
     <section class="share" *transloco="let t">
       <ns-qr-code [value]="invitation().link" [label]="t('invite.qrLabel')" />
@@ -23,7 +23,7 @@ import { QrCode } from 'widgets';
             <button class="ns-button secondary" type="button" (click)="share(t('invite.shareTitle'))">{{ t('invite.share') }}</button>
           }
         </div>
-        <p class="hint">{{ t('invite.expires', { date: (invitation().expiresAtUtc | date: 'medium') }) }}</p>
+        <p class="hint">{{ t('invite.expires', { date: (invitation().expiresAtUtc | localDate: 'medium') }) }}</p>
         @if (invitation().emailed) {
           <p class="hint">{{ t('invite.emailed') }}</p>
         }

@@ -4,7 +4,7 @@ import { CalendarWidget } from './calendar-widget';
 import { WasteWidget } from './waste-widget';
 import { WeatherWidget } from './weather-widget';
 import { weatherSymbol } from './weather-symbol';
-import { dayLabel, daysBetween, statusKey, todayIn } from './widget-data';
+import { dayLabel, daysBetween, statusKey, todayIn, wholeNumber } from './widget-data';
 
 const langs = { nb: { widgets: { today: 'I dag', tomorrow: 'I morgen', allDay: 'Hele dagen', symbol: { cloudy: 'Skyet' } } } };
 
@@ -22,6 +22,13 @@ describe('source widgets', () => {
     expect(weatherSymbol('clearsky_night').icon).toBe('🌙');
     expect(weatherSymbol('heavyrainshowersandthunder_day').key).toBe('widgets.symbol.thunder');
     expect(weatherSymbol(null).key).toBe('widgets.symbol.unknown');
+  });
+
+  it('writes numbers the way the family language does', () => {
+    expect(wholeNumber(-3.4, 'nb')).toBe('\u22123');
+    expect(wholeNumber(1234, 'nb')).toBe('1\u00a0234');
+    expect(wholeNumber(1234, 'en')).toBe('1,234');
+    expect(wholeNumber(-0.2, 'nb')).toBe('0');
   });
 
   it('turns statuses into keys and dates into labels', () => {
@@ -66,6 +73,27 @@ describe('source widgets', () => {
     expect(headings[0]).toBe('I dag'); // the trip started yesterday and belongs under today
     expect(text).toContain('Hele dagen');
     expect(text).toContain('Fotball');
+  });
+
+  it('names combined calendars in a legend and marks each event with its calendar', () => {
+    const fixture = TestBed.createComponent(CalendarWidget);
+    const soon = (h: number) => new Date(Date.now() + h * 3_600_000).toISOString();
+    fixture.componentRef.setInput('data', {
+      calendars: [{ name: 'Familien' }, { name: 'Skole' }],
+      events: [
+        { title: 'Middag', start: soon(1), end: soon(2), allDay: false, calendar: 0 },
+        { title: 'Foreldremøte', start: soon(3), end: soon(4), allDay: false, calendar: 1 },
+      ],
+    });
+    fixture.detectChanges();
+    const el = fixture.nativeElement as HTMLElement;
+    expect([...el.querySelectorAll('.legend li')].map(l => l.textContent?.trim())).toEqual(['Familien', 'Skole']);
+    const dots = [...el.querySelectorAll('section .dot')].map(d => (d as HTMLElement).style.background);
+    expect(dots).toEqual(['var(--ns-calendar)', 'var(--ns-weather)']);
+
+    fixture.componentRef.setInput('data', { calendars: [{ name: 'Familien' }], events: [] });
+    fixture.detectChanges();
+    expect(el.querySelector('.legend')).toBeNull(); // one calendar needs no legend
   });
 
   it('shows the next pickup first and skips past ones', () => {

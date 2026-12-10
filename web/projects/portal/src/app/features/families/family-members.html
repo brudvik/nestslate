@@ -36,7 +36,7 @@
                     <span class="ns-row-text">
                       <strong>{{ i.email || t('family.linkInvitation') }}</strong>
                       <small>{{ t(i.role === 'Admin' ? 'family.roleAdmin' : 'family.roleMember') }} ·
-                        {{ t('family.expires', { date: (i.expiresAtUtc | date: 'mediumDate') }) }}</small>
+                        {{ t('family.expires', { date: (i.expiresAtUtc | localDate: 'mediumDate') }) }}</small>
                     </span>
                     <button class="ns-button ghost small" type="button" [disabled]="busy()" (click)="revoke(i.id)">{{ t('family.revoke') }}</button>
                   </li>

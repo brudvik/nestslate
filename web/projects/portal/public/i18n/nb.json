@@ -179,7 +179,8 @@
     "device.invalid_time_zone": "Ukjent tidssone.",
     "sources.client_name_invalid": "Klientnavnet må ha formen «firma-applikasjon», uten mellomrom.",
     "sources.transit_off": "Kollektivtrafikk er ikke satt opp. Siteadministratoren må legge inn klientnavn til Entur.",
-    "transit.refused": "Entur avviste søket. Sjekk klientnavnet i Admin."
+    "transit.refused": "Entur avviste søket. Sjekk klientnavnet i Admin.",
+    "dashboard.too_many_calendars": "En kalenderwidget kan vise høyst fem kalendere."
   },
   "families": {
     "title": "Familiene dine",
@@ -367,8 +368,8 @@
     },
     "source": "Kilde",
     "noSource": "Velg kilde …",
-    "addCalendarSource": "Familien har ingen kalendere ennå. En administrator legger dem til på familiesiden.",
-    "addWasteSource": "Familien har ingen tømmekalender ennå. En administrator legger den til på familiesiden.",
+    "addCalendarSource": "Familien har ingen kalendere ennå. En administrator legger dem til under Kilder.",
+    "addWasteSource": "Familien har ingen tømmekalender ennå. En administrator legger den til under Kilder.",
     "weather": {
       "place": "Sted",
       "chosen": "Viser været for {{ name }}",
@@ -396,7 +397,10 @@
     "back": "Tilbake til tavlene",
     "title": "Studio",
     "minSize": "Minst {{ w }} × {{ h }} ruter",
-    "paletteHint": "Dra en widget inn på tavla, eller klikk for å legge den på første ledige plass."
+    "paletteHint": "Dra en widget inn på tavla, eller klikk for å legge den på første ledige plass.",
+    "calendars": "Kalendere",
+    "calendarsHint": "Kryss av for kalenderne som skal vises sammen i denne widgeten, opptil {{ max }}. Hver får sin farge på skjermen, i den rekkefølgen du velger.",
+    "calendarsFull": "{{ max }} kalendere er det meste én widget kan vise. Fjern én for å velge en annen."
   },
   "dashboards": {
     "none": "Ingen tavler ennå. En familieadministrator kan lage en.",

@@ -18,7 +18,7 @@
                   <span class="ns-row-text">
                     <strong>{{ d.name }}</strong>
                     <small>{{ boardName(d.dashboardId) ?? t('devices.noBoard') }} ·
-                      {{ t('devices.lastSeen', { time: (d.lastSeenUtc | date: 'short') }) }}</small>
+                      {{ t('devices.lastSeen', { time: (d.lastSeenUtc | localDate: 'short') }) }}</small>
                   </span>
                 </button>
               </li>
@@ -31,7 +31,7 @@
         @if (selected(); as d) {
           <header class="ns-panel-head"><h2>{{ d.name }}</h2></header>
           <div class="ns-panel-body">
-            <p class="ns-hint">{{ t('devices.pairedBy', { name: d.pairedBy, date: (d.pairedAtUtc | date: 'mediumDate') }) }}</p>
+            <p class="ns-hint">{{ t('devices.pairedBy', { name: d.pairedBy, date: (d.pairedAtUtc | localDate: 'mediumDate') }) }}</p>
             @if (d.canRevoke) {
               <div>
                 <label for="device-board">{{ t('devices.boardLabel') }}</label>

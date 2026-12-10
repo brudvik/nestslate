@@ -16,7 +16,7 @@ public sealed record WeatherPlace(double Latitude, double Longitude)
 
 /// <summary>
 /// Reads which data a widget needs from its settings: the weather widget a place (<c>latitude</c>, <c>longitude</c>),
-/// the calendar and waste widgets a family source (<c>sourceId</c>), the power widget a price area (<c>area</c>,
+/// the calendar widget up to five family sources (<c>sourceIds</c>), the waste widget one (<c>sourceId</c>), the power widget a price area (<c>area</c>,
 /// NO1–NO5) and the transit widget a stop (<c>stopPlaceId</c>, <c>NSR:StopPlace:…</c>).
 /// </summary>
 public static partial class WidgetSources
@@ -69,15 +69,36 @@ public static partial class WidgetSources
         return la is >= -90 and <= 90 && lo is >= -180 and <= 180 ? new WeatherPlace(la, lo) : null;
     }
 
-    /// <summary>The family source a calendar or waste widget uses, and which kind it must be.</summary>
+    /// <summary>
+    /// The most calendars one calendar widget combines. Each gets its own colour on the screen, from a fixed set of
+    /// five that stay apart for colour-blind readers too; a sixth would have to repeat one.
+    /// </summary>
+    public const int MaxCalendars = 5;
+
+    /// <summary>
+    /// The family sources a calendar or waste widget uses, in the order chosen, and which kind they must be. A calendar
+    /// widget combines several (<c>sourceIds</c>; boards saved before that have one <c>sourceId</c>), a waste widget uses one.
+    /// </summary>
     /// <param name="widget">The widget.</param>
-    /// <returns>The source id and kind, or <c>null</c>.</returns>
-    public static (Guid Id, SourceKind Kind)? SourceOf(WidgetPlacement widget)
+    /// <returns>The source ids, without repeats; empty when none is chosen or the widget uses no family source.</returns>
+    public static IReadOnlyList<(Guid Id, SourceKind Kind)> SourcesOf(WidgetPlacement widget)
     {
         SourceKind? kind = widget.Kind switch { "calendar" => SourceKind.Calendar, "waste" => SourceKind.Waste, _ => null };
-        if (kind is null) return null;
+        if (kind is null) return [];
         using var doc = JsonDocument.Parse(widget.Settings);
-        return doc.RootElement.TryGetProperty("sourceId", out var id) && id.ValueKind == JsonValueKind.String
-            && Guid.TryParse(id.GetString(), out var sourceId) ? (sourceId, kind.Value) : null;
+        var s = doc.RootElement;
+        var ids = new List<Guid>();
+        if (kind == SourceKind.Calendar && s.TryGetProperty("sourceIds", out var many) && many.ValueKind == JsonValueKind.Array)
+        {
+            foreach (var item in many.EnumerateArray())
+            {
+                if (item.ValueKind == JsonValueKind.String && Guid.TryParse(item.GetString(), out var id) && !ids.Contains(id)) ids.Add(id);
+            }
+        }
+        else if (s.TryGetProperty("sourceId", out var one) && one.ValueKind == JsonValueKind.String && Guid.TryParse(one.GetString(), out var id))
+        {
+            ids.Add(id);
+        }
+        return ids.Select(id => (id, kind.Value)).ToList();
     }
 }

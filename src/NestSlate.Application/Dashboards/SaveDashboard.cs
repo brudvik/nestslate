@@ -33,10 +33,17 @@ internal sealed class SaveDashboardHandler(INestSlateDb db, IClock clock, IDispl
         await displays.BoardChangedAsync(await db.DevicesShowingAsync(board.Id, ct), ct);
     }
 
-    /// <summary>Calendar and waste widgets may only use the family's own sources of the right kind.</summary>
+    /// <summary>
+    /// Calendar and waste widgets may only use the family's own sources of the right kind, and a calendar widget at
+    /// most <see cref="Sources.WidgetSources.MaxCalendars"/> of them.
+    /// </summary>
     private async Task CheckSourcesAsync(Guid familyId, IReadOnlyList<Domain.Dashboards.WidgetPlacement> widgets, CancellationToken ct)
     {
-        var used = widgets.Select(Sources.WidgetSources.SourceOf).OfType<(Guid Id, Domain.Sources.SourceKind Kind)>().ToList();
+        if (widgets.Any(w => Sources.WidgetSources.SourcesOf(w).Count > Sources.WidgetSources.MaxCalendars))
+        {
+            throw new Domain.Common.DomainException("dashboard.too_many_calendars");
+        }
+        var used = widgets.SelectMany(Sources.WidgetSources.SourcesOf).ToList();
         if (used.Count == 0) return;
         var own = await db.FamilySources.Where(s => s.FamilyId == familyId).Select(s => new { s.Id, s.Kind }).ToListAsync(ct);
         if (used.Any(u => !own.Any(o => o.Id == u.Id && o.Kind == u.Kind))) throw new Domain.Common.DomainException("dashboard.unknown_source");

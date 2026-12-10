@@ -2,6 +2,22 @@
 
 Nyeste først. Hver beslutning har dato, hva som ble bestemt og hvorfor.
 
+## 2026-12-10 – Kalenderwidgeten kombinerer kalendere
+
+**Bestemt:** hver kalenderwidget velger selv hvilke av familiens kalendere den viser, opptil fem, i Studio. Én skjerm kan derfor vise tre kalendere sammen, og en annen skjerm to andre. Hendelsene slås sammen og sorteres etter tid på serveren (`CalendarMerge`).
+- **Farger:** kalender nr. 1–5 i widgeten får alltid `--ns-calendar`, `--ns-weather`, `--ns-waste`, `--ns-dark-accent` og `--ns-coral` (`CALENDAR_COLORS`), i den rekkefølgen de ble krysset av. Rekkefølgen er sjekket for fargeblindhet mot nattflisen, med minste ΔE 18,8. Farger gjenbrukes aldri, og derfor er grensen fem (`dashboard.too_many_calendars`).
+- **Aldri bare farge:** med mer enn én kalender viser widgeten en forklaring med navnene, og hver hendelse har en prikk. Teksten beholder tekstfargen.
+- **Lagring:** `sourceIds` i widgetens innstillinger. Tavler som er lagret før dette, har `sourceId` og leses fortsatt som én kalender. Søppeltømming har fortsatt én kilde.
+- **Feil:** en kalender som feiler, viser feilen sin, mens de andre kalenderne fortsatt vises.
+
+**Hvorfor:** familier har ofte flere kalendere (felles, skole, jobb), og skjermen på kjøkkenet trenger ikke vise det samme som skjermen i gangen.
+
+## 2026-12-10 – Datoer og tall følger språket
+
+**Bestemt:** datoer og tall skrives i formatet til språket som er valgt. Norsk bruker `nb-NO`, for eksempel `10.12.2026, 16:36`, ekte minustegn og mellomrom som tusenskille. Engelsk bruker `en-GB`. Portalen bruker `LocalDatePipe` og ikke Angulars `date`, siden `date` følger byggets ene lokale (en-US). Widgetene bruker `localeTag` og `wholeNumber`. Formater for maskiner (API, ICS, URL-er) er alltid invariante.
+
+**Hvorfor:** en norsk side med «12/10/26, 4:36 PM» ser feil ut og kan leses som 12. oktober.
+
 ## 2026-12-10 – Portalen er et verktøy
 
 **Bestemt:**

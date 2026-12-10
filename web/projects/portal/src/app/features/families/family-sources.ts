@@ -1,4 +1,3 @@
-import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslocoDirective } from '@jsverse/transloco';
@@ -7,6 +6,7 @@ import { errorKey } from '../../core/http/api-error';
 import { FamilySource, SourceKind, SourcesApi } from '../../core/sources/sources-api';
 import { PageHeader } from '../../shared/page-header';
 import { FamilyContext } from './family-context';
+import { LocalDatePipe } from '../../shared/local-date.pipe';
 
 /**
  * The family's calendar and waste collection links (ICS). Everyone sees which exist and whether they work, so Studio
@@ -15,7 +15,7 @@ import { FamilyContext } from './family-context';
  */
 @Component({
   selector: 'ns-family-sources',
-  imports: [DatePipe, FormsModule, TranslocoDirective, PageHeader],
+  imports: [LocalDatePipe, FormsModule, TranslocoDirective, PageHeader],
   template: `
     <section class="ns-view" *transloco="let t">
       <ns-page-header [heading]="t('nav.sources')" [context]="context.name()" />
@@ -36,7 +36,7 @@ import { FamilyContext } from './family-context';
                       @if (s.error) {
                         <small class="problem">{{ t(statusKey(s.error)) }}</small>
                       } @else if (s.fetchedAtUtc) {
-                        <small>{{ t('sources.fetched', { date: (s.fetchedAtUtc | date: 'short') }) }}</small>
+                        <small>{{ t('sources.fetched', { date: (s.fetchedAtUtc | localDate: 'short') }) }}</small>
                       } @else {
                         <small>{{ t('sources.notFetched') }}</small>
                       }

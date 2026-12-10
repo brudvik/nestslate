@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { WeatherData, localeTag } from './widget-data';
+import { WeatherData, localeTag, wholeNumber } from './widget-data';
 import { weatherSymbol } from './weather-symbol';
 
 /**
@@ -88,12 +88,12 @@ export class WeatherWidget {
   protected readonly symbol = weatherSymbol;
 
   /**
-   * A temperature without decimals, never «-0».
+   * A temperature without decimals, never «-0», written in the family's language.
    * @param value Degrees.
-   * @returns The rounded value.
+   * @returns The rounded value as text.
    */
-  protected round(value: number): number {
-    return Math.round(value) || 0;
+  protected round(value: number): string {
+    return wholeNumber(value, this.locale());
   }
 
   /**

@@ -16,3 +16,16 @@ export const WIDGET_ACCENT: Readonly<Record<WidgetKind, string>> = {
   tasks: 'var(--ns-agenda)',
   smartHome: 'var(--ns-slate-purple)',
 };
+
+/**
+ * The colours of the calendars a calendar widget combines, by their order in the widget (first chosen, first colour).
+ * Fixed and never repeated, so a calendar keeps its colour and five stay apart also for colour-blind readers (checked
+ * against the night tile); the calendar widget therefore combines at most five. Names are shown beside the colours.
+ */
+export const CALENDAR_COLORS: readonly string[] = [
+  'var(--ns-calendar)',
+  'var(--ns-weather)',
+  'var(--ns-waste)',
+  'var(--ns-dark-accent)',
+  'var(--ns-coral)',
+];

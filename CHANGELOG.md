@@ -85,6 +85,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Each screen can be given a board on the family page. Screens switch at once when given a board or when the board is
   saved, and draw it full screen.
 
+- A calendar widget can combine up to five of the family's calendars, chosen per widget in Studio, so each screen can
+  show its own set. Events are merged by time; each calendar has a fixed colour and a legend names them. Boards saved
+  with one calendar keep working.
+
 ### Fixed
 
 - The workers start again: they lacked the Identity store options (passkey table) and a display notifier, so the
@@ -95,6 +99,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   showed administrator actions and inviting with a role failed.
 
 ### Changed
+
+- Dates and numbers in the portal and on the screens follow the chosen language: Norwegian `10.12.2026, 16:36`, true
+  minus signs and spaced thousands, instead of US formats.
 
 - The portal is now a working tool rather than a set of pages:
   - A side menu holds the family's sections (Boards, Screens, Sources, Members), a family switcher, Admin for the site

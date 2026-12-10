@@ -34,11 +34,15 @@ export interface CalendarEvent {
   allDay: boolean;
   /** Where, if given. */
   location?: string | null;
+  /** Which of the widget's calendars it is from (index in {@link CalendarData.calendars}). */
+  calendar?: number;
 }
 
-/** The calendar widget's data. */
+/** The calendar widget's data: one or more calendars combined. */
 export interface CalendarData {
-  /** Events, sorted by start. */
+  /** The calendars, in the order chosen in Studio. */
+  calendars?: { name: string }[];
+  /** Events of all of them, sorted by start. */
   events: CalendarEvent[];
 }
 
@@ -157,4 +161,14 @@ export function dayLabel(date: string, today: string, locale: string | null | un
   if (diff === 1) return t('widgets.tomorrow');
   return new Intl.DateTimeFormat(localeTag(locale), { weekday: 'long', day: 'numeric', month: 'short', timeZone: 'UTC' })
     .format(new Date(`${date}T12:00:00Z`));
+}
+
+/**
+ * A whole number in the family's language: Norwegian uses a true minus sign and a space between thousands.
+ * @param value The number.
+ * @param locale The family's language.
+ * @returns The number as text, never «-0».
+ */
+export function wholeNumber(value: number, locale: string | null | undefined): string {
+  return new Intl.NumberFormat(localeTag(locale), { maximumFractionDigits: 0 }).format(Math.round(value) || 0);
 }

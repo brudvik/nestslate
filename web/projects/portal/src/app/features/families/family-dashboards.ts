@@ -1,4 +1,3 @@
-import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
@@ -10,6 +9,7 @@ import { Icon } from '../../shared/icon';
 import { PageHeader } from '../../shared/page-header';
 import { BoardPreview } from './board-preview';
 import { FamilyContext } from './family-context';
+import { LocalDatePipe } from '../../shared/local-date.pipe';
 
 /**
  * A family's boards (`/families/:id/boards`) as cards with a miniature of each layout: open one in Studio, and for
@@ -17,7 +17,7 @@ import { FamilyContext } from './family-context';
  */
 @Component({
   selector: 'ns-family-dashboards',
-  imports: [DatePipe, FormsModule, RouterLink, TranslocoDirective, Icon, PageHeader, BoardPreview],
+  imports: [LocalDatePipe, FormsModule, RouterLink, TranslocoDirective, Icon, PageHeader, BoardPreview],
   template: `
     <section class="ns-view" *transloco="let t">
       <ns-page-header [heading]="t('nav.boards')" [context]="context.name()">
@@ -47,7 +47,7 @@ import { FamilyContext } from './family-context';
                 <span class="ns-row-text">
                   <strong>{{ b.name }}</strong>
                   <small>{{ t('dashboards.summary', { widgets: b.widgetCount, screens: b.deviceCount }) }}</small>
-                  <small>{{ t('dashboards.updated', { date: (b.updatedAtUtc | date: 'short') }) }}</small>
+                  <small>{{ t('dashboards.updated', { date: (b.updatedAtUtc | localDate: 'short') }) }}</small>
                 </span>
                 <span class="ns-row-actions">
                   <a class="ns-button secondary small" [routerLink]="['/families', context.id(), 'dashboards', b.id]">

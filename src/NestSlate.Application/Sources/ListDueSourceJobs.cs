@@ -58,8 +58,8 @@ internal sealed class ListDueSourceJobsHandler(INestSlateDb db, ISecretProtector
 
     private async Task<IEnumerable<SourceJob>> IcsJobsAsync(IReadOnlyList<Dashboard> shown, CancellationToken ct)
     {
-        var wanted = shown.SelectMany(b => b.Widgets.Select(w => (Board: b, Source: WidgetSources.SourceOf(w))))
-            .Where(x => x.Source is not null).Select(x => (x.Board.FamilyId, x.Source!.Value.Id)).Distinct().ToList();
+        var wanted = shown.SelectMany(b => b.Widgets.SelectMany(w => WidgetSources.SourcesOf(w).Select(s => (b.FamilyId, s.Id))))
+            .Distinct().ToList();
         if (wanted.Count == 0) return [];
         // The table is small (a few links per family); filtering in memory avoids Guid list queries the provider cannot translate.
         var sources = (await db.FamilySources.AsNoTracking().ToListAsync(ct)).Where(s => wanted.Contains((s.FamilyId, s.Id)));

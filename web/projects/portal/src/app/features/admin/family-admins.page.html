@@ -24,7 +24,7 @@
                 @for (i of o.invitations; track i.id) {
                   <li>
                     <span class="ns-row-text"><strong>{{ i.email || t('family.linkInvitation') }}</strong>
-                      <small>{{ t('family.expires', { date: (i.expiresAtUtc | date: 'mediumDate') }) }}</small></span>
+                      <small>{{ t('family.expires', { date: (i.expiresAtUtc | localDate: 'mediumDate') }) }}</small></span>
                     <button class="ns-button ghost small" type="button" [disabled]="busy()" (click)="revoke(i.id)">{{ t('family.revoke') }}</button>
                   </li>
                 }

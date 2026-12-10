@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, input, signal } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { PowerData, PowerPrice, localeTag } from './widget-data';
+import { PowerData, PowerPrice, localeTag, wholeNumber } from './widget-data';
 
 /** VAT on electricity; Northern Norway (NO4) is exempt. */
 const VAT = 0.25;
@@ -32,7 +32,7 @@ interface Bar {
     @if (current(); as c) {
       <div class="power">
         <div class="now">
-          <span class="price">{{ c.ore }}</span>
+          <span class="price">{{ number(c.ore) }}</span>
           <span class="unit">{{ 'widgets.powerInfo.unit' | transloco }}</span>
           <span class="level">{{ 'widgets.powerInfo.' + level() | transloco }}</span>
         </div>
@@ -45,7 +45,7 @@ interface Bar {
           }
         </ol>
         @if (height() >= 3 && cheapest(); as low) {
-          <p class="low">{{ 'widgets.powerInfo.cheapest' | transloco: { hour: low.label, price: low.ore } }}</p>
+          <p class="low">{{ 'widgets.powerInfo.cheapest' | transloco: { hour: low.label, price: number(low.ore) } }}</p>
         }
         <small class="credit">{{ 'widgets.powerInfo.credit' | transloco }}</small>
       </div>
@@ -139,6 +139,15 @@ export class PowerWidget {
   constructor() {
     const tick = setInterval(() => this.now.set(new Date()), 60_000);
     inject(DestroyRef).onDestroy(() => clearInterval(tick));
+  }
+
+  /**
+   * A price written in the family's language.
+   * @param ore Øre.
+   * @returns The text.
+   */
+  protected number(ore: number): string {
+    return wholeNumber(ore, this.locale());
   }
 
   /**

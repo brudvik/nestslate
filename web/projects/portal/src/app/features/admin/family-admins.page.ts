@@ -1,4 +1,3 @@
-import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslocoDirective } from '@jsverse/transloco';
@@ -6,6 +5,7 @@ import { CreatedInvitation, FamiliesApi, FamilyAdministratorOverview, Person } f
 import { errorKey } from '../../core/http/api-error';
 import { ShareInvitation } from '../../shared/share-invitation';
 import { PageHeader } from '../../shared/page-header';
+import { LocalDatePipe } from '../../shared/local-date.pipe';
 
 /**
  * NestSlate Admin › Family administrators: invite them (link, QR code or e-mail), see who they are and open
@@ -13,7 +13,7 @@ import { PageHeader } from '../../shared/page-header';
  */
 @Component({
   selector: 'ns-family-admins-page',
-  imports: [DatePipe, FormsModule, TranslocoDirective, PageHeader, ShareInvitation],
+  imports: [LocalDatePipe, FormsModule, TranslocoDirective, PageHeader, ShareInvitation],
   templateUrl: './family-admins.page.html',
   styleUrl: './email-settings.page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
