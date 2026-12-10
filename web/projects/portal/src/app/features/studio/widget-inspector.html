@@ -67,6 +67,12 @@
     @if (!listChoices().length) {
       <p class="hint">{{ t(widget().kind === 'shopping' ? 'studio.addShoppingList' : 'studio.addTaskList') }}</p>
     }
+    @if (widget().kind === 'tasks') {
+      <label class="check hinted">
+        <input type="checkbox" [ngModel]="widget().settings['stars'] !== false" (ngModelChange)="setting('stars', $event)" />
+        <span>{{ t('studio.showStars') }}<small class="hint">{{ t('studio.starsHint') }}</small></span>
+      </label>
+    }
   } @else if (widget().kind === 'messages') {
     <p class="hint">{{ t('studio.messagesHint') }}</p>
   } @else if (widget().kind === 'photos') {

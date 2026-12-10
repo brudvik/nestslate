@@ -141,6 +141,7 @@
       }
     },
     "photos": "Photos",
-    "noPhotos": "No photos yet."
+    "noPhotos": "No photos yet.",
+    "stars": "{{ count }} stars this week"
   }
 }

@@ -108,6 +108,8 @@ export interface TaskProgress {
   total: number;
   /** The next task not done, or nothing when all are done. */
   next?: string | null;
+  /** Stars earned this week (since Monday); nothing for tasks anyone can do. */
+  stars?: number | null;
 }
 
 /** The task widget's data: each member's progress. */

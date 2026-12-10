@@ -15,6 +15,16 @@ Nyeste først. Hver beslutning har dato, hva som ble bestemt og hvorfor.
 - **HEIC** fra iPhone kan bare leses av Safari. Andre nettlesere gir en tydelig feilmelding.
 
 **Hvorfor:** familiebilder er det mange vil ha på en kjøkkenskjerm, og en løsning som er enkel å drifte (filer på disk, ingen avhengigheter) passer for egen drift.
+## 2026-12-10 – Stjerner for gjøremål
+
+**Bestemt:**
+- **Én stjerne per ferdig gjøremål** som er gitt til noen, til den det er gitt til. Det finnes ingen poengverdier per gjøremål, så det er ingenting å krangle om.
+- **Gjøremål for «alle» gir ingen stjerne.** Den som krysser av i portalen er ofte en forelder, ikke den som gjorde jobben.
+- **Egen logg (`StarAwards`):** stjernene blir værende når ferdige gjøremål ryddes bort eller lista slettes. Fjernes avkrysningen, forsvinner stjernen. Samme gjøremål gir aldri mer enn én stjerne.
+- **Ukas stjerner:** skjermen viser stjerner siden mandag kl. 00 i familiens tidssone, så hver uke starter på null. Loggen beholdes, så en månedsoversikt kan komme senere.
+- **På oppgave-widgeten**, som ★ N bak hver person. Det kan skrus av per widget i Studio («Vis ukas stjerner», på som standard).
+
+**Hvorfor:** barna ser at innsatsen teller, uten at foreldrene må føre regnskap.
 
 ## 2026-12-10 – Personvern på skjermer i fellesrom
 

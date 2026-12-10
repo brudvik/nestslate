@@ -457,6 +457,35 @@ namespace NestSlate.Infrastructure.Persistence.Migrations
                     b.ToTable("ListItems", (string)null);
                 });
 
+            modelBuilder.Entity("NestSlate.Domain.Lists.StarAward", b =>
+                {
+                    b.Property<byte[]>("Id")
+                        .HasColumnType("binary(16)");
+
+                    b.Property<DateTime>("AwardedAtUtc")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<byte[]>("FamilyId")
+                        .IsRequired()
+                        .HasColumnType("binary(16)");
+
+                    b.Property<byte[]>("ItemId")
+                        .IsRequired()
+                        .HasColumnType("binary(16)");
+
+                    b.Property<byte[]>("MemberId")
+                        .IsRequired()
+                        .HasColumnType("binary(16)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ItemId");
+
+                    b.HasIndex("FamilyId", "AwardedAtUtc");
+
+                    b.ToTable("StarAwards", (string)null);
+                });
+
             modelBuilder.Entity("NestSlate.Domain.Messages.FamilyMessage", b =>
                 {
                     b.Property<byte[]>("Id")
@@ -1005,6 +1034,15 @@ namespace NestSlate.Infrastructure.Persistence.Migrations
                     b.HasOne("NestSlate.Domain.Lists.FamilyList", null)
                         .WithMany("Items")
                         .HasForeignKey("ListId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("NestSlate.Domain.Lists.StarAward", b =>
+                {
+                    b.HasOne("NestSlate.Domain.Families.Family", null)
+                        .WithMany()
+                        .HasForeignKey("FamilyId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });

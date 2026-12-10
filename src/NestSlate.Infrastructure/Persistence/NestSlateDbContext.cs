@@ -70,6 +70,9 @@ public sealed class NestSlateDbContext(DbContextOptions<NestSlateDbContext> opti
     /// <inheritdoc />
     public DbSet<FamilyPhoto> FamilyPhotos => Set<FamilyPhoto>();
 
+    /// <inheritdoc />
+    public DbSet<StarAward> StarAwards => Set<StarAward>();
+
     /// <summary>
     /// Every Guid is a UUIDv7 stored as BINARY(16), big-endian; every DateTime is DATETIME(6) in UTC and read back as UTC (<see cref="UtcDateTimeConverter"/>). Character set and
     /// collation come from the database (utf8mb4 / utf8mb4_0900_ai_ci).

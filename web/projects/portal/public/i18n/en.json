@@ -476,7 +476,8 @@
       }
     },
     "photos": "Photos",
-    "noPhotos": "No photos yet."
+    "noPhotos": "No photos yet.",
+    "stars": "{{ count }} stars this week"
   },
   "studio": {
     "name": "Board name",
@@ -582,7 +583,9 @@
       "minutesValue": "{{ n }} min",
       "contain": "Show the whole picture (no cropping)",
       "hint": "Shows the family's photos one at a time. Add photos under Photos."
-    }
+    },
+    "showStars": "Show this week's stars",
+    "starsHint": "One star for each finished task given to someone. Counted from Monday."
   },
   "dashboards": {
     "none": "No boards yet. A family administrator can make one.",

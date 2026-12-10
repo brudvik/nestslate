@@ -39,3 +39,19 @@ internal sealed class ListItemConfiguration : IEntityTypeConfiguration<ListItem>
         b.HasIndex(x => x.ListId);
     }
 }
+
+/// <summary>Maps <see cref="StarAward"/>: one row per star, counted per member and week.</summary>
+internal sealed class StarAwardConfiguration : IEntityTypeConfiguration<StarAward>
+{
+    /// <inheritdoc />
+    public void Configure(EntityTypeBuilder<StarAward> b)
+    {
+        b.ToTable("StarAwards");
+        b.HasKey(x => x.Id);
+        b.Property(x => x.Id).ValueGeneratedNever();
+        b.HasIndex(x => new { x.FamilyId, x.AwardedAtUtc });
+        b.HasIndex(x => x.ItemId);
+        b.HasOne<Family>().WithMany().HasForeignKey(x => x.FamilyId).OnDelete(DeleteBehavior.Cascade);
+        b.Ignore(x => x.DomainEvents);
+    }
+}

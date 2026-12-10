@@ -476,7 +476,8 @@
       }
     },
     "photos": "Bilder",
-    "noPhotos": "Ingen bilder ennå."
+    "noPhotos": "Ingen bilder ennå.",
+    "stars": "{{ count }} stjerner denne uka"
   },
   "studio": {
     "name": "Navn på tavla",
@@ -582,7 +583,9 @@
       "minutesValue": "{{ n }} min",
       "contain": "Vis hele bildet (ikke beskjær)",
       "hint": "Viser familiens bilder ett om gangen. Legg til bilder under Bilder."
-    }
+    },
+    "showStars": "Vis ukas stjerner",
+    "starsHint": "Én stjerne for hvert ferdig gjøremål som er gitt til noen. Telles fra mandag."
   },
   "dashboards": {
     "none": "Ingen tavler ennå. En familieadministrator kan lage en.",
