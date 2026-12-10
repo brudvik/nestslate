@@ -36,6 +36,7 @@ export const routes: Routes = [
           { path: '', pathMatch: 'full', redirectTo: 'boards' },
           { path: 'boards', loadComponent: () => import('./features/families/family-dashboards').then((m) => m.FamilyDashboards) },
           { path: 'screens', loadComponent: () => import('./features/families/family-devices').then((m) => m.FamilyDevices) },
+          { path: 'messages', loadComponent: () => import('./features/families/family-messages').then((m) => m.FamilyMessages) },
           { path: 'sources', loadComponent: () => import('./features/families/family-sources').then((m) => m.FamilySources) },
           { path: 'members', loadComponent: () => import('./features/families/family-members').then((m) => m.FamilyMembers) },
         ],

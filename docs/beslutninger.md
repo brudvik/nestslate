@@ -2,6 +2,12 @@
 
 Nyeste først. Hver beslutning har dato, hva som ble bestemt og hvorfor.
 
+## 2026-12-10 – Beskjeder til skjermene
+
+**Bestemt:** alle medlemmer kan legge ut korte beskjeder (høyst 200 tegn) i portalen, under «Beskjeder». En beskjed står til forfatteren eller en familieadministrator fjerner den; den går ikke ut av seg selv. Beskjed-widgeten viser de nyeste (høyst 8), den nyeste størst, med navn og tidspunkt. En flis på én rad viser bare den nyeste. Når en beskjed legges ut eller fjernes, henter alle familiens aktive skjermer tavla på nytt.
+
+**Hvorfor:** beskjeder er familiens lapp på kjøleskapet. Alle skal kunne skrive, men ingen skal kunne fjerne andres beskjeder uten å være administrator.
+
 ## 2026-12-10 – Nattmodus per skjerm
 
 **Bestemt:** hver skjerm har en nattinnstilling: *som om dagen*, *demp tavla* eller *bare en dempet klokke*, mellom to tider i skjermens egen tidssone. Natten kan gå over midnatt. Tidene velges i halvtimessteg og skrives alltid med 24 timer. Standard er av (22:00–06:00 er foreslått). Det er skjermen selv som avgjør om det er natt, så den bytter i tide også uten nett. Den dempede klokka flyttes litt nå og da mot innbrenning, akkurat som tavla.

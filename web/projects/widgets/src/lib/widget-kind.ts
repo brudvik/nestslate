@@ -1,8 +1,8 @@
 /**
  * The kinds of widget and their fixed brand colour. A widget's colour means the same everywhere (Studio, Display,
- * e-mail): weather is yellow, calendar blue, waste collection green, lists and tasks purple.
+ * e-mail): weather is yellow, calendar blue, waste collection green, messages orange, lists and tasks purple.
  */
-export type WidgetKind = 'clock' | 'weather' | 'calendar' | 'waste' | 'power' | 'transit' | 'shopping' | 'tasks' | 'smartHome';
+export type WidgetKind = 'clock' | 'weather' | 'calendar' | 'waste' | 'power' | 'transit' | 'messages' | 'shopping' | 'tasks' | 'smartHome';
 
 /** The palette custom property (from assets/colors/palette.json) each widget kind uses as its accent. */
 export const WIDGET_ACCENT: Readonly<Record<WidgetKind, string>> = {
@@ -12,6 +12,7 @@ export const WIDGET_ACCENT: Readonly<Record<WidgetKind, string>> = {
   waste: 'var(--ns-waste)',
   power: 'var(--ns-coral)',
   transit: 'var(--ns-indigo)',
+  messages: 'var(--ns-orange)',
   shopping: 'var(--ns-agenda)',
   tasks: 'var(--ns-agenda)',
   smartHome: 'var(--ns-slate-purple)',

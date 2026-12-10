@@ -5,6 +5,7 @@ const PATHS = {
   boards: 'M3 4h8v7H3zM13 4h8v4h-8zM13 10h8v10h-8zM3 13h8v7H3z',
   screens: 'M3 5h18v11H3zM8 20h8M12 16v4',
   sources: 'M4 6h16v14H4zM4 10h16M8 3v5M16 3v5',
+  messages: 'M4 5h16v11H9l-5 4zM8 9h8M8 12h5',
   members: 'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20c.8-3.4 3.4-5.5 6.5-5.5s5.7 2.1 6.5 5.5M16 4.3a3.5 3.5 0 0 1 0 6.4M18.5 14.8c1.5.9 2.6 2.7 3 5.2',
   plus: 'M12 5v14M5 12h14',
   connect: 'M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1',

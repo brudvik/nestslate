@@ -85,6 +85,8 @@
     "sunrise": "Sol opp",
     "sunset": "Sol ned",
     "polarNight": "Mørketid",
-    "midnightSun": "Midnattssol"
+    "midnightSun": "Midnattssol",
+    "messages": "Beskjeder",
+    "noMessages": "Ingen beskjeder nå."
   }
 }

@@ -20,11 +20,12 @@ internal static class WidgetDataReader
 {
     /// <summary>The data per widget id, for widgets that use a source.</summary>
     /// <param name="db">The write model.</param>
+    /// <param name="people">Members' names, for the family's own widgets.</param>
     /// <param name="familyId">The display's family.</param>
     /// <param name="widgets">The board's widgets.</param>
     /// <param name="ct">Cancels the read.</param>
     /// <returns>The data by widget id.</returns>
-    public static async Task<Dictionary<Guid, WidgetData>> ReadAsync(INestSlateDb db, Guid familyId, IReadOnlyList<WidgetPlacement> widgets,
+    public static async Task<Dictionary<Guid, WidgetData>> ReadAsync(INestSlateDb db, IPeopleDirectory people, Guid familyId, IReadOnlyList<WidgetPlacement> widgets,
         CancellationToken ct)
     {
         var settings = await db.SourceSettings.AsNoTracking().SingleOrDefaultAsync(ct);
@@ -76,6 +77,7 @@ internal static class WidgetDataReader
             result[widgetId] = new WidgetData(snap.Error ?? "ok", doc.RootElement.Clone(), snap.FetchedAtUtc);
         }
         foreach (var (widgetId, chosen) in calendars) result[widgetId] = CalendarMerge.Combine(chosen, snapshots);
+        await FamilyWidgetData.AddAsync(db, people, familyId, widgets, result, ct);
         return result;
     }
 }

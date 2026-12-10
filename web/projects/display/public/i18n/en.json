@@ -85,6 +85,8 @@
     "sunrise": "Sunrise",
     "sunset": "Sunset",
     "polarNight": "Polar night",
-    "midnightSun": "Midnight sun"
+    "midnightSun": "Midnight sun",
+    "messages": "Messages",
+    "noMessages": "No messages right now."
   }
 }

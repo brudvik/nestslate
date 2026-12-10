@@ -181,7 +181,10 @@
     "sources.transit_off": "Kollektivtrafikk er ikke satt opp. Siteadministratoren må legge inn klientnavn til Entur.",
     "transit.refused": "Entur avviste søket. Sjekk klientnavnet i Admin.",
     "dashboard.too_many_calendars": "En kalenderwidget kan vise høyst fem kalendere.",
-    "device.invalid_night": "Velg to forskjellige tider for natten."
+    "device.invalid_night": "Velg to forskjellige tider for natten.",
+    "message.text_required": "Skriv en beskjed.",
+    "message.text_too_long": "Beskjeden er for lang (høyst 200 tegn).",
+    "message.not_found": "Beskjeden finnes ikke lenger."
   },
   "families": {
     "title": "Familiene dine",
@@ -358,7 +361,9 @@
     "sunrise": "Sol opp",
     "sunset": "Sol ned",
     "polarNight": "Mørketid",
-    "midnightSun": "Midnattssol"
+    "midnightSun": "Midnattssol",
+    "messages": "Beskjeder",
+    "noMessages": "Ingen beskjeder nå."
   },
   "studio": {
     "name": "Navn på tavla",
@@ -519,11 +524,23 @@
     "members": "Medlemmer",
     "more": "Mer",
     "newFamily": "Ny familie",
-    "account": "Konto og passnøkler"
+    "account": "Konto og passnøkler",
+    "messages": "Beskjeder"
   },
   "account": {
     "profile": "Profil",
     "name": "Navn",
     "email": "E-post"
+  },
+  "messages": {
+    "title": "Beskjeder ({{ count }})",
+    "none": "Ingen beskjeder ennå. Skriv en, så vises den på skjermene.",
+    "formerMember": "Tidligere medlem",
+    "delete": "Fjern",
+    "postTitle": "Ny beskjed",
+    "text": "Beskjed",
+    "placeholder": "Middag klokka fem!",
+    "hint": "Vises på skjermene med beskjed-widgeten, nyeste først, til du eller en administrator fjerner den. {{ left }} tegn igjen.",
+    "post": "Legg ut"
   }
 }

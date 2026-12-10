@@ -98,6 +98,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - The weather widget shows today's sunrise and sunset (MET Sunrise 3.0), or polar night and midnight sun. The times
   are fetched once a day per place; without them the weather shows as before.
 
+- Messages: every family member can post short notes in the portal, and a new messages widget shows them on the
+  screens, newest first, until the author or an administrator removes them.
+
 ### Fixed
 
 - The workers start again: they lacked the Identity store options (passkey table) and a display notifier, so the
