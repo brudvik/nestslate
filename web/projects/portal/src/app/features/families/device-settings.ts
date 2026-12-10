@@ -44,16 +44,13 @@ const TIME_ZONES: readonly string[] = (Intl as { supportedValuesOf?: (key: strin
           @for (z of zones; track z) { <option [value]="z">{{ z }}</option> }
         </select>
       </div>
-      <div class="buttons">
-        <button class="ns-button" type="submit" [disabled]="busy() || !name().trim()">{{ t('devices.save') }}</button>
-        <button class="ns-button secondary" type="button" (click)="cancelled.emit()">{{ t('devices.cancel') }}</button>
-      </div>
+      <button class="ns-button" type="submit" [disabled]="busy() || !name().trim()">{{ t('devices.save') }}</button>
     </form>
   `,
   styles: `
-    form { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; align-items: end; width: 100%;
-      padding: 12px; border-radius: var(--ns-radius-small); background: var(--ns-primary-soft); }
-    .buttons { display: flex; gap: 8px; }
+    form { display: flex; flex-direction: column; gap: 12px; }
+    label { margin-bottom: 4px; }
+    .ns-button { align-self: flex-start; }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -67,8 +64,6 @@ export class DeviceSettingsForm implements OnInit {
   /** Emitted with the new settings. */
   readonly saved = output<DeviceSettings>();
 
-  /** Emitted to close without saving. */
-  readonly cancelled = output<void>();
 
   /** The name being edited. */
   protected readonly name = signal('');

@@ -13,40 +13,41 @@ import { ShareInvitation } from '../../shared/share-invitation';
   selector: 'ns-invite-member',
   imports: [FormsModule, TranslocoDirective, ShareInvitation],
   template: `
-    <section class="card" *transloco="let t">
-      <h2>{{ t('family.inviteTitle') }}</h2>
-      @if (created(); as invitation) {
-        <ns-share-invitation [invitation]="invitation" />
-        <button class="ns-button secondary" type="button" (click)="created.set(null)">{{ t('family.inviteAnother') }}</button>
-      } @else {
-        <form (ngSubmit)="invite()">
-          <fieldset class="roles">
-            <legend>{{ t('family.role') }}</legend>
-            <label><input type="radio" name="role" value="Member" [ngModel]="role()" (ngModelChange)="role.set($event)" /> {{ t('family.roleMember') }}</label>
-            <label><input type="radio" name="role" value="Admin" [ngModel]="role()" (ngModelChange)="role.set($event)" /> {{ t('family.roleAdmin') }}</label>
-          </fieldset>
-          <label for="invite-member-email">{{ t('family.inviteEmail') }}</label>
-          <input id="invite-member-email" name="email" type="email" [ngModel]="email()" (ngModelChange)="email.set($event)" />
-          <p class="hint">{{ t('family.inviteEmailHint') }}</p>
-          <button class="ns-button" type="submit" [disabled]="busy()">{{ t('family.inviteCreate') }}</button>
-        </form>
-      }
-      @if (error(); as key) {
-        <p class="ns-error" role="alert">{{ t(key) }}</p>
-      }
+    <section class="ns-panel" *transloco="let t">
+      <header class="ns-panel-head"><h2>{{ t('family.inviteTitle') }}</h2></header>
+      <div class="ns-panel-body">
+        @if (created(); as invitation) {
+          <ns-share-invitation [invitation]="invitation" />
+          <button class="ns-button secondary" type="button" (click)="created.set(null)">{{ t('family.inviteAnother') }}</button>
+        } @else {
+          <form class="ns-form" (ngSubmit)="invite()">
+            <fieldset class="roles">
+              <legend>{{ t('family.role') }}</legend>
+              <label><input type="radio" name="role" value="Member" [ngModel]="role()" (ngModelChange)="role.set($event)" /> {{ t('family.roleMember') }}</label>
+              <label><input type="radio" name="role" value="Admin" [ngModel]="role()" (ngModelChange)="role.set($event)" /> {{ t('family.roleAdmin') }}</label>
+            </fieldset>
+            <div>
+              <label for="invite-member-email">{{ t('family.inviteEmail') }}</label>
+              <input id="invite-member-email" name="email" type="email" [ngModel]="email()" (ngModelChange)="email.set($event)" />
+            </div>
+            <p class="ns-hint">{{ t('family.inviteEmailHint') }}</p>
+            <button class="ns-button" type="submit" [disabled]="busy()">{{ t('family.inviteCreate') }}</button>
+          </form>
+        }
+        @if (error(); as key) {
+          <p class="ns-error" role="alert">{{ t(key) }}</p>
+        }
+      </div>
     </section>
   `,
   styles: `
-    .card { display: flex; flex-direction: column; gap: 14px; padding: 22px; border: 1px solid var(--ns-line);
-      border-radius: var(--ns-radius); background: var(--ns-surface); }
-    h2 { font-size: 20px; }
-    form { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
-    form input[type='email'] { width: 100%; }
+    :host { display: flex; flex-direction: column; min-height: 0; }
+    :host > .ns-panel { flex: 1; }
+    form .ns-button { align-self: flex-start; }
     .roles { display: flex; gap: 18px; margin: 0; padding: 0; border: 0; }
-    .roles legend { margin-bottom: 6px; font-weight: 600; }
-    .roles label { display: flex; align-items: center; gap: 6px; font-weight: 400; }
-    .roles input { width: auto; }
-    .hint { margin: -4px 0 0; font-size: 14px; color: var(--ns-muted); }
+    .roles legend { margin-bottom: 6px; font-size: 14px; font-weight: 600; }
+    .roles label { display: flex; align-items: center; gap: 6px; margin: 0; font-weight: 400; }
+    .roles input { width: auto; min-height: 0; }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

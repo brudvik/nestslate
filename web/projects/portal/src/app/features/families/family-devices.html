@@ -1,0 +1,65 @@
+<section class="ns-view" *transloco="let t">
+  <ns-page-header [heading]="t('nav.screens')" [context]="context.name()">
+    <a class="ns-button" routerLink="/connect"><ns-icon name="plus" />{{ t('devices.connect') }}</a>
+  </ns-page-header>
+  <div class="ns-view-body">
+    <div class="ns-split">
+      <section class="ns-panel">
+        <header class="ns-panel-head"><h2>{{ t('devices.title', { count: devices().length }) }}</h2></header>
+        <div class="list">
+          @if (loaded() && !devices().length) {
+            <p class="ns-empty">{{ t('devices.none') }}</p>
+          }
+          <ul class="ns-rows">
+            @for (d of devices(); track d.id) {
+              <li class="selectable" [class.selected]="d.id === selected()?.id">
+                <button type="button" class="row" [attr.aria-pressed]="d.id === selected()?.id" (click)="selectedId.set(d.id)">
+                  <ns-icon name="screens" [size]="22" />
+                  <span class="ns-row-text">
+                    <strong>{{ d.name }}</strong>
+                    <small>{{ boardName(d.dashboardId) ?? t('devices.noBoard') }} ·
+                      {{ t('devices.lastSeen', { time: (d.lastSeenUtc | date: 'short') }) }}</small>
+                  </span>
+                </button>
+              </li>
+            }
+          </ul>
+        </div>
+      </section>
+
+      <section class="ns-panel">
+        @if (selected(); as d) {
+          <header class="ns-panel-head"><h2>{{ d.name }}</h2></header>
+          <div class="ns-panel-body">
+            <p class="ns-hint">{{ t('devices.pairedBy', { name: d.pairedBy, date: (d.pairedAtUtc | date: 'mediumDate') }) }}</p>
+            @if (d.canRevoke) {
+              <div>
+                <label for="device-board">{{ t('devices.boardLabel') }}</label>
+                <select id="device-board" [disabled]="busy()" [ngModel]="d.dashboardId ?? ''" (ngModelChange)="choose(d, $event)">
+                  <option value="">{{ t('devices.noBoard') }}</option>
+                  @for (b of boards(); track b.id) { <option [value]="b.id">{{ b.name }}</option> }
+                </select>
+              </div>
+              @for (current of [d]; track current.id) {
+                <ns-device-settings [device]="current" [busy]="busy()" (saved)="configure(current, $event)" />
+              }
+            } @else if (d.locale || d.timeZone) {
+              <p class="ns-hint">{{ t('devices.own', { language: d.locale ?? '—', zone: d.timeZone ?? '—' }) }}</p>
+            }
+            @if (error(); as key) {
+              <p class="ns-error" role="alert">{{ t(key) }}</p>
+            }
+          </div>
+          @if (d.canRevoke) {
+            <footer class="ns-panel-foot">
+              <button class="ns-button danger" type="button" [disabled]="busy()" (click)="revoke(d)">{{ t('devices.revoke') }}</button>
+              <span class="ns-hint">{{ t('devices.revokeHint') }}</span>
+            </footer>
+          }
+        } @else {
+          <p class="ns-empty">{{ t(devices().length ? 'devices.selectHint' : 'devices.connectHint') }}</p>
+        }
+      </section>
+    </div>
+  </div>
+</section>

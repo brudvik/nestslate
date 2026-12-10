@@ -1,12 +1,19 @@
-// NestSlate Admin › Overview: a warning card when the database needs updating, then four small fact cards.
-.page { max-width: 960px; margin: 0 auto; padding: clamp(24px, 4vw, 48px) max(5vw, 16px); display: flex; flex-direction: column; gap: 14px; }
-h1 { font-size: clamp(30px, 3.4vw, 40px); font-weight: 800; }
-h2 { font-size: 18px; }
-.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+// NestSlate Admin › Overview: a warning panel when the database needs updating, the key numbers in a row, then the
+// installation, database and services side by side.
+:host { display: contents; }
+.body { display: flex; flex-direction: column; gap: 20px; }
+h2 { font-size: 16px; }
+.stats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.stats li { display: flex; flex-direction: column; gap: 2px; padding: 18px 20px; border: 1px solid var(--ns-line);
+  border-radius: var(--ns-radius); background: var(--ns-surface); }
+.value { font-size: 34px; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.value small { font-size: 18px; font-weight: 600; color: var(--ns-muted); }
+.name { font-size: 14px; color: var(--ns-muted); }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: start; }
 .card { display: flex; flex-direction: column; gap: 10px; padding: 20px; border: 1px solid var(--ns-line);
   border-radius: var(--ns-radius); background: var(--ns-surface); }
 .card.warning { border-color: var(--ns-orange); background: color-mix(in srgb, var(--ns-orange) 8%, var(--ns-surface)); }
-dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 0; }
+dl { display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; margin: 0; align-content: start; }
 dt { color: var(--ns-muted); }
 dd { margin: 0; overflow-wrap: anywhere; }
 dd.ok { color: var(--ns-success); font-weight: 600; }
@@ -19,3 +26,7 @@ form { display: flex; flex-direction: column; gap: 6px; }
 .grow { flex: 1 1 200px; }
 form .ns-button { align-self: flex-start; margin-top: 6px; }
 .notice { margin: 0; color: var(--ns-success); font-weight: 600; }
+@media (max-width: 1100px) {
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid { grid-template-columns: minmax(0, 1fr); }
+}

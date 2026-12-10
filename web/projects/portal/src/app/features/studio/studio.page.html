@@ -1,36 +1,36 @@
-<ns-top-bar />
-<main class="studio" *transloco="let t">
+<div class="studio" *transloco="let t">
   <header class="toolbar">
-    <a [routerLink]="['/families', familyId()]" class="back">← {{ t('admin.back') }}</a>
+    <a class="back" [routerLink]="['/families', familyId(), 'boards']" [attr.aria-label]="t('studio.back')" [title]="t('studio.back')">
+      <ns-icon name="back" [size]="20" />
+    </a>
+    <span class="mark" aria-hidden="true">{{ t('studio.title') }}</span>
     @if (canEdit()) {
       <label class="name">
-        <span class="visually-hidden">{{ t('studio.name') }}</span>
+        <span class="ns-visually-hidden">{{ t('studio.name') }}</span>
         <input name="name" maxlength="80" [ngModel]="name()" (ngModelChange)="rename($event)" />
       </label>
-      <span class="state" role="status">{{ dirty() ? t('studio.unsaved') : saved() ? t('studio.saved') : '' }}</span>
-      <button class="ns-button" type="button" [disabled]="busy() || !dirty() || !name().trim()" (click)="save()">{{ t('studio.save') }}</button>
     } @else {
       <h1>{{ name() }}</h1>
+    }
+    <span class="state" role="status">{{ dirty() ? t('studio.unsaved') : saved() ? t('studio.saved') : '' }}</span>
+    @if (canEdit()) {
+      <button class="ns-button" type="button" [disabled]="busy() || !dirty() || !name().trim()" (click)="save()">{{ t('studio.save') }}</button>
     }
   </header>
 
   @if (canEdit() !== null) {
     <div class="workspace" [class.readonly]="!canEdit()">
       @if (canEdit()) {
-        <aside class="palette">
-          <h2>{{ t('studio.add') }}</h2>
-          @for (kind of kinds; track kind) {
-            <button type="button" class="kind" [style.--accent]="accent[kind]" (click)="add(kind)">{{ t('widgets.' + kind) }}</button>
-          }
-          <p class="hint">{{ t('studio.dragHint') }}</p>
-        </aside>
+        <ns-studio-palette class="side left" (add)="add($event)" />
       }
 
-      <ns-studio-canvas [widgets]="widgets()" [selected]="canEdit() ? selectedId() : null"
-        (select)="canEdit() && selectedId.set($event)" (moved)="canEdit() && moved($event)" />
+      <div class="stage">
+        <ns-studio-canvas [widgets]="widgets()" [selected]="canEdit() ? selectedId() : null"
+          (select)="canEdit() && selectedId.set($event)" (moved)="canEdit() && moved($event)" (dropped)="canEdit() && place($event)" />
+      </div>
 
       @if (canEdit()) {
-        <aside class="side">
+        <aside class="side right">
           @if (selected(); as w) {
             <ns-widget-inspector [widget]="w" [others]="others()" [sources]="sources()" [weatherEnabled]="weatherEnabled()" [transitEnabled]="transitEnabled()" (changed)="update($event)" (removed)="remove($event)" />
           } @else {
@@ -42,6 +42,6 @@
   }
 
   @if (error(); as key) {
-    <p class="ns-error" role="alert">{{ t(key) }}</p>
+    <p class="ns-error toast" role="alert">{{ t(key) }}</p>
   }
-</main>
+</div>

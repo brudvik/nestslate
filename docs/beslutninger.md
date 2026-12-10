@@ -2,6 +2,20 @@
 
 Nyeste først. Hver beslutning har dato, hva som ble bestemt og hvorfor.
 
+## 2026-12-10 – Portalen er et verktøy
+
+**Bestemt:**
+- **Alt unntatt visningen er verktøy.** Portalen (familie og Admin) har et fast arbeidsskall:
+  - Sidemeny med familiens deler (Tavler, Skjermer, Kilder, Medlemmer), familiebytter, Admin for siteadministrator, og konto, språk og logg ut nederst.
+  - En arbeidsflate med topptekst (tittel og handlinger) og paneler.
+- **Vinduet scroller ikke.** En visning fyller høyden. Er det mer innhold enn plass, scroller panelet det står i, ikke siden. Skjemaer og detaljer står i et fast panel ved siden av lista.
+- **Studio står alene** og fyller hele vinduet: verktøylinje, palett, lerret og inspektør. Lerretet skaleres til største 16:9-flate som får plass, så tavla alltid vises hel.
+- **Dra inn fra paletten.** Widgets dras inn med vanlig HTML-dra-og-slipp. En markering viser hvor widgeten havner, og om den får plass. Den legges i minstestørrelse, sentrert under pekeren. Klikk (og Enter) legger den på første ledige plass, så det virker også uten mus.
+- **Startsiden åpner arbeidet.** Har du en familie, åpnes tavlene til den du sist jobbet i. Siteadministrator går til Admin. Uten familie vises opprettelse eller beskjed om å vente på invitasjon.
+- **Visningen (:4300) er utadvendt** og følger ikke dette mønsteret.
+
+**Hvorfor:** eieren testet hele flyten og ville ha et arbeidsbilde uten scrolling. Veggskjermen er det eneste utadvendte, resten er arbeidsverktøy.
+
 ## 2026-12-09 – Strømpris og kollektivtrafikk
 
 **Bestemt:**

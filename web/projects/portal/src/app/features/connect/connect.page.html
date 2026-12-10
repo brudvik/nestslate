@@ -1,12 +1,13 @@
-<ns-top-bar />
-<main class="page" *transloco="let t">
-  <h1>{{ t('connect.title') }}</h1>
+<section class="ns-view" *transloco="let t">
+  <ns-page-header [heading]="t('connect.title')" />
+  <div class="ns-view-body">
+  <div class="page">
 
   @if (connectedTo(); as familyId) {
     <section class="card done">
       <p class="lead">{{ t('connect.done') }}</p>
       <div class="buttons">
-        <a class="ns-button" [routerLink]="['/families', familyId]">{{ t('connect.toFamily') }}</a>
+        <a class="ns-button" [routerLink]="['/families', familyId, 'screens']">{{ t('connect.toFamily') }}</a>
         <button class="ns-button secondary" type="button" (click)="reset()">{{ t('connect.another') }}</button>
       </div>
     </section>
@@ -60,4 +61,6 @@
   @if (error(); as key) {
     <p class="ns-error" role="alert">{{ t(key) }}</p>
   }
-</main>
+  </div>
+  </div>
+</section>

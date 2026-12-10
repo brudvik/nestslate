@@ -29,7 +29,7 @@ describe('StudioPage', () => {
     await new Promise((resolve) => setTimeout(resolve)); // let the board load finish
     fixture.detectChanges();
 
-    (fixture.nativeElement.querySelector('.kind') as HTMLButtonElement).click();
+    (fixture.nativeElement.querySelector('ns-studio-palette .tile') as HTMLButtonElement).click();
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelectorAll('.widget').length).toBe(1);
 

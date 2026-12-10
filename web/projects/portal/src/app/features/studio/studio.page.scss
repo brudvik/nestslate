@@ -1,82 +1,115 @@
-// Studio: palette on the left, the canvas in the middle, the inspector on the right; stacked on narrow screens.
+// Studio: a full-window workspace. A toolbar on top; below it the palette, the canvas fitted to the space left (at
+// screen proportions, never scrolling) and the inspector.
 .studio {
-  max-width: 1600px;
-  margin: 0 auto;
-  padding: 20px max(3vw, 16px) 40px;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 100dvh;
 }
 
 .toolbar {
   display: flex;
   align-items: center;
-  gap: 16px;
-  flex-wrap: wrap;
+  gap: 12px;
+  min-height: 60px;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--ns-line);
+  background: var(--ns-surface);
 }
 
 .back {
-  font-weight: 600;
-  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--ns-radius-small);
+  color: var(--ns-ink);
+
+  &:hover {
+    background: var(--ns-primary-soft);
+  }
+}
+
+.mark {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ns-muted);
 }
 
 .name {
-  flex: 1 1 240px;
+  flex: 0 1 360px;
+  margin: 0;
 
   input {
-    font-size: 20px;
+    min-height: 40px;
+    padding: 6px 10px;
+    border-color: transparent;
+    background: transparent;
+    font-size: 18px;
     font-weight: 700;
+
+    &:hover,
+    &:focus {
+      border-color: var(--ns-line);
+      background: var(--ns-bg);
+    }
   }
 }
 
 h1 {
-  flex: 1;
-  font-size: 26px;
-  font-weight: 800;
+  font-size: 18px;
+  font-weight: 700;
 }
 
 .state {
+  margin-left: auto;
   font-size: 14px;
   color: var(--ns-muted);
 }
 
+.ns-button {
+  min-height: 40px;
+}
+
 .workspace {
   display: grid;
-  grid-template-columns: 180px minmax(0, 1fr) 260px;
-  gap: 20px;
-  align-items: start;
+  grid-template-columns: 220px minmax(0, 1fr) 300px;
+  min-height: 0;
 
   &.readonly {
     grid-template-columns: minmax(0, 1fr);
   }
 }
 
-.palette,
 .side {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 16px;
-  border: 1px solid var(--ns-line);
-  border-radius: var(--ns-radius);
+  min-height: 0;
+  overflow-y: auto;
   background: var(--ns-surface);
 }
 
-.palette h2 {
-  font-size: 16px;
+.left {
+  border-right: 1px solid var(--ns-line);
 }
 
-.kind {
-  padding: 10px 12px;
-  border: 1px solid var(--ns-line);
-  border-left: 5px solid var(--accent);
-  border-radius: var(--ns-radius-small);
-  background: var(--ns-bg);
-  color: var(--ns-ink);
-  font: inherit;
-  font-weight: 600;
-  text-align: left;
-  cursor: pointer;
+.right {
+  padding: 16px;
+  border-left: 1px solid var(--ns-line);
+}
+
+// The canvas takes the largest 16:9 box that fits the stage.
+.stage {
+  container-type: size;
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  padding: 24px;
+}
+
+ns-studio-canvas {
+  display: block;
+  width: min(100cqw, calc(100cqh * 16 / 9));
 }
 
 .hint {
@@ -85,22 +118,10 @@ h1 {
   color: var(--ns-muted);
 }
 
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-}
-
-@media (max-width: 1100px) {
-  .workspace {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .palette {
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: center;
-  }
+.toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
 }

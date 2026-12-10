@@ -1,0 +1,198 @@
+// Working views in the portal shell: a view is a header plus a body that fills the window; the body holds panels.
+// Panels scroll inside themselves, so the window does not. Controls are a little denser than on the sign-in pages,
+// as befits a tool, and still at least 40 px tall.
+
+ns-shell {
+  input,
+  select {
+    min-height: 40px;
+    padding: 8px 12px;
+    font-size: 15px;
+  }
+
+  .ns-button {
+    min-height: 40px;
+    padding: 0 16px;
+    font-size: 14px;
+  }
+}
+
+.ns-button {
+  white-space: nowrap;
+}
+
+.ns-button.small {
+  min-height: 32px;
+  padding: 0 12px;
+  font-size: 13px;
+}
+
+.ns-button.ghost {
+  background: none;
+  color: var(--ns-muted);
+  box-shadow: inset 0 0 0 1px var(--ns-line);
+}
+
+.ns-view {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.ns-view-body {
+  flex: 1;
+  min-height: 0;
+  padding: 20px 24px 24px;
+  overflow: auto;
+}
+
+// Two panels side by side: the list or main work, and a fixed-width side for details or a form.
+.ns-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 400px);
+  gap: 20px;
+  height: 100%;
+  min-height: 0;
+}
+
+.ns-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border: 1px solid var(--ns-line);
+  border-radius: var(--ns-radius);
+  background: var(--ns-surface);
+  overflow: hidden;
+}
+
+.ns-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 56px;
+  padding: 10px 18px;
+  border-bottom: 1px solid var(--ns-line);
+
+  h2 {
+    font-size: 16px;
+    font-weight: 700;
+  }
+}
+
+.ns-panel-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+  min-height: 0;
+  padding: 16px 18px;
+  overflow-y: auto;
+}
+
+.ns-panel-foot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  border-top: 1px solid var(--ns-line);
+}
+
+// A list of rows in a panel: text on the left, actions on the right.
+.ns-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  > li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 60px;
+    padding: 10px 18px;
+    border-bottom: 1px solid var(--ns-line);
+  }
+
+  > li.selectable {
+    cursor: pointer;
+
+    &:hover {
+      background: color-mix(in srgb, var(--ns-primary-soft) 50%, transparent);
+    }
+  }
+
+  > li.selected {
+    background: var(--ns-primary-soft);
+    box-shadow: inset 3px 0 0 var(--ns-primary);
+  }
+}
+
+.ns-row-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.35;
+
+  small {
+    color: var(--ns-muted);
+    overflow-wrap: anywhere;
+  }
+}
+
+.ns-row-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+}
+
+.ns-muted {
+  margin: 0;
+  color: var(--ns-muted);
+}
+
+.ns-hint {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ns-muted);
+}
+
+.ns-empty {
+  margin: 0;
+  padding: 24px 18px;
+  color: var(--ns-muted);
+}
+
+.ns-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  label {
+    margin-bottom: 4px;
+  }
+}
+
+.ns-form-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+}
+
+.ns-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 1000px) {
+  .ns-split {
+    grid-template-columns: minmax(0, 1fr);
+    height: auto;
+  }
+}

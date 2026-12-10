@@ -1,61 +1,82 @@
 import { DatePipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, OnInit, inject, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { TranslocoDirective } from '@jsverse/transloco';
+import { BoardWidget } from 'widgets';
 import { DashboardSummary, DashboardsApi } from '../../core/dashboards/dashboards-api';
 import { errorKey } from '../../core/http/api-error';
+import { Icon } from '../../shared/icon';
+import { PageHeader } from '../../shared/page-header';
+import { BoardPreview } from './board-preview';
+import { FamilyContext } from './family-context';
 
-/** The family's boards: open one in Studio, and for administrators create or delete. */
+/**
+ * A family's boards (`/families/:id/boards`) as cards with a miniature of each layout: open one in Studio, and for
+ * administrators create one (from the header) or delete one.
+ */
 @Component({
   selector: 'ns-family-dashboards',
-  imports: [DatePipe, FormsModule, RouterLink, TranslocoDirective],
+  imports: [DatePipe, FormsModule, RouterLink, TranslocoDirective, Icon, PageHeader, BoardPreview],
   template: `
-    <section class="card" *transloco="let t">
-      <h2>{{ t('dashboards.title', { count: boards().length }) }}</h2>
-      @if (loaded() && !boards().length) {
-        <p class="muted">{{ t(isAdmin() ? 'dashboards.noneAdmin' : 'dashboards.none') }}</p>
-      }
-      <ul>
-        @for (b of boards(); track b.id) {
-          <li>
-            <a [routerLink]="['/families', familyId(), 'dashboards', b.id]" class="who">
-              <strong>{{ b.name }}</strong>
-              <small>{{ t('dashboards.summary', { widgets: b.widgetCount, screens: b.deviceCount }) }} ·
-                {{ t('dashboards.updated', { date: (b.updatedAtUtc | date: 'short') }) }}</small>
-            </a>
-            @if (isAdmin()) {
-              <button class="ns-button secondary" type="button" [disabled]="busy()" (click)="remove(b)">{{ t('dashboards.delete') }}</button>
-            }
-          </li>
-        }
-      </ul>
-      @if (isAdmin()) {
-        <form class="create" (ngSubmit)="create()">
-          <div>
-            <label for="board-name">{{ t('dashboards.newName') }}</label>
+    <section class="ns-view" *transloco="let t">
+      <ns-page-header [heading]="t('nav.boards')" [context]="context.name()">
+        @if (context.isAdmin()) {
+          <form class="create" (ngSubmit)="create()">
+            <label for="board-name" class="ns-visually-hidden">{{ t('dashboards.newName') }}</label>
             <input id="board-name" name="name" maxlength="80" required [placeholder]="t('dashboards.newPlaceholder')"
               [ngModel]="name()" (ngModelChange)="name.set($event)" />
-          </div>
-          <button class="ns-button" type="submit" [disabled]="busy() || !name().trim()">{{ t('dashboards.create') }}</button>
-        </form>
-      }
-      @if (error(); as key) {
-        <p class="ns-error" role="alert">{{ t(key) }}</p>
-      }
+            <button class="ns-button" type="submit" [disabled]="busy() || !name().trim()"><ns-icon name="plus" />{{ t('dashboards.create') }}</button>
+          </form>
+        }
+      </ns-page-header>
+      <div class="ns-view-body">
+        @if (error(); as key) {
+          <p class="ns-error" role="alert">{{ t(key) }}</p>
+        }
+        @if (loaded() && !boards().length) {
+          <p class="ns-empty">{{ t(context.isAdmin() ? 'dashboards.noneAdmin' : 'dashboards.none') }}</p>
+        }
+        <ul class="cards">
+          @for (b of boards(); track b.id) {
+            <li class="card">
+              <a [routerLink]="['/families', context.id(), 'dashboards', b.id]" class="open" [attr.aria-label]="t('dashboards.open', { name: b.name })">
+                <ns-board-preview [widgets]="layouts()[b.id] ?? []" />
+              </a>
+              <div class="meta">
+                <span class="ns-row-text">
+                  <strong>{{ b.name }}</strong>
+                  <small>{{ t('dashboards.summary', { widgets: b.widgetCount, screens: b.deviceCount }) }}</small>
+                  <small>{{ t('dashboards.updated', { date: (b.updatedAtUtc | date: 'short') }) }}</small>
+                </span>
+                <span class="ns-row-actions">
+                  <a class="ns-button secondary small" [routerLink]="['/families', context.id(), 'dashboards', b.id]">
+                    <ns-icon name="open" [size]="16" />{{ t(context.isAdmin() ? 'dashboards.edit' : 'dashboards.view') }}
+                  </a>
+                  @if (context.isAdmin()) {
+                    <button class="ns-button ghost small" type="button" [disabled]="busy()" (click)="remove(b)"
+                      [attr.aria-label]="t('dashboards.deleteNamed', { name: b.name })" [title]="t('dashboards.delete')">
+                      <ns-icon name="trash" [size]="16" />
+                    </button>
+                  }
+                </span>
+              </div>
+            </li>
+          }
+        </ul>
+      </div>
     </section>
   `,
   styles: `
-    .card { display: flex; flex-direction: column; gap: 12px; padding: 22px; border: 1px solid var(--ns-line);
+    :host { display: contents; }
+    .create { display: flex; gap: 8px; }
+    .create input { width: 240px; }
+    .cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 20px; }
+    .card { display: flex; flex-direction: column; gap: 12px; padding: 12px; border: 1px solid var(--ns-line);
       border-radius: var(--ns-radius); background: var(--ns-surface); }
-    h2 { font-size: 20px; }
-    ul { list-style: none; margin: 0; padding: 0; }
-    li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--ns-line); }
-    .who { display: flex; flex-direction: column; color: inherit; text-decoration: none; }
-    small, .muted { color: var(--ns-muted); }
-    .muted { margin: 0; }
-    .create { display: flex; align-items: flex-end; gap: 10px; flex-wrap: wrap; }
-    .create > div { flex: 1 1 200px; }
+    .open { display: block; border-radius: var(--ns-radius-small); }
+    .open:hover ns-board-preview { opacity: 0.85; }
+    .meta { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; padding: 0 4px 2px; }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -63,14 +84,14 @@ export class FamilyDashboards implements OnInit {
   private readonly api = inject(DashboardsApi);
   private readonly router = inject(Router);
 
-  /** The family. */
-  readonly familyId = input.required<string>();
-
-  /** Whether I administer the family. */
-  readonly isAdmin = input(false);
+  /** The family, read by the template. */
+  protected readonly context = inject(FamilyContext);
 
   /** The boards. */
   protected readonly boards = signal<DashboardSummary[]>([]);
+
+  /** Each board's widgets, for the miniatures; filled in after the list. */
+  protected readonly layouts = signal<Partial<Record<string, BoardWidget[]>>>({});
 
   /** Whether the list has loaded once. */
   protected readonly loaded = signal(false);
@@ -92,8 +113,8 @@ export class FamilyDashboards implements OnInit {
   /** Creates a board and opens it in Studio. */
   protected create(): Promise<void> {
     return this.run(async () => {
-      const { id } = await this.api.create(this.familyId(), this.name().trim());
-      await this.router.navigate(['/families', this.familyId(), 'dashboards', id]);
+      const { id } = await this.api.create(this.context.id(), this.name().trim());
+      await this.router.navigate(['/families', this.context.id(), 'dashboards', id]);
     });
   }
 
@@ -103,14 +124,19 @@ export class FamilyDashboards implements OnInit {
    */
   protected remove(board: DashboardSummary): Promise<void> {
     return this.run(async () => {
-      await this.api.delete(this.familyId(), board.id);
+      await this.api.delete(this.context.id(), board.id);
       await this.load();
     });
   }
 
   private async load(): Promise<void> {
-    this.boards.set(await this.api.list(this.familyId()));
+    const family = this.context.id();
+    const boards = await this.api.list(family);
+    this.boards.set(boards);
     this.loaded.set(true);
+    // The miniatures are a nicety: a board that fails to load just shows an empty one.
+    const details = await Promise.all(boards.map((b) => this.api.get(family, b.id).catch(() => null)));
+    this.layouts.set(Object.fromEntries(boards.map((b, i) => [b.id, details[i]?.widgets ?? []])));
   }
 
   private async run(action: () => Promise<void>): Promise<void> {

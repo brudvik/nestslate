@@ -12,7 +12,14 @@ import { errorKey } from '../../core/http/api-error';
   selector: 'ns-passkey-list',
   imports: [DatePipe, FormsModule, TranslocoDirective],
   templateUrl: './passkey-list.html',
-  styleUrl: './passkey-list.scss',
+  styles: `
+    :host { display: flex; flex-direction: column; min-height: 0; }
+    :host > .ns-panel { flex: 1; }
+    .list { flex: 1; min-height: 0; overflow-y: auto; }
+    .lead { padding: 14px 18px 4px; }
+    .add input { flex: 1; }
+    .problem { margin: 0 18px 14px; }
+  `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PasskeyList implements OnInit {

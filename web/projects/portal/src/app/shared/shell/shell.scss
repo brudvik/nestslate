@@ -1,0 +1,171 @@
+// The portal's working frame: a fixed side menu and a work area that fills the rest of the window. The window itself
+// never scrolls; a view that holds more than fits scrolls inside its own panels.
+.shell {
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr);
+  height: 100dvh;
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 18px 12px 12px;
+  border-right: 1px solid var(--ns-line);
+  background: var(--ns-surface);
+}
+
+.logo {
+  padding: 0 8px 18px;
+
+  img {
+    display: block;
+    height: 34px;
+    width: auto;
+  }
+}
+
+.groups {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+
+  select {
+    min-height: 38px;
+    margin-bottom: 6px;
+    padding: 6px 10px;
+    font-size: 15px;
+    font-weight: 600;
+  }
+}
+
+.label {
+  margin: 0 0 4px;
+  padding: 0 10px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ns-muted);
+}
+
+.group a,
+.who {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 0 10px;
+  border-radius: var(--ns-radius-small);
+  color: var(--ns-ink);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+
+  ns-icon {
+    color: var(--ns-muted);
+  }
+
+  &:hover {
+    background: var(--ns-primary-soft);
+  }
+
+  &.active {
+    background: var(--ns-primary-soft);
+    color: var(--ns-primary);
+
+    ns-icon {
+      color: var(--ns-primary);
+    }
+  }
+}
+
+.me {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--ns-line);
+}
+
+.who {
+  min-height: 48px;
+
+  span {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    line-height: 1.25;
+  }
+
+  strong {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  small {
+    font-weight: 500;
+    color: var(--ns-muted);
+  }
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 4px;
+}
+
+.out {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: var(--ns-radius-small);
+  background: none;
+  color: var(--ns-muted);
+  cursor: pointer;
+
+  &:hover {
+    background: var(--ns-danger-soft);
+    color: var(--ns-danger);
+  }
+}
+
+.work {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+@media (max-width: 900px) {
+  .shell {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .side {
+    border-right: 0;
+    border-bottom: 1px solid var(--ns-line);
+  }
+
+  .groups {
+    flex-direction: row;
+    overflow-x: auto;
+  }
+}
