@@ -1,3 +1,4 @@
+using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.AspNetCore.DataProtection;
@@ -28,6 +29,9 @@ public static class DependencyInjection
         var dataPath = DataPath(configuration);
         services.AddNestSlateDataProtection(configuration, dataPath);
         services.AddSingleton<ISecretProtector, DataProtectionSecretProtector>();
+        services.AddSingleton(new Updates.UpdateFiles(dataPath));
+        services.AddSingleton<IUpdateChannel, Updates.UpdateChannel>();
+        services.TryAddSingleton(TimeProvider.System);
         services.AddSingleton(sp => new DatabaseSettingsStore(Path.Combine(dataPath, "database.json"), sp.GetRequiredService<ISecretProtector>()));
         services.AddSingleton(sp => new DatabaseConnection(configuration.GetConnectionString("NestSlate"),
             sp.GetRequiredService<DatabaseSettingsStore>(), sp.GetRequiredService<ILogger<DatabaseConnection>>()));

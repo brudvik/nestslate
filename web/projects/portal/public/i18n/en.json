@@ -206,7 +206,14 @@
     "dashboard.too_many_layouts": "A board can have at most 3 layouts besides its own.",
     "dashboard.layout_name_required": "Give the layout a name.",
     "dashboard.layout_name_too_long": "A layout name can be at most 40 characters.",
-    "dashboard.invalid_layout_time": "A layout must start and end at different times."
+    "dashboard.invalid_layout_time": "A layout must start and end at different times.",
+    "update.no_updater": "The updater is not running on this server, so updates are installed by hand.",
+    "update.busy": "An update is already under way.",
+    "update.not_available": "That release is no longer the latest. Check again.",
+    "update.no_release_key": "This updater has no release key and cannot check packages. Install the updater from a release.",
+    "update.bad_signature": "The package was not signed with NestSlate's release key, so nothing was installed.",
+    "update.prepare_failed": "The update could not be downloaded or backed up. Nothing was changed.",
+    "update.did_not_start": "The new version did not start, so the previous version was put back."
   },
   "families": {
     "title": "Your families",
@@ -692,5 +699,31 @@
     "shoppingHint": "The screen shows what is left to buy. Everyone in the family adds and ticks off here in the portal.",
     "tasksHint": "Tasks can be given to one family member. The screen shows how far each has come and the next task, for example «Emma 3/5 › Vacuum». Ticking off happens here in the portal.",
     "create": "Create the list"
+  },
+  "update": {
+    "title": "Updates",
+    "running": "Running",
+    "latest": "Latest release",
+    "unknown": "Not checked yet",
+    "checked": "Checked",
+    "never": "Never",
+    "state": "Status",
+    "check": "Check now",
+    "install": "Install {{ version }}",
+    "confirm": "Yes, install {{ version }} now",
+    "confirmHint": "NestSlate is offline for a minute or two while it updates. Screens reconnect by themselves. A backup is taken first, and the previous version comes back if the new one does not start.",
+    "noUpdater": "The updater does not run on this server. Install it with the install script in deploy/ to update from here.",
+    "phase": {
+      "Idle": "Ready",
+      "Checking": "Checking …",
+      "Downloading": "Downloading …",
+      "Verifying": "Checking the signature …",
+      "BackingUp": "Taking a backup …",
+      "Installing": "Installing …",
+      "Starting": "Starting …",
+      "Done": "Updated",
+      "Failed": "Failed",
+      "RolledBack": "Rolled back"
+    }
   }
 }

@@ -9,6 +9,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
+- Automatic updates from GitHub Releases, on Windows with IIS and on Linux with systemd. Admin → Overview shows the running and the latest release; the site administrator installs it with one button. A separate updater service checks the package's signature against NestSlate's release key, backs up the files and (with `mysqldump`) the database, takes NestSlate offline, replaces the files, and puts the previous version back if NestSlate does not answer afterwards. Database updates still run from Admin as before.
+- Release packaging (`build/package.ps1`, `build/new-release-key.ps1`) and install scripts for Windows/IIS (`deploy/windows`) and Linux/systemd (`deploy/linux`). In a release the API also serves the portal at `/` and NestSlate Display at `/display/`, so one site runs everything.
 - Layouts for parts of the day: a board can have up to three more layouts, each with a name and a time window (for example «Kveld» 17:00–22:00). A screen shows the layout whose window holds its own time, and the board's own layout otherwise. In Studio a new layout starts as a copy of the one on the canvas.
 - The power widget can show what the family pays: the spot price, the price after strømstøtte, or Norgespris. The site administrator keeps the rates current in Admin → Sources; they start at the 2026 rates (77 øre threshold, 90 %, Norgespris 40 øre, all without VAT).
 - Screens get a new device token every 30 days. The old token keeps working until the screen uses the new one, so a lost reply never locks a screen out, and is refused from then on.
@@ -126,6 +128,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   UTC.
 - The API now sends enums as names (`"Admin"`, `"Member"`). Before, roles arrived as numbers, so family pages never
   showed administrator actions and inviting with a role failed.
+
+### Security
+
+- .NET packages updated to 10.0.16, which fixes a moderate vulnerability in ASP.NET Core Identity (GHSA-47j5-f64q-w7xc).
 
 ### Changed
 

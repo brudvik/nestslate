@@ -19,3 +19,6 @@ artifacts/
 **/appsettings.Local.json
 **/secrets.json
 **/App_Data/
+
+# Release signing keys: the private half never belongs in the repository.
+*.private.pem

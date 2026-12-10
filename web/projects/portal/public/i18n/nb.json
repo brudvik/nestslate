@@ -206,7 +206,14 @@
     "dashboard.too_many_layouts": "En tavle kan ha høyst 3 oppsett i tillegg til sitt eget.",
     "dashboard.layout_name_required": "Gi oppsettet et navn.",
     "dashboard.layout_name_too_long": "Navnet på oppsettet kan være høyst 40 tegn.",
-    "dashboard.invalid_layout_time": "Et oppsett må starte og slutte på ulike klokkeslett."
+    "dashboard.invalid_layout_time": "Et oppsett må starte og slutte på ulike klokkeslett.",
+    "update.no_updater": "Oppdateringstjenesten kjører ikke på denne serveren, så oppdateringer må installeres for hånd.",
+    "update.busy": "En oppdatering pågår allerede.",
+    "update.not_available": "Den versjonen er ikke lenger den nyeste. Sjekk på nytt.",
+    "update.no_release_key": "Oppdateringstjenesten mangler utgivelsesnøkkel og kan ikke sjekke pakker. Installer den fra en utgivelse.",
+    "update.bad_signature": "Pakken var ikke signert med NestSlates utgivelsesnøkkel, så ingenting ble installert.",
+    "update.prepare_failed": "Oppdateringen kunne ikke lastes ned eller sikkerhetskopieres. Ingenting ble endret.",
+    "update.did_not_start": "Den nye versjonen startet ikke, så forrige versjon ble lagt tilbake."
   },
   "families": {
     "title": "Familiene dine",
@@ -692,5 +699,31 @@
     "shoppingHint": "Skjermen viser det som er igjen å handle. Alle i familien legger til og krysser av her i portalen.",
     "tasksHint": "Oppgaver kan gis til ett familiemedlem. Skjermen viser hvor langt hver har kommet og neste oppgave, for eksempel «Emma 3/5 › Støvsuge». Det krysses av her i portalen.",
     "create": "Lag lista"
+  },
+  "update": {
+    "title": "Oppdateringer",
+    "running": "Kjører",
+    "latest": "Nyeste versjon",
+    "unknown": "Ikke sjekket ennå",
+    "checked": "Sjekket",
+    "never": "Aldri",
+    "state": "Status",
+    "check": "Sjekk nå",
+    "install": "Installer {{ version }}",
+    "confirm": "Ja, installer {{ version }} nå",
+    "confirmHint": "NestSlate er utilgjengelig et minutt eller to mens den oppdateres. Skjermene kobler seg til igjen selv. Det tas sikkerhetskopi først, og forrige versjon legges tilbake hvis den nye ikke starter.",
+    "noUpdater": "Oppdateringstjenesten kjører ikke på denne serveren. Installer den med installasjonsskriptet i deploy/ for å oppdatere herfra.",
+    "phase": {
+      "Idle": "Klar",
+      "Checking": "Sjekker …",
+      "Downloading": "Laster ned …",
+      "Verifying": "Sjekker signaturen …",
+      "BackingUp": "Tar sikkerhetskopi …",
+      "Installing": "Installerer …",
+      "Starting": "Starter …",
+      "Done": "Oppdatert",
+      "Failed": "Mislyktes",
+      "RolledBack": "Lagt tilbake"
+    }
   }
 }

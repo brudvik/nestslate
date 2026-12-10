@@ -180,7 +180,7 @@ Fargene i husmerket har fast betydning overalt (app, skjerm, e-post):
 - Google- og Microsoft 365-kalender (utsatt: krever app-registrering hos leverandørene)
 - Flere oppsett per tavle for deler av døgnet (ferdig), dag/natt-modus (ferdig som nattmodus per skjerm)
 - Varsel ved ny enhet (ferdig for skjermer); Vipps Login og Google/Apple/Microsoft-innlogging er utsatt (se beslutninger)
-- Automatisk oppdatering fra GitHub Releases med sikkerhetskopi og tilbakerulling
+- Automatisk oppdatering fra GitHub Releases med sikkerhetskopi og tilbakerulling (ferdig: Windows/IIS og Linux/systemd; første utgivelse krever utgivelsesnøkkel)
 
 **Fase 3 – Smarthus**
 - Home Assistant og Homey: status og enkle brytere

@@ -6,6 +6,7 @@
     <Project Path="src/NestSlate.Sources/NestSlate.Sources.csproj" />
     <Project Path="src/NestSlate.Api/NestSlate.Api.csproj" />
     <Project Path="src/NestSlate.Workers/NestSlate.Workers.csproj" />
+    <Project Path="src/NestSlate.Updater/NestSlate.Updater.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/NestSlate.Domain.Tests/NestSlate.Domain.Tests.csproj" />
@@ -13,5 +14,6 @@
     <Project Path="tests/NestSlate.Application.Tests/NestSlate.Application.Tests.csproj" />
     <Project Path="tests/NestSlate.IntegrationTests/NestSlate.IntegrationTests.csproj" />
     <Project Path="tests/NestSlate.ArchitectureTests/NestSlate.ArchitectureTests.csproj" />
+    <Project Path="tests/NestSlate.Updater.Tests/NestSlate.Updater.Tests.csproj" />
   </Folder>
 </Solution>

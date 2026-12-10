@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk.Worker">
+  <PropertyGroup>
+    <UserSecretsId>nestslate-updater</UserSecretsId>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\NestSlate.Infrastructure\NestSlate.Infrastructure.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Hosting" />
+    <PackageReference Include="Microsoft.Extensions.Hosting.WindowsServices" />
+    <PackageReference Include="Microsoft.Extensions.Hosting.Systemd" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- The public half of the release key; packages signed with anything else are refused. -->
+    <EmbeddedResource Include="release-key.pem" Condition="Exists('release-key.pem')" LogicalName="release-key.pem" />
+    <InternalsVisibleTo Include="NestSlate.Updater.Tests" />
+  </ItemGroup>
+</Project>
