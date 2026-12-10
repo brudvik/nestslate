@@ -40,6 +40,13 @@ internal sealed class ListDueSourceJobsHandler(INestSlateDb db, ISecretProtector
                            join d in db.Devices on b.Id equals d.DashboardId
                            where d.RevokedAtUtc == null
                            select b).Distinct().ToListAsync(ct);
+        // Boards in a rotation are on screen too; rotations are JSON, so they are read per board.
+        var rotating = (await db.Devices.AsNoTracking().Where(d => d.RevokedAtUtc == null).Select(d => d.Rotation).ToListAsync(ct))
+            .SelectMany(r => r).Distinct().Where(id => shown.All(b => b.Id != id)).ToList();
+        foreach (var id in rotating)
+        {
+            if (await db.Dashboards.AsNoTracking().SingleOrDefaultAsync(b => b.Id == id, ct) is { } board) shown.Add(board);
+        }
         var since = clock.UtcNow - InStudio;
         var edited = await db.Dashboards.AsNoTracking().Where(b => b.UpdatedAtUtc > since).ToListAsync(ct);
         shown = shown.Concat(edited).DistinctBy(b => b.Id).ToList();

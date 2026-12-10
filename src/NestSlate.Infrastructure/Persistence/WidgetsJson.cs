@@ -34,4 +34,15 @@ internal static class WidgetsJson
         (a, b) => JsonSerializer.Serialize(a, Options) == JsonSerializer.Serialize(b, Options),
         v => JsonSerializer.Serialize(v, Options).GetHashCode(),
         v => JsonSerializer.Deserialize<List<BoardLayout>>(JsonSerializer.Serialize(v, Options), Options)!);
+
+    /// <summary>A display's rotation: board ids as a JSON array.</summary>
+    public static readonly ValueConverter<IReadOnlyList<Guid>, string> RotationConverter = new(
+        v => JsonSerializer.Serialize(v, Options),
+        v => JsonSerializer.Deserialize<List<Guid>>(v, Options) ?? new List<Guid>());
+
+    /// <summary>Compares rotations by their boards in order.</summary>
+    public static readonly ValueComparer<IReadOnlyList<Guid>> RotationComparer = new(
+        (a, b) => a!.SequenceEqual(b!),
+        v => v.Aggregate(0, (hash, id) => HashCode.Combine(hash, id.GetHashCode())),
+        v => v.ToList());
 }

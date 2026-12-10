@@ -9,7 +9,7 @@ describe('DeviceSettingsForm', () => {
     const fixture = TestBed.createComponent(DeviceSettingsForm);
     fixture.componentRef.setInput('device', {
       id: 'd', name: 'Hytta', pairedBy: 'Kari', pairedAtUtc: '', lastSeenUtc: '', canRevoke: true, dashboardId: null, locale: 'en', timeZone: null,
-      night: { mode: 'Dim', startMinute: 23 * 60, endMinute: 6 * 60 + 30 },
+      night: { mode: 'Dim', startMinute: 23 * 60, endMinute: 6 * 60 + 30 }, rotation: [], rotationSeconds: 60, sharedSpace: false,
     });
     const saved = vi.fn();
     fixture.componentInstance.saved.subscribe(saved);

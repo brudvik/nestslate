@@ -22,6 +22,15 @@ public sealed record ConfigureDeviceRequest(string Name, string? Locale, string?
 /// <param name="EndMinute">Night ends, minutes after midnight.</param>
 public sealed record SetNightRequest(NightMode Mode, int StartMinute, int EndMinute);
 
+/// <summary>The boards that take turns with a display's main board.</summary>
+/// <param name="Boards">The other boards, in order; empty shows the main board only.</param>
+/// <param name="Seconds">How long each board stays on screen.</param>
+public sealed record SetRotationRequest(IReadOnlyList<Guid>? Boards, int Seconds);
+
+/// <summary>Whether a display stands where guests see it.</summary>
+/// <param name="Shared">When true, widgets marked private are hidden on it.</param>
+public sealed record SetSharedSpaceRequest(bool Shared);
+
 /// <summary>A family's connected displays: list, rename, set language and time zone, choose board and revoke. Who may revoke what is decided in the handler.</summary>
 public static class DeviceEndpoints
 {
@@ -48,6 +57,18 @@ public static class DeviceEndpoints
             IDispatcher d, CancellationToken ct) =>
         {
             await d.Send(new SetDeviceNight(familyId, deviceId, r.Mode, r.StartMinute, r.EndMinute, user.UserId()), ct);
+            return Results.NoContent();
+        });
+        group.MapPut("/{deviceId:guid}/rotation", async (Guid familyId, Guid deviceId, SetRotationRequest r, ClaimsPrincipal user,
+            IDispatcher d, CancellationToken ct) =>
+        {
+            await d.Send(new SetDeviceRotation(familyId, deviceId, r.Boards ?? [], r.Seconds, user.UserId()), ct);
+            return Results.NoContent();
+        });
+        group.MapPut("/{deviceId:guid}/shared", async (Guid familyId, Guid deviceId, SetSharedSpaceRequest r, ClaimsPrincipal user,
+            IDispatcher d, CancellationToken ct) =>
+        {
+            await d.Send(new SetDeviceSharedSpace(familyId, deviceId, r.Shared, user.UserId()), ct);
             return Results.NoContent();
         });
         group.MapDelete("/{deviceId:guid}", async (Guid familyId, Guid deviceId, ClaimsPrincipal user, IDispatcher d, CancellationToken ct) =>

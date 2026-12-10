@@ -7,6 +7,7 @@ import { ConnectedDevice, DevicesApi } from '../../core/devices/devices-api';
 import { errorKey } from '../../core/http/api-error';
 import { Icon } from '../../shared/icon';
 import { PageHeader } from '../../shared/page-header';
+import { DeviceRotation, RotationSetting } from './device-rotation';
 import { DeviceSettings, DeviceSettingsForm } from './device-settings';
 import { FamilyContext } from './family-context';
 import { LocalDatePipe } from '../../shared/local-date.pipe';
@@ -21,7 +22,7 @@ const NEW_FOR_MS = 7 * 86_400_000;
  */
 @Component({
   selector: 'ns-family-devices',
-  imports: [LocalDatePipe, FormsModule, RouterLink, TranslocoDirective, DeviceSettingsForm, Icon, PageHeader],
+  imports: [LocalDatePipe, FormsModule, RouterLink, TranslocoDirective, DeviceRotation, DeviceSettingsForm, Icon, PageHeader],
   templateUrl: './family-devices.html',
   styles: `
     :host { display: contents; }
@@ -32,6 +33,11 @@ const NEW_FOR_MS = 7 * 86_400_000;
     .row ns-icon { color: var(--ns-muted); }
     .new { margin-left: 6px; padding: 1px 7px; border-radius: 999px; background: var(--ns-orange); color: var(--ns-navy);
       font-size: 11px; font-weight: 800; vertical-align: middle; }
+    .shared { margin-left: 6px; padding: 1px 7px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--ns-line); color: var(--ns-muted);
+      font-size: 11px; font-weight: 700; vertical-align: middle; }
+    .check { display: flex; align-items: flex-start; gap: 10px; margin: 0; font-weight: 500; cursor: pointer; }
+    .check input { width: auto; min-height: 0; margin-top: 3px; }
+    .check small { display: block; margin-top: 2px; font-weight: 400; }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -102,6 +108,42 @@ export class FamilyDevices implements OnInit {
     this.error.set(null);
     try {
       await this.dashboards.choose(this.context.id(), device.id, dashboardId || null);
+      await this.load();
+    } catch (e) {
+      this.error.set(errorKey(e));
+    } finally {
+      this.busy.set(false);
+    }
+  }
+
+  /**
+   * Marks a display as standing in a shared space, or not; private widgets go or come back at once.
+   * @param device The display.
+   * @param shared Whether guests can see it.
+   */
+  protected async share(device: ConnectedDevice, shared: boolean): Promise<void> {
+    this.busy.set(true);
+    this.error.set(null);
+    try {
+      await this.api.setSharedSpace(this.context.id(), device.id, shared);
+      await this.load();
+    } catch (e) {
+      this.error.set(errorKey(e));
+    } finally {
+      this.busy.set(false);
+    }
+  }
+
+  /**
+   * Saves which boards a display takes turns between; it switches at once.
+   * @param device The display.
+   * @param rotation The boards and the time each stays on screen.
+   */
+  protected async rotate(device: ConnectedDevice, rotation: RotationSetting): Promise<void> {
+    this.busy.set(true);
+    this.error.set(null);
+    try {
+      await this.api.setRotation(this.context.id(), device.id, rotation.boards, rotation.seconds);
       await this.load();
     } catch (e) {
       this.error.set(errorKey(e));

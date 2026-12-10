@@ -2,6 +2,30 @@
 
 Nyeste først. Hver beslutning har dato, hva som ble bestemt og hvorfor.
 
+## 2026-12-10 – Personvern på skjermer i fellesrom
+
+**Bestemt:**
+- **To valg som virker sammen:** en widget kan merkes **privat** i Studio (`"private": true` i innstillingene), og en skjerm kan merkes som **står i et fellesrom** (`Devices.SharedSpace`). En skjerm i fellesrom viser aldri private widgeter, på noen tavle, i noe oppsett eller i rotasjonen.
+- **Filtreres på serveren:** `GetDisplayBoard` tar bort private widgeter og leser ikke dataene deres, så ingenting privat når skjermen, heller ikke i nettverkstrafikken. Uleselige innstillinger regnes som private.
+- **Av som standard:** ingen widget er privat og ingen skjerm står i fellesrom før noen velger det, så ingenting forsvinner uventet.
+- **Hvem:** som for valg av tavle. Familieadministratorer og den som koblet til skjermen kan endre fellesrom; alle som kan redigere tavla kan merke widgeter private. Vernet er mot gjester foran skjermen, ikke mot familiemedlemmer, som ser det samme i portalen.
+- **Per oppsett:** hvert tidsoppsett har sine egne widgeter, så «privat» merkes i hvert oppsett der widgeten finnes. Hjelpeteksten i Studio sier det.
+- **Hull i stedet for flytting:** en skjult widget etterlater en tom plass i rutenettet. Tavla flyttes ikke rundt.
+
+**Hvorfor:** beskjeder, gjøremål og kalender hører hjemme på kjøkkenet, men ikke nødvendigvis i gangen når det kommer gjester. Planen nevnte dette som en risiko.
+
+## 2026-12-10 – Rotasjon mellom tavler per skjerm
+
+**Bestemt:**
+- **Rotasjonen hører til skjermen, ikke tavla:** en skjerm har fortsatt én hovedtavle, og kan i tillegg veksle med inntil fire andre av familiens tavler (fem i alt). Samme tavle kan rotere på én skjerm og stå fast på en annen.
+- **Én tid for hele rotasjonen**, 10 sekunder til en time; portalen tilbyr 15 s – 60 min. Hver tavle velger fortsatt sitt oppsett for tiden på døgnet.
+- **Turen regnes fra klokka**, ikke fra når skjermen startet: skjermer ved siden av hverandre bytter samtidig, og en skjerm som laster på nytt havner der de andre er.
+- **Alt i ett svar:** `GET /api/display/board` har med alle tavlene i rotasjonen og data for alle, så skjermen bytter uten å spørre serveren, også uten nett. Kilder for tavler i en rotasjon hentes som for hovedtavler.
+- **Lagres som JSON** på skjermen (`Devices.Rotation`), som oppsettene. Sletter man en tavle, tar neste tavle i rotasjonen over som hovedtavle.
+- **Hvem:** familieadministratorer og den som koblet til skjermen, som for valg av tavle.
+- **Små prikker** nederst på skjermen viser hvor i rotasjonen den er.
+
+**Hvorfor:** en gangskjerm kan vise klokke og kalender, så strøm og buss, uten at én tavle må romme alt.
 ## 2026-12-10 – Farevarsel og luftkvalitet i vær-widgeten
 
 **Bestemt:**

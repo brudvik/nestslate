@@ -18,9 +18,8 @@ internal sealed class ListDashboardsHandler(INestSlateDb db) : IQueryHandler<Lis
     {
         await db.ForMemberAsync(query.FamilyId, query.ActorId, ct);
         var boards = await db.Dashboards.AsNoTracking().Where(d => d.FamilyId == query.FamilyId).OrderBy(d => d.Name).ToListAsync(ct);
-        var showing = await db.Devices.AsNoTracking()
-            .Where(d => d.FamilyId == query.FamilyId && d.RevokedAtUtc == null && d.DashboardId != null)
-            .Select(d => d.DashboardId!.Value).ToListAsync(ct);
-        return boards.Select(b => new DashboardSummary(b.Id, b.Name, b.Widgets.Count, showing.Count(id => id == b.Id), b.UpdatedAtUtc)).ToList();
+        var devices = await db.Devices.AsNoTracking()
+            .Where(d => d.FamilyId == query.FamilyId && d.RevokedAtUtc == null).ToListAsync(ct);
+        return boards.Select(b => new DashboardSummary(b.Id, b.Name, b.Widgets.Count, devices.Count(d => d.Shows(b.Id)), b.UpdatedAtUtc)).ToList();
     }
 }

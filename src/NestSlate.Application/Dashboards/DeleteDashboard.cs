@@ -20,8 +20,10 @@ internal sealed class DeleteDashboardHandler(INestSlateDb db, IDisplayNotifier d
     {
         await db.ForAdminAsync(command.FamilyId, command.ActorId, ct);
         var board = await db.DashboardInAsync(command.FamilyId, command.DashboardId, ct);
-        var affected = await db.DevicesShowingAsync(board.Id, ct);
-        foreach (var device in await db.Devices.Where(d => d.DashboardId == board.Id).ToListAsync(ct)) device.Show(null);
+        var showing = await db.FamilyDevicesShowingAsync(board.Id, ct);
+        var affected = showing.Select(d => d.Id).ToList();
+        // The next board in a rotation takes over; a display with no other board shows none.
+        foreach (var device in showing) device.Forget(board.Id);
         db.Dashboards.Remove(board);
         await db.SaveChangesAsync(ct);
         await displays.BoardChangedAsync(affected, ct);

@@ -216,7 +216,10 @@
     "update.did_not_start": "The new version did not start, so the previous version was put back.",
     "sources.waste_off": "Min Renovasjon is not set up. The site administrator must enter a key from Norkart.",
     "sources.waste_key_invalid": "The key can only contain letters, digits and symbols, without spaces.",
-    "source.address_invalid": "That address cannot be used. Choose one from the list."
+    "source.address_invalid": "That address cannot be used. Choose one from the list.",
+    "device.rotation_needs_board": "Choose a main board before adding others.",
+    "device.rotation_too_long": "At most four boards can take turns with the main board.",
+    "device.rotation_interval_invalid": "Choose between 10 seconds and an hour."
   },
   "families": {
     "title": "Your families",
@@ -326,7 +329,24 @@
     "nightTo": "To",
     "nightHint": "Times are in the screen's time zone. Night may run past midnight, for example 22:00–06:00.",
     "new": "New",
-    "newHint": "Connected by {{ name }} in the last week. If you do not recognise the screen, disconnect it."
+    "newHint": "Connected by {{ name }} in the last week. If you do not recognise the screen, disconnect it.",
+    "rotation": {
+      "title": "Take turns with other boards",
+      "hint": "Tick the boards this screen shows after its main board. They come on in the order you tick them.",
+      "needsBoard": "Choose a main board first.",
+      "noOthers": "The family has no other boards yet.",
+      "seconds": "Each board stays on screen",
+      "secondsValue": "{{ n }} seconds",
+      "minutesValue": "{{ n }} min",
+      "save": "Save rotation",
+      "more": "+ {{ count }} more",
+      "turn": "Turn {{ n }}"
+    },
+    "shared": {
+      "label": "Stands in a shared space",
+      "hint": "Widgets marked private in Studio are not shown on this screen, for example in the hallway when guests come.",
+      "badge": "Shared"
+    }
   },
   "widgets": {
     "clock": "Clock",
@@ -546,7 +566,9 @@
       "from": "From",
       "to": "To",
       "remove": "Remove layout"
-    }
+    },
+    "private": "Private",
+    "privateHint": "Not shown on screens that stand in a shared space. Applies to this layout; mark it in other layouts where it appears too."
   },
   "dashboards": {
     "none": "No boards yet. A family administrator can make one.",

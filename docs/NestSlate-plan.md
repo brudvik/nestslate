@@ -1,4 +1,4 @@
-# NestSlate – konsept og løsningsplan
+﻿# NestSlate – konsept og løsningsplan
 
 Én familietavle, bygget på nett, vist på alle skjermer i huset. Familien setter sammen tavla i NestSlate Studio. En skjerm i gangen viser en QR-kode til et familiemedlem skanner den, og låser seg igjen i samme sekund tilgangen trekkes tilbake.
 
@@ -184,7 +184,7 @@ Fargene i husmerket har fast betydning overalt (app, skjerm, e-post):
 
 **Fase 3 – Smarthus**
 - Home Assistant og Homey: status og enkle brytere
-- Rotasjon mellom flere tavler
+- Rotasjon mellom flere tavler (ferdig: inntil fem tavler per skjerm, i takt etter klokka)
 - Bilder og bursdager
 - Widget-SDK for tredjeparter
 - Native innpakning for TV ved behov
@@ -192,6 +192,6 @@ Fargene i husmerket har fast betydning overalt (app, skjerm, e-post):
 ## Risiko
 
 - **TV-nettlesere** (Tizen, webOS) kjører eldre Chromium: Display bygges med lav målversjon og testes tidlig på ekte apparater.
-- **Personvern på delte skjermer:** «skjul på delte skjermer» per widget og egne tavler per rom.
+- **Personvern på delte skjermer:** «skjul på delte skjermer» per widget og egne tavler per rom. (Løst: private widgeter og skjermer i fellesrom, filtrert på serveren.)
 - **Kvoter hos kilder:** MET og Entur krever identifiserende klient-header og at cache-regler følges; sentral henting gjør det enkelt.
 - **Søppeltømming** har ingen felles nasjonal API.
