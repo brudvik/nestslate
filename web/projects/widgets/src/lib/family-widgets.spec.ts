@@ -3,7 +3,7 @@ import { TranslocoTestingModule } from '@jsverse/transloco';
 import { MessagesWidget } from './messages-widget';
 import { upcomingOccasions } from './family-data';
 
-const langs = { nb: { widgets: { noMessages: 'Ingen beskjeder nå.' } } };
+const langs = { nb: { widgets: { noMessages: 'Ingen beskjeder nå.', messagePassed: 'Utløpt' } } };
 
 /** Tests the widgets that show what the family writes in the portal. */
 describe('family widgets', () => {
@@ -33,6 +33,22 @@ describe('family widgets', () => {
     fixture.componentRef.setInput('data', { messages: [] });
     fixture.detectChanges();
     expect(el.textContent).toContain('Ingen beskjeder nå.');
+  });
+
+  it('puts passed messages last, dimmed, and drops them a day later', () => {
+    const fixture = TestBed.createComponent(MessagesWidget);
+    const ago = (hours: number) => new Date(Date.now() - hours * 3_600_000).toISOString();
+    fixture.componentRef.setInput('data', { messages: [
+      { text: 'Bading', author: 'Kari', postedAtUtc: ago(1), expiresAtUtc: ago(0.5) },
+      { text: 'Middag', author: 'Ola', postedAtUtc: ago(2), expiresAtUtc: null },
+      { text: 'Gammel', author: 'Ola', postedAtUtc: ago(30), expiresAtUtc: ago(26) },
+    ] });
+    fixture.componentRef.setInput('height', 3);
+    fixture.detectChanges();
+    const el = fixture.nativeElement as HTMLElement;
+    expect([...el.querySelectorAll('li')].map((li) => [li.querySelector('.text')!.textContent, li.classList.contains('passed')]))
+      .toEqual([['Middag', false], ['Bading', true]]);
+    expect(el.querySelector('li.passed .tag')!.textContent).toBe('Utløpt');
   });
 
   it('finds the next birthdays and countdowns, with ages', () => {

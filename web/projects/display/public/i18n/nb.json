@@ -92,6 +92,7 @@
     "noOccasions": "Ingen merkedager lagt inn.",
     "turns": "{{ name }} fyller {{ age }}",
     "dayLeft": "dag igjen",
-    "daysLeft": "dager igjen"
+    "daysLeft": "dager igjen",
+    "messagePassed": "Utløpt"
   }
 }

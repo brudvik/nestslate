@@ -99,7 +99,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   are fetched once a day per place; without them the weather shows as before.
 
 - Messages: every family member can post short notes in the portal, and a new messages widget shows them on the
-  screens, newest first, until the author or an administrator removes them.
+  screens, newest first, until the author or an administrator removes them. A message can be set to hold for a
+  few hours, the rest of the day or until a chosen day and time; after that it shows as passed and is removed a day
+  later.
 
 - Occasions: administrators add birthdays (with the age if a birth year is given) and countdowns under Occasions in
   the portal, and a new occasions widget shows the next ones on the screens with the days left. A birthday

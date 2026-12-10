@@ -1,4 +1,5 @@
 using System.Text.Json;
+using Microsoft.Extensions.DependencyInjection;
 using NestSlate.Application.Abstractions;
 using NestSlate.Application.Dashboards;
 using NestSlate.Application.Display;
@@ -9,6 +10,7 @@ using NestSlate.Application.Occasions;
 using NestSlate.Domain.Common;
 using NestSlate.Domain.Families;
 using NestSlate.Domain.Invitations;
+using NestSlate.Domain.Messages;
 using NestSlate.Domain.Occasions;
 using static NestSlate.IntegrationTests.ApplicationHost;
 
@@ -40,10 +42,10 @@ public sealed class MySqlFamilyContentTests(MySqlFixture mysql) : IClassFixture<
         var p = await StartAsync(mysql);
         var (family, admin, member, outsider) = await FamilyAsync(p);
         var (first, second) = (Guid.CreateVersion7(), Guid.CreateVersion7());
-        await InScopeAsync(p, d => d.Send(new PostFamilyMessage(first, family, " Middag klokka fem ", member)));
-        await InScopeAsync(p, d => d.Send(new PostFamilyMessage(second, family, "Husk gymtøy", admin)));
-        await Assert.ThrowsAsync<NotFoundException>(() => InScopeAsync(p, d => d.Send(new PostFamilyMessage(Guid.CreateVersion7(), family, "Hei", outsider))));
-        await Assert.ThrowsAsync<DomainException>(() => InScopeAsync(p, d => d.Send(new PostFamilyMessage(Guid.CreateVersion7(), family, " ", member))));
+        await InScopeAsync(p, d => d.Send(new PostFamilyMessage(first, family, " Middag klokka fem ", null, member)));
+        await InScopeAsync(p, d => d.Send(new PostFamilyMessage(second, family, "Husk gymtøy", DateTime.UtcNow.AddHours(2), admin)));
+        await Assert.ThrowsAsync<NotFoundException>(() => InScopeAsync(p, d => d.Send(new PostFamilyMessage(Guid.CreateVersion7(), family, "Hei", null, outsider))));
+        await Assert.ThrowsAsync<DomainException>(() => InScopeAsync(p, d => d.Send(new PostFamilyMessage(Guid.CreateVersion7(), family, " ", null, member))));
 
         var seenByMember = await InScopeAsync(p, d => d.Query<ListFamilyMessages, IReadOnlyList<FamilyMessageView>>(new ListFamilyMessages(family, member)));
         Assert.Equal(["Husk gymtøy", "Middag klokka fem"], seenByMember.Select(m => m.Text));
@@ -54,6 +56,23 @@ public sealed class MySqlFamilyContentTests(MySqlFixture mysql) : IClassFixture<
         var data = await InScopeAsync(p, d => d.Query<PreviewWidgetData, IReadOnlyDictionary<Guid, WidgetData>>(new PreviewWidgetData(family, [widget], member)));
         var messages = data[widget.Id].Data!.Value.GetProperty("messages");
         Assert.Equal(("Husk gymtøy", "Kari Berg"), (messages[0].GetProperty("text").GetString(), messages[0].GetProperty("author").GetString()));
+
+        Assert.NotNull(seenByMember[0].ExpiresAtUtc);
+
+        // Passed more than a day ago: no longer listed, and cleared out by the next post.
+        using (var scope = p.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<INestSlateDb>();
+            var then = DateTime.UtcNow.AddDays(-3);
+            db.FamilyMessages.Add(new FamilyMessage(Guid.CreateVersion7(), family, admin, "Gammel", then.AddHours(1), then));
+            await db.SaveChangesAsync();
+        }
+        Assert.Equal(2, (await InScopeAsync(p, d => d.Query<ListFamilyMessages, IReadOnlyList<FamilyMessageView>>(new ListFamilyMessages(family, member)))).Count);
+        var third = Guid.CreateVersion7();
+        await InScopeAsync(p, d => d.Send(new PostFamilyMessage(third, family, "Ny", null, member)));
+        using (var scope = p.CreateScope())
+            Assert.False(scope.ServiceProvider.GetRequiredService<INestSlateDb>().FamilyMessages.Any(m => m.Text == "Gammel"));
+        await InScopeAsync(p, d => d.Send(new DeleteFamilyMessage(family, third, member)));
 
         await Assert.ThrowsAsync<AccessDeniedException>(() => InScopeAsync(p, d => d.Send(new DeleteFamilyMessage(family, second, member))));
         await InScopeAsync(p, d => d.Send(new DeleteFamilyMessage(family, second, admin)));

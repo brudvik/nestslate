@@ -189,7 +189,8 @@
     "occasion.name_too_long": "The name is too long.",
     "occasion.invalid_kind": "Choose birthday or countdown.",
     "occasion.invalid_date": "That date does not exist, or the year is out of range.",
-    "occasion.not_found": "The occasion no longer exists."
+    "occasion.not_found": "The occasion no longer exists.",
+    "message.invalid_expiry": "Choose a time in the future, at most a year ahead."
   },
   "families": {
     "title": "Your families",
@@ -373,7 +374,8 @@
     "noOccasions": "No occasions added.",
     "turns": "{{ name }} turns {{ age }}",
     "dayLeft": "day left",
-    "daysLeft": "days left"
+    "daysLeft": "days left",
+    "messagePassed": "Passed"
   },
   "studio": {
     "name": "Board name",
@@ -551,8 +553,22 @@
     "postTitle": "New message",
     "text": "Message",
     "placeholder": "Dinner at five!",
-    "hint": "Shown on screens with the messages widget, newest first, until you or an administrator removes it. {{ left }} characters left.",
-    "post": "Post"
+    "hint": "Shown on screens with the messages widget, newest first. Once it no longer holds it shows as passed and is removed a day later. {{ left }} characters left.",
+    "post": "Post",
+    "holds": "Holds",
+    "expiry": {
+      "none": "Until removed",
+      "1h": "1 hour",
+      "2h": "2 hours",
+      "4h": "4 hours",
+      "today": "The rest of today",
+      "custom": "Until a day and time"
+    },
+    "untilDay": "Until day",
+    "untilTime": "Time",
+    "pastEnd": "That time has already passed.",
+    "passed": "Passed – removed by itself after a day",
+    "holdsUntil": "Holds until {{ date }}"
   },
   "occasions": {
     "title": "Occasions ({{ count }})",

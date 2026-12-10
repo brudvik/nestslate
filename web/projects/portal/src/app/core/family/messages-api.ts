@@ -12,6 +12,8 @@ export interface FamilyMessageView {
   authorName: string | null;
   /** When, UTC. */
   postedAtUtc: string;
+  /** When it no longer holds (UTC), or `null` to keep it until removed. */
+  expiresAtUtc: string | null;
   /** Whether the signed-in member may remove it. */
   canDelete: boolean;
 }
@@ -37,10 +39,11 @@ export class MessagesApi {
    * Posts a message to the family's screens.
    * @param familyId The family.
    * @param text The message.
+   * @param expiresAt When it no longer holds, or `null` to keep it until removed.
    * @returns When it is posted.
    */
-  async post(familyId: string, text: string): Promise<void> {
-    await firstValueFrom(this.http.post(`/api/families/${familyId}/messages`, { text }));
+  async post(familyId: string, text: string, expiresAt: Date | null = null): Promise<void> {
+    await firstValueFrom(this.http.post(`/api/families/${familyId}/messages`, { text, expiresAtUtc: expiresAt?.toISOString() ?? null }));
   }
 
   /**

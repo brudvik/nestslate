@@ -6,7 +6,12 @@ export interface FamilyMessage {
   author?: string | null;
   /** When, UTC. */
   postedAtUtc: string;
+  /** When it no longer holds (UTC), or nothing to keep it until removed. */
+  expiresAtUtc?: string | null;
 }
+
+/** How long a passed message is still shown, as passed, as the server keeps it. */
+export const MESSAGE_KEPT_AFTER_EXPIRY_MS = 24 * 60 * 60 * 1000;
 
 /** The messages widget's data. */
 export interface MessagesData {

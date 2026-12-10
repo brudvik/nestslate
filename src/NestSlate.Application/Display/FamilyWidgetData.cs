@@ -23,20 +23,22 @@ internal static class FamilyWidgetData
     /// <param name="familyId">The family.</param>
     /// <param name="widgets">The board's widgets.</param>
     /// <param name="result">The data by widget id, added to.</param>
+    /// <param name="nowUtc">The current time, for messages that have passed.</param>
     /// <param name="ct">Cancels the read.</param>
     /// <returns>A task.</returns>
     public static async Task AddAsync(INestSlateDb db, IPeopleDirectory people, Guid familyId, IReadOnlyList<WidgetPlacement> widgets,
-        Dictionary<Guid, WidgetData> result, CancellationToken ct)
+        Dictionary<Guid, WidgetData> result, DateTime nowUtc, CancellationToken ct)
     {
         await AddOccasionsAsync(db, familyId, widgets, result, ct);
         var messageWidgets = widgets.Where(w => w.Kind == "messages").ToList();
         if (messageWidgets.Count == 0) return;
         var names = (await people.FamilyMembersAsync(familyId, ct)).ToDictionary(m => m.UserId, m => m.DisplayName);
-        var messages = await db.FamilyMessages.AsNoTracking().Where(m => m.FamilyId == familyId)
+        var cutoff = Domain.Messages.FamilyMessage.KeepCutoff(nowUtc);
+        var messages = await db.FamilyMessages.AsNoTracking().Where(m => m.FamilyId == familyId && (m.ExpiresAtUtc == null || m.ExpiresAtUtc >= cutoff))
             .OrderByDescending(m => m.PostedAtUtc).Take(MaxMessages).ToListAsync(ct);
         var data = JsonSerializer.SerializeToElement(new
         {
-            messages = messages.Select(m => new { text = m.Text, author = names.GetValueOrDefault(m.AuthorId), postedAtUtc = m.PostedAtUtc }),
+            messages = messages.Select(m => new { text = m.Text, author = names.GetValueOrDefault(m.AuthorId), postedAtUtc = m.PostedAtUtc, expiresAtUtc = m.ExpiresAtUtc }),
         }, Json);
         foreach (var w in messageWidgets) result[w.Id] = new WidgetData("ok", data);
     }

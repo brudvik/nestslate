@@ -372,6 +372,9 @@ namespace NestSlate.Infrastructure.Persistence.Migrations
                         .IsRequired()
                         .HasColumnType("binary(16)");
 
+                    b.Property<DateTime?>("ExpiresAtUtc")
+                        .HasColumnType("datetime(6)");
+
                     b.Property<byte[]>("FamilyId")
                         .IsRequired()
                         .HasColumnType("binary(16)");

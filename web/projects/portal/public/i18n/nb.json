@@ -189,7 +189,8 @@
     "occasion.name_too_long": "Navnet er for langt.",
     "occasion.invalid_kind": "Velg bursdag eller nedtelling.",
     "occasion.invalid_date": "Datoen finnes ikke, eller året er utenfor det som er tillatt.",
-    "occasion.not_found": "Merkedagen finnes ikke lenger."
+    "occasion.not_found": "Merkedagen finnes ikke lenger.",
+    "message.invalid_expiry": "Velg et tidspunkt fram i tid, høyst ett år fram."
   },
   "families": {
     "title": "Familiene dine",
@@ -373,7 +374,8 @@
     "noOccasions": "Ingen merkedager lagt inn.",
     "turns": "{{ name }} fyller {{ age }}",
     "dayLeft": "dag igjen",
-    "daysLeft": "dager igjen"
+    "daysLeft": "dager igjen",
+    "messagePassed": "Utløpt"
   },
   "studio": {
     "name": "Navn på tavla",
@@ -551,8 +553,22 @@
     "postTitle": "Ny beskjed",
     "text": "Beskjed",
     "placeholder": "Middag klokka fem!",
-    "hint": "Vises på skjermene med beskjed-widgeten, nyeste først, til du eller en administrator fjerner den. {{ left }} tegn igjen.",
-    "post": "Legg ut"
+    "hint": "Vises på skjermene med beskjed-widgeten, nyeste først. Når den slutter å gjelde, vises den som utløpt og fjernes et døgn senere. {{ left }} tegn igjen.",
+    "post": "Legg ut",
+    "holds": "Gjelder",
+    "expiry": {
+      "none": "Til den fjernes",
+      "1h": "1 time",
+      "2h": "2 timer",
+      "4h": "4 timer",
+      "today": "Resten av dagen",
+      "custom": "Til en dag og et klokkeslett"
+    },
+    "untilDay": "Til dag",
+    "untilTime": "Klokka",
+    "pastEnd": "Tidspunktet har allerede vært.",
+    "passed": "Utløpt – fjernes av seg selv etter et døgn",
+    "holdsUntil": "Gjelder til {{ date }}"
   },
   "occasions": {
     "title": "Merkedager ({{ count }})",

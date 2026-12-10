@@ -92,6 +92,7 @@
     "noOccasions": "No occasions added.",
     "turns": "{{ name }} turns {{ age }}",
     "dayLeft": "day left",
-    "daysLeft": "days left"
+    "daysLeft": "days left",
+    "messagePassed": "Passed"
   }
 }
