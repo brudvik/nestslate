@@ -31,6 +31,7 @@ public static class DependencyInjection
         services.AddSingleton<ISecretProtector, DataProtectionSecretProtector>();
         services.AddSingleton(new Updates.UpdateFiles(dataPath));
         services.AddSingleton<IUpdateChannel, Updates.UpdateChannel>();
+        services.AddSingleton<IPhotoStore>(new Photos.FilePhotoStore(Path.Combine(dataPath, "photos")));
         services.TryAddSingleton(TimeProvider.System);
         services.AddSingleton(sp => new DatabaseSettingsStore(Path.Combine(dataPath, "database.json"), sp.GetRequiredService<ISecretProtector>()));
         services.AddSingleton(sp => new DatabaseConnection(configuration.GetConnectionString("NestSlate"),

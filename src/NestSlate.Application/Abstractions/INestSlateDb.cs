@@ -7,6 +7,7 @@ using NestSlate.Domain.Lists;
 using NestSlate.Domain.Messages;
 using NestSlate.Domain.Occasions;
 using NestSlate.Domain.Pairing;
+using NestSlate.Domain.Photos;
 using NestSlate.Domain.Platform;
 using NestSlate.Domain.Sources;
 
@@ -59,6 +60,9 @@ public interface INestSlateDb
 
     /// <summary>The items on those lists; new items are added here so they are inserted, not updated.</summary>
     DbSet<ListItem> ListItems { get; }
+
+    /// <summary>Family photos (the pictures lie in <see cref="IPhotoStore"/>).</summary>
+    DbSet<FamilyPhoto> FamilyPhotos { get; }
 
     /// <summary>Saves the unit of work, including outbox messages for raised domain events.</summary>
     /// <param name="ct">Cancels the save.</param>

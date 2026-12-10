@@ -219,7 +219,12 @@
     "source.address_invalid": "That address cannot be used. Choose one from the list.",
     "device.rotation_needs_board": "Choose a main board before adding others.",
     "device.rotation_too_long": "At most four boards can take turns with the main board.",
-    "device.rotation_interval_invalid": "Choose between 10 seconds and an hour."
+    "device.rotation_interval_invalid": "Choose between 10 seconds and an hour.",
+    "photo.invalid": "The file is not a picture that can be used.",
+    "photo.too_large": "The picture is too large.",
+    "photo.full": "The family has reached the limit of 200 photos. Remove some first.",
+    "photo.not_found": "The photo was not found.",
+    "photo.unreadable": "The browser could not read the picture. Try JPEG or PNG."
   },
   "families": {
     "title": "Your families",
@@ -469,7 +474,9 @@
         "high": "high pollution",
         "veryHigh": "very high pollution"
       }
-    }
+    },
+    "photos": "Photos",
+    "noPhotos": "No photos yet."
   },
   "studio": {
     "name": "Board name",
@@ -568,7 +575,14 @@
       "remove": "Remove layout"
     },
     "private": "Private",
-    "privateHint": "Not shown on screens that stand in a shared space. Applies to this layout; mark it in other layouts where it appears too."
+    "privateHint": "Not shown on screens that stand in a shared space. Applies to this layout; mark it in other layouts where it appears too.",
+    "photos": {
+      "seconds": "Each photo shows for",
+      "secondsValue": "{{ n }} seconds",
+      "minutesValue": "{{ n }} min",
+      "contain": "Show the whole picture (no cropping)",
+      "hint": "Shows the family's photos one at a time. Add photos under Photos."
+    }
   },
   "dashboards": {
     "none": "No boards yet. A family administrator can make one.",
@@ -694,7 +708,8 @@
     "account": "Account and passkeys",
     "messages": "Messages",
     "occasions": "Occasions",
-    "lists": "Lists"
+    "lists": "Lists",
+    "photos": "Photos"
   },
   "account": {
     "profile": "Profile",
@@ -798,5 +813,13 @@
       "Failed": "Failed",
       "RolledBack": "Rolled back"
     }
+  },
+  "photos": {
+    "add": "Add photos",
+    "title": "Photos ({{ count }} of {{ max }})",
+    "hint": "Photos show in the photo widget on the screens. They are made smaller before upload, and information about where they were taken is removed.",
+    "none": "No photos yet. Add some, and put a photo widget on a board in Studio.",
+    "uploading": "Uploading {{ done }} of {{ total }} …",
+    "delete": "Remove"
   }
 }

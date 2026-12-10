@@ -9,6 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
+- Photos: family members add photos under Photos in the portal, and a new photo widget shows them one at a time on the screens (10 seconds to 15 minutes each, in step across screens, cropped or whole). Pictures are scaled down and stripped of location data in the browser before upload; up to 200 per family. Screens in a shared space do not get photos from a widget marked private.
 - Privacy on shared screens: a widget can be marked private in Studio, and a screen can be marked as standing in a shared space (Screens). Such a screen never shows private widgets, on any board, layout or rotation, and never receives their data. Screens in a shared space are labelled in the list.
 - Rotation between boards: a screen can take turns between its main board and up to four more, each shown for 15 seconds to an hour (chosen under Screens). The turn follows the clock, so screens side by side change together, and each board still picks its layout for the time of day. Small dots on the screen show where in the rotation it is. Deleting a board hands its screens over to the next board in their rotation.
 - Weather warnings and air quality on the weather widget: MET's warnings for the place (yellow, orange, red) with their name and when they end, and air quality when it is or will be worse than low in the next twelve hours. Nothing is shown on an ordinary day; a one-row tile shows a small warning mark.

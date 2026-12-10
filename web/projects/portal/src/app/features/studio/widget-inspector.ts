@@ -3,7 +3,7 @@ import { FormsModule } from '@angular/forms';
 import { TranslocoDirective } from '@jsverse/transloco';
 import {
   BOARD_COLUMNS, BOARD_ROWS, BoardKind, BoardWidget, Cells, DEFAULT_OCCASION_DAYS, DEFAULT_WASTE_DAYS, MIN_SIZE, POWER_PLANS, daysSetting,
-  stackFits,
+  stackFits, PHOTO_SECONDS,
 } from 'widgets';
 import { FamilySource } from '../../core/sources/sources-api';
 import { FamilyListView } from '../../core/family/lists-api';
@@ -33,6 +33,9 @@ export class WidgetInspector {
 
   /** How a family can pay for power. */
   protected readonly plans = POWER_PLANS;
+
+  /** The times offered per photo. */
+  protected readonly photoSeconds = PHOTO_SECONDS;
 
   /** The stack the widget is in, highest priority first (just the widget when it stands alone). */
   readonly stack = input<readonly BoardWidget[]>([]);

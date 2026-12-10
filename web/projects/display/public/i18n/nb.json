@@ -139,6 +139,8 @@
         "high": "høy forurensning",
         "veryHigh": "svært høy forurensning"
       }
-    }
+    },
+    "photos": "Bilder",
+    "noPhotos": "Ingen bilder ennå."
   }
 }

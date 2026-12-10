@@ -33,6 +33,7 @@ internal static class FamilyWidgetData
         async Task<Dictionary<Guid, string>> Names() =>
             known ??= (await people.FamilyMembersAsync(familyId, ct)).ToDictionary(m => m.UserId, m => m.DisplayName);
         await AddOccasionsAsync(db, familyId, widgets, result, ct);
+        await AddPhotosAsync(db, familyId, widgets, result, ct);
         await ListWidgetData.AddAsync(db, Names, familyId, widgets, result, ct);
         var messageWidgets = widgets.Where(w => w.Kind == "messages").ToList();
         if (messageWidgets.Count == 0) return;
@@ -62,5 +63,17 @@ internal static class FamilyWidgetData
             occasions = occasions.Select(o => new { name = o.Name, kind = o.Kind == Domain.Occasions.OccasionKind.Birthday ? "birthday" : "countdown", month = o.Month, day = o.Day, year = o.Year }),
         }, Json);
         foreach (var w in occasionWidgets) result[w.Id] = new WidgetData("ok", data);
+    }
+
+    // The photo widget gets the ids and sizes only; the display fetches each picture when it is its turn.
+    private static async Task AddPhotosAsync(INestSlateDb db, Guid familyId, IReadOnlyList<WidgetPlacement> widgets,
+        Dictionary<Guid, WidgetData> result, CancellationToken ct)
+    {
+        var photoWidgets = widgets.Where(w => w.Kind == "photos").ToList();
+        if (photoWidgets.Count == 0) return;
+        var photos = await db.FamilyPhotos.AsNoTracking().Where(p => p.FamilyId == familyId).OrderBy(p => p.UploadedAtUtc)
+            .Select(p => new { id = p.Id, width = p.Width, height = p.Height }).ToListAsync(ct);
+        var data = JsonSerializer.SerializeToElement(new { photos }, Json);
+        foreach (var w in photoWidgets) result[w.Id] = new WidgetData("ok", data);
     }
 }
