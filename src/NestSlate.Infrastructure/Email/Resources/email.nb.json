@@ -6,5 +6,7 @@
   "invitation.member.subject": "{inviter} har invitert deg til {family} i NestSlate",
   "invitation.member.body": "Hei,\n\n{inviter} har invitert deg til {family} i NestSlate, familietavla.\n\nÅpne denne lenken for å bli med:\n\n    {link}\n\nLenken virker én gang og utløper om {days} dager. Hvis du ikke ventet dette, kan du se bort fra e-posten.\n\nNestSlate",
   "invitation.admin.subject": "Du er invitert som familieadministrator i NestSlate",
-  "invitation.admin.body": "Hei,\n\n{inviter} har invitert deg til å bli familieadministrator i NestSlate. Som familieadministrator kan du opprette familier og invitere medlemmene.\n\nÅpne denne lenken for å godta:\n\n    {link}\n\nLenken virker én gang og utløper om {days} dager. Hvis du ikke ventet dette, kan du se bort fra e-posten.\n\nNestSlate"
+  "invitation.admin.body": "Hei,\n\n{inviter} har invitert deg til å bli familieadministrator i NestSlate. Som familieadministrator kan du opprette familier og invitere medlemmene.\n\nÅpne denne lenken for å godta:\n\n    {link}\n\nLenken virker én gang og utløper om {days} dager. Hvis du ikke ventet dette, kan du se bort fra e-posten.\n\nNestSlate",
+  "newScreen.subject": "Ny skjerm i {family}: {screen}",
+  "newScreen.body": "Hei {name},\n\n{member} har koblet skjermen «{screen}» til {family} i NestSlate.\n\nHvis du ikke kjenner til denne skjermen, kan du koble den fra her:\n\n    {link}\n\nNestSlate"
 }

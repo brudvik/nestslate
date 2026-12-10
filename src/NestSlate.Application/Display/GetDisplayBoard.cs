@@ -29,7 +29,7 @@ internal sealed class GetDisplayBoardHandler(INestSlateDb db, IPeopleDirectory p
     {
         if (!SecretToken.IsWellFormed(query.Token)) throw new AccessDeniedException();
         var hash = SecretToken.Hash(query.Token!);
-        var device = await db.Devices.AsNoTracking().SingleOrDefaultAsync(d => d.TokenHash == hash && d.RevokedAtUtc == null, ct)
+        var device = await db.Devices.AsNoTracking().SingleOrDefaultAsync(d => (d.TokenHash == hash || d.PendingTokenHash == hash) && d.RevokedAtUtc == null, ct)
             ?? throw new AccessDeniedException();
         if (device.DashboardId is not { } dashboardId) return null;
         var board = await db.Dashboards.AsNoTracking().SingleOrDefaultAsync(b => b.Id == dashboardId && b.FamilyId == device.FamilyId, ct);

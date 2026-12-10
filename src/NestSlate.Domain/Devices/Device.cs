@@ -36,6 +36,49 @@ public sealed class Device : AggregateRoot
         PairedBy = pairedBy;
         PairedAtUtc = nowUtc;
         LastSeenUtc = nowUtc;
+        TokenIssuedAtUtc = nowUtc;
+    }
+
+    /// <summary>How long a device token is used before the display is given a new one.</summary>
+    public static readonly TimeSpan TokenLifetime = TimeSpan.FromDays(30);
+
+    /// <summary>When the current token was issued, in UTC.</summary>
+    public DateTime TokenIssuedAtUtc { get; private set; }
+
+    /// <summary>
+    /// SHA-256 hash of a new token handed to the display but not yet used. Until the display uses it, the old token
+    /// keeps working, so a reply lost on the way never locks a screen out; the first call with the new one retires the
+    /// old.
+    /// </summary>
+    public byte[]? PendingTokenHash { get; private set; }
+
+    /// <summary>Whether the token is old enough to be replaced.</summary>
+    /// <param name="nowUtc">The current time in UTC.</param>
+    /// <returns><c>true</c> when the display should fetch a new token.</returns>
+    public bool TokenDue(DateTime nowUtc) => IsActive && nowUtc - TokenIssuedAtUtc >= TokenLifetime;
+
+    /// <summary>Hands the display a new token; it replaces any earlier one not yet used.</summary>
+    /// <param name="tokenHash">SHA-256 hash (32 bytes) of the new token.</param>
+    public void OfferToken(byte[] tokenHash)
+    {
+        if (tokenHash.Length != 32) throw new ArgumentException("Token hash must be SHA-256 (32 bytes).", nameof(tokenHash));
+        PendingTokenHash = tokenHash;
+    }
+
+    /// <summary>
+    /// Records that the display called with a token: when it is the new one, it becomes the token and the old one stops
+    /// working.
+    /// </summary>
+    /// <param name="tokenHash">SHA-256 hash of the token the display used.</param>
+    /// <param name="nowUtc">The current time in UTC.</param>
+    /// <returns><c>true</c> when the new token was taken into use.</returns>
+    public bool UseToken(byte[] tokenHash, DateTime nowUtc)
+    {
+        if (PendingTokenHash is null || !PendingTokenHash.AsSpan().SequenceEqual(tokenHash)) return false;
+        TokenHash = PendingTokenHash;
+        PendingTokenHash = null;
+        TokenIssuedAtUtc = nowUtc;
+        return true;
     }
 
     /// <summary>The family the display belongs to.</summary>
@@ -76,6 +119,7 @@ public sealed class Device : AggregateRoot
         if (!IsActive) return;
         RevokedAtUtc = nowUtc;
         RevokedBy = revokedBy;
+        PendingTokenHash = null;
         Raise(new DeviceRevoked(Id, FamilyId, nowUtc));
     }
 

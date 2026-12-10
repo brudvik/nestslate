@@ -84,5 +84,17 @@
     }
   }
 
+  @if (stack().length > 1 && (widget().kind === 'occasions' || widget().kind === 'waste')) {
+    <label for="widget-within">{{ t('studio.stack.within') }}</label>
+    <select id="widget-within" [ngModel]="withinDays()" (ngModelChange)="setting('withinDays', +$event)">
+      @for (d of widget().kind === 'waste' ? wasteDays : occasionDays; track d) {
+        <option [ngValue]="d">{{ t('studio.stack.days.' + (d < 2 ? d : 'n'), { count: d }) }}</option>
+      }
+    </select>
+  }
+
+  <ns-stack-editor [stack]="stack()" [selected]="widget().id" (pick)="pick.emit($event)" (reorder)="reorder.emit($event)"
+    (added)="stackOn.emit($event)" />
+
   <button class="ns-button danger" type="button" (click)="removed.emit(widget().id)">{{ t('studio.remove') }}</button>
 </section>

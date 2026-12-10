@@ -52,10 +52,12 @@ public static class ConnectEndpoints
         return new PairingStarted(sessionId, code, link, token, clock.UtcNow + Domain.Pairing.PairingSession.Lifetime);
     }
 
-    private static async Task<IResult> Approve(string code, ApprovePairingRequest request, ClaimsPrincipal user, IDispatcher d, CancellationToken ct)
+    private static async Task<IResult> Approve(string code, ApprovePairingRequest request, ClaimsPrincipal user, IDispatcher d,
+        NewScreenAlert alert, CancellationToken ct)
     {
         var deviceId = Guid.CreateVersion7();
         await d.Send(new ApprovePairing(code, deviceId, request.FamilyId, request.Name ?? "", user.UserId()), ct);
+        await alert.SendAsync(request.FamilyId, request.Name ?? "", user.UserId(), ct);
         return Results.Created($"/api/families/{request.FamilyId}/devices/{deviceId}", new { id = deviceId });
     }
 }

@@ -1,6 +1,8 @@
-import { ChangeDetectionStrategy, Component, ElementRef, input, output, signal, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, computed, input, output, signal, viewChild } from '@angular/core';
 import { TranslocoDirective } from '@jsverse/transloco';
-import { BOARD_COLUMNS, BOARD_ROWS, BoardKind, BoardWidget, Cells, WIDGET_ACCENT, WidgetContent, WidgetData, WidgetTile, fits } from 'widgets';
+import {
+  BOARD_COLUMNS, BOARD_ROWS, BoardKind, BoardWidget, Cells, WIDGET_ACCENT, WidgetContent, WidgetData, WidgetTile, fits, showing, stackFits, stackOf, stacksOf,
+} from 'widgets';
 import { draggedKind, dropCells } from './widget-drag';
 
 /** A drag in progress: which widget, move or resize, and where it started. */
@@ -78,6 +80,18 @@ export class StudioCanvas {
    * @param w The widget.
    * @returns Its cells.
    */
+  /** The places on the board: widgets alone, or stacked on the same cells. */
+  protected readonly stacks = computed(() => stacksOf(this.widgets()));
+
+  /**
+   * The card a stack shows in Studio: the selected one, so it can be worked on, otherwise the one a screen would show.
+   * @param stack The stack.
+   * @returns The card.
+   */
+  protected cardOf(stack: readonly BoardWidget[]): BoardWidget {
+    return stack.find((w) => w.id === this.selected()) ?? showing(stack, this.data(), new Date(), this.timeZone())[0];
+  }
+
   protected cellsOf(w: BoardWidget): Cells {
     const p = this.preview();
     return p?.id === w.id ? p.cells : w;
@@ -111,9 +125,10 @@ export class StudioCanvas {
     const cells = drag.mode === 'move'
       ? { ...f, x: f.x + dx, y: f.y + dy }
       : { ...f, width: f.width + dx, height: f.height + dy };
-    const widget = this.widgets().find((w) => w.id === drag.id)!;
-    const others = this.widgets().filter((w) => w.id !== drag.id);
-    if (fits(widget.kind, cells, others)) this.preview.set({ id: drag.id, cells });
+    // A stack moves and resizes as one: every card must fit, clear of the board's other widgets.
+    const stack = stackOf(this.widgets(), drag.id);
+    const others = this.widgets().filter((w) => !stack.includes(w));
+    if (stackFits(stack, cells, others)) this.preview.set({ id: drag.id, cells });
   }
 
   /** Ends the drag and reports the new place, if it changed. */

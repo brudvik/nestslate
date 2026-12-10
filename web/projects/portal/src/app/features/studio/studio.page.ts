@@ -3,7 +3,7 @@ import { FormsModule } from '@angular/forms';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
-import { BoardKind, BoardWidget, Cells, firstFreeSpot } from 'widgets';
+import { BoardKind, BoardWidget, Cells, firstFreeSpot, sameCells, stackOf } from 'widgets';
 import { DashboardsApi } from '../../core/dashboards/dashboards-api';
 import { FamilySource, SourcesApi } from '../../core/sources/sources-api';
 import { FamilyListView, ListsApi } from '../../core/family/lists-api';
@@ -83,7 +83,10 @@ export class StudioPage implements OnInit {
   protected readonly lang = toSignal(inject(TranslocoService).langChanges$, { initialValue: 'nb' });
 
   /** The widgets other than the selected one. */
-  protected readonly others = computed(() => this.widgets().filter((w) => w.id !== this.selectedId()));
+  protected readonly others = computed(() => this.widgets().filter((w) => !this.stack().includes(w)));
+
+  /** The stack the selected widget is in (just the widget when it stands alone). */
+  protected readonly stack = computed(() => stackOf(this.widgets(), this.selectedId() ?? ''));
 
 
 
@@ -136,7 +139,36 @@ export class StudioPage implements OnInit {
    * @param move The widget and its new cells.
    */
   protected moved(move: { id: string; cells: Cells }): void {
-    this.change(this.widgets().map((w) => (w.id === move.id ? { ...w, ...move.cells } : w)));
+    // A stack moves as one.
+    const stack = stackOf(this.widgets(), move.id);
+    this.change(this.widgets().map((w) => (stack.includes(w) ? { ...w, ...move.cells } : w)));
+  }
+
+  /**
+   * Adds a card to the selected widget's stack, last (lowest priority), and selects it.
+   * @param kind The new card's kind.
+   */
+  protected stackOn(kind: BoardKind): void {
+    const stack = stackOf(this.widgets(), this.selectedId() ?? '');
+    if (!stack.length) return;
+    const last = stack[stack.length - 1];
+    const card: BoardWidget = { id: crypto.randomUUID(), kind, x: last.x, y: last.y, width: last.width, height: last.height, settings: {} };
+    const widgets = [...this.widgets()];
+    widgets.splice(widgets.indexOf(last) + 1, 0, card);
+    this.change(widgets);
+    this.selectedId.set(card.id);
+  }
+
+  /**
+   * Puts a stack's cards in a new priority order.
+   * @param ids The stack's card ids, highest priority first.
+   */
+  protected reorder(ids: string[]): void {
+    const byId = new Map(this.widgets().map((w) => [w.id, w]));
+    const slots = this.widgets().map((w, i) => (ids.includes(w.id) ? i : -1)).filter((i) => i >= 0);
+    const widgets = [...this.widgets()];
+    slots.forEach((slot, n) => (widgets[slot] = byId.get(ids[n])!));
+    this.change(widgets);
   }
 
   /**
@@ -144,8 +176,12 @@ export class StudioPage implements OnInit {
    * @param widget The changed widget.
    */
   protected update(widget: BoardWidget): void {
-    this.change(this.widgets().map((w) => (w.id === widget.id ? widget : w)));
+    // Settings belong to the card; a new place or size applies to its whole stack.
+    const before = this.widgets().find((w) => w.id === widget.id);
+    const stack = before && !sameCells(before, widget) ? stackOf(this.widgets(), widget.id) : [];
+    this.change(this.widgets().map((w) => (w.id === widget.id ? widget : stack.includes(w) ? { ...w, x: widget.x, y: widget.y, width: widget.width, height: widget.height } : w)));
   }
+
 
   /**
    * Removes a widget.
