@@ -231,7 +231,11 @@
     "smarthome.refused": "Nøkkelen ble ikke godtatt. Sjekk at den er riktig og har tilgang til enheter.",
     "smarthome.invalid_answer": "Adressen svarte, men ikke som Homey eller Home Assistant.",
     "smarthome.not_found": "Fant ikke det du ville styre.",
-    "smarthome.invalid_provider": "Ukjent smarthjem-system."
+    "smarthome.invalid_provider": "Ukjent smarthjem-system.",
+    "smarthome.no_homey": "Fant ingen Homey på kontoen med den adressen.",
+    "smarthome.invalid_client": "Fyll inn klient-ID og klienthemmelighet fra API-klienten.",
+    "smarthome.login_expired": "Innloggingen gikk ut eller ble startet i en annen nettleser. Prøv igjen fra Smarthjem.",
+    "smarthome.login_cancelled": "Innloggingen hos Athom ble avbrutt."
   },
   "families": {
     "title": "Familiene dine",
@@ -881,6 +885,18 @@
       "urlPlaceholder": "http://homeassistant.local:8123",
       "token": "Langtids-tilgangstoken",
       "hint": "Lag et langtids-tilgangstoken i Home Assistant under profilen din → Sikkerhet. Lag gjerne en egen bruker for NestSlate."
+    },
+    "account": {
+      "mode": "Tilkobling",
+      "modeKey": "API-nøkkel (Homey Pro 2023)",
+      "modeAccount": "Athom-konto (alle Homey, også Early 2019)",
+      "steps": "Lag en API-klient på tools.developer.homey.app under API Clients. Bruk adressen under som callback-URL. Lim inn klient-ID og klienthemmelighet her, og logg inn hos Athom.",
+      "callback": "Callback-URL (lim inn i API-klienten)",
+      "clientId": "Klient-ID",
+      "clientSecret": "Klienthemmelighet",
+      "signIn": "Logg inn med Homey",
+      "finishing": "Kobler til Homey …",
+      "back": "Til forsiden"
     }
   }
 }

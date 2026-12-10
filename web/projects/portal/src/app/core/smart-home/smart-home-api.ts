@@ -76,4 +76,32 @@ export class SmartHomeApi {
   async remove(familyId: string, provider: SmartHomeProvider): Promise<void> {
     await firstValueFrom(this.http.delete(`/api/families/${familyId}/smarthome/${provider}`));
   }
+
+  /**
+   * Starts an Athom sign-in for a Homey without local API keys. The server keeps what was entered in a short-lived,
+   * encrypted cookie; the page then goes to the address returned.
+   * @param familyId The family.
+   * @param login The Homey's address, the API client and the callback registered on it.
+   * @param login.baseUrl The Homey's address on the home network.
+   * @param login.clientId The API client.
+   * @param login.clientSecret Its secret.
+   * @param login.redirectUri The callback.
+   * @returns Where to sign in.
+   */
+  async startHomeyLogin(familyId: string, login: { baseUrl: string; clientId: string; clientSecret: string; redirectUri: string }): Promise<string> {
+    return (await firstValueFrom(this.http.post<{ url: string }>(`/api/families/${familyId}/smarthome/homey/login`, login))).url;
+  }
+
+  /**
+   * Finishes an Athom sign-in with what Athom sent back to the callback page.
+   * @param code The code.
+   * @param state The state.
+   * @returns The family the Homey was connected to.
+   */
+  async finishHomeyLogin(code: string, state: string): Promise<string> {
+    return (await firstValueFrom(this.http.post<{ familyId: string }>('/api/smarthome/homey/finish', { code, state }))).familyId;
+  }
 }
+
+/** The page Athom sends the administrator back to; register this on the API client in Homey Developer Tools. */
+export const HOMEY_CALLBACK_PATH = '/smarthome/homey/callback';

@@ -231,7 +231,11 @@
     "smarthome.refused": "The key was not accepted. Check that it is right and may read devices.",
     "smarthome.invalid_answer": "The address answered, but not like Homey or Home Assistant.",
     "smarthome.not_found": "Could not find what you wanted to switch.",
-    "smarthome.invalid_provider": "Unknown smart-home system."
+    "smarthome.invalid_provider": "Unknown smart-home system.",
+    "smarthome.no_homey": "No Homey with that address was found on the account.",
+    "smarthome.invalid_client": "Enter the client ID and client secret from the API client.",
+    "smarthome.login_expired": "The sign-in expired or was started in another browser. Try again from Smart home.",
+    "smarthome.login_cancelled": "The sign-in at Athom was cancelled."
   },
   "families": {
     "title": "Your families",
@@ -881,6 +885,18 @@
       "urlPlaceholder": "http://homeassistant.local:8123",
       "token": "Long-lived access token",
       "hint": "Create a long-lived access token in Home Assistant under your profile → Security. A separate user for NestSlate is a good idea."
+    },
+    "account": {
+      "mode": "Connection",
+      "modeKey": "API key (Homey Pro 2023)",
+      "modeAccount": "Athom account (any Homey, also Early 2019)",
+      "steps": "Create an API client at tools.developer.homey.app under API Clients. Use the address below as its callback URL. Paste the client ID and client secret here, and sign in at Athom.",
+      "callback": "Callback URL (paste into the API client)",
+      "clientId": "Client ID",
+      "clientSecret": "Client secret",
+      "signIn": "Sign in with Homey",
+      "finishing": "Connecting Homey …",
+      "back": "To the start page"
     }
   }
 }

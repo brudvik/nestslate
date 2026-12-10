@@ -23,6 +23,7 @@ export const routes: Routes = [
       { path: '', pathMatch: 'full', loadComponent: () => import('./features/home/home.page').then((m) => m.HomePage) },
       { path: 'account', loadComponent: () => import('./features/home/account.page').then((m) => m.AccountPage) },
       { path: 'connect', loadComponent: () => import('./features/connect/connect.page').then((m) => m.ConnectPage) },
+      { path: 'smarthome/homey/callback', loadComponent: () => import('./features/families/homey-callback.page').then((m) => m.HomeyCallbackPage) },
       { path: 'connect/:code', loadComponent: () => import('./features/connect/connect.page').then((m) => m.ConnectPage) },
       {
         path: 'families/new',

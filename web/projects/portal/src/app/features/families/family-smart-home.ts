@@ -6,6 +6,7 @@ import { SMART_HOME_PROVIDERS, SmartHomeApi, SmartHomeConnection, SmartHomeProvi
 import { PageHeader } from '../../shared/page-header';
 import { LocalDatePipe } from '../../shared/local-date.pipe';
 import { FamilyContext } from './family-context';
+import { HomeyAccountForm } from './homey-account-form';
 
 /** What the form holds for one system. */
 interface Draft {
@@ -23,7 +24,7 @@ interface Draft {
  */
 @Component({
   selector: 'ns-family-smart-home',
-  imports: [FormsModule, TranslocoDirective, PageHeader, LocalDatePipe],
+  imports: [FormsModule, TranslocoDirective, PageHeader, LocalDatePipe, HomeyAccountForm],
   template: `
     <section class="ns-view" *transloco="let t">
       <ns-page-header [heading]="t('nav.smartHome')" [context]="context.name()" />
@@ -39,7 +40,21 @@ interface Draft {
                 } @else if (loaded()) {
                   <p class="ns-hint">{{ t('smartHome.notConnected') }}</p>
                 }
-                @if (context.isAdmin()) {
+                @if (context.isAdmin() && p === 'Homey') {
+                  <div>
+                    <label for="homey-mode">{{ t('smartHome.account.mode') }}</label>
+                    <select id="homey-mode" [ngModel]="homeyMode()" (ngModelChange)="homeyMode.set($event)">
+                      <option value="key">{{ t('smartHome.account.modeKey') }}</option>
+                      <option value="account">{{ t('smartHome.account.modeAccount') }}</option>
+                    </select>
+                  </div>
+                }
+                @if (context.isAdmin() && p === 'Homey' && homeyMode() === 'account') {
+                  <ns-homey-account-form [familyId]="context.id()" [baseUrl]="c?.baseUrl ?? ''" />
+                  @if (c) {
+                    <button class="ns-button ghost" type="button" [disabled]="busy()" (click)="remove(p)">{{ t('smartHome.remove') }}</button>
+                  }
+                } @else if (context.isAdmin()) {
                   <form class="ns-form" (ngSubmit)="save(p)">
                     <div>
                       <label [for]="p + '-url'">{{ t('smartHome.url') }}</label>
@@ -79,6 +94,7 @@ interface Draft {
     .ok { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
     .actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
     .footnote { margin-top: 1rem; }
+    .ns-button.ghost { align-self: flex-start; }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -99,6 +115,9 @@ export class FamilySmartHome implements OnInit {
 
   /** What each form holds. */
   private readonly drafts = signal<Record<string, Draft>>({});
+
+  /** How the Homey is connected: a local API key (Homey Pro 2023) or an Athom account (any Homey). */
+  protected readonly homeyMode = signal<'key' | 'account'>('key');
 
   /** Whether a request is running. */
   protected readonly busy = signal(false);
