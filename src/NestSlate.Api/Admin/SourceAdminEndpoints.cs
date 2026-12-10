@@ -11,6 +11,12 @@ namespace NestSlate.Api.Admin;
 /// <param name="EnturClientName">Entur client name (<c>company-application</c>); empty turns transit off.</param>
 public sealed record SourceSettingsRequest(string? MetContact, string? EnturClientName);
 
+/// <summary>New rates for strømstøtte and Norgespris, NOK per kWh without VAT.</summary>
+/// <param name="SupportThresholdNok">Strømstøtte threshold.</param>
+/// <param name="SupportPercent">Share above the threshold the state pays, 0–100.</param>
+/// <param name="NorgesprisNok">Norgespris.</param>
+public sealed record PowerRatesRequest(decimal SupportThresholdNok, int SupportPercent, decimal NorgesprisNok);
+
 /// <summary>
 /// Source settings in NestSlate Admin (site administrator only). Whoever runs an installation answers for its traffic
 /// to MET Norway and Entur, so the contact and client name are theirs to set; weather and transit stay off until they are.
@@ -26,6 +32,11 @@ public static class SourceAdminEndpoints
         group.MapPut("/", async (SourceSettingsRequest r, ClaimsPrincipal user, IDispatcher d, CancellationToken ct) =>
         {
             await d.Send(new ConfigureSources(r.MetContact, r.EnturClientName, user.UserId()), ct);
+            return Results.NoContent();
+        });
+        group.MapPut("/power-rates", async (PowerRatesRequest r, ClaimsPrincipal user, IDispatcher d, CancellationToken ct) =>
+        {
+            await d.Send(new ConfigurePowerRates(r.SupportThresholdNok, r.SupportPercent, r.NorgesprisNok, user.UserId()), ct);
             return Results.NoContent();
         });
     }

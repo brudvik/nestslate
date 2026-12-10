@@ -3,6 +3,7 @@ import { TranslocoDirective } from '@jsverse/transloco';
 import { BoardWidget } from './board-layout';
 import { CalendarWidget } from './calendar-widget';
 import { ClockWidget } from './clock-widget';
+import { PowerPlan, powerPlan } from './power-plan';
 import { PowerWidget } from './power-widget';
 import { TransitWidget } from './transit-widget';
 import { WasteWidget } from './waste-widget';
@@ -40,7 +41,7 @@ import { CalendarData, PowerData, TransitData, WasteData, WeatherData, WidgetDat
           <nsw-waste-widget [data]="asWaste(d)" [height]="w().height" [timeZone]="timeZone()" [locale]="locale()" />
         }
         @case ('power') {
-          <nsw-power-widget [data]="asPower(d)" [includeVat]="w().settings['includeVat'] !== false" [width]="w().width" [height]="w().height"
+          <nsw-power-widget [data]="asPower(d)" [includeVat]="w().settings['includeVat'] !== false" [plan]="plan(w().settings['plan'])" [width]="w().width" [height]="w().height"
             [timeZone]="timeZone()" [locale]="locale()" />
         }
         @case ('messages') {
@@ -113,6 +114,15 @@ export class WidgetContent {
    */
   protected asCalendar(d: WidgetData | undefined): CalendarData {
     return d?.data as CalendarData;
+  }
+
+  /**
+   * A power widget's plan, from its settings.
+   * @param value The `plan` setting.
+   * @returns The plan.
+   */
+  protected plan(value: unknown): PowerPlan {
+    return powerPlan(value);
   }
 
   /**

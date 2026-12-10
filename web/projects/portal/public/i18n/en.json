@@ -200,7 +200,8 @@
     "list.item_not_found": "That item is no longer on the list.",
     "list.full": "The list is full. Remove something first.",
     "list.assignee_not_allowed": "Only tasks can be given to someone.",
-    "list.assignee_not_member": "That person is not in the family."
+    "list.assignee_not_member": "That person is not in the family.",
+    "sources.power_rates_invalid": "Rates must be between 0 and 1000 øre, and the share between 0 and 100%."
   },
   "families": {
     "title": "Your families",
@@ -362,7 +363,11 @@
       "cheapest": "Cheapest at {{ hour }}: {{ price }} øre",
       "credit": "Power prices from hvakosterstrommen.no",
       "none": "No prices for now.",
-      "creditShort": "hvakosterstrommen.no"
+      "creditShort": "hvakosterstrommen.no",
+      "plan": {
+        "support": "after support",
+        "norgespris": "Norgespris"
+      }
     },
     "transitInfo": {
       "none": "No departures in the next few hours.",
@@ -434,7 +439,14 @@
       "NO3": "Central Norway",
       "NO4": "Northern Norway",
       "NO5": "Western Norway",
-      "includeVat": "Show price with VAT (not in Northern Norway)"
+      "includeVat": "Show price with VAT (not in Northern Norway)",
+      "plan": "What do you pay?",
+      "plans": {
+        "spot": "Spot price",
+        "support": "Spot price after strømstøtte",
+        "norgespris": "Norgespris (fixed price)"
+      },
+      "planHint": "Strømstøtte and Norgespris follow the rates the site administrator has set. Grid rent is not included."
     },
     "transit": {
       "stop": "Stop",
@@ -487,7 +499,11 @@
     "enturPlaceholder": "smithfamily-nestslate",
     "enturHint": "Sent to Entur as ET-Client-Name with every request. Leave it empty to turn transit off.",
     "powerTitle": "Power price",
-    "powerLead": "Spot prices per price area come from hvakosterstrommen.no. No setup needed."
+    "powerLead": "Spot prices per price area come from hvakosterstrommen.no. No setup needed.",
+    "supportThreshold": "Strømstøtte: threshold (øre/kWh without VAT)",
+    "supportPercent": "Strømstøtte: share above the threshold (%)",
+    "norgespris": "Norgespris (øre/kWh without VAT)",
+    "ratesHint": "The government sets these rates, usually changing them at the new year. Power widgets showing the price after strømstøtte or as Norgespris use them."
   },
   "sources": {
     "title": "Calendars and waste collection ({{ count }})",

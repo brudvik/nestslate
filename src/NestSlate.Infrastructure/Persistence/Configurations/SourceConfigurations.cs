@@ -17,6 +17,9 @@ internal sealed class SourceSettingsConfiguration : IEntityTypeConfiguration<Sou
         b.Property(x => x.Id).ValueGeneratedNever();
         b.Property(x => x.MetContact).HasMaxLength(SourceSettings.MaxContactLength);
         b.Property(x => x.EnturClientName).HasMaxLength(SourceSettings.MaxClientNameLength);
+        b.Property(x => x.SupportThresholdNok).HasPrecision(8, 4).HasDefaultValue(SourceSettings.DefaultSupportThresholdNok);
+        b.Property(x => x.SupportPercent).HasDefaultValue(SourceSettings.DefaultSupportPercent);
+        b.Property(x => x.NorgesprisNok).HasPrecision(8, 4).HasDefaultValue(SourceSettings.DefaultNorgesprisNok);
         b.Ignore(x => x.DomainEvents);
     }
 }

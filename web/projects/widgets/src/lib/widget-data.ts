@@ -1,3 +1,5 @@
+import type { PowerRates } from './power-plan';
+
 /**
  * Data for a widget that uses a source, as NestSlate Display gets it with its board. `status` is `ok`, `waiting`,
  * `no_source`, `weather_off` or an error code (`source.denied` …); `data` may be there from an earlier fetch even
@@ -70,6 +72,8 @@ export interface PowerData {
   area: string;
   /** The prices, in time order. */
   prices: PowerPrice[];
+  /** The site's rates for strømstøtte and Norgespris. */
+  rates?: PowerRates;
 }
 
 /** One departure from a stop. */

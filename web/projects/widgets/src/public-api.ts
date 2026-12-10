@@ -21,3 +21,4 @@ export * from './lib/messages-widget';
 export * from './lib/occasions-widget';
 export * from './lib/shopping-widget';
 export * from './lib/tasks-widget';
+export * from './lib/power-plan';
