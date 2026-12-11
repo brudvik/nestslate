@@ -8,6 +8,7 @@
 <p align="center"><strong>One family board, built online, shown on every screen in the house.</strong></p>
 
 <p align="center">
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-15977F"></a>
   <img alt="Status: early development" src="https://img.shields.io/badge/status-early%20development-FB7657">
   <img alt=".NET 10" src="https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet&logoColor=white">
   <img alt="Angular 21" src="https://img.shields.io/badge/Angular-21-DD0031?logo=angular&logoColor=white">
@@ -17,17 +18,52 @@
   <img alt="Self-hosted" src="https://img.shields.io/badge/self--hosted-yes-15977F">
 </p>
 
+<p align="center">
+  <img src="docs/screenshots/en/display-kitchen.png" alt="A NestSlate board on a kitchen screen: clock, weather, power price, calendar, departures, weekly menu, tasks with stars, shopping list and occasions" width="900">
+</p>
+
 ---
 
 NestSlate is a self-hosted **family dashboard on the web**. The family builds its board in **NestSlate Studio** –
-weather, calendars, waste collection, power prices, transit, shopping lists, tasks and smart-home status – and any
-tablet or TV becomes a wall display by scanning a QR code (**NestSlate Connect**). A display can be revoked instantly
-and falls back to its locked screen.
+weather, calendars, power prices, departures, the weekly menu, shopping lists, tasks, birthdays, news, photos and
+smart-home status – and any tablet or TV becomes a wall display by scanning a QR code (**NestSlate Connect**). A
+display can be revoked instantly and falls back to its locked screen.
 
 - **Simple to start.** The first person to open a new installation creates the site administrator with a passkey.
 - **Passwordless.** Passkeys everywhere; one-time e-mail codes only when an e-mail server is configured.
 - **Runs without e-mail.** E-mail is optional; without it every notification is in-app.
-- **Norwegian and English** from the first line, switchable at runtime.
+- **Norwegian and English** from the first line, switchable at runtime – per person and per screen.
+- **Private by design.** Your family's data stays on your own server; screens in shared rooms can hide private widgets.
+
+## The apps
+
+NestSlate has three faces: **Studio** where the family plans, **Display** on the wall, and **Admin** for whoever runs
+the server. The screenshots show a demo family, *Familien Nordli* in Oslo, with live data from MET, Entur and
+hvakosterstrommen.no.
+
+### NestSlate Studio – build the board
+
+<a href="docs/screenshots/en/studio-editor.png"><img src="docs/screenshots/en/studio-editor.png" alt="NestSlate Studio editing the kitchen board with the weather widget selected" width="720"></a>
+
+Drag widgets onto a 12-column grid and see them with real data while you build. Each board can have extra layouts for
+parts of the day, widgets can be stacked by priority, and the same place shows lists, the dinner plan, birthdays,
+messages, photos, sources and members. **[Read more about Studio →](docs/studio.md)**
+
+### NestSlate Display – on the wall
+
+<a href="docs/screenshots/en/display-hall.png"><img src="docs/screenshots/en/display-hall.png" alt="NestSlate Display in the hall: clock, messages, weather, departures, news, kitchen timer and power price" width="720"></a>
+
+A light PWA for tablets and TVs. It pairs by QR code with **NestSlate Connect**, updates live over SignalR, has its own
+name, language and time zone, can rotate between boards and dim at night. Revoke it and it locks at once.
+**[Read more about Display →](docs/display.md)**
+
+### NestSlate Admin – run the installation
+
+<a href="docs/screenshots/en/admin-overview.png"><img src="docs/screenshots/en/admin-overview.png" alt="NestSlate Admin overview: accounts, families, screens online, version, database and services" width="720"></a>
+
+The site administrator sees numbers, never family content: version and updates, database health and migrations,
+family administrators, optional e-mail and the shared data sources (MET, Entur, Min Renovasjon, power support).
+**[Read more about Admin →](docs/admin.md)**
 
 ## Architecture
 
@@ -97,3 +133,7 @@ the same data folder (`NestSlate:DataPath`, for example `D:\NestSlateData`): it 
 setup and the Data Protection keys. Back it up with the database.
 
 See [CHANGELOG.md](CHANGELOG.md) for what has changed.
+
+## License
+
+NestSlate is released under the [MIT License](LICENSE).
