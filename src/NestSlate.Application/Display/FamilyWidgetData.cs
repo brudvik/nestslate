@@ -43,7 +43,7 @@ internal static class FamilyWidgetData
             .OrderByDescending(m => m.PostedAtUtc).Take(MaxMessages).ToListAsync(ct);
         var data = JsonSerializer.SerializeToElement(new
         {
-            messages = messages.Select(m => new { text = m.Text, author = names.GetValueOrDefault(m.AuthorId), postedAtUtc = m.PostedAtUtc, expiresAtUtc = m.ExpiresAtUtc }),
+            messages = messages.Select(m => new { text = m.Text, author = m.Via ?? names.GetValueOrDefault(m.AuthorId), postedAtUtc = m.PostedAtUtc, expiresAtUtc = m.ExpiresAtUtc }),
         }, Json);
         foreach (var w in messageWidgets) result[w.Id] = new WidgetData("ok", data);
     }

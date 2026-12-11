@@ -88,6 +88,7 @@ app.MapMessageEndpoints();
 app.MapPhotoEndpoints();
 app.MapSmartHomeEndpoints();
 app.MapHomeyLoginEndpoints();
+app.MapHookEndpoints();
 app.MapOccasionEndpoints();
 app.MapListEndpoints();
 app.MapHub<DisplayHub>("/hubs/display");

@@ -235,7 +235,12 @@
     "smarthome.no_homey": "Fant ingen Homey på kontoen med den adressen.",
     "smarthome.invalid_client": "Fyll inn klient-ID og klienthemmelighet fra API-klienten.",
     "smarthome.login_expired": "Innloggingen gikk ut eller ble startet i en annen nettleser. Prøv igjen fra Smarthjem.",
-    "smarthome.login_cancelled": "Innloggingen hos Athom ble avbrutt."
+    "smarthome.login_cancelled": "Innloggingen hos Athom ble avbrutt.",
+    "hook.name_required": "Gi webhooken et navn.",
+    "hook.name_too_long": "Navnet kan ha høyst 40 tegn.",
+    "hook.too_many": "En familie kan ha høyst 10 webhooks.",
+    "hook.not_found": "Fant ikke webhooken.",
+    "hook.invalid_token": "Ugyldig nøkkel."
   },
   "families": {
     "title": "Familiene dine",
@@ -907,5 +912,18 @@
       "finishing": "Kobler til Homey …",
       "back": "Til forsiden"
     }
+  },
+  "hooks": {
+    "title": "Webhooks",
+    "hint": "La Homey, Home Assistant eller et skript sende beskjeder til skjermene, for eksempel «Vaskemaskinen er ferdig». Hver webhook har en hemmelig adresse; beskjedene vises med webhookens navn og forsvinner etter en time om ikke annet er sagt.",
+    "madeLabel": "Adressen (vises bare nå)",
+    "madeHint": "Kopier den nå: den vises ikke igjen. Send en POST med teksten som innhold (eller JSON {\"text\": \"…\", \"minutes\": 30}). I Homey kan du bruke et flytkort som sender en web-forespørsel.",
+    "example": "Vaskemaskinen er ferdig",
+    "lastUsed": "Sist brukt {{ date }}",
+    "neverUsed": "Ikke brukt ennå",
+    "remove": "Fjern",
+    "name": "Ny webhook",
+    "namePlaceholder": "For eksempel Homey",
+    "create": "Lag"
   }
 }

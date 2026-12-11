@@ -20,6 +20,9 @@ public static class RateLimits
     /// <summary>Switching from a display and setting up smart-home connections: 30 a minute per address.</summary>
     public const string SmartHome = "smarthome";
 
+    /// <summary>Webhooks posting messages: 30 a minute per address, enough for any home automation.</summary>
+    public const string Hooks = "hooks";
+
     /// <summary>Registers the policies.</summary>
     /// <param name="services">The service collection.</param>
     /// <returns>The same service collection.</returns>
@@ -37,6 +40,9 @@ public static class RateLimits
                 http.Connection.RemoteIpAddress?.ToString() ?? "unknown",
                 _ => new FixedWindowRateLimiterOptions { PermitLimit = 60, Window = TimeSpan.FromMinutes(1), QueueLimit = 0 }));
             o.AddPolicy(SmartHome, http => RateLimitPartition.GetFixedWindowLimiter(
+                http.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+                _ => new FixedWindowRateLimiterOptions { PermitLimit = 30, Window = TimeSpan.FromMinutes(1), QueueLimit = 0 }));
+            o.AddPolicy(Hooks, http => RateLimitPartition.GetFixedWindowLimiter(
                 http.Connection.RemoteIpAddress?.ToString() ?? "unknown",
                 _ => new FixedWindowRateLimiterOptions { PermitLimit = 30, Window = TimeSpan.FromMinutes(1), QueueLimit = 0 }));
         });

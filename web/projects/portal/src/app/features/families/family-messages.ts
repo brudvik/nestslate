@@ -3,6 +3,7 @@ import { FormsModule } from '@angular/forms';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { errorKey } from '../../core/http/api-error';
 import { FamilyMessageView, MAX_MESSAGE_LENGTH, MessagesApi } from '../../core/family/messages-api';
+import { MessageHooks } from './message-hooks';
 import { PageHeader } from '../../shared/page-header';
 import { LocalDatePipe } from '../../shared/local-date.pipe';
 import { FamilyContext } from './family-context';
@@ -15,7 +16,7 @@ import { MessageExpiry } from './message-expiry';
  */
 @Component({
   selector: 'ns-family-messages',
-  imports: [LocalDatePipe, FormsModule, TranslocoDirective, PageHeader, MessageExpiry],
+  imports: [LocalDatePipe, FormsModule, TranslocoDirective, PageHeader, MessageExpiry, MessageHooks],
   template: `
     <section class="ns-view" *transloco="let t">
       <ns-page-header [heading]="t('nav.messages')" [context]="context.name()" />
@@ -45,6 +46,7 @@ import { MessageExpiry } from './message-expiry';
               </ul>
             </div>
           </section>
+          <div class="side">
           <section class="ns-panel">
             <header class="ns-panel-head"><h2>{{ t('messages.postTitle') }}</h2></header>
             <form class="ns-panel-body ns-form" (ngSubmit)="post()">
@@ -61,6 +63,10 @@ import { MessageExpiry } from './message-expiry';
               }
             </form>
           </section>
+          @if (context.isAdmin()) {
+            <ns-message-hooks [familyId]="context.id()" />
+          }
+          </div>
         </div>
       </div>
     </section>
@@ -74,6 +80,7 @@ import { MessageExpiry } from './message-expiry';
     li.passed .ns-row-text { opacity: 0.55; }
     li.passed strong { text-decoration: line-through; }
     form .ns-button { align-self: flex-start; }
+    .side { display: flex; flex-direction: column; gap: 16px; min-height: 0; overflow-y: auto; }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

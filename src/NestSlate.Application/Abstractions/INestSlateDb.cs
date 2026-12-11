@@ -71,6 +71,9 @@ public interface INestSlateDb
     /// <summary>Families' connections to Homey and Home Assistant.</summary>
     DbSet<SmartHomeConnection> SmartHomeConnections { get; }
 
+    /// <summary>Webhooks that post messages to families' screens.</summary>
+    DbSet<MessageHook> MessageHooks { get; }
+
     /// <summary>Saves the unit of work, including outbox messages for raised domain events.</summary>
     /// <param name="ct">Cancels the save.</param>
     /// <returns>The number of rows written.</returns>
