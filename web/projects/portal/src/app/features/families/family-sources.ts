@@ -9,8 +9,8 @@ import { FamilyContext } from './family-context';
 import { LocalDatePipe } from '../../shared/local-date.pipe';
 import { WasteAddress } from './waste-address';
 
-/** What the add form makes: an ICS calendar, an ICS waste calendar, or a Min Renovasjon address. */
-type AddKind = 'Calendar' | 'Waste' | 'MinRenovasjon';
+/** What the add form makes: an ICS calendar, an ICS waste calendar, a news feed, or a Min Renovasjon address. */
+type AddKind = 'Calendar' | 'Waste' | 'Feed' | 'MinRenovasjon';
 
 /** The host of Min Renovasjon sources, shown by name instead. */
 const MIN_RENOVASJON_HOST = 'komteksky.norkart.no';
@@ -40,7 +40,7 @@ const MIN_RENOVASJON_HOST = 'komteksky.norkart.no';
                   <li>
                     <span class="ns-row-text">
                       <strong>{{ s.name }}</strong>
-                      <small>{{ t(s.kind === 'Waste' ? 'sources.waste' : 'sources.calendar') }} · {{ s.host === minRenovasjonHost ? 'Min Renovasjon' : s.host }}</small>
+                      <small>{{ t(kindKey(s.kind)) }} · {{ s.host === minRenovasjonHost ? 'Min Renovasjon' : s.host }}</small>
                       @if (s.error) {
                         <small class="problem">{{ t(statusKey(s.error)) }}</small>
                       } @else if (s.fetchedAtUtc) {
@@ -66,12 +66,13 @@ const MIN_RENOVASJON_HOST = 'komteksky.norkart.no';
                   <select id="source-kind" name="kind" [ngModel]="kind()" (ngModelChange)="kind.set($event)">
                     <option value="Calendar">{{ t('sources.calendar') }}</option>
                     <option value="Waste">{{ t('sources.waste') }}</option>
+                    <option value="Feed">{{ t('sources.feed') }}</option>
                     @if (wasteEnabled()) { <option value="MinRenovasjon">{{ t('sources.minRenovasjon') }}</option> }
                   </select>
                 </div>
                 <div>
                   <label for="source-name">{{ t('sources.name') }}</label>
-                  <input id="source-name" name="name" maxlength="80" required [placeholder]="t(kind() === 'Calendar' ? 'sources.namePlaceholder' : 'sources.wastePlaceholder')"
+                  <input id="source-name" name="name" maxlength="80" required [placeholder]="t(kind() === 'Calendar' ? 'sources.namePlaceholder' : kind() === 'Feed' ? 'sources.feedPlaceholder' : 'sources.wastePlaceholder')"
                     [ngModel]="name()" (ngModelChange)="name.set($event)" />
                 </div>
                 @if (kind() === 'MinRenovasjon') {
@@ -80,10 +81,10 @@ const MIN_RENOVASJON_HOST = 'komteksky.norkart.no';
                 } @else {
                   <div>
                     <label for="source-url">{{ t('sources.url') }}</label>
-                    <input id="source-url" name="url" type="url" required autocomplete="off" placeholder="https://…/calendar.ics"
+                    <input id="source-url" name="url" type="url" required autocomplete="off" [placeholder]="kind() === 'Feed' ? 'https://…/rss' : 'https://…/calendar.ics'"
                       [ngModel]="url()" (ngModelChange)="url.set($event)" />
                   </div>
-                  <p class="ns-hint">{{ t(kind() === 'Waste' ? 'sources.wasteHint' : 'sources.urlHint') }}</p>
+                  <p class="ns-hint">{{ t(kind() === 'Waste' ? 'sources.wasteHint' : kind() === 'Feed' ? 'sources.feedHint' : 'sources.urlHint') }}</p>
                 }
                 <button class="ns-button" type="submit" [disabled]="busy() || !ready()">{{ t('sources.add') }}</button>
                 @if (error(); as key) {
@@ -150,6 +151,15 @@ export class FamilySources implements OnInit {
 
   /** The translation key of a fetch error, for the template. */
   protected readonly statusKey = statusKey;
+
+  /**
+   * The translation key naming a source's kind.
+   * @param kind The kind.
+   * @returns The key.
+   */
+  protected kindKey(kind: FamilySource['kind']): string {
+    return kind === 'Waste' ? 'sources.waste' : kind === 'Feed' ? 'sources.feed' : 'sources.calendar';
+  }
 
   /** Loads the sources. */
   ngOnInit(): Promise<void> {

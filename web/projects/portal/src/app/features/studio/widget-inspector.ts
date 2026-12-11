@@ -105,9 +105,9 @@ export class WidgetInspector {
   /** Grid size, for the inputs' limits. */
   protected readonly rows = BOARD_ROWS;
 
-  /** The sources that fit the selected widget: calendars for the calendar, waste calendars for waste. */
+  /** The sources that fit the selected widget: calendars for the calendar, waste calendars for waste, feeds for news. */
   protected readonly choices = computed(() => {
-    const kind = this.widget().kind === 'waste' ? 'Waste' : 'Calendar';
+    const kind = this.widget().kind === 'waste' ? 'Waste' : this.widget().kind === 'news' ? 'Feed' : 'Calendar';
     return this.sources().filter((s) => s.kind === kind);
   });
 

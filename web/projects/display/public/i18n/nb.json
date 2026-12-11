@@ -49,7 +49,8 @@
       "smarthome_off": "Smarthjem er ikke koblet til. En familieadministrator kobler til Homey eller Home Assistant under Smarthjem.",
       "smarthome_unreachable": "Fikk ikke kontakt med smarthjemmet.",
       "smarthome_refused": "Smarthjemmet godtok ikke nøkkelen.",
-      "smarthome_invalid_answer": "Smarthjemmet svarte ikke som ventet."
+      "smarthome_invalid_answer": "Smarthjemmet svarte ikke som ventet.",
+      "source_invalid_feed": "Adressen er ikke en RSS- eller Atom-strøm."
     },
     "symbol": {
       "thunder": "Torden",
@@ -156,6 +157,9 @@
       "detected": "Utløst",
       "clear": "Rolig",
       "unknown": "–"
-    }
+    },
+    "news": "Nyheter",
+    "noNews": "Ingen saker akkurat nå.",
+    "newsQr": "QR-kode til saken"
   }
 }

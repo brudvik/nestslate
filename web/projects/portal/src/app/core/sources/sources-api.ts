@@ -3,13 +3,13 @@ import { Injectable, inject } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 
 /** What a family source feeds. */
-export type SourceKind = 'Calendar' | 'Waste';
+export type SourceKind = 'Calendar' | 'Waste' | 'Feed';
 
 /** A family's ICS source. The link itself never comes back from the server, only its host. */
 export interface FamilySource {
   /** The source. */
   id: string;
-  /** Calendar or waste collection. */
+  /** Calendar, waste collection or news feed. */
   kind: SourceKind;
   /** Its name. */
   name: string;

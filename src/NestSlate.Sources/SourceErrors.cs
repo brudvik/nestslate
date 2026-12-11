@@ -21,6 +21,9 @@ public static class SourceErrors
     /// <summary>The answer was not a calendar NestSlate can read.</summary>
     public const string InvalidCalendar = "source.invalid_ics";
 
+    /// <summary>The address answered with something that is not an RSS or Atom feed.</summary>
+    public const string InvalidFeed = "source.invalid_feed";
+
     /// <summary>MET asked us to slow down (429), or refused the request (403: missing or bad contact).</summary>
     public const string WeatherRefused = "weather.refused";
 

@@ -49,7 +49,8 @@
       "smarthome_off": "No smart home is connected. A family administrator connects Homey or Home Assistant under Smart home.",
       "smarthome_unreachable": "Could not reach the smart home.",
       "smarthome_refused": "The smart home did not accept the key.",
-      "smarthome_invalid_answer": "The smart home did not answer as expected."
+      "smarthome_invalid_answer": "The smart home did not answer as expected.",
+      "source_invalid_feed": "The address is not an RSS or Atom feed."
     },
     "symbol": {
       "thunder": "Thunder",
@@ -156,6 +157,9 @@
       "detected": "Triggered",
       "clear": "Clear",
       "unknown": "–"
-    }
+    },
+    "news": "News",
+    "noNews": "No stories right now.",
+    "newsQr": "QR code for the story"
   }
 }

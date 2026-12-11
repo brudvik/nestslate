@@ -14,6 +14,7 @@ import { ShoppingWidget } from './shopping-widget';
 import { TasksWidget } from './tasks-widget';
 import { PhotosData, PhotosWidget } from './photos-widget';
 import { SmartHomeData, SmartHomeWidget } from './smart-home-widget';
+import { NewsData, NewsWidget } from './news-widget';
 import { MessagesData, OccasionsData, ShoppingData, TasksData } from './family-data';
 import { CalendarData, PowerData, TransitData, WasteData, WeatherData, WidgetData, statusKey } from './widget-data';
 
@@ -24,7 +25,7 @@ import { CalendarData, PowerData, TransitData, WasteData, WeatherData, WidgetDat
  */
 @Component({
   selector: 'nsw-widget-content',
-  imports: [TranslocoDirective, ClockWidget, WeatherWidget, CalendarWidget, WasteWidget, PowerWidget, TransitWidget, MessagesWidget, OccasionsWidget, ShoppingWidget, TasksWidget, PhotosWidget, SmartHomeWidget],
+  imports: [TranslocoDirective, ClockWidget, WeatherWidget, CalendarWidget, WasteWidget, PowerWidget, TransitWidget, MessagesWidget, OccasionsWidget, ShoppingWidget, TasksWidget, PhotosWidget, SmartHomeWidget, NewsWidget],
   template: `
     <ng-container *transloco="let t">
       @let d = data();
@@ -63,6 +64,10 @@ import { CalendarData, PowerData, TransitData, WasteData, WeatherData, WidgetDat
         }
         @case ('smartHome') {
           <nsw-smart-home-widget [data]="asSmartHome(d)" [height]="w().height" />
+        }
+        @case ('news') {
+          <nsw-news-widget [data]="asNews(d)" [width]="w().width" [height]="w().height" [showQr]="w().settings['qr'] !== false"
+            [timeZone]="timeZone()" [locale]="locale()" />
         }
         @case ('transit') {
           <nsw-transit-widget [data]="asTransit(d)" [width]="w().width" [height]="w().height" [timeZone]="timeZone()" [locale]="locale()" />
@@ -221,5 +226,14 @@ export class WidgetContent {
    */
   protected asSmartHome(d: WidgetData | undefined): SmartHomeData {
     return d?.data as SmartHomeData;
+  }
+
+  /**
+   * News data, typed for the template.
+   * @param d The widget's data.
+   * @returns The headlines.
+   */
+  protected asNews(d: WidgetData | undefined): NewsData {
+    return d?.data as NewsData;
   }
 }

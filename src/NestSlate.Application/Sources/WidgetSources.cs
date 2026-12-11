@@ -76,14 +76,14 @@ public static partial class WidgetSources
     public const int MaxCalendars = 5;
 
     /// <summary>
-    /// The family sources a calendar or waste widget uses, in the order chosen, and which kind they must be. A calendar
-    /// widget combines several (<c>sourceIds</c>; boards saved before that have one <c>sourceId</c>), a waste widget uses one.
+    /// The family sources a calendar, waste or news widget uses, in the order chosen, and which kind they must be. A calendar
+    /// widget combines several (<c>sourceIds</c>; boards saved before that have one <c>sourceId</c>), a waste or news widget uses one.
     /// </summary>
     /// <param name="widget">The widget.</param>
     /// <returns>The source ids, without repeats; empty when none is chosen or the widget uses no family source.</returns>
     public static IReadOnlyList<(Guid Id, SourceKind Kind)> SourcesOf(WidgetPlacement widget)
     {
-        SourceKind? kind = widget.Kind switch { "calendar" => SourceKind.Calendar, "waste" => SourceKind.Waste, _ => null };
+        SourceKind? kind = widget.Kind switch { "calendar" => SourceKind.Calendar, "waste" => SourceKind.Waste, "news" => SourceKind.Feed, _ => null };
         if (kind is null) return [];
         using var doc = JsonDocument.Parse(widget.Settings);
         var s = doc.RootElement;

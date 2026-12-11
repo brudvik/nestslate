@@ -400,7 +400,8 @@
       "smarthome_off": "No smart home is connected. A family administrator connects Homey or Home Assistant under Smart home.",
       "smarthome_unreachable": "Could not reach the smart home.",
       "smarthome_refused": "The smart home did not accept the key.",
-      "smarthome_invalid_answer": "The smart home did not answer as expected."
+      "smarthome_invalid_answer": "The smart home did not answer as expected.",
+      "source_invalid_feed": "The address is not an RSS or Atom feed."
     },
     "symbol": {
       "thunder": "Thunder",
@@ -507,7 +508,10 @@
       "detected": "Triggered",
       "clear": "Clear",
       "unknown": "–"
-    }
+    },
+    "news": "News",
+    "noNews": "No stories right now.",
+    "newsQr": "QR code for the story"
   },
   "studio": {
     "name": "Board name",
@@ -624,7 +628,9 @@
       "hint": "Tick up to {{ max }}. The order you tick them in is the order on the screen.",
       "full": "You have chosen {{ max }}, the most allowed.",
       "widgetHint": "Shows the state now. On screens that are allowed to, lights and plugs can be switched on and off."
-    }
+    },
+    "addFeedSource": "Add a news feed under Sources first.",
+    "newsQr": "Show a QR code for the story (on wide tiles)"
   },
   "dashboards": {
     "none": "No boards yet. A family administrator can make one.",
@@ -693,7 +699,10 @@
     "addressSearch": "Street and number, for example Storgata 12 Horten",
     "addressResults": "Addresses found",
     "addressNone": "No address found.",
-    "minRenovasjonHint": "Pickup dates come from Min Renovasjon for the chosen address, where the municipality uses it."
+    "minRenovasjonHint": "Pickup dates come from Min Renovasjon for the chosen address, where the municipality uses it.",
+    "feed": "News feed (RSS/Atom)",
+    "feedPlaceholder": "For example a newspaper or the school",
+    "feedHint": "Paste the address of an RSS or Atom feed, for example https://www.nrk.no/toppsaker.rss. Headlines are fetched every 20 minutes."
   },
   "system": {
     "installation": "Installation",

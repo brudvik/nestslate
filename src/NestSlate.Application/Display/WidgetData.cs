@@ -62,7 +62,7 @@ internal static class WidgetDataReader
                 else if (!transitOn) result[w.Id] = new WidgetData("transit_off");
                 else keys[w.Id] = WidgetSources.TransitKey(stop);
             }
-            else if (w.Kind is "calendar" or "waste")
+            else if (w.Kind is "calendar" or "waste" or "news")
             {
                 // A source id from another family, or of the wrong kind, is treated as none.
                 var own = WidgetSources.SourcesOf(w).Take(WidgetSources.MaxCalendars)
