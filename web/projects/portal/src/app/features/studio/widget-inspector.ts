@@ -10,6 +10,7 @@ import { FamilyListView } from '../../core/family/lists-api';
 import { CalendarPicker } from './calendar-picker';
 import { SmartHomePicker } from './smart-home-picker';
 import { StackEditor } from './stack-editor';
+import { TimerSettings } from './timer-settings';
 import { ChosenStop, TransitStop } from './transit-stop';
 import { ChosenPlace, WeatherPlace } from './weather-place';
 
@@ -20,7 +21,7 @@ import { ChosenPlace, WeatherPlace } from './weather-place';
  */
 @Component({
   selector: 'ns-widget-inspector',
-  imports: [FormsModule, TranslocoDirective, WeatherPlace, TransitStop, CalendarPicker, StackEditor, SmartHomePicker],
+  imports: [FormsModule, TranslocoDirective, WeatherPlace, TransitStop, CalendarPicker, StackEditor, SmartHomePicker, TimerSettings],
   templateUrl: './widget-inspector.html',
   styleUrl: './widget-inspector.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

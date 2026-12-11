@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ## [Unreleased]
 
 ### Added
+- Kitchen timer widget for touch screens: quick buttons chosen in Studio (such as 3, 5, 10 and 15 minutes), +1 minute,
+  pause and stop. When the time is up the tile flashes and the screen beeps for a minute or until someone taps Done.
 - Webhooks for messages: a family administrator makes a webhook under Messages and gets a secret address once.
   Homey flows, Home Assistant automations or any script post to it («The washing machine is done»), and the message
   shows on the screens at once under the webhook's name, for an hour unless told otherwise.

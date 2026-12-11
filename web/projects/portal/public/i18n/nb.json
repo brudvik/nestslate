@@ -516,7 +516,16 @@
     },
     "news": "Nyheter",
     "noNews": "Ingen saker akkurat nå.",
-    "newsQr": "QR-kode til saken"
+    "newsQr": "QR-kode til saken",
+    "timer": "Kjøkkentimer",
+    "timerUi": {
+      "done": "Ferdig!",
+      "minutes": "{{ n }} min",
+      "addMinute": "+1 min",
+      "pause": "Pause",
+      "resume": "Fortsett",
+      "stop": "Stopp"
+    }
   },
   "studio": {
     "name": "Navn på tavla",
@@ -635,7 +644,13 @@
       "widgetHint": "Viser tilstanden nå. På skjermer som har fått lov, kan lys og stikkontakter slås av og på."
     },
     "addFeedSource": "Legg til en nyhetsstrøm under Kilder først.",
-    "newsQr": "Vis QR-kode til saken (på brede ruter)"
+    "newsQr": "Vis QR-kode til saken (på brede ruter)",
+    "timer": {
+      "label": "Navn (valgfritt)",
+      "labelPlaceholder": "For eksempel Egg",
+      "presets": "Hurtigknapper (maks {{ max }})",
+      "minutes": "{{ n }} min"
+    }
   },
   "dashboards": {
     "none": "Ingen tavler ennå. En familieadministrator kan lage en.",

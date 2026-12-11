@@ -160,6 +160,15 @@
     },
     "news": "Nyheter",
     "noNews": "Ingen saker akkurat nå.",
-    "newsQr": "QR-kode til saken"
+    "newsQr": "QR-kode til saken",
+    "timer": "Kjøkkentimer",
+    "timerUi": {
+      "done": "Ferdig!",
+      "minutes": "{{ n }} min",
+      "addMinute": "+1 min",
+      "pause": "Pause",
+      "resume": "Fortsett",
+      "stop": "Stopp"
+    }
   }
 }
