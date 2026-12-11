@@ -2,6 +2,17 @@
 
 Nyeste først. Hver beslutning har dato, hva som ble bestemt og hvorfor.
 
+## 2026-12-11 – Nyheter fra RSS/Atom
+
+**Bestemt:** En nyhetsstrøm er en familiekilde av typen `Feed`, lagt til av familieadministrator som kalender- og
+avfallslenker (lenken kryptert, bare verten vises). Workeren henter den hvert 20. minutt gjennom `SafeHttp` (ingen
+private adresser, maks 2 MB) og lagrer opptil 20 overskrifter som snapshot. XML leses uten DTD og eksterne entiteter;
+titler og ingresser gjøres til ren tekst, og bare http(s)-lenker beholdes. Widgeten `news` peker på én strøm og viser
+én sak i fokus om gangen (20 s), med QR-kode til saken på ruter som er minst 4 × 2.
+
+**Hvorfor:** Samme mønster som ICS gir samme sikkerhet og ingen ny innstilling hos siteadministrator. En skjerm på
+veggen kan ikke klikkes, så QR-koden er måten å lese videre på.
+
 ## 2026-12-11 – Smarthjem: Homey og Home Assistant, styring per skjerm
 
 **Bestemt:**
