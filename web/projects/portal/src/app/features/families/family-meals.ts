@@ -52,7 +52,8 @@ export const MAX_MEAL_LENGTH = 100;
     .ns-panel-head h2 { flex: 1; text-align: center; }
     ul { list-style: none; margin: 0 0 12px; padding: 0; display: flex; flex-direction: column; gap: 8px; }
     li { display: grid; grid-template-columns: 9em 1fr; align-items: center; gap: 12px; }
-    label { text-transform: capitalize; }
+    label { display: block; }
+    label::first-letter { text-transform: uppercase; }
     li.today label { font-weight: 700; color: var(--ns-orange); }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,

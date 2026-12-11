@@ -63,7 +63,8 @@ export function menuDays(meals: MenuMeal[], today: string, count: number): MenuD
     :host { display: block; height: 100%; overflow: hidden; }
     ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.25em; }
     li { display: grid; grid-template-columns: 4.2em 1fr; align-items: baseline; gap: 0.6em; padding: 0.25em 0.4em; border-radius: 0.4em; }
-    .day { font-size: 0.85em; opacity: 0.7; text-transform: capitalize; }
+    .day { font-size: 0.85em; opacity: 0.7; }
+    .day::first-letter { text-transform: uppercase; }
     .dish { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .dish.none { opacity: 0.35; font-weight: 400; }
     li.today { background: color-mix(in srgb, var(--ns-orange) 22%, transparent); }
