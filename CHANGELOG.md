@@ -8,6 +8,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ## [Unreleased]
 
 ### Added
+- Webhooks for messages: a family administrator makes a webhook under Messages and gets a secret address once.
+  Homey flows, Home Assistant automations or any script post to it («The washing machine is done»), and the message
+  shows on the screens at once under the webhook's name, for an hour unless told otherwise.
 - News widget: a family administrator adds an RSS or Atom feed under Sources (a newspaper, the school, the club),
   and the widget shows the latest headlines, one at a time in focus with its first sentences and, on wide tiles, a
   QR code that opens the story on a phone.

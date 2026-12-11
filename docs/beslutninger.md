@@ -2,6 +2,19 @@
 
 Nyeste først. Hver beslutning har dato, hva som ble bestemt og hvorfor.
 
+## 2026-12-11 – Beskjeder via webhook
+
+**Bestemt:** Familieadministratorer lager webhooks (maks 10 per familie) under Beskjeder. Hver har et navn og et
+tilfeldig token (32 byte) som vises én gang; bare SHA-256 lagres (`MessageHooks`). `POST /api/hooks/messages` med
+`Authorization: Bearer`, eller `POST /api/hooks/messages/{token}` for verktøy som ikke kan sette headere. Innhold er
+ren tekst eller JSON (`text`, `minutes`); maks 4 kB, 30 kall i minuttet per adresse. Beskjeden lagres som en vanlig
+familiebeskjed med `Via` = webhookens navn (vises som avsender), `AuthorId` = den som lagde webhooken, varighet 1 time
+som standard (1 min–7 døgn). Samme tekst fra samme webhook erstatter den som fortsatt vises. Skjermene får beskjed
+med en gang. Feil token gir 401 uten forklaring.
+
+**Hvorfor:** Gjør Homey (og alt annet) i stand til å si fra på tavla uten nye integrasjoner. Token i adressen er
+mindre trygt enn header, men mange flytkort kan ikke sette headere; adressen vises bare én gang og kan fjernes.
+
 ## 2026-12-11 – Nyheter fra RSS/Atom
 
 **Bestemt:** En nyhetsstrøm er en familiekilde av typen `Feed`, lagt til av familieadministrator som kalender- og
