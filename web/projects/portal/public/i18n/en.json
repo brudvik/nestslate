@@ -235,7 +235,12 @@
     "smarthome.no_homey": "No Homey with that address was found on the account.",
     "smarthome.invalid_client": "Enter the client ID and client secret from the API client.",
     "smarthome.login_expired": "The sign-in expired or was started in another browser. Try again from Smart home.",
-    "smarthome.login_cancelled": "The sign-in at Athom was cancelled."
+    "smarthome.login_cancelled": "The sign-in at Athom was cancelled.",
+    "hook.name_required": "Give the webhook a name.",
+    "hook.name_too_long": "The name can have at most 40 characters.",
+    "hook.too_many": "A family can have at most 10 webhooks.",
+    "hook.not_found": "The webhook was not found.",
+    "hook.invalid_token": "Invalid key."
   },
   "families": {
     "title": "Your families",
@@ -907,5 +912,18 @@
       "finishing": "Connecting Homey …",
       "back": "To the start page"
     }
+  },
+  "hooks": {
+    "title": "Webhooks",
+    "hint": "Let Homey, Home Assistant or a script send messages to the screens, for example \"The washing machine is done\". Each webhook has a secret address; its messages show under its name and go away after an hour unless told otherwise.",
+    "madeLabel": "The address (shown only now)",
+    "madeHint": "Copy it now: it is not shown again. Send a POST with the text as the body (or JSON {\"text\": \"…\", \"minutes\": 30}). In Homey, use a flow card that sends a web request.",
+    "example": "The washing machine is done",
+    "lastUsed": "Last used {{ date }}",
+    "neverUsed": "Not used yet",
+    "remove": "Remove",
+    "name": "New webhook",
+    "namePlaceholder": "For example Homey",
+    "create": "Make"
   }
 }

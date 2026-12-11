@@ -513,11 +513,53 @@ namespace NestSlate.Infrastructure.Persistence.Migrations
                         .HasMaxLength(200)
                         .HasColumnType("varchar(200)");
 
+                    b.Property<string>("Via")
+                        .HasMaxLength(40)
+                        .HasColumnType("varchar(40)");
+
                     b.HasKey("Id");
 
                     b.HasIndex("FamilyId", "PostedAtUtc");
 
                     b.ToTable("FamilyMessages", (string)null);
+                });
+
+            modelBuilder.Entity("NestSlate.Domain.Messages.MessageHook", b =>
+                {
+                    b.Property<byte[]>("Id")
+                        .HasColumnType("binary(16)");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<byte[]>("CreatedBy")
+                        .IsRequired()
+                        .HasColumnType("binary(16)");
+
+                    b.Property<byte[]>("FamilyId")
+                        .IsRequired()
+                        .HasColumnType("binary(16)");
+
+                    b.Property<DateTime?>("LastUsedAtUtc")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(40)
+                        .HasColumnType("varchar(40)");
+
+                    b.Property<byte[]>("TokenHash")
+                        .IsRequired()
+                        .HasColumnType("binary(32)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("FamilyId");
+
+                    b.HasIndex("TokenHash")
+                        .IsUnique();
+
+                    b.ToTable("MessageHooks", (string)null);
                 });
 
             modelBuilder.Entity("NestSlate.Domain.Occasions.Occasion", b =>
@@ -1088,6 +1130,15 @@ namespace NestSlate.Infrastructure.Persistence.Migrations
                 });
 
             modelBuilder.Entity("NestSlate.Domain.Messages.FamilyMessage", b =>
+                {
+                    b.HasOne("NestSlate.Domain.Families.Family", null)
+                        .WithMany()
+                        .HasForeignKey("FamilyId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("NestSlate.Domain.Messages.MessageHook", b =>
                 {
                     b.HasOne("NestSlate.Domain.Families.Family", null)
                         .WithMany()

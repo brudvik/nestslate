@@ -46,6 +46,21 @@ public sealed class FamilyMessage : AggregateRoot
         ExpiresAtUtc = expiresAtUtc;
     }
 
+    /// <summary>
+    /// The webhook that posted it, by its name (such as «Homey»), shown instead of the author; <c>null</c> for a message
+    /// a member wrote.
+    /// </summary>
+    public string? Via { get; private set; }
+
+    /// <summary>Marks the message as posted by a webhook.</summary>
+    /// <param name="hookName">The webhook's name.</param>
+    /// <returns>The message.</returns>
+    public FamilyMessage PostedVia(string hookName)
+    {
+        Via = hookName;
+        return this;
+    }
+
     /// <summary>The family.</summary>
     public Guid FamilyId { get; private set; }
 

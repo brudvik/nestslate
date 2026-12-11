@@ -37,7 +37,7 @@ internal sealed class ListFamilyMessagesHandler(INestSlateDb db, IPeopleDirector
         var cutoff = FamilyMessage.KeepCutoff(clock.UtcNow);
         var messages = await db.FamilyMessages.AsNoTracking().Where(m => m.FamilyId == query.FamilyId && (m.ExpiresAtUtc == null || m.ExpiresAtUtc >= cutoff))
             .OrderByDescending(m => m.PostedAtUtc).Take(MaxListed).ToListAsync(ct);
-        return messages.Select(m => new FamilyMessageView(m.Id, m.Text, names.GetValueOrDefault(m.AuthorId), m.PostedAtUtc, m.ExpiresAtUtc,
+        return messages.Select(m => new FamilyMessageView(m.Id, m.Text, m.Via ?? names.GetValueOrDefault(m.AuthorId), m.PostedAtUtc, m.ExpiresAtUtc,
             isAdmin || m.AuthorId == query.ActorId)).ToList();
     }
 }

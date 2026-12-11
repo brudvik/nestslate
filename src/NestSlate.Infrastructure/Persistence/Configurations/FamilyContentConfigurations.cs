@@ -16,6 +16,7 @@ internal sealed class FamilyMessageConfiguration : IEntityTypeConfiguration<Fami
         b.HasKey(x => x.Id);
         b.Property(x => x.Id).ValueGeneratedNever();
         b.Property(x => x.Text).HasMaxLength(FamilyMessage.MaxTextLength).IsRequired();
+        b.Property(x => x.Via).HasMaxLength(MessageHook.MaxNameLength);
         b.HasIndex(x => new { x.FamilyId, x.PostedAtUtc });
         b.HasOne<Family>().WithMany().HasForeignKey(x => x.FamilyId).OnDelete(DeleteBehavior.Cascade);
         b.Ignore(x => x.DomainEvents);
