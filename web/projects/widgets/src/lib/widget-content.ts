@@ -15,6 +15,7 @@ import { TasksWidget } from './tasks-widget';
 import { PhotosData, PhotosWidget } from './photos-widget';
 import { SmartHomeData, SmartHomeWidget } from './smart-home-widget';
 import { NewsData, NewsWidget } from './news-widget';
+import { KitchenTimerWidget } from './kitchen-timer-widget';
 import { MessagesData, OccasionsData, ShoppingData, TasksData } from './family-data';
 import { CalendarData, PowerData, TransitData, WasteData, WeatherData, WidgetData, statusKey } from './widget-data';
 
@@ -25,12 +26,14 @@ import { CalendarData, PowerData, TransitData, WasteData, WeatherData, WidgetDat
  */
 @Component({
   selector: 'nsw-widget-content',
-  imports: [TranslocoDirective, ClockWidget, WeatherWidget, CalendarWidget, WasteWidget, PowerWidget, TransitWidget, MessagesWidget, OccasionsWidget, ShoppingWidget, TasksWidget, PhotosWidget, SmartHomeWidget, NewsWidget],
+  imports: [TranslocoDirective, ClockWidget, WeatherWidget, CalendarWidget, WasteWidget, PowerWidget, TransitWidget, MessagesWidget, OccasionsWidget, ShoppingWidget, TasksWidget, PhotosWidget, SmartHomeWidget, NewsWidget, KitchenTimerWidget],
   template: `
     <ng-container *transloco="let t">
       @let d = data();
     @if (w().kind === 'clock') {
       <nsw-clock-widget [settings]="w().settings" [timeZone]="timeZone()" [locale]="locale()" />
+    } @else if (w().kind === 'timer') {
+      <nsw-kitchen-timer-widget [id]="w().id" [settings]="w().settings" />
     } @else if (d?.data) {
       @switch (w().kind) {
         @case ('weather') {

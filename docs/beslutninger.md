@@ -2,6 +2,17 @@
 
 Nyeste først. Hver beslutning har dato, hva som ble bestemt og hvorfor.
 
+## 2026-12-11 – Kjøkkentimer
+
+**Bestemt:** Ny widget `timer` (min. 2×2) med opptil seks hurtigknapper (1–60 min) og et valgfritt navn, satt i Studio.
+Timeren lever bare på skjermen: tilstanden holdes i en tjeneste per side (ikke i widgeten), lagres i `localStorage`
+og sendes aldri til serveren. Den teller videre når rotasjonen viser en annen tavle og overlever omlasting. Når tiden
+er ute blinker flisen og skjermen piper (Web Audio, låst opp av trykket som starter timeren) i ett minutt eller til
+noen trykker «Ferdig». Maks 12 timer.
+
+**Hvorfor:** En timer er lokal og kortlivet; å synkronisere den mellom skjermer ville kreve servertilstand og gi lite.
+Lyd i nettlesere krever et brukertrykk, og det har vi alltid når timeren startes.
+
 ## 2026-12-11 – Beskjeder via webhook
 
 **Bestemt:** Familieadministratorer lager webhooks (maks 10 per familie) under Beskjeder. Hver har et navn og et

@@ -160,6 +160,15 @@
     },
     "news": "News",
     "noNews": "No stories right now.",
-    "newsQr": "QR code for the story"
+    "newsQr": "QR code for the story",
+    "timer": "Kitchen timer",
+    "timerUi": {
+      "done": "Done!",
+      "minutes": "{{ n }} min",
+      "addMinute": "+1 min",
+      "pause": "Pause",
+      "resume": "Resume",
+      "stop": "Stop"
+    }
   }
 }

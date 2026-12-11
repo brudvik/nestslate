@@ -109,6 +109,9 @@
         {{ t('studio.newsQr') }}
       </label>
     }
+    @if (widget().kind === 'timer') {
+      <ns-timer-settings [settings]="widget().settings" (changed)="setting($event.key, $event.value)" />
+    }
   }
 
   @if (stack().length > 1 && (widget().kind === 'occasions' || widget().kind === 'waste')) {
