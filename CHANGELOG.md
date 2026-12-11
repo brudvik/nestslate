@@ -7,6 +7,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-11
+
 ### Added
 - Release script: `build/release.ps1 -Version x.y.z` checks main, runs the checks, packages and signs
   `NestSlate.{version}.{date}.zip` and publishes it as a GitHub release with the notes from this changelog.
