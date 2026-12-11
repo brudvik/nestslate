@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ## [Unreleased]
 
 ### Added
+- Weekly menu: plan dinners a week at a time under Dinner in the portal, and the new weekly menu widget shows today's
+  dinner and the coming days on the screens.
 - Kitchen timer widget for touch screens: quick buttons chosen in Studio (such as 3, 5, 10 and 15 minutes), +1 minute,
   pause and stop. When the time is up the tile flashes and the screen beeps for a minute or until someone taps Done.
 - Webhooks for messages: a family administrator makes a webhook under Messages and gets a secret address once.

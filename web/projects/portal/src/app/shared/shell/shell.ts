@@ -46,6 +46,7 @@ export class Shell implements OnInit {
     { path: 'screens', label: 'nav.screens', icon: 'screens' },
     { path: 'messages', label: 'nav.messages', icon: 'messages' },
     { path: 'lists', label: 'nav.lists', icon: 'lists' },
+    { path: 'meals', label: 'nav.meals', icon: 'meals' },
     { path: 'occasions', label: 'nav.occasions', icon: 'occasions' },
     { path: 'photos', label: 'nav.photos', icon: 'photos' },
     { path: 'sources', label: 'nav.sources', icon: 'sources' },

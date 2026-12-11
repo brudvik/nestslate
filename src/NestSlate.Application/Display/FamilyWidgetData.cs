@@ -34,6 +34,7 @@ internal static class FamilyWidgetData
             known ??= (await people.FamilyMembersAsync(familyId, ct)).ToDictionary(m => m.UserId, m => m.DisplayName);
         await AddOccasionsAsync(db, familyId, widgets, result, ct);
         await AddPhotosAsync(db, familyId, widgets, result, ct);
+        await MealWidgetData.AddAsync(db, familyId, widgets, result, nowUtc, ct);
         await ListWidgetData.AddAsync(db, Names, familyId, widgets, result, nowUtc, ct);
         var messageWidgets = widgets.Where(w => w.Kind == "messages").ToList();
         if (messageWidgets.Count == 0) return;

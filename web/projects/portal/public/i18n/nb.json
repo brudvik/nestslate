@@ -240,7 +240,11 @@
     "hook.name_too_long": "Navnet kan ha høyst 40 tegn.",
     "hook.too_many": "En familie kan ha høyst 10 webhooks.",
     "hook.not_found": "Fant ikke webhooken.",
-    "hook.invalid_token": "Ugyldig nøkkel."
+    "hook.invalid_token": "Ugyldig nøkkel.",
+    "meal.text_required": "Skriv hva det blir til middag.",
+    "meal.text_too_long": "Høyst 100 tegn.",
+    "meal.invalid_date": "Du kan planlegge opptil ett år fram.",
+    "meal.invalid_range": "Ugyldig periode."
   },
   "families": {
     "title": "Familiene dine",
@@ -525,7 +529,8 @@
       "pause": "Pause",
       "resume": "Fortsett",
       "stop": "Stopp"
-    }
+    },
+    "menu": "Ukemeny"
   },
   "studio": {
     "name": "Navn på tavla",
@@ -650,7 +655,8 @@
       "labelPlaceholder": "For eksempel Egg",
       "presets": "Hurtigknapper (maks {{ max }})",
       "minutes": "{{ n }} min"
-    }
+    },
+    "menuHint": "Viser middagene dere planlegger under Middag i portalen: i dag og dagene etter. Høyere flis viser flere dager."
   },
   "dashboards": {
     "none": "Ingen tavler ennå. En familieadministrator kan lage en.",
@@ -781,7 +787,8 @@
     "occasions": "Merkedager",
     "lists": "Lister",
     "photos": "Bilder",
-    "smartHome": "Smarthjem"
+    "smartHome": "Smarthjem",
+    "meals": "Middag"
   },
   "account": {
     "profile": "Profil",
@@ -940,5 +947,12 @@
     "name": "Ny webhook",
     "namePlaceholder": "For eksempel Homey",
     "create": "Lag"
+  },
+  "meals": {
+    "week": "Uke {{ n }}",
+    "previous": "Forrige uke",
+    "next": "Neste uke",
+    "placeholder": "Hva blir det til middag?",
+    "hint": "Lagres når du går ut av feltet. Tøm feltet for å fjerne dagen. Vises på skjermer med ukemeny-widgeten."
   }
 }

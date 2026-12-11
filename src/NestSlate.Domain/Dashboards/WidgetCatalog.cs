@@ -46,6 +46,7 @@ public static class WidgetCatalog
         ["smartHome"] = new(2, 1),
         ["news"] = new(2, 1),
         ["timer"] = new(2, 2),
+        ["menu"] = new(2, 2),
     };
 
     /// <summary>The kinds, in the order Studio offers them.</summary>

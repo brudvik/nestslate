@@ -4,6 +4,7 @@ using NestSlate.Domain.Devices;
 using NestSlate.Domain.Families;
 using NestSlate.Domain.Invitations;
 using NestSlate.Domain.Lists;
+using NestSlate.Domain.Meals;
 using NestSlate.Domain.Messages;
 using NestSlate.Domain.Occasions;
 using NestSlate.Domain.Pairing;
@@ -73,6 +74,9 @@ public interface INestSlateDb
 
     /// <summary>Webhooks that post messages to families' screens.</summary>
     DbSet<MessageHook> MessageHooks { get; }
+
+    /// <summary>Planned dinners, for the weekly menu.</summary>
+    DbSet<Meal> Meals { get; }
 
     /// <summary>Saves the unit of work, including outbox messages for raised domain events.</summary>
     /// <param name="ct">Cancels the save.</param>
