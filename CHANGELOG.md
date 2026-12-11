@@ -8,6 +8,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ## [Unreleased]
 
 ### Added
+- News widget: a family administrator adds an RSS or Atom feed under Sources (a newspaper, the school, the club),
+  and the widget shows the latest headlines, one at a time in focus with its first sentences and, on wide tiles, a
+  QR code that opens the story on a phone.
 - Smart home: a family administrator connects Homey Pro (local API key) or Home Assistant (long-lived token) under
   Smart home; the key is checked once, stored encrypted and never shown again. A new smart-home widget shows the
   chosen lights, plugs, sensors and locks with their state now, chosen in Studio from what the system offers.

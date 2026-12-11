@@ -27,7 +27,7 @@ public sealed class IcsSource(HttpClient http)
     /// <exception cref="SourceException">The fetch or the calendar failed.</exception>
     public async Task<string> FetchAsync(string url, bool waste, DateTime nowUtc, TimeZoneInfo timeZone, CancellationToken ct)
     {
-        var text = await DownloadAsync(url, ct);
+        var text = await SafeHttp.DownloadAsync(http, url, ct);
         var today = TimeZoneInfo.ConvertTimeToUtc(TimeZoneInfo.ConvertTimeFromUtc(nowUtc, timeZone).Date, timeZone);
         if (waste)
         {
@@ -37,25 +37,5 @@ public sealed class IcsSource(HttpClient http)
         }
         var events = IcsCalendar.Events(text, nowUtc < today ? nowUtc : today, today.AddDays(14), timeZone, 40);
         return JsonSerializer.Serialize(new { events }, Json);
-    }
-
-    private async Task<string> DownloadAsync(string url, CancellationToken ct)
-    {
-        try
-        {
-            using var request = new HttpRequestMessage(HttpMethod.Get, url);
-            request.Headers.UserAgent.ParseAdd("NestSlate/1.0");
-            using var response = await http.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, ct);
-            if (!response.IsSuccessStatusCode) throw new SourceException(SafeHttp.ErrorFor(response.StatusCode));
-            return await SafeHttp.ReadLimitedAsync(response, ct);
-        }
-        catch (HttpRequestException e) when (e.InnerException is SourceException inner)
-        {
-            throw inner;
-        }
-        catch (Exception e) when (e is HttpRequestException or TaskCanceledException && !ct.IsCancellationRequested)
-        {
-            throw new SourceException(SourceErrors.Unreachable);
-        }
     }
 }

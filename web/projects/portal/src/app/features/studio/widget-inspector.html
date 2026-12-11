@@ -101,7 +101,13 @@
       }
     </select>
     @if (!choices().length) {
-      <p class="hint">{{ t('studio.addWasteSource') }}</p>
+      <p class="hint">{{ t(widget().kind === 'news' ? 'studio.addFeedSource' : 'studio.addWasteSource') }}</p>
+    }
+    @if (widget().kind === 'news') {
+      <label class="check">
+        <input type="checkbox" [ngModel]="widget().settings['qr'] !== false" (ngModelChange)="setting('qr', $event)" />
+        {{ t('studio.newsQr') }}
+      </label>
     }
   }
 

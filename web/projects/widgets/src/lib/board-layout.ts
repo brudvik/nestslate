@@ -7,7 +7,7 @@ export const BOARD_COLUMNS = 12;
 export const BOARD_ROWS = 8;
 
 /** The kinds a board can hold today, in the order Studio offers them. */
-export const BOARD_KINDS = ['clock', 'weather', 'calendar', 'waste', 'power', 'transit', 'messages', 'occasions', 'shopping', 'tasks', 'photos', 'smartHome'] as const satisfies readonly WidgetKind[];
+export const BOARD_KINDS = ['clock', 'weather', 'calendar', 'waste', 'power', 'transit', 'messages', 'occasions', 'shopping', 'tasks', 'photos', 'smartHome', 'news'] as const satisfies readonly WidgetKind[];
 
 /** One of {@link BOARD_KINDS}. */
 export type BoardKind = (typeof BOARD_KINDS)[number];
@@ -26,6 +26,7 @@ export const MIN_SIZE: Readonly<Record<BoardKind, { w: number; h: number }>> = {
   tasks: { w: 2, h: 1 },
   photos: { w: 2, h: 2 },
   smartHome: { w: 2, h: 1 },
+  news: { w: 2, h: 1 },
 };
 
 /**
@@ -45,6 +46,7 @@ export const START_SIZE: Readonly<Record<BoardKind, { w: number; h: number }>> =
   tasks: { w: 4, h: 2 },
   photos: { w: 4, h: 3 },
   smartHome: { w: 4, h: 2 },
+  news: { w: 4, h: 2 },
 };
 
 /** A widget placed on a board, as the API sends and receives it. */

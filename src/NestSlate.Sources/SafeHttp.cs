@@ -41,6 +41,34 @@ public static class SafeHttp
         return !(b[0] == 0 || b[0] == 127 || (b[0] == 169 && b[1] == 254) || b[0] >= 224);
     }
 
+    /// <summary>
+    /// Downloads a text document (calendar, feed) through a client made with <see cref="CreateHandler"/>, capped at
+    /// <see cref="MaxBytes"/>, turning every failure into a <see cref="SourceException"/>.
+    /// </summary>
+    /// <param name="http">The client.</param>
+    /// <param name="url">The address.</param>
+    /// <param name="ct">Cancellation.</param>
+    /// <returns>The text.</returns>
+    public static async Task<string> DownloadAsync(HttpClient http, string url, CancellationToken ct)
+    {
+        try
+        {
+            using var request = new HttpRequestMessage(HttpMethod.Get, url);
+            request.Headers.UserAgent.ParseAdd("NestSlate/1.0");
+            using var response = await http.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, ct);
+            if (!response.IsSuccessStatusCode) throw new SourceException(ErrorFor(response.StatusCode));
+            return await ReadLimitedAsync(response, ct);
+        }
+        catch (HttpRequestException e) when (e.InnerException is SourceException inner)
+        {
+            throw inner;
+        }
+        catch (Exception e) when (e is HttpRequestException or TaskCanceledException && !ct.IsCancellationRequested)
+        {
+            throw new SourceException(SourceErrors.Unreachable);
+        }
+    }
+
     /// <summary>Reads a body, refusing anything over <see cref="MaxBytes"/>.</summary>
     /// <param name="response">The response.</param>
     /// <param name="ct">Cancels the read.</param>

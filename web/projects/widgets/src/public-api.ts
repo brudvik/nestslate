@@ -27,3 +27,4 @@ export * from './lib/power-plan';
 export * from './lib/board-layouts';
 export * from './lib/photos-widget';
 export * from './lib/smart-home-widget';
+export * from './lib/news-widget';

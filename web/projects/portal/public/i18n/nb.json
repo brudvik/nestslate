@@ -400,7 +400,8 @@
       "smarthome_off": "Smarthjem er ikke koblet til. En familieadministrator kobler til Homey eller Home Assistant under Smarthjem.",
       "smarthome_unreachable": "Fikk ikke kontakt med smarthjemmet.",
       "smarthome_refused": "Smarthjemmet godtok ikke nøkkelen.",
-      "smarthome_invalid_answer": "Smarthjemmet svarte ikke som ventet."
+      "smarthome_invalid_answer": "Smarthjemmet svarte ikke som ventet.",
+      "source_invalid_feed": "Adressen er ikke en RSS- eller Atom-strøm."
     },
     "symbol": {
       "thunder": "Torden",
@@ -507,7 +508,10 @@
       "detected": "Utløst",
       "clear": "Rolig",
       "unknown": "–"
-    }
+    },
+    "news": "Nyheter",
+    "noNews": "Ingen saker akkurat nå.",
+    "newsQr": "QR-kode til saken"
   },
   "studio": {
     "name": "Navn på tavla",
@@ -624,7 +628,9 @@
       "hint": "Kryss av for opptil {{ max }}. Rekkefølgen du krysser av i, er rekkefølgen på skjermen.",
       "full": "Du har valgt {{ max }}, som er maks.",
       "widgetHint": "Viser tilstanden nå. På skjermer som har fått lov, kan lys og stikkontakter slås av og på."
-    }
+    },
+    "addFeedSource": "Legg til en nyhetsstrøm under Kilder først.",
+    "newsQr": "Vis QR-kode til saken (på brede ruter)"
   },
   "dashboards": {
     "none": "Ingen tavler ennå. En familieadministrator kan lage en.",
@@ -693,7 +699,10 @@
     "addressSearch": "Gate og nummer, for eksempel Storgata 12 Horten",
     "addressResults": "Adresser funnet",
     "addressNone": "Fant ingen adresse.",
-    "minRenovasjonHint": "Tømmedatoene hentes fra Min Renovasjon for adressen du velger, der kommunen bruker den."
+    "minRenovasjonHint": "Tømmedatoene hentes fra Min Renovasjon for adressen du velger, der kommunen bruker den.",
+    "feed": "Nyhetsstrøm (RSS/Atom)",
+    "feedPlaceholder": "For eksempel NRK eller skolen",
+    "feedHint": "Lim inn adressen til en RSS- eller Atom-strøm, for eksempel https://www.nrk.no/toppsaker.rss. Overskriftene hentes hvert 20. minutt."
   },
   "system": {
     "installation": "Installasjonen",

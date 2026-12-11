@@ -10,13 +10,14 @@ namespace NestSlate.Workers;
 /// and when to try again. Never logs links: private calendar links are secrets.
 /// </summary>
 /// <param name="ics">Fetches ICS links.</param>
+/// <param name="feeds">Fetches news feeds.</param>
 /// <param name="weather">Fetches MET forecasts.</param>
 /// <param name="power">Fetches power prices.</param>
 /// <param name="entur">Fetches departures.</param>
 /// <param name="wasteCalendar">Fetches Min Renovasjon pickups with the site administrator's key.</param>
 /// <param name="time">The current time.</param>
 /// <param name="logger">Logs keys and error codes only.</param>
-public sealed class SourceFetcher(IcsSource ics, MetWeatherSource weather, PowerPriceSource power, Entur entur, MinRenovasjon wasteCalendar,
+public sealed class SourceFetcher(IcsSource ics, FeedSource feeds, MetWeatherSource weather, PowerPriceSource power, Entur entur, MinRenovasjon wasteCalendar,
     TimeProvider time,
     ILogger<SourceFetcher> logger)
 {
@@ -61,6 +62,7 @@ public sealed class SourceFetcher(IcsSource ics, MetWeatherSource weather, Power
                     address.Municipality, wasteKey, today, ct);
                 return new RecordSourceResult(job.Key, pickups, null, now + MinRenovasjon.Refresh);
             }
+            if (job.Kind == SourceKind.Feed) return new RecordSourceResult(job.Key, await feeds.FetchAsync(job.Url!, ct), null, now + FeedSource.Refresh);
             var waste = job.Kind == SourceKind.Waste;
             var body = await ics.FetchAsync(job.Url!, waste, now, Zone, ct);
             return new RecordSourceResult(job.Key, body, null, now + (waste ? IcsSource.WasteRefresh : IcsSource.CalendarRefresh));

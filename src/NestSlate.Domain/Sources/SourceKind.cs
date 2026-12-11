@@ -8,4 +8,7 @@ public enum SourceKind
 
     /// <summary>A waste collection calendar (ICS link from the municipality) for the waste widget.</summary>
     Waste = 2,
+
+    /// <summary>A news feed (RSS or Atom): the latest headlines.</summary>
+    Feed = 3,
 }
