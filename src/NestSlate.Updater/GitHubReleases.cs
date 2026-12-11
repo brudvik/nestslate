@@ -7,8 +7,8 @@ namespace NestSlate.Updater;
 /// <summary>A release on GitHub with the files the updater needs.</summary>
 /// <param name="Version">The release number, for example <c>1.4.0</c>.</param>
 /// <param name="NotesUrl">Its page.</param>
-/// <param name="PackageUrl">The package: <c>nestslate-{version}.zip</c>.</param>
-/// <param name="SignatureUrl">Its signature: <c>nestslate-{version}.zip.sig</c>.</param>
+/// <param name="PackageUrl">The package: <c>NestSlate.{version}.{date}.zip</c> (see <see cref="ReleaseAssets"/>).</param>
+/// <param name="SignatureUrl">Its signature: the package's name with <c>.sig</c> added.</param>
 public sealed record Release(string Version, string NotesUrl, string PackageUrl, string SignatureUrl);
 
 /// <summary>
@@ -31,9 +31,8 @@ public sealed class GitHubReleases(HttpClient http, UpdaterOptions options)
         response.EnsureSuccessStatusCode();
         var json = await response.Content.ReadFromJsonAsync<GitHubRelease>(ct);
         if (json is null || json.Draft || json.Prerelease || ReleaseVersion.Parse(json.TagName) is not { } version) return null;
-        var name = $"nestslate-{version}.zip";
-        var package = json.Assets.FirstOrDefault(a => a.Name == name);
-        var signature = json.Assets.FirstOrDefault(a => a.Name == name + ".sig");
+        var package = json.Assets.FirstOrDefault(a => ReleaseAssets.IsPackage(a.Name, version.ToString()));
+        var signature = package is null ? null : json.Assets.FirstOrDefault(a => a.Name == ReleaseAssets.SignatureOf(package.Name));
         return package is null || signature is null ? null
             : new Release(version.ToString(), json.HtmlUrl, package.BrowserDownloadUrl, signature.BrowserDownloadUrl);
     }

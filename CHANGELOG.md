@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ## [Unreleased]
 
 ### Added
+- Release script: `build/release.ps1 -Version x.y.z` checks main, runs the checks, packages and signs
+  `NestSlate.{version}.{date}.zip` and publishes it as a GitHub release with the notes from this changelog.
 - README with screenshots of Studio, Display and Admin from a demo family, and a page per app in `docs/` (`studio.md`,
   `display.md`, `admin.md`). NestSlate is released under the MIT License.
 - Weekly menu: plan dinners a week at a time under Dinner in the portal, and the new weekly menu widget shows today's
@@ -161,6 +163,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - .NET packages updated to 10.0.16, which fixes a moderate vulnerability in ASP.NET Core Identity (GHSA-47j5-f64q-w7xc).
 
 ### Changed
+- Release files are named `NestSlate.{version}.{date}.zip` (with `.sig`) and `NestSlate.Updater.{version}.{date}.zip`;
+  the updater and the install scripts look for these names.
 
 - Dates and numbers in the portal and on the screens follow the chosen language: Norwegian `10.12.2026, 16:36`, true
   minus signs and spaced thousands, instead of US formats.

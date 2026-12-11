@@ -41,13 +41,16 @@ New-Item -ItemType Directory -Force $staging, (Join-Path $Root 'data'), (Join-Pa
 if (-not $Package -or -not $UpdaterPackage) {
     $release = Invoke-RestMethod "https://api.github.com/repos/$Repository/releases/latest" -Headers @{ 'User-Agent' = 'NestSlate-Install' }
     $version = $release.tag_name.TrimStart('v')
-    foreach ($name in "nestslate-$version.zip", "nestslate-updater-$version.zip") {
-        $asset = $release.assets | Where-Object name -eq $name
-        if (-not $asset) { throw "The release $version has no $name." }
-        Invoke-WebRequest $asset.browser_download_url -OutFile (Join-Path $staging $name) -UseBasicParsing
+    # NestSlate.{version}.{date}.zip and NestSlate.Updater.{version}.{date}.zip, as build/package.ps1 names them.
+    $files = foreach ($prefix in 'NestSlate', 'NestSlate.Updater') {
+        $pattern = '^' + [regex]::Escape("$prefix.$version.") + '\d{4}-\d{2}-\d{2}\.zip$'
+        $asset = $release.assets | Where-Object { $_.name -match $pattern } | Select-Object -First 1
+        if (-not $asset) { throw "The release $version has no $prefix.$version.{date}.zip." }
+        $file = Join-Path $staging $asset.name
+        Invoke-WebRequest $asset.browser_download_url -OutFile $file -UseBasicParsing
+        $file
     }
-    $Package = Join-Path $staging "nestslate-$version.zip"
-    $UpdaterPackage = Join-Path $staging "nestslate-updater-$version.zip"
+    $Package, $UpdaterPackage = $files
 }
 
 # Stop what runs, so the files can be replaced (a repair).

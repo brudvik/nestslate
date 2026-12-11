@@ -55,5 +55,6 @@ dotnet tool run dotnet-ef migrations add <Name> -p src/NestSlate.Infrastructure 
 cd web && npx ng serve portal                        # http://localhost:4200
 cd web && npx ng test portal --watch=false
 .\build\check.ps1                                    # before every PR
+.\build\release.ps1 -Version x.y.z                    # owner, on main: package, sign, GitHub release
 .\scripts\reset.ps1                                  # reopen first-run setup
 ```
