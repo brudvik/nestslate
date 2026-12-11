@@ -30,8 +30,12 @@ import { MAX_TIMER_PRESETS, TIMER_PRESETS, timerPresets } from 'widgets';
     </ng-container>
   `,
   styles: `
-    fieldset { border: 0; padding: 0; margin: 0; }
-    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px 8px; }
+    :host { display: contents; }
+    fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; }
+    legend { padding: 0; margin-bottom: 6px; font-weight: 600; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px 8px; }
+    .check { display: flex; align-items: center; gap: 6px; font-weight: 400; font-size: 14px; }
+    .check input { width: auto; margin: 0; }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

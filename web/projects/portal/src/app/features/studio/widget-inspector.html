@@ -92,6 +92,8 @@
     <p class="hint">{{ t('studio.smartHome.widgetHint') }}</p>
   } @else if (widget().kind === 'occasions') {
     <p class="hint">{{ t('studio.occasionsHint') }}</p>
+  } @else if (widget().kind === 'timer') {
+    <ns-timer-settings [settings]="widget().settings" (changed)="setting($event.key, $event.value)" />
   } @else {
     <label for="widget-source">{{ t('studio.source') }}</label>
     <select id="widget-source" [ngModel]="widget().settings['sourceId'] ?? ''" (ngModelChange)="setting('sourceId', $event || null)">
@@ -108,9 +110,6 @@
         <input type="checkbox" [ngModel]="widget().settings['qr'] !== false" (ngModelChange)="setting('qr', $event)" />
         {{ t('studio.newsQr') }}
       </label>
-    }
-    @if (widget().kind === 'timer') {
-      <ns-timer-settings [settings]="widget().settings" (changed)="setting($event.key, $event.value)" />
     }
   }
 
