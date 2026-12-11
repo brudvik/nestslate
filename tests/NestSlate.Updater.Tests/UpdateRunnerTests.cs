@@ -69,8 +69,8 @@ public sealed class UpdateRunnerTests : IDisposable
         {
             var p when p.EndsWith("/releases/latest") => Json("""
                 {"tag_name":"v1.1.0","html_url":"https://github.com/r/releases/v1.1.0","draft":false,"prerelease":false,
-                 "assets":[{"name":"nestslate-1.1.0.zip","browser_download_url":"https://dl/p.zip"},
-                           {"name":"nestslate-1.1.0.zip.sig","browser_download_url":"https://dl/p.zip.sig"}]}
+                 "assets":[{"name":"NestSlate.1.1.0.2026-12-11.zip","browser_download_url":"https://dl/p.zip"},
+                           {"name":"NestSlate.1.1.0.2026-12-11.zip.sig","browser_download_url":"https://dl/p.zip.sig"}]}
                 """),
             "/p.zip" => new HttpResponseMessage(HttpStatusCode.OK) { Content = new ByteArrayContent(File.ReadAllBytes(package)) },
             "/p.zip.sig" => new HttpResponseMessage(HttpStatusCode.OK) { Content = new ByteArrayContent(signature) },

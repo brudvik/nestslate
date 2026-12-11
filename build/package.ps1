@@ -3,21 +3,21 @@
   Builds a NestSlate release: one package the updater installs, its signature, and the updater for first installs.
 
 .DESCRIPTION
-  Writes to artifacts/:
-    nestslate-{version}.zip          api/ (with the portal at / and NestSlate Display at /display/ in wwwroot), workers/, VERSION
-    nestslate-{version}.zip.sig      ECDSA P-256 signature over the zip's SHA-256, made with the private release key
-    nestslate-updater-{version}.zip  the updater, installed once by deploy/windows/install.ps1 or deploy/linux/install.sh
+  Writes to artifacts/, with {date} the build day as yyyy-MM-dd:
+    NestSlate.{version}.{date}.zip          api/ (with the portal at / and NestSlate Display at /display/ in wwwroot), workers/, VERSION
+    NestSlate.{version}.{date}.zip.sig      ECDSA P-256 signature over the zip's SHA-256, made with the private release key
+    NestSlate.Updater.{version}.{date}.zip  the updater, installed once by deploy/windows/install.ps1 or deploy/linux/install.sh
   All three are framework-dependent and run on Windows and Linux alike (.NET 10 runtime needed on the server).
-  With -Publish the files are attached to a new GitHub release v{version} (needs gh, logged in).
+  The updater and both install scripts find the files by these names (src/NestSlate.Updater/ReleaseAssets.cs): change
+  them together. Returns the three paths; build/release.ps1 publishes them as a GitHub release.
 
 .EXAMPLE
   .\build\package.ps1 -Version 1.0.0
-  .\build\package.ps1 -Version 1.0.0 -Publish
 #>
 param(
     [Parameter(Mandatory)][ValidatePattern('^\d+\.\d+\.\d+$')][string]$Version,
     [string]$PrivateKey = (Join-Path $HOME '.nestslate/release-key.private.pem'),
-    [switch]$Publish
+    [ValidatePattern('^\d{4}-\d{2}-\d{2}$')][string]$Date = (Get-Date -Format 'yyyy-MM-dd')
 )
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'openssl.ps1')
@@ -61,8 +61,8 @@ Copy-Item -Recurse (Join-Path $root 'web/dist/display/browser/*') (Join-Path $ww
 Get-ChildItem $stage -Recurse -Include 'appsettings.Development.json', 'appsettings.Production.json' | Remove-Item
 Set-Content -NoNewline -Encoding ascii (Join-Path $stage 'VERSION') $Version
 
-$zip = Join-Path $out "nestslate-$Version.zip"
-$updaterZip = Join-Path $out "nestslate-updater-$Version.zip"
+$zip = Join-Path $out "NestSlate.$Version.$Date.zip"
+$updaterZip = Join-Path $out "NestSlate.Updater.$Version.$Date.zip"
 Remove-Item -Force $zip, "$zip.sig", $updaterZip -ErrorAction SilentlyContinue
 # Entry names with '/' between folders, as the zip format says: PowerShell 5.1's zip tools write '\', which Linux
 # unpacks into file names with backslashes in them.
@@ -85,8 +85,4 @@ Write-Host "Package:   $zip"
 Write-Host "Signature: $zip.sig"
 Write-Host "Updater:   $updaterZip"
 
-if ($Publish) {
-    $gh = (Get-Command gh -ErrorAction SilentlyContinue).Source
-    if (-not $gh) { $gh = Join-Path $env:LOCALAPPDATA 'Programs/gh/bin/gh.exe' }
-    Invoke-Step 'GitHub release' { & $gh release create "v$Version" $zip "$zip.sig" $updaterZip --title "NestSlate $Version" --generate-notes }
-}
+[pscustomobject]@{ Package = $zip; Signature = "$zip.sig"; Updater = $updaterZip }

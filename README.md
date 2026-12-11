@@ -134,6 +134,21 @@ setup and the Data Protection keys. Back it up with the database.
 
 See [CHANGELOG.md](CHANGELOG.md) for what has changed.
 
+## Releases
+
+A release is a GitHub release `v{version}` with three files: `NestSlate.{version}.{date}.zip` (the API with the portal
+and Display, and the workers), its signature `.zip.sig`, and `NestSlate.Updater.{version}.{date}.zip`. Servers install
+it from Admin › Updates; [deploy/](deploy) has the first install for Windows and Linux.
+
+```powershell
+./build/new-release-key.ps1             # once: the signing key, private half outside the repository
+./build/release.ps1 -Version 1.0.0      # on main, after a PR moved [Unreleased] to "## [1.0.0] - yyyy-MM-dd"
+```
+
+`release.ps1` checks that main is clean and pushed, takes the release notes from CHANGELOG.md, runs `check.ps1`,
+builds and signs the package (`package.ps1`), verifies the signature with the updater's public key and publishes the
+release with `gh`. `-Draft` makes a draft to look at on GitHub first.
+
 ## License
 
 NestSlate is released under the [MIT License](LICENSE).

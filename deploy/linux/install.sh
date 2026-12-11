@@ -11,7 +11,7 @@
 #   data         settings, keys and the update hand-over, owned by the nestslate user
 #   backups      the previous version and a database dump, taken before every update
 #
-# Usage: sudo ./install.sh [--root /opt/nestslate] [--port 5180] [--package nestslate-X.zip --updater nestslate-updater-X.zip]
+# Usage: sudo ./install.sh [--root /opt/nestslate] [--port 5180] [--package NestSlate.X.DATE.zip --updater NestSlate.Updater.X.DATE.zip]
 set -euo pipefail
 
 ROOT=/opt/nestslate
@@ -40,13 +40,16 @@ mkdir -p "$STAGING" "$ROOT/app" "$ROOT/data" "$ROOT/backups" "$ROOT/updater"
 if [[ -z "$PACKAGE" || -z "$UPDATER" ]]; then
   RELEASE=$(curl -fsSL -H "User-Agent: NestSlate-Install" "https://api.github.com/repos/$REPOSITORY/releases/latest")
   VERSION=$(printf '%s' "$RELEASE" | grep -o '"tag_name": *"[^"]*"' | head -1 | sed 's/.*"v\{0,1\}\([^"]*\)"$/\1/')
-  for NAME in "nestslate-$VERSION.zip" "nestslate-updater-$VERSION.zip"; do
-    URL=$(printf '%s' "$RELEASE" | grep -o "\"browser_download_url\": *\"[^\"]*/$NAME\"" | sed 's/.*"\(http[^"]*\)"$/\1/')
-    [[ -n "$URL" ]] || { echo "The release $VERSION has no $NAME." >&2; exit 1; }
-    curl -fsSL -o "$STAGING/$NAME" "$URL"
+  # NestSlate.{version}.{date}.zip and NestSlate.Updater.{version}.{date}.zip, as build/package.ps1 names them.
+  ESCAPED=$(printf '%s' "$VERSION" | sed 's/\./\\./g')
+  for PREFIX in NestSlate NestSlate\\.Updater; do
+    URL=$(printf '%s' "$RELEASE" | grep -oE "\"browser_download_url\": *\"[^\"]*/$PREFIX\\.$ESCAPED\\.[0-9]{4}-[0-9]{2}-[0-9]{2}\\.zip\"" \
+      | head -1 | sed 's/.*"\(http[^"]*\)"$/\1/')
+    [[ -n "$URL" ]] || { echo "The release $VERSION has no ${PREFIX//\\/}.$VERSION.{date}.zip." >&2; exit 1; }
+    FILE="$STAGING/${URL##*/}"
+    curl -fsSL -o "$FILE" "$URL"
+    if [[ "$PREFIX" == NestSlate ]]; then PACKAGE="$FILE"; else UPDATER="$FILE"; fi
   done
-  PACKAGE="$STAGING/nestslate-$VERSION.zip"
-  UPDATER="$STAGING/nestslate-updater-$VERSION.zip"
 fi
 
 id nestslate >/dev/null 2>&1 || useradd --system --home-dir "$ROOT" --shell /usr/sbin/nologin nestslate
