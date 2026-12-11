@@ -16,6 +16,7 @@ import { PhotosData, PhotosWidget } from './photos-widget';
 import { SmartHomeData, SmartHomeWidget } from './smart-home-widget';
 import { NewsData, NewsWidget } from './news-widget';
 import { KitchenTimerWidget } from './kitchen-timer-widget';
+import { MenuData, MenuWidget } from './menu-widget';
 import { MessagesData, OccasionsData, ShoppingData, TasksData } from './family-data';
 import { CalendarData, PowerData, TransitData, WasteData, WeatherData, WidgetData, statusKey } from './widget-data';
 
@@ -26,7 +27,7 @@ import { CalendarData, PowerData, TransitData, WasteData, WeatherData, WidgetDat
  */
 @Component({
   selector: 'nsw-widget-content',
-  imports: [TranslocoDirective, ClockWidget, WeatherWidget, CalendarWidget, WasteWidget, PowerWidget, TransitWidget, MessagesWidget, OccasionsWidget, ShoppingWidget, TasksWidget, PhotosWidget, SmartHomeWidget, NewsWidget, KitchenTimerWidget],
+  imports: [TranslocoDirective, ClockWidget, WeatherWidget, CalendarWidget, WasteWidget, PowerWidget, TransitWidget, MessagesWidget, OccasionsWidget, ShoppingWidget, TasksWidget, PhotosWidget, SmartHomeWidget, NewsWidget, KitchenTimerWidget, MenuWidget],
   template: `
     <ng-container *transloco="let t">
       @let d = data();
@@ -52,6 +53,9 @@ import { CalendarData, PowerData, TransitData, WasteData, WeatherData, WidgetDat
         }
         @case ('messages') {
           <nsw-messages-widget [data]="asMessages(d)" [height]="w().height" [timeZone]="timeZone()" [locale]="locale()" />
+        }
+        @case ('menu') {
+          <nsw-menu-widget [data]="asMenu(d)" [height]="w().height" [timeZone]="timeZone()" [locale]="locale()" />
         }
         @case ('occasions') {
           <nsw-occasions-widget [data]="asOccasions(d)" [height]="w().height" [timeZone]="timeZone()" [locale]="locale()" />
@@ -238,5 +242,14 @@ export class WidgetContent {
    */
   protected asNews(d: WidgetData | undefined): NewsData {
     return d?.data as NewsData;
+  }
+
+  /**
+   * The dinner plan, typed for the template.
+   * @param d The widget's data.
+   * @returns The dinners.
+   */
+  protected asMenu(d: WidgetData | undefined): MenuData {
+    return d?.data as MenuData;
   }
 }

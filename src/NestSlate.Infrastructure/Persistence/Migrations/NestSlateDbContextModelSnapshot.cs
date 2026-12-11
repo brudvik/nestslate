@@ -489,6 +489,38 @@ namespace NestSlate.Infrastructure.Persistence.Migrations
                     b.ToTable("StarAwards", (string)null);
                 });
 
+            modelBuilder.Entity("NestSlate.Domain.Meals.Meal", b =>
+                {
+                    b.Property<byte[]>("Id")
+                        .HasColumnType("binary(16)");
+
+                    b.Property<DateTime>("Date")
+                        .HasColumnType("date");
+
+                    b.Property<byte[]>("FamilyId")
+                        .IsRequired()
+                        .HasColumnType("binary(16)");
+
+                    b.Property<string>("Text")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<DateTime>("UpdatedAtUtc")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<byte[]>("UpdatedBy")
+                        .IsRequired()
+                        .HasColumnType("binary(16)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("FamilyId", "Date")
+                        .IsUnique();
+
+                    b.ToTable("Meals", (string)null);
+                });
+
             modelBuilder.Entity("NestSlate.Domain.Messages.FamilyMessage", b =>
                 {
                     b.Property<byte[]>("Id")
@@ -1121,6 +1153,15 @@ namespace NestSlate.Infrastructure.Persistence.Migrations
                 });
 
             modelBuilder.Entity("NestSlate.Domain.Lists.StarAward", b =>
+                {
+                    b.HasOne("NestSlate.Domain.Families.Family", null)
+                        .WithMany()
+                        .HasForeignKey("FamilyId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("NestSlate.Domain.Meals.Meal", b =>
                 {
                     b.HasOne("NestSlate.Domain.Families.Family", null)
                         .WithMany()

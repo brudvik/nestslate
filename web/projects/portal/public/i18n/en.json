@@ -240,7 +240,11 @@
     "hook.name_too_long": "The name can have at most 40 characters.",
     "hook.too_many": "A family can have at most 10 webhooks.",
     "hook.not_found": "The webhook was not found.",
-    "hook.invalid_token": "Invalid key."
+    "hook.invalid_token": "Invalid key.",
+    "meal.text_required": "Write what's for dinner.",
+    "meal.text_too_long": "At most 100 characters.",
+    "meal.invalid_date": "You can plan up to a year ahead.",
+    "meal.invalid_range": "Invalid period."
   },
   "families": {
     "title": "Your families",
@@ -525,7 +529,8 @@
       "pause": "Pause",
       "resume": "Resume",
       "stop": "Stop"
-    }
+    },
+    "menu": "Weekly menu"
   },
   "studio": {
     "name": "Board name",
@@ -650,7 +655,8 @@
       "labelPlaceholder": "For example Eggs",
       "presets": "Quick buttons (at most {{ max }})",
       "minutes": "{{ n }} min"
-    }
+    },
+    "menuHint": "Shows the dinners you plan under Dinner in the portal: today and the days after. Taller tiles show more days."
   },
   "dashboards": {
     "none": "No boards yet. A family administrator can make one.",
@@ -781,7 +787,8 @@
     "occasions": "Occasions",
     "lists": "Lists",
     "photos": "Photos",
-    "smartHome": "Smart home"
+    "smartHome": "Smart home",
+    "meals": "Dinner"
   },
   "account": {
     "profile": "Profile",
@@ -940,5 +947,12 @@
     "name": "New webhook",
     "namePlaceholder": "For example Homey",
     "create": "Make"
+  },
+  "meals": {
+    "week": "Week {{ n }}",
+    "previous": "Previous week",
+    "next": "Next week",
+    "placeholder": "What's for dinner?",
+    "hint": "Saved when you leave the field. Clear it to remove the day. Shown on screens with the weekly menu widget."
   }
 }

@@ -7,6 +7,7 @@ using NestSlate.Domain.Devices;
 using NestSlate.Domain.Families;
 using NestSlate.Domain.Invitations;
 using NestSlate.Domain.Lists;
+using NestSlate.Domain.Meals;
 using NestSlate.Domain.Messages;
 using NestSlate.Domain.Occasions;
 using NestSlate.Domain.Pairing;
@@ -79,6 +80,9 @@ public sealed class NestSlateDbContext(DbContextOptions<NestSlateDbContext> opti
 
     /// <inheritdoc />
     public DbSet<MessageHook> MessageHooks => Set<MessageHook>();
+
+    /// <inheritdoc />
+    public DbSet<Meal> Meals => Set<Meal>();
 
     /// <summary>
     /// Every Guid is a UUIDv7 stored as BINARY(16), big-endian; every DateTime is DATETIME(6) in UTC and read back as UTC (<see cref="UtcDateTimeConverter"/>). Character set and

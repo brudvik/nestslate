@@ -2,6 +2,17 @@
 
 Nyeste først. Hver beslutning har dato, hva som ble bestemt og hvorfor.
 
+## 2026-12-11 – Ukemeny (middagsplan)
+
+**Bestemt:** Ny side «Middag» i portalen der alle familiemedlemmer skriver middag per dag, én uke om gangen (mandag
+først, ISO-ukenummer). Lagres i `Meals` (én rad per familie og dato, maks 100 tegn); tom tekst fjerner dagen. Datoer
+fra 60 dager tilbake til ett år fram; eldre rader ryddes når noen planlegger. Ny widget `menu` (min. 2×2) får middagene
+fra i går til to uker fram, og skjermen velger «i dag» i familiens tidssone, slik at den skifter ved midnatt uten nytt
+kall. Skjermene får beskjed med en gang en dag endres.
+
+**Hvorfor:** Middagsplanen er det familien oftest spør om på kjøkkenet. Alle medlemmer kan skrive, som i lister og
+beskjeder, fordi det er hverdagsinnhold og ikke oppsett.
+
 ## 2026-12-11 – Kjøkkentimer
 
 **Bestemt:** Ny widget `timer` (min. 2×2) med opptil seks hurtigknapper (1–60 min) og et valgfritt navn, satt i Studio.

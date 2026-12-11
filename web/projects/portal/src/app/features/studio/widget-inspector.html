@@ -92,6 +92,8 @@
     <p class="hint">{{ t('studio.smartHome.widgetHint') }}</p>
   } @else if (widget().kind === 'occasions') {
     <p class="hint">{{ t('studio.occasionsHint') }}</p>
+  } @else if (widget().kind === 'menu') {
+    <p class="hint">{{ t('studio.menuHint') }}</p>
   } @else if (widget().kind === 'timer') {
     <ns-timer-settings [settings]="widget().settings" (changed)="setting($event.key, $event.value)" />
   } @else {
